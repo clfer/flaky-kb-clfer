@@ -134,15 +134,15 @@ Texts naming the Flaky tests tab or `board/index.html` are reworded on the site.
 **A later change to the page:** commit and push it in the method clone. Then here: `git fetch method && git merge method/main`, `selftest`, `git push origin main`. The push starts the deploy.
 
 ### Steps
-1. [ ] **Freeze and record.** Write this plan into `board/PAGES-PLAN.md` step 2 and note in `KNOWLEDGE.md` that sessions no longer publish Candidates rows (analysis commit). The tab and its data stay as they are.
+1. [x] **Freeze and record.** Write this plan into `board/PAGES-PLAN.md` step 2 and note in `KNOWLEDGE.md` that sessions no longer publish Candidates rows (analysis commit). The tab and its data stay as they are.
    - *Check:* the commit touches analysis files only.
-2. [ ] **Build the site in the method clone.** Page, `pages` command, selftests and docs. The page includes PAGES-PLAN step 2.3: other entries grouped by error message (at most 3 excerpts per entry), the real bug section and the waiting counters. The existing check that the page lists every `BOARD_GROUPS` pair (`selftest_board_groups`) covers both pages. *Checks before the push:*
+2. [x] **Build the site in the method clone.** Page, `pages` command, selftests and docs. The page includes PAGES-PLAN step 2.3: other entries grouped by error message (at most 3 excerpts per entry), the real bug section and the waiting counters. The existing check that the page lists every `BOARD_GROUPS` pair (`selftest_board_groups`) covers both pages. *Checks before the push:*
    - `selftest` passes in the method clone, and in a scratch worktree of this repository with the method change merged. That worktree is never pushed and is removed afterwards.
    - `pages` builds there. Served under a subpath, the site opens with no console or CSP error.
    - Group counts on the page equal counts taken from the board files by a separate script, for all repositories, livewire and symfony.
    - A card shows its linked pull request when it has one, its board id otherwise.
    - A test name containing `<img src=x onerror=alert(1)>` shows as text.
-3. [ ] **Go live.** Turn Pages on (`gh api -X POST repos/clfer/flaky-kb-clfer/pages -f build_type=workflow`). Push the method. Merge it here, run `selftest`, add the workflow, `pull-requests.json` and the `KNOWLEDGE.md` changes in an analysis commit, then push.
+3. [x] **Go live.** Turn Pages on (`gh api -X POST repos/clfer/flaky-kb-clfer/pages -f build_type=workflow`). Push the method. Merge it here, run `selftest`, add the workflow, `pull-requests.json` and the `KNOWLEDGE.md` changes in an analysis commit, then push.
    - *Check:* both jobs are green, the site shows the pushed commit, and there is no console error.
 4. [ ] **Compare with the artifact tab.** The tab shows the commit its rows were built from. In a scratch copy, build the site from the scan data of that same commit, so both pages show the same data. Compare every group count, the first 10 "To fix" cards and the repository menu. Each difference is fixed or explained. Then repeat the count check on the live site, and use it through at least one real scan push.
    - *Check:* that push redeploys the site without help, and **the user validates the site**. Until then the artifact tab is not touched.
