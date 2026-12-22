@@ -1,0 +1,20 @@
+diff --git a/src/Symfony/Component/Process/Process.php b/src/Symfony/Component/Process/Process.php
+index f218cdb5eb9..ad28a214a93 100644
+--- a/src/Symfony/Component/Process/Process.php
++++ b/src/Symfony/Component/Process/Process.php
+@@ -342,6 +342,7 @@ class Process implements \IteratorAggregate
+ 
+         if (\is_array($commandline = $this->commandline)) {
+             $commandline = array_values(array_map(strval(...), $commandline));
++            if (($d = getenv('FLAKY_CHILD_DELAY')) && '-r' === ($commandline[1] ?? null)) { $commandline[2] = 'usleep('.(int) $d.'); '.$commandline[2]; } // injected
+         } else {
+             $commandline = $this->replacePlaceholders($commandline, $env);
+         }
+@@ -426,6 +427,7 @@ class Process implements \IteratorAggregate
+             return;
+         }
+ 
++        if ($d = getenv('FLAKY_START_DELAY')) { usleep((int) $d); } // injected
+         // updateStatus() can already read some output: keep it for the callback of waitUntil(), which is not known yet
+         $previousCallback = $this->callback;
+         $this->callback = $startCallback = function (string $type, string $data) use ($previousCallback): bool {
