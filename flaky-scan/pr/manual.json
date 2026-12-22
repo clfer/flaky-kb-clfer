@@ -2952,6 +2952,9 @@
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: PR own bug: both Windows x86 jobs of 2 commits fail, web-token ECKey cannot create the EC key there; later PR commits reworked the test (RequiresPhpExtension openssl), Windows green from 22ab3aa2f5"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testDpopBoundTokenIsAcceptedOnceWithItsProof#ff17c858": {
+  "links_searched": "2026-12-22"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testDpopFirewallDoesNotReadABearerToken#cf53fd32": {
   "classification_override": "real",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
@@ -3365,6 +3368,27 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
   "status": "not-flaky"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginAndLogoutWithCsrfTokens#34d79cc8": {
+  "links": [
+   {
+    "date": "2016-01-14",
+    "matched": "testFormLoginAndLogoutWithCsrfTokens",
+    "number": 17366,
+    "pr": false,
+    "state": "closed",
+    "title": "Let's make Symfony tests faster"
+   },
+   {
+    "date": "2015-11-28",
+    "matched": "testFormLoginAndLogoutWithCsrfTokens",
+    "number": 16720,
+    "pr": false,
+    "state": "closed",
+    "title": "Missing deprecation+bc-layer for renaming intention to csrf_token_id in SecurityBundle"
+   }
+  ],
+  "links_searched": "2026-12-22"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginAndLogoutWithCsrfTokens#cf53fd32": {
   "classification_override": "real",
   "links": [
@@ -3387,6 +3411,27 @@
   ],
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginRedirectsToProtectedResourceAfterLogin#34d79cc8": {
+  "links": [
+   {
+    "date": "2024-04-09",
+    "matched": "testFormLoginRedirectsToProtectedResourceAfterLogin",
+    "number": 54534,
+    "pr": true,
+    "state": "closed",
+    "title": "[TwigBundle] Don't register emoji extension on missing `intl` extension"
+   },
+   {
+    "date": "2011-05-28",
+    "matched": "testFormLoginRedirectsToProtectedResourceAfterLogin",
+    "number": 1137,
+    "pr": true,
+    "state": "closed",
+    "title": "Security"
+   }
+  ],
+  "links_searched": "2026-12-22"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginRedirectsToProtectedResourceAfterLogin#cf53fd32": {
   "classification_override": "real",
@@ -3411,6 +3456,27 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginWithCustomTargetPath#34d79cc8": {
+  "links": [
+   {
+    "date": "2012-04-06",
+    "matched": "testFormLoginWithCustomTargetPath",
+    "number": 3798,
+    "pr": false,
+    "state": "closed",
+    "title": "Test suite hangs on Windows"
+   },
+   {
+    "date": "2011-05-28",
+    "matched": "testFormLoginWithCustomTargetPath",
+    "number": 1137,
+    "pr": true,
+    "state": "closed",
+    "title": "Security"
+   }
+  ],
+  "links_searched": "2026-12-22"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginWithCustomTargetPath#cf53fd32": {
   "classification_override": "real",
   "links": [
@@ -3433,6 +3499,27 @@
   ],
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginWithInvalidCsrfToken#34d79cc8": {
+  "links": [
+   {
+    "date": "2020-06-13",
+    "matched": "testFormLoginWithInvalidCsrfToken",
+    "number": 37267,
+    "pr": true,
+    "state": "closed",
+    "title": "[SecurityBundle] Run functional tests for the authenticator system"
+   },
+   {
+    "date": "2016-01-14",
+    "matched": "testFormLoginWithInvalidCsrfToken",
+    "number": 17366,
+    "pr": false,
+    "state": "closed",
+    "title": "Let's make Symfony tests faster"
+   }
+  ],
+  "links_searched": "2026-12-22"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginWithInvalidCsrfToken#cf53fd32": {
   "classification_override": "real",
@@ -3639,6 +3726,51 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10 watch: high-deps only, unrelated PR: throttle message \"in 9 minutes\" vs expected 8 (job 121110530933); clock/rounding mechanism unproven; other jobs fail other tests\n2026-12-10: analysis 2 2026-12-10 wontfix: 6.4-only: the run is a PR based on 6.4 (test with @group time-sensitive and 'in 8 minutes' text, ClockMock registration gap of KNOWLEDGE 6b); 7.4/8.2 head asserts no minute count. 6.4 is out of the matrix.",
   "status": "wontfix"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\FormLoginTest::testLoginThrottling#a9ad8ac4": {
+  "links": [
+   {
+    "date": "2026-11-17",
+    "matched": "testLoginThrottling",
+    "number": 68244,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpKernel][SecurityBundle] Make time-dependent tests independent of second boundaries"
+   },
+   {
+    "date": "2026-10-25",
+    "matched": "testLoginThrottling",
+    "number": 67482,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console][SecurityBundle] Fix two tests that fail on every 5.4 pull request"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testLoginThrottling",
+    "number": 66031,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console] Report a validation error instead of a TypeError on numeric arguments and options"
+   },
+   {
+    "date": "2026-08-20",
+    "matched": "testLoginThrottling",
+    "number": 65460,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Fix the rate limiter builder when the Lock component is not installed"
+   },
+   {
+    "date": "2021-03-01",
+    "matched": "testLoginThrottling",
+    "number": 40339,
+    "pr": true,
+    "state": "closed",
+    "title": "[RateLimiter][Security] Add a `login_throttling.interval` (in `security.firewalls`) option to change the default throttl"
+   }
+  ],
+  "links_searched": "2026-12-22"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\FormLoginTest::testLoginThrottling#cf53fd32": {
   "classification_override": "real",
@@ -5347,6 +5479,19 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own new CombinedOutput tests: low-deps uses array_first() (PHP 8.5 fn, job 135048814086) and Windows line endings (job 135048813928); next commit 97425587a6 all green"
  },
+ "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteGivesUpWhenNothingReadsTheStreamAnymore#0aa27449": {
+  "links": [
+   {
+    "date": "2026-12-17",
+    "matched": "testDoWriteGivesUpWhenNothingReadsTheStreamAnymore",
+    "number": 69658,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console] Give the child process of the StreamOutput tests more time to start"
+   }
+  ],
+  "links_searched": "2026-12-22"
+ },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#a87dfd38": {
   "board": "fix-52",
   "cause": "console-streamoutput-win-child-deadline",
@@ -5355,6 +5500,17 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#ec336605": {
+  "links": [
+   {
+    "date": "2026-12-17",
+    "matched": "testDoWriteWritesTheWholeMessageToANonBlockingStream",
+    "number": 69658,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console] Give the child process of the StreamOutput tests more time to start"
+   }
+  ],
+  "links_searched": "2026-12-22",
   "notes": "2026-12-16: re-scan triage 2026-12-15: wontfix by precedent #7cca2ed5: Windows x86 \"Can't initialize heap\" (runner memory), job 152637399742 (7.4, 12-15)",
   "status": "wontfix"
  },
@@ -5492,9 +5648,23 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: native-interface-lazy-ghosts PR own: PhpDumper expected output differs in unit high-deps and Windows of 8c7a103 (job 119763118279); later commit green"
  },
+ "Symfony\\Component\\DomCrawler\\Tests\\CrawlerTest::testAddHtmlContentKeepsFormattingElements#9388e36c": {
+  "links": [
+   {
+    "date": "2026-12-17",
+    "matched": "testAddHtmlContentKeepsFormattingElements",
+    "number": 69661,
+    "pr": true,
+    "state": "closed",
+    "title": "[DomCrawler] Use an alias without digits for formatting elements"
+   }
+  ],
+  "links_searched": "2026-12-22"
+ },
  "Symfony\\Component\\DomCrawler\\Tests\\CrawlerTest::testFilterXPathWithManyContextNodesUnderManyNamespacesInLinearTime#2a89d83a": {
   "cause": "domcrawler-xpath-linear-time-ratio",
   "classification_override": "flaky",
+  "links_searched": "2026-12-22",
   "notes": "2026-12-16: re-scan triage 2026-12-15: cause domcrawler-xpath-linear-time-ratio; 1 hit, Windows x86, job 151878802426 on #68546 (Notifier only); wall-clock ratio, like weblink-parse-time-ratio",
   "status": "triaged"
  },
@@ -6630,6 +6800,59 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test (row testTimeoutOnDestruct); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows (#66077, 09-15 11:57Z); 8 hits, last run created 09-15 05:18Z",
   "status": "wontfix"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#4d1d6988": {
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   },
+   {
+    "date": "2026-11-30",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68594,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Add crossorigin to assets rendered with an integrity"
+   },
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68316,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Skip CurlHttpClientTest::testTimeoutOnDestruct on Windows"
+   },
+   {
+    "date": "2026-09-03",
+    "matched": "testTimeoutOnDestruct",
+    "number": 65830,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Let an authenticator tell why it did not support the request"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
+  "links_searched": "2026-12-22"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "links": [
    {
@@ -6747,6 +6970,35 @@
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-amp-windows-loop-stalls as in symfony; 73 hits on 63 branches, all Windows x86 minimal-exts lowest-php (8.2:41, 8.3:30, 8.1:2), last 12-14",
   "status": "triaged"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#4d1d6988": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnInitialize",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
+  "links_searched": "2026-12-22"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "cause": "httpclient-amp-windows-loop-stalls",
@@ -6884,6 +7136,9 @@
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testWithOptionsKeepsTheQueryOfPreviousCalls#854d9dfa": {
+  "links_searched": "2026-12-22"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError#b1dc896a": {
   "board": "fix-51",
@@ -8136,6 +8391,7 @@
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\NativeSessionStorageTest::testSessionGlobalIsUpToDateAfterIdRegeneration#7cca2ed5": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-22",
   "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 PHP 8.2.0 \"Can not initialize heap\" (runner memory), wontfix as #7cca2ed5 precedent; job 152552711373 on #69423 (Dotenv only)",
   "status": "wontfix"
  },
@@ -10493,6 +10749,7 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#0c347085": {
   "cause": "mime-pgp-gpg-corrupted-protection",
   "classification_override": "flaky",
+  "links_searched": "2026-12-22",
   "notes": "2026-12-16: re-scan triage 2026-12-15: gpg --decrypt \"Corrupted protection\", job 150115478386 (8.3, 12-11, Windows x86) log l.2938, PgpTestingProcess.php:105 via :82",
   "status": "triaged"
  },
@@ -11050,6 +11307,12 @@
   "notes": "2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)\n2026-12-04: watch (fix-32, on hold 2026-12-04): same family as testCallbacksAreExecutedWithStart. Full diff: actual empty output, only failure in its job. Child exited 0 with its write done (testMustRun passed mustRun(); dash exits 1 on EPIPE), so the parent lost data already in the pipe. Only silent-drop path: UnixPipes::readAndWrite() stream_select() false (pipes reset, then close()). Proved trigger: pipe fd >= 1024 (FD_SETSIZE) gives the exact symptom, but the suite peaks at 12 fds; 0/303 whole-suite runs under CPU load, no select failure. Next repeat: add it to the group; a PR needs a natural trigger.",
   "owner": "fix-32 fixer",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput#3372f983": {
+  "links_searched": "2026-12-22"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput#9388e36c": {
+  "links_searched": "2026-12-22"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
   "fixed_by": {
@@ -11999,6 +12262,19 @@
  "Symfony\\Component\\Tui\\Tests\\TuiTest::testKeepsRunningOnceStdinIsGone#9388e36c": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own new TuiTest on Windows: child stderr \"The system cannot find the path specified\" (job 146772145164); next commit e8327d1d68 Windows green"
+ },
+ "Symfony\\Component\\Tui\\Tests\\TuiTest::testNothingIsDrawnOnceStopped#c070a267": {
+  "links": [
+   {
+    "date": "2026-12-16",
+    "matched": "testNothingIsDrawnOnceStopped",
+    "number": 69617,
+    "pr": true,
+    "state": "closed",
+    "title": "[Tui] Fix tests that sleep 2 ms to wait for a 1 ms timer"
+   }
+  ],
+  "links_searched": "2026-12-22"
  },
  "Symfony\\Component\\Tui\\Tests\\Widget\\DropdownWidgetTest::testTheElementsOfOptionsAreStyled#2d0f8424": {
   "classification_override": "real",

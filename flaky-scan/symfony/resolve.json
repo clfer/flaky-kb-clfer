@@ -1,7 +1,7 @@
 [
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100148794302/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100148794302/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 100148794302,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100183417772/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100183417772/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 100183417772,
   "lines": [
@@ -27,7 +27,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100193440288/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100193440288/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100193440288,
   "lines": [
@@ -41,7 +41,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100225230581/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100225230581/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100225230581,
   "lines": [
@@ -55,7 +55,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258167899/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258167899/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100258167899,
   "lines": [
@@ -68,7 +68,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258168068/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168068/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100258168068,
   "lines": [
@@ -81,7 +81,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258168136/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168136/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100258168136,
   "lines": [
@@ -94,7 +94,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258168174/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168174/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100258168174,
   "lines": [
@@ -107,7 +107,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258168232/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168232/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100258168232,
   "lines": [
@@ -120,7 +120,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258170885/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258170885/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100258170885,
   "lines": [
@@ -133,7 +133,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258171634/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258171634/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100258171634,
   "lines": [
@@ -146,7 +146,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258171812/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258171812/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100258171812,
   "lines": [
@@ -159,7 +159,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258171967/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258171967/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100258171967,
   "lines": [
@@ -172,7 +172,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100258172032/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258172032/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100258172032,
   "lines": [
@@ -185,7 +185,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259152171/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152171/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100259152171,
   "lines": [
@@ -198,7 +198,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259152192/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152192/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100259152192,
   "lines": [
@@ -211,7 +211,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259152199/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152199/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100259152199,
   "lines": [
@@ -224,7 +224,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259152385/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152385/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100259152385,
   "lines": [
@@ -237,7 +237,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259155771/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259155771/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100259155771,
   "lines": [
@@ -250,7 +250,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259155977/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259155977/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100259155977,
   "lines": [
@@ -263,7 +263,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259156084/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156084/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100259156084,
   "lines": [
@@ -276,7 +276,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259156090/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156090/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100259156090,
   "lines": [
@@ -289,7 +289,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259156223/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156223/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100259156223,
   "lines": [
@@ -302,7 +302,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100259156286/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156286/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100259156286,
   "lines": [
@@ -315,7 +315,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260099562/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099562/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100260099562,
   "lines": [
@@ -328,7 +328,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260099675/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099675/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100260099675,
   "lines": [
@@ -341,7 +341,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260099774/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099774/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100260099774,
   "lines": [
@@ -354,7 +354,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260099780/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099780/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100260099780,
   "lines": [
@@ -367,7 +367,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260099924/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099924/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100260099924,
   "lines": [
@@ -380,7 +380,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260100004/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100004/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100260100004,
   "lines": [
@@ -393,7 +393,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260100242/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100242/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100260100242,
   "lines": [
@@ -406,7 +406,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260100603/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100603/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100260100603,
   "lines": [
@@ -419,7 +419,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260100629/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100629/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100260100629,
   "lines": [
@@ -432,7 +432,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260100664/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100664/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100260100664,
   "lines": [
@@ -445,7 +445,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/100260100693/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100693/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100260100693,
   "lines": [
@@ -458,7 +458,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/101494247514/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/101494247514/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 101494247514,
   "lines": [
@@ -471,7 +471,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/101690706627/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/101690706627/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 101690706627,
   "lines": [
@@ -485,7 +485,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/102620297313/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102620297313/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 102620297313,
   "lines": [
@@ -498,7 +498,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/102850986947/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102850986947/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 102850986947,
   "lines": [
@@ -511,7 +511,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/symfony/actions/jobs/103013022497/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/103013022497/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 103013022497,
   "lines": [
@@ -524,46 +524,56 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/103709403824/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 103709403824,
-  "lines": [],
+  "lines": [
+   "failure: Docker pull failed with exit code 1",
+   "warning: Docker pull failed with exit code 1, back off 7.382 seconds before retry.",
+   "warning: Docker pull failed with exit code 1, back off 4.723 seconds before retry."
+  ],
   "log_host": null,
   "run_id": 34751764931,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/104024686732/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 104024686732,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 34858634732,
-  "source": "full log",
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
   "branch": "7.4",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/105686723291/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.2)",
   "job_id": 105686723291,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 35371629142,
-  "source": "full log",
+  "source": "none",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/106386422592/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 106386422592,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 35615903560,
-  "source": "full log",
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
@@ -2119,6 +2129,198 @@
   "lines": [],
   "log_host": null,
   "run_id": 49556825682,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 154650795952,
+  "lines": [
+   "KO src\\Symfony/Component/VarDumper"
+  ],
+  "log_host": null,
+  "run_id": 50151700876,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "Integration (8.2)",
+  "job_id": 154658002594,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50153751001,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 154658004136,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Cache",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Amazon"
+  ],
+  "log_host": null,
+  "run_id": 50153751272,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 154658600777,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Cache",
+   "##[error]KO src/Symfony/Component/HttpClient",
+   "##[error]KO src/Symfony/Component/HttpKernel",
+   "##[error]KO src/Symfony/Component/Serializer",
+   "##[error]KO src/Symfony/Component/Semaphore",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/AmazonSns",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Matrix",
+   "##[error]KO src/Symfony/Component/Runtime"
+  ],
+  "log_host": null,
+  "run_id": 50153919189,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.7)",
+  "job_id": 154658601211,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50153919189,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 154659012160,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154035068,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 154659012721,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154035092,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.3)",
+  "job_id": 154659012831,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154035092,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.7)",
+  "job_id": 154659012892,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154035092,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.5)",
+  "job_id": 154659012911,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154035092,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 154659012921,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154035068,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.5)",
+  "job_id": 154659368203,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154135284,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.6)",
+  "job_id": 154659368349,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154135284,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 154659369458,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50154135759,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "Integration (8.2)",
+  "job_id": 154992799363,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50253037095,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 158030725687,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Form"
+  ],
+  "log_host": null,
+  "run_id": 51168139097,
   "source": "full log",
   "workflow": "unit-tests.yml"
  }
