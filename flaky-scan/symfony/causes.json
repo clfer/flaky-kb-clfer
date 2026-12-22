@@ -114,6 +114,20 @@
   "mechanism": "In the HttpClient unit low-deps job (lowest amphp/*), a DNS failure path throws inside an event-loop callback (Amp\\weakClosure, 'Call to undefined method class@anonymous') and surfaces as Revolt UncaughtThrowable instead of a TransportException; passes on the next commit. Mechanism unconfirmed, likely an incompatibility with the lowest amphp/dns or amphp/amp.",
   "title": "AmpHttpClient DNS-error tests: UncaughtThrowable from amphp weakClosure in unit low-deps"
  },
+ "httpclient-amp-windows-idle-timeout": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "testWithOptionsKeepsTheQueryOfPreviousCalls: job 153271051976 (7.4, 12-16) and job 156207543243 (PR run, 12-20)"
+  ],
+  "fix_idea": "Confirm the stall first; then a longer client timeout for tests that do not test timeouts, or the tag of fix-41.",
+  "mechanism": "Unconfirmed: the Amp client reports 'Idle timeout reached' on localhost:8057 on the Windows x86 job; likely the same CPU starvation as httpclient-amp-windows-loop-stalls (fix-41), whose fix tagged four other tests.",
+  "ticket": "",
+  "title": "AmpHttpClientTest: idle timeout on the local server on Windows, in tests not tagged transient-on-windows"
+ },
  "httpclient-amp-windows-loop-stalls": {
   "board": "fix-41",
   "evidence": [
@@ -374,6 +388,22 @@
   "fix_idea": "Raise the timeouts (general 10 s, idle 2 s with the child output continuous) or arm them only after the first 'foo' has been read, keeping the same assertions.",
   "mechanism": "The test sets setTimeout(1) before start() and then waits for the first 'foo' (so the 1 s general timeout covers proc_open and the php boot) and sets setIdleTimeout(0.5) while the child prints every 1 ms; a stall of the child (idle 0.5 s hit first: 'A general timeout is expected') or a slow boot (general 1 s exceeded in the polling loop) fails it on the 2-core Windows runner.",
   "title": "ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent: 1 s general and 0.5 s idle timeouts include the php child start-up"
+ },
+ "process-onempty-timeout-includes-start": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "jobs 157618406323 and 157587380014 (7.4, 12-22): 'ping' is not ''",
+   "job 158015317101 (8.3, 12-22): ProcessTimedOutException from start() (Process.php:451)",
+   "9 hits on 9 runs since 2026-12-16, all Windows x86 minimal-exts; test added on 2026-12-15 by ea259160873"
+  ],
+  "fix_idea": "As fix-42 (symfony/symfony PR 69340): set the timeout after start(), once the child has echoed its input (waitUntil), so that only the idle wait is timed.",
+  "mechanism": "The test calls setTimeout(0.5) before start(); on a loaded Windows runner the php child takes longer than that to start and echo its input, so the process times out with no output ('ping' expected, '' got), or start() itself throws ProcessTimedOutException.",
+  "ticket": "",
+  "title": "ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput: the 0.5 s timeout covers the php child's start"
  },
  "process-test-windows-tight-bounds": {
   "board": "fix-42",

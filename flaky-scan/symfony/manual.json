@@ -681,7 +681,12 @@
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Controller\\RedirectControllerTest::testParamsSelectingALocalizedRoute#3b856582": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsAListOfTheScalarsWrappedIntoAListByAcceptAndWrap#263da791": {
   "classification_override": "real",
@@ -1041,10 +1046,20 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CacheAttributeListenerTest::testAnonymousUserWithEtag#c070a267": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CacheAttributeListenerTest::testAnonymousUserWithoutEtag#c070a267": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#17fe69cd": {
   "classification_override": "flaky",
@@ -1419,17 +1434,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#246cf1eb": {
   "board": "fix-21",
   "classification_override": "real",
-  "fixed_by": {
-   "commits": {
-    "7.4": "0b01b4b83"
-   },
-   "merged_at": "2026-09-08T14:02:39Z"
-  },
-  "notes": "Branch breakage, already fixed upstream (fix-21): #65889 (642d7a8fc, 6.4) changed HttpClientAssertionsTrait matching; merged up as 3bd1c6340 (7.4), c3a32f1a8 (8.1), 61e550003 (8.2) it failed in every job (scoped client records headers as \"Name: value\" lines). Fixed 16 min later by 0b01b4b83 \"Accept both header shapes\" (7.4; 8.1 via abd0ceafe, 8.2 via 5e3cf6d8a). 18/19 failing SHAs predate it; the 19th (38c48882b, 8.2 high-deps only) contains it, likely sibling packages from dev branches lagging. 0 failures after 09-08.",
-  "regressed_runs": [
-   34235784112
-  ],
-  "status": "regressed"
+  "notes": "Branch breakage, already fixed upstream (fix-21): #65889 (642d7a8fc, 6.4) changed HttpClientAssertionsTrait matching; merged up as 3bd1c6340 (7.4), c3a32f1a8 (8.1), 61e550003 (8.2) it failed in every job (scoped client records headers as \"Name: value\" lines). Fixed 16 min later by 0b01b4b83 \"Accept both header shapes\" (7.4; 8.1 via abd0ceafe, 8.2 via 5e3cf6d8a). 18/19 failing SHAs predate it; the 19th (38c48882b, 8.2 high-deps only) contains it, likely sibling packages from dev branches lagging. 0 failures after 09-08.\n2026-12-22: re-scan triage 2026-12-22: no failure since 2026-09-08; the run flagged (34235784112, 38c48882b, high-deps only) had lagging sibling packages, see above. Fix record removed so that it is not flagged again: 0b01b4b83 (7.4)",
+  "owner": "symfony-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#5475e4c9": {
   "board": "fix-21",
@@ -1598,7 +1605,12 @@
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAllowIfDeniedOnTheScopesItsChecksRequire#5c86c8b0": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#27fb9291": {
   "classification_override": "flaky",
@@ -1975,10 +1987,20 @@
   "notes": "2026-12-10: triage 2026-12-10: low-deps only, x509_lazy and remote_user_lazy sets: test added by 6843b66618 whose fix is in security-http AbstractPreAuthenticatedAuthenticator; low-deps installs security-http 8.2.1 without it"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\RememberMeTest::testRememberMeTokenIsRefusedByTheFirewallOfAnotherUserProvider#ff17c858": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\RememberMeTest::testRememberMeUsesTheProviderThatAuthenticatedTheUser#2f2c97c7": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityRoutingIntegrationTest::testInvalidIpsInAccessControl#8ae4179f": {
   "board": "fix-43",
@@ -2626,6 +2648,14 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#a87dfd38": {
+  "board": "fix-52",
+  "fixed_by": {
+   "commits": {
+    "7.4": "8ae48a1e32a"
+   },
+   "merged_at": "2026-12-17T20:43:04Z",
+   "pr": 69658
+  },
   "links": [
    {
     "date": "2026-12-17",
@@ -2636,7 +2666,10 @@
     "title": "[Console] Give the child process of the StreamOutput tests more time to start"
    }
   ],
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: 74a06e12bc (12-16) lacks the fix",
+  "owner": "symfony-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate#972074b4": {
   "cause": "console-symfonystyle-progress-throttle",
@@ -3105,7 +3138,10 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: watch: single hit, amphp/process \"Process did not connect to server before timeout elapsed\", Windows x86 7.4",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHandleIsRemovedOnException#b779733e": {
   "fixed_by": {
@@ -3693,6 +3729,8 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#4d1d6988": {
+  "cause": "httpclient-testserver-restart-race",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-28",
@@ -3719,7 +3757,10 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "cause": "httpclient-amp-windows-loop-stalls",
@@ -3856,7 +3897,12 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testWithOptionsKeepsTheQueryOfPreviousCalls#854d9dfa": {
-  "links_searched": "2026-12-22"
+  "cause": "httpclient-amp-windows-idle-timeout",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: idle timeout on localhost:8057, Windows x86, 7.4 (12-16) and one PR run (12-20); not tagged by #69339",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError#b1dc896a": {
   "board": "fix-51",
@@ -3960,6 +4006,8 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testNotATimeout#bb44804a": {
+  "cause": "httpclient-testserver-restart-race",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-09-12",
@@ -3994,7 +4042,10 @@
     "title": "[Cache] Improve RedisTagAwareAdapter invalidation logic & requirements"
    }
   ],
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testOnProgressCancel#c7c49e7b": {
   "cause": "httpclient-on-progress-cancel-stall",
@@ -4142,6 +4193,14 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnAccess#06f63396": {
+  "board": "fix-50",
+  "fixed_by": {
+   "commits": {
+    "7.4": "da80dddb871"
+   },
+   "merged_at": "2026-12-17T20:42:31Z",
+   "pr": 69656
+  },
   "links": [
    {
     "date": "2022-09-12",
@@ -4152,7 +4211,10 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: 87bf3f0ade (12-16) lacks the fix",
+  "owner": "symfony-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-12",
@@ -4682,7 +4744,18 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
-  "links_searched": "2026-12-22"
+  "board": "fix-51",
+  "fixed_by": {
+   "commits": {
+    "7.4": "d05d5e40c20"
+   },
+   "merged_at": "2026-12-17T21:04:20Z",
+   "pr": 69657
+  },
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: 4c02e05c24 (8.3, 12-17) lacks the fix",
+  "owner": "symfony-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "classification_override": "unknown",
@@ -4788,7 +4861,12 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testRequestPayloadWithManyInvalidItemsReportsTheFirstErrors#b779733e": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\DependencyInjection\\AddAnnotatedClassesToCachePassTest::testExpandClasses#020980f4": {
   "board": "fix-18",
@@ -4878,7 +4956,10 @@
     "title": "[HttpKernel] Ignore the session id that PHP kept from a previous request"
    }
   ],
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
+  "owner": "symfony-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
   "board": "fix-25",
@@ -4897,7 +4978,10 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testSessionCookieNotWrittenCookieGiven#7cca2ed5": {
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
+  "owner": "symfony-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\ValidateRequestListenerTest::testListenerThrowsWhenMainRequestHasInconsistentClientIps#f2f98815": {
   "classification_override": "real",
@@ -4976,7 +5060,12 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\HttpCacheTest::testQueryWithMorePairsThanMaxInputVarsIsNotStoredForAnotherQuery#9388e36c": {
-  "links_searched": "2026-12-22"
+  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge#9388e36c": {
   "fixed_by": {
@@ -5165,7 +5254,12 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testDenormalizeXml#9f59d95f": {
-  "links_searched": "2026-12-22"
+  "cause": "lock-keynormalizer-lifetime-delta",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: 0.9979 vs 0.9999 with a 0.001 delta, as testNormalizeAndDenormalize (job of 8.3, 12-22)",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
   "cause": "lock-keynormalizer-lifetime-delta",
@@ -5825,13 +5919,6 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent#ed00ea84": {
   "board": "fix-02",
-  "fixed_by": {
-   "commits": {
-    "8.2": "37f89e19d"
-   },
-   "merged_at": "2026-11-23T10:37:00Z",
-   "pr": 68320
-  },
   "links": [
    {
     "date": "2026-11-22",
@@ -5842,12 +5929,9 @@
     "title": "[Messenger] Skip transient AmpSql transport tests on Windows"
    }
   ],
-  "notes": "fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending",
-  "regressed_runs": [
-   46289996094,
-   49361840843
-  ],
-  "status": "regressed"
+  "notes": "fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending\n2026-12-22: re-scan triage 2026-12-22: fixed at the root by amphp/sql-common v2.0.6 (2026-12-15, amphp/sql-common PR 10); the hit of 12-14 (8.3, Linux) predates the release. #68320 (37f89e19d) only tagged Windows: its record is removed so that this hit is not flagged again. Recheck at the next scan",
+  "owner": "symfony-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAnExpirationShorterThanTheDelayDoesNotReleaseTheMessageEarly#20df4f91": {
   "cause": "messenger-amqp-duration-delta",
@@ -7120,7 +7204,10 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Notifier\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsNotPartOfSchemeToPackageMap#7cca2ed5": {
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
+  "owner": "symfony-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Notifier\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsPartOfSchemeToPackageMap#7cca2ed5": {
   "classification_override": "flaky",
@@ -7403,10 +7490,20 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput#3372f983": {
-  "links_searched": "2026-12-22"
+  "cause": "process-onempty-timeout-includes-start",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput#9388e36c": {
-  "links_searched": "2026-12-22"
+  "cause": "process-onempty-timeout-includes-start",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/",
+  "owner": "symfony-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testUpdateStatus#7a2ef224": {
   "board": "fix-32",
@@ -7858,7 +7955,10 @@
     "title": "Loads of test failures, php 5.4.20"
    }
   ],
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
+  "owner": "symfony-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\AccessToken\\OAuth2\\OAuth2TokenHandlerTest::testCachesTheMetadataKeysUntilTheirExpiresOnTheClock#94a9872b": {
   "classification_override": "real",
@@ -7899,7 +7999,10 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\EventListener\\SessionLogoutListenerTest::testOnLogoutDestroysASessionThatWasSaved#7cca2ed5": {
-  "links_searched": "2026-12-22"
+  "links_searched": "2026-12-22",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
+  "owner": "symfony-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
   "board": "fix-25",
@@ -8573,34 +8676,14 @@
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.5)#40b9188f": {
-  "fixed_by": {
-   "commits": {
-    "8.2": "d4ad88ac33f"
-   },
-   "merged_at": "2026-10-19",
-   "pr": 67194
-  },
-  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.",
-  "regressed_runs": [
-   47398787533,
-   50154135284
-  ],
-  "status": "regressed"
+  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.\n2026-12-22: re-scan triage 2026-12-22: 12-17: composer HTTP 502 from repo.packagist.org (infra). Record of #67194 (d4ad88ac33f, the failures of 10-19) removed: this entry mixes unrelated causes",
+  "owner": "symfony-triage",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.6)#40b9188f": {
-  "fixed_by": {
-   "commits": {
-    "8.2": "d4ad88ac33f"
-   },
-   "merged_at": "2026-10-19",
-   "pr": 67194
-  },
-  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.",
-  "regressed_runs": [
-   47398787533,
-   50154135284
-  ],
-  "status": "regressed"
+  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.\n2026-12-22: re-scan triage 2026-12-22: 12-17: composer HTTP 502 from repo.packagist.org (infra). Record of #67194 (d4ad88ac33f, the failures of 10-19) removed: this entry mixes unrelated causes",
+  "owner": "symfony-triage",
+  "status": "wontfix"
  },
  "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
