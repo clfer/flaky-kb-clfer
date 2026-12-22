@@ -5,7 +5,7 @@
 # ===== Part 2: guzzle-fork environment only =====
 # guzzle/client-integration-tests is a dist-only "package" repository (codeload zip, no git source): GitHub's
 # per-session repo gate refuses it (403; no allowlist entry helps) and --prefer-source can't help. Seed Composer's
-# cache from an anonymous git fetch (user decision, 2026-12-04; flaky-kb KNOWLEDGE.md section 2).
+# cache from an anonymous git fetch (user decision, 2026-12-04; flaky-kb-clfer KNOWLEDGE.md key Cloud facts).
 # composer.lock is gitignored upstream, so the pinned dist URL is read from composer.json.
 if [ -f guzzle-fork/composer.json ]; then
   CIT=$(python3 -I - guzzle-fork/composer.json <<'PY'
