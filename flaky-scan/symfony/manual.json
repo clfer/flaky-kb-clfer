@@ -7490,20 +7490,22 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput#3372f983": {
+  "board": "fix-54",
   "cause": "process-onempty-timeout-includes-start",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/\n2026-12-22: fix-54: injected repro confirms the mechanism (0.7 s child or start() delay: 4/4 fail, 4/4 pass after); branch fix-process-onempty-timeout, repro/process-onempty-timeout",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput#9388e36c": {
+  "board": "fix-54",
   "cause": "process-onempty-timeout-includes-start",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/\n2026-12-22: fix-54: injected repro confirms the mechanism (0.7 s child or start() delay: 4/4 fail, 4/4 pass after); branch fix-process-onempty-timeout, repro/process-onempty-timeout",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testUpdateStatus#7a2ef224": {
   "board": "fix-32",
