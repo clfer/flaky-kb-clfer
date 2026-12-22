@@ -1,6 +1,6 @@
 # Candidates tab: plan for a GitHub Pages version (2026-12-15), carried out on 2026-12-22
 
-Only the old data of the board's database is left: the `data/cd/*` rows, the `cd-*` datasets and the uploaded files, deleted only on the user's word (step 5, Data). How the site works now: `board/README.md`.
+The old data of the board's database was deleted on 2026-12-23: the 3,438 rows of `data/cd/*`, their index and build, and the `cd-*` datasets. Left on the board: the 30 JSON files uploaded for it (29 MB), which the artifact tools refuse to delete while people outside the organization can open the board; nothing reads them. How the site works now: `board/README.md`.
 
 Decided with the user on 2026-12-15. Counts measured at commit `a0db28b3`.
 
@@ -148,7 +148,7 @@ Texts naming the Flaky tests tab or `board/index.html` are reworded on the site.
    - *Check:* both jobs are green, the site shows the pushed commit, and there is no console error.
 4. [x] **Compare with the artifact tab.** The tab shows the commit its rows were built from. In a scratch copy, build the site from the scan data of that same commit, so both pages show the same data. Compare every group count, the first 10 "To fix" cards and the repository menu. Each difference is fixed or explained. Then repeat the count check on the live site, and use it through at least one real scan push.
    - *Check:* that push redeploys the site without help, and **the user validates the site**. Until then the artifact tab is not touched.
-5. [x] (data excepted) **Drop the artifact tab**, after the user validates the site.
+5. [x] (uploaded files excepted) **Drop the artifact tab**, after the user validates the site.
    - **Page:** in a method commit, remove the tab and settings dialog from `board/index.html`. In the tab's place goes a "Candidates" link to the site. The page reads the address from a small board document (`data/flaky/links/candidates`), because a method file may not name the site. Untie the Flaky tests tab from it: the repository menu's sources and order, the `cd-groups` redraw and the `TABS` entry.
    - **Scanner:** remove everything in the table above, and the `board/index.html` half of the group check.
    - **Docs:** `board/README.md`, `flaky-scan/README.md` ("Candidates tab files" and "Candidates tab groups"), `flaky-scan/FAILURES-STORAGE.md`, `flaky-scan/fixer-prompt.md`, `PROTOCOL.md` (introduction, sections 0 and 1), `LOCAL.md` section 3, `CLAUDE.md`.
