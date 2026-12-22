@@ -82,13 +82,13 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-53",
   "evidence": [
    "job 114841263320 (8.2 0fb88c43, low-deps): FrameworkBundle block locks symfony/scheduler 8.2.x-dev 65868d8 (09:15Z), which lacks the kernel.test_state tag that #66843 (merged 13:43Z, split 940b91875d) added to cache.scheduler; SchedulerTest.php:130 got 0 items",
    "job 128184631395 (8.1 4ba61fea, high-deps): PropertyInfo block installs symfony/type-info 8.2.x-dev 66ef161; the 8.1 merge-up 4ba61fea changed TypeInfo/TypeContext/TypeContextFactory.php, which 8.2 did not have yet; PhpStanExtractorTest.php:533 resolved Dummy to DummyInAnotherNamespace"
   ],
-  "fix_idea": "none in the tests; the only lever is CI (path-repo the siblings in deps jobs, or skip them for a few minutes after a merge)",
-  "mechanism": "a deps job installs the other symfony/* packages as X.Y.x-dev from the split repositories; in the minutes after a merge (or before a merge-up reaches the newest branch) the split lacks the sibling change the new test relies on, so the test runs against old code once and passes on later runs",
+  "fix_idea": "fix-53: compare with github.event.before, so every merge of a push is packaged: covers 11 of 31 failures (13 likely); siblings from another branch's split (17) and plain lag between two pushes (1) stay",
+  "mechanism": "a deps job packages locally only the components changed in HEAD^..HEAD; a sibling patched by an earlier merge of the same push, by the push just before, or on another branch comes from the split repositories, which lag, so the new test runs against old code (confirmed by replay for the multi-merge push of 2026-12-16)",
   "ticket": "",
   "title": "low/high-deps jobs install sibling components from the subtree split, which lags a cross-component merge"
  },
