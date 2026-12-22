@@ -1,4 +1,6 @@
-# Candidates tab: open plan for a GitHub Pages version (2026-12-15)
+# Candidates tab: plan for a GitHub Pages version (2026-12-15), carried out on 2026-12-22
+
+Only the old data of the board's database is left: the `data/cd/*` rows, the `cd-*` datasets and the uploaded files, deleted only on the user's word (step 5, Data). How the site works now: `board/README.md`.
 
 Decided with the user on 2026-12-15. Counts measured at commit `a0db28b3`.
 
@@ -25,7 +27,7 @@ Constraints: usable from several accounts, few tokens per update, no duplicated 
 ## Step 1: the artifact page
 Done on 2026-12-15 (decisions 1 to 5; the layout is described in `board/README.md` section 1). Left over:
 - [ ] Postponed by the user: the `data/flaky/repos` counters (`pipe`) of symfony/symfony and vimeo/psalm, and a new record for symfony/ai.
-- [ ] `CD_OLD` in `board/index.html` maps three older groups (`triaged/ci`, `others/cisig`, `others/premature`) to "CI failure with no card": remove it once no row on the board carries them.
+- [x] (gone with the tab, 2026-12-22) `CD_OLD` in `board/index.html` maps three older groups (`triaged/ci`, `others/cisig`, `others/premature`) to "CI failure with no card": remove it once no row on the board carries them.
 - Psalm is not in the list until its triage names causes.
 
 ## Step 2: GitHub Pages (plan approved by the user on 2026-12-22)
@@ -144,16 +146,16 @@ Texts naming the Flaky tests tab or `board/index.html` are reworded on the site.
    - A test name containing `<img src=x onerror=alert(1)>` shows as text.
 3. [x] **Go live.** Turn Pages on (`gh api -X POST repos/clfer/flaky-kb-clfer/pages -f build_type=workflow`). Push the method. Merge it here, run `selftest`, add the workflow, `pull-requests.json` and the `KNOWLEDGE.md` changes in an analysis commit, then push.
    - *Check:* both jobs are green, the site shows the pushed commit, and there is no console error.
-4. [ ] **Compare with the artifact tab.** The tab shows the commit its rows were built from. In a scratch copy, build the site from the scan data of that same commit, so both pages show the same data. Compare every group count, the first 10 "To fix" cards and the repository menu. Each difference is fixed or explained. Then repeat the count check on the live site, and use it through at least one real scan push.
+4. [x] **Compare with the artifact tab.** The tab shows the commit its rows were built from. In a scratch copy, build the site from the scan data of that same commit, so both pages show the same data. Compare every group count, the first 10 "To fix" cards and the repository menu. Each difference is fixed or explained. Then repeat the count check on the live site, and use it through at least one real scan push.
    - *Check:* that push redeploys the site without help, and **the user validates the site**. Until then the artifact tab is not touched.
-5. [ ] **Drop the artifact tab**, after the user validates the site.
+5. [x] (data excepted) **Drop the artifact tab**, after the user validates the site.
    - **Page:** in a method commit, remove the tab and settings dialog from `board/index.html`. In the tab's place goes a "Candidates" link to the site. The page reads the address from a small board document (`data/flaky/links/candidates`), because a method file may not name the site. Untie the Flaky tests tab from it: the repository menu's sources and order, the `cd-groups` redraw and the `TABS` entry.
    - **Scanner:** remove everything in the table above, and the `board/index.html` half of the group check.
    - **Docs:** `board/README.md`, `flaky-scan/README.md` ("Candidates tab files" and "Candidates tab groups"), `flaky-scan/FAILURES-STORAGE.md`, `flaky-scan/fixer-prompt.md`, `PROTOCOL.md` (introduction, sections 0 and 1), `LOCAL.md` section 3, `CLAUDE.md`.
    - **Publish:** push the method, merge here, write the link document, then write the 3-tab page to the board, starting from the version stored at that time.
    - **Data:** ask the user before deleting the `data/cd/*` rows, the `cd-*` datasets and the uploaded files. Deletion cannot be undone. List the uploaded files from `data/cd/sync/files` first, since deleting that document loses the list. Leaving them all in place is harmless: they are private and nothing reads them.
    - *Check:* `selftest` passes in both repositories, the board shows 3 working tabs and a link that opens the site, its page `check` says `passed`, and `git grep` for `board-ops`, `board-files`, `data/cd`, `cd_`, `CD_`, `cd-`, `Candidates tab` and `settings view` finds nothing left over outside dated scan reports.
-6. [ ] **Close.** An analysis commit closes PAGES-PLAN (steps 1 and 2, `CD_OLD` included) and marks phase 3 done in `KNOWLEDGE.md`.
+6. [x] **Close.** An analysis commit closes PAGES-PLAN (steps 1 and 2, `CD_OLD` included) and marks phase 3 done in `KNOWLEDGE.md`.
 
 **If the site fails before step 5,** the old tab is still there and its rows can be updated again. After step 5, going back means reverting the method commits and re-initialising the rows.
 
