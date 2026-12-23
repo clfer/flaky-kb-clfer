@@ -359,15 +359,19 @@
   "links_searched": "2026-12-19"
  },
  "Predis\\Command\\Redis\\Search\\FTHYBRID_Test::testHybridSearchQueryWithCombineScoreAliases#5d26f188": {
+  "board": "pd-01",
   "cause": "fthybrid-approximate-search",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: pd-01: query vector overflows L2 to infinity, all items tie; fixed with a real vector on fix-fthybrid-query-vector (repro/fthybrid-query-vector)",
+  "status": "fix-proposed"
  },
  "Predis\\Command\\Redis\\Search\\FTHYBRID_Test::testHybridSearchQueryWithCombineScoreAliases#68613f57": {
+  "board": "pd-01",
   "cause": "fthybrid-approximate-search",
   "classification_override": "flaky",
-  "status": "triaged"
+  "notes": "2026-12-23: pd-01: query vector overflows L2 to infinity, all items tie; fixed with a real vector on fix-fthybrid-query-vector (repro/fthybrid-query-vector)",
+  "status": "fix-proposed"
  },
  "Predis\\Command\\Redis\\Search\\FTHYBRID_Test::testHybridSearchQueryWithCursor#9d6296ae": {
   "links_searched": "2026-12-19"

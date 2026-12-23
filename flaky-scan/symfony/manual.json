@@ -683,10 +683,17 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Controller\\RedirectControllerTest::testParamsSelectingALocalizedRoute#3b856582": {
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ad7cdb38ca1"
+   },
+   "merged_at": "2026-12-23T15:15:40Z",
+   "pr": 69959
+  },
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 1 of 4 failures (7.4 low-deps), the others install routing from another branch's split",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsAListOfTheScalarsWrappedIntoAListByAcceptAndWrap#263da791": {
   "classification_override": "real",
@@ -1048,18 +1055,32 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CacheAttributeListenerTest::testAnonymousUserWithEtag#c070a267": {
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ad7cdb38ca1"
+   },
+   "merged_at": "2026-12-23T15:15:40Z",
+   "pr": 69959
+  },
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 2 of 4 failures (8.1 and 8.2 low-deps), likely 8.1 high-deps too, not 8.3 low-deps",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CacheAttributeListenerTest::testAnonymousUserWithoutEtag#c070a267": {
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ad7cdb38ca1"
+   },
+   "merged_at": "2026-12-23T15:15:40Z",
+   "pr": 69959
+  },
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 2 of 4 failures (8.1 and 8.2 low-deps), likely 8.1 high-deps too, not 8.3 low-deps",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#17fe69cd": {
   "classification_override": "flaky",
@@ -1989,18 +2010,32 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\RememberMeTest::testRememberMeTokenIsRefusedByTheFirewallOfAnotherUserProvider#ff17c858": {
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ad7cdb38ca1"
+   },
+   "merged_at": "2026-12-23T15:15:40Z",
+   "pr": 69959
+  },
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 3 of 6 failures (7.4, 8.1, 8.2 low-deps), not the high-deps and 8.3 low-deps ones (another branch's split)",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\RememberMeTest::testRememberMeUsesTheProviderThatAuthenticatedTheUser#2f2c97c7": {
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ad7cdb38ca1"
+   },
+   "merged_at": "2026-12-23T15:15:40Z",
+   "pr": 69959
+  },
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 3 of 6 failures (7.4, 8.1, 8.2 low-deps), not the high-deps and 8.3 low-deps ones (another branch's split)",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityRoutingIntegrationTest::testInvalidIpsInAccessControl#8ae4179f": {
   "board": "fix-43",
@@ -2924,9 +2959,16 @@
   "board": "fix-55-82",
   "cause": "httpclient-amp-backpressure-release-idle",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "456835f3426"
+   },
+   "merged_at": "2026-12-23T20:44:10Z",
+   "pr": 70072
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).\n2026-12-23: fix-55-82: timeout 30 s instead of 2 s",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureWhileOtherFibersRun#263da791": {
   "fixed_by": {
@@ -3400,10 +3442,17 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
   "board": "fix-55",
   "cause": "httpclient-testserver-restart-race",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ec670397efd"
+   },
+   "merged_at": "2026-12-23T20:41:00Z",
+   "pr": 70071
+  },
   "links_searched": "2026-12-09",
   "notes": "Rejected: idle timeout on 8057, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-23: fix-55: reopened, failed again on 12-08 (8.2) and 12-16 (8.3), after #68211",
   "owner": "scan",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
   "fixed_by": {
@@ -4012,6 +4061,13 @@
   "board": "fix-55",
   "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ec670397efd"
+   },
+   "merged_at": "2026-12-23T20:41:00Z",
+   "pr": 70071
+  },
   "links": [
    {
     "date": "2026-09-12",
@@ -4049,7 +4105,7 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: server answer later than 0.9 s; retried",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testOnProgressCancel#c7c49e7b": {
   "cause": "httpclient-on-progress-cancel-stall",
@@ -4744,9 +4800,16 @@
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testBackpressureDuringInterleavedRequests#bb44804a": {
   "board": "fix-55-82",
   "cause": "httpclient-testserver-restart-race",
+  "fixed_by": {
+   "commits": {
+    "8.2": "456835f3426"
+   },
+   "merged_at": "2026-12-23T20:44:10Z",
+   "pr": 70072
+  },
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: 8.2 windows x86 lowest-php (0fd45f1f), fopen 127.0.0.1:8067 HTTP request failed, the cause card's own example\n2026-12-23: fix-55-82: server answer later than 2 s; timeout 30 s",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
   "board": "fix-51",
@@ -7498,19 +7561,33 @@
   "board": "fix-54",
   "cause": "process-onempty-timeout-includes-start",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "6d62743e4e0"
+   },
+   "merged_at": "2026-12-23T00:13:26Z",
+   "pr": 69960
+  },
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/\n2026-12-22: fix-54: injected repro confirms the mechanism (0.7 s child or start() delay: 4/4 fail, 4/4 pass after); branch fix-process-onempty-timeout, repro/process-onempty-timeout",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testTimeoutWhenInputStreamOnEmptyProvidesNoInput#9388e36c": {
   "board": "fix-54",
   "cause": "process-onempty-timeout-includes-start",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "6d62743e4e0"
+   },
+   "merged_at": "2026-12-23T00:13:26Z",
+   "pr": 69960
+  },
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86: setTimeout(0.5) before start() covers the php child's start, so the output is '' or start() throws; test added 2026-12-15 (ea259160873); 9 hits on 9 runs in symfony/ and pr/\n2026-12-22: fix-54: injected repro confirms the mechanism (0.7 s child or start() delay: 4/4 fail, 4/4 pass after); branch fix-process-onempty-timeout, repro/process-onempty-timeout",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testUpdateStatus#7a2ef224": {
   "board": "fix-32",

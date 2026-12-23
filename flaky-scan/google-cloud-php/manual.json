@@ -1,9 +1,11 @@
 {
  "Firebase\\JWT\\CachedKeySetTest::testRateLimitWithExpiresAfter#abd9b4a9": {
+  "board": "gcp-01",
   "cause": "jwt-rate-limit-one-second-expiry",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: gcp-01: cache item compares whole seconds, entry expires early; reproduced; fix in repro/jwt-rate-limit-clock/",
+  "status": "fix-proposed"
  },
  "Google\\ApiCore\\Tests\\Unit\\ClientOptionsTraitTest::testCreateCredentialsWrapperWithMismatchedUniverseDomainAndRegionalAccessBoundaryThrows#eeae39c4": {
   "links_searched": "2026-12-19"

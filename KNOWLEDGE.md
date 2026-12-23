@@ -57,10 +57,11 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `composer` (single fixes) | composer/composer | `main` | `composer-fork` | `cmp-NN` | `composer` |
 | `google-cloud-php` (single fixes) | googleapis/google-cloud-php | `main` | `google-cloud-php-fork` | `gcp-NN` | `google-cloud-php` |
 | `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | none |
+| `predis` | predis/predis | `main` | `predis-fork` | `pd-NN` | `predis` |
 
 - Every record carries `repo`, and `fork_repo` (`clfer/<fork>`) once it has a fix branch: the board has no default for either.
 - `pr/` and `ai/` belong to the symfony coordinator (user decision 2026-12-03). `pipe` for symfony/symfony sums `symfony` and `pr`. `flaky-scan/symfony/cache/` holds the old root cache.
-- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `predis`, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoffs not yet taken: `cakephp`, `owncloud`.
+- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoffs not yet taken: `cakephp`, `owncloud`.
 - The symfony fork was named `clfer/symfony` until 2026-11-27: "clfer/symfony" in older text means it.
 - Each checklist is written and verified by its stack's coordinator (the cmp fixer for composer), every rule with a source.
 
