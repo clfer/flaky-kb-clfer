@@ -213,7 +213,11 @@
   "title": "RetryableHttpClientTest::testRetryWithDnsIssue asserts the exact message of the real resolver"
  },
  "httpclient-testserver-restart-race": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-55",
   "evidence": [
    "job 137645687913 (sha 4b236233cc, PR prateekbhujel:fix/jsonschema-sequentially-valid, 2026-11-23): testBackpressureDuringInterleavedRequests, fopen http://127.0.0.1:8067/ HTTP request failed",
    "job 134162274157 (2bc2248f87, PR phcorp:tui-markdown-html-comments, 11-17): testPauseLongerThanTimeout, same on 127.0.0.1:8057",
@@ -221,6 +225,7 @@
   ],
   "fix_idea": "In TestHttpServer::start() wait for the old process to be fully stopped (Process::stop returns) and make readiness check the new process (is running plus a request answered by it), or retry the first request once on 'HTTP request failed'.",
   "mechanism": "Unconfirmed: Native tests fail with 'fopen(http://127.0.0.1:8057|8067/): Failed to open stream: HTTP request failed!' on the Windows x86 job; TestHttpServer::start() stops the previous process on the port and its readiness loop (@fopen succeeds) can be satisfied by the dying old php -S, so the first request hits a closing server.",
+  "ticket": "",
   "title": "TestHttpServer::start() restart on the same port: Native 'HTTP request failed'"
  },
  "httpclient-timeout-on-access-margin": {
