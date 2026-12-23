@@ -31,3 +31,11 @@ The files listed in [METHOD-PATHS](../METHOD-PATHS) come from [flaky-kb](https:/
 there only. Everything else belongs to this analysis.
 
 The same method is used for Drupal in [flaky-kb-drupal](https://github.com/clfer/flaky-kb-drupal).
+
+## Licence
+Copyright 2026 Clément FERRIER. Free to use, change and share, companies included, but **not to sell**: Apache License 2.0
+with the Commons Clause. This makes it source-available, not open source. The exact terms are in [LICENSE](../LICENSE);
+keep [NOTICE](../NOTICE) when you share it.
+
+Quoted logs and code stay under the licence of the project they come from: see
+[THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). A fix proposed to a project is under that project's licence.
