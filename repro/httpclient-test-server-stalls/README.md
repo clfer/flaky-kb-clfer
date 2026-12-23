@@ -2,7 +2,7 @@
 
 - Board records: `fix-55` (7.4) and `fix-55-82` (8.2, `NativeHttpClientTest::testBackpressureDuringInterleavedRequests`) · cause: `httpclient-testserver-restart-race` (the slug keeps the first, wrong guess) · repository: `symfony/symfony`
 - CI failures, Windows only:
-  - `fopen(http://127.0.0.1:80x7/…): Failed to open stream: HTTP request failed!` (Native): [157764955091](https://github.com/symfony/symfony/actions/runs/51092218171/job/157764955091) (`testNotATimeout`), 134162274157 (`testPauseLongerThanTimeout`), 149120212434, 149150303471, 137645687913 (backpressure).
+  - `fopen(http://127.0.0.1:80x7/…): Failed to open stream: HTTP request failed!` (Native): [157764955091](https://github.com/symfony/symfony/actions/runs/51092218171/job/157764955091) (`testNotATimeout`), 134162274157 (`testPauseLongerThanTimeout`), 149120212434, 149150303471, 137645687913, 151728653490 (backpressure; the last one with `/body`, the others with `/chunked`).
   - `Idle timeout reached for "http://localhost:8057/"` in `testPauseLongerThanTimeout`: Amp 3 times before #68211 (11-16) and 6 times after it (12-08..12-16), Curl once (150661575544).
 
 ## Intent
@@ -22,7 +22,7 @@ Measured on the fork's `windows-2022` runners, upstream job copied, nothing inje
 | `testPauseLongerThanTimeout` (same run) | 0.5 s | 1/114 | 1.47 s | 0/8 |
 | backpressure (run [51392728483](https://github.com/clfer/symfony-fork/actions/runs/51392728483), 8.2) | 2 s | 1/130 | 4.15 s | 0/8 |
 
-In the 4.15 s sample the server received the request 4.157 s after the client started it, CPU at 100%, processor queue 20-33. That sample passed although it was over the limit: the client was starved as well. The CI message itself was not seen on the fork. Not explained: the three backpressure failures are all the `/chunked` data set (1 chance in 8 if both are equally exposed).
+In the 4.15 s sample the server received the request 4.157 s after the client started it, CPU at 100%, processor queue 20-33. That sample passed although it was over the limit: the client was starved as well. The CI message itself was not seen on the fork.
 
 ## Deterministic repro
 `stall-once-74.patch` (first answer of each path 1.3 s late) and `stall-next-82.patch` (the later request 2.5 s late):
