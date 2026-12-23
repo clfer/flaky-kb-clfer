@@ -19,6 +19,7 @@ The open drawer must render like its baseline in both themes, once the panel has
 ## Fix and verification
 - Branch `fix-toolkit-drawer-screenshots`: `screenshot.css`, applied while Playwright captures, sets `will-change: auto` on the panel; the 10 open-drawer screenshots are updated. No tolerance, no assertion changed.
 - Drawer tests 84 of 84 (3 repeats). Mutation: the panel moved by 1 px fails 4 of the 5 light open-drawer tests (about 1,500 px); the fifth is anchored to the right, a start margin does not move it.
+- Independent review (2026-12-23, 31ef07e32): GREEN. Real slide held at 270 or 285 ms: 3 of 10 fail on base, 10 of 10 pass; the 1 px mutation fails all 10 open-drawer tests. Full Toolkit browser suite 5,150 of 5,169: 18 `daisyui-5` select and label screenshots fail the same way on base; `common/sortable` › sends no request when the item is dropped back in place failed 1 of 3 reruns, not run on base (also seen in CI jobs 155268232701 and 155484419886).
 
 ## Links
 - Pattern row (KNOWLEDGE.md key Patterns): `toHaveScreenshot` with a count that varies
