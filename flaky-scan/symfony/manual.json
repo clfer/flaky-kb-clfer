@@ -2959,9 +2959,16 @@
   "board": "fix-55-82",
   "cause": "httpclient-amp-backpressure-release-idle",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "456835f3426"
+   },
+   "merged_at": "2026-12-23T20:44:10Z",
+   "pr": 70072
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).\n2026-12-23: fix-55-82: timeout 30 s instead of 2 s",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureWhileOtherFibersRun#263da791": {
   "fixed_by": {
@@ -4793,9 +4800,16 @@
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testBackpressureDuringInterleavedRequests#bb44804a": {
   "board": "fix-55-82",
   "cause": "httpclient-testserver-restart-race",
+  "fixed_by": {
+   "commits": {
+    "8.2": "456835f3426"
+   },
+   "merged_at": "2026-12-23T20:44:10Z",
+   "pr": 70072
+  },
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: 8.2 windows x86 lowest-php (0fd45f1f), fopen 127.0.0.1:8067 HTTP request failed, the cause card's own example\n2026-12-23: fix-55-82: server answer later than 2 s; timeout 30 s",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
   "board": "fix-51",

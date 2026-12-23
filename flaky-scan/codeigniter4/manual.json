@@ -79,6 +79,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testLoadHelpers#49f6e319": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links": [
@@ -92,9 +93,11 @@
    }
   ],
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testLoadHelpers#8f8631a8": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links": [
@@ -108,7 +111,8 @@
    }
   ],
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testSanitizationAllowsWindowsFilepaths#6bc962d1": {
   "links_searched": "2026-12-19"
@@ -643,10 +647,12 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testHelpOptionIsOnlyPassed#8f8631a8": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testNoHeader#6bc962d1": {
   "links_searched": "2026-12-19"
@@ -694,10 +700,12 @@
   "status": "triaged"
  },
  "CodeIgniter\\CLI\\NullInputOutputTest::testCanBeSwappedIntoCliToSilenceWrites#371dcf1a": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\CLI\\SignalTest::testCustomSignalHandlerCall#6bc962d1": {
   "links_searched": "2026-12-19"
@@ -813,10 +821,12 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\CreateDatabaseTest::testSqliteRejectsInvalidExtensionWhenNonInteractive#49f6e319": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Commands\\DatabaseCommandsTest::testMigrate#739cdc12": {
   "fixed_by": {
@@ -1053,10 +1063,12 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\DatabaseCommandsTest::testMigrateRollbackInvalidBatchNumber#371dcf1a": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Commands\\DatabaseCommandsTest::testMigrateRollbackInvalidBatchNumber#ce8f03f9": {
   "fixed_by": {
@@ -2192,10 +2204,12 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Encryption\\GenerateKeyTest::testGenerateKeyCreatesNewKey#8f8631a8": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Commands\\Generators\\ControllerGeneratorTest::testGenerateController#6bc962d1": {
   "links_searched": "2026-12-19"
@@ -2413,34 +2427,44 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Config\\BaseConfigTest::testSetsDefaultValuesEncryptionUsingHex2Bin#49f6e319": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Config\\MimesTest::testGuessTypeFromExtension@null#8f8631a8": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Config\\ServicesTest::testNewUnsharedLanguage#371dcf1a": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Config\\ServicesTest::testNewViewcellFromShared#49f6e319": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Config\\WorkerModeTest::testRoutesServiceIsNotPersistentByDefault#371dcf1a": {
+  "board": "cig-01",
   "cause": "random-order-codeigniter-php-rewritten",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-23: cig-01: victim of CreateNewChangelogTest rewriting system/CodeIgniter.php; reported line = end of a 4096-byte-multiple prefix of the file. Fixed by running the script on a copy.",
+  "status": "fix-proposed"
  },
  "CodeIgniter\\Database\\DatabaseSeederTest::testCallOnEmptySeeder#1365d9c8": {
   "links_searched": "2026-12-19"

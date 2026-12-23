@@ -28,7 +28,7 @@
    "not attached: the include(CodeIgniter.php) \"Failed to open stream\" entries, 2026-09-27..10-26, probably the same file missing during git restore; no triage read them"
   ],
   "fix_idea": "Make CreateNewChangelogTest work on a copy of the files (temporary directory), or run AutoReview apart from the other components.",
-  "mechanism": "In the random-order workflow the components run in parallel in one checkout. The AutoReview component has CreateNewChangelogTest, which runs admin/create-new-changelog.php: it rewrites system/CodeIgniter.php in place (file_put_contents), then the test restores it with git restore. A test of another component that includes the file at that moment reads it half written: ParseError in a random victim test. Read in the code, not reproduced.",
+  "mechanism": "In the random-order workflow the components run in parallel in one checkout. AutoReview's CreateNewChangelogTest runs admin/create-new-changelog.php there: it rewrites system/CodeIgniter.php in place, then git restore writes it again. A test of another component that loads the file at that moment gets a truncated class: ParseError in a random victim. Confirmed: in 12 of 12 jobs the reported line is the end of a 4096-byte-multiple prefix of the file; reproduced with an injected pause (repro/changelog-test-copy).",
   "ticket": "",
   "title": "system/CodeIgniter.php rewritten by CreateNewChangelogTest while other components load it"
  }
