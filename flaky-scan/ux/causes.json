@@ -96,10 +96,11 @@
   "actionable_why": "",
   "board": "ux-10",
   "evidence": [
-   "jobs 115027273027, 110731096792, 112649244048, 117810671074, 126462961612 (Leaflet), 109552485468 (Google, 40 s); the other Map tests of the same run pass; no chrome occurrence; split from ux-browser-config-no-retries-startup by the ux-08 fixer"
+   "jobs 115027273027, 110731096792, 112649244048, 117810671074, 126462961612, 151264076850 (Leaflet), 109552485468 (Google, 40 s); the other Map tests of the same run pass; no chrome occurrence; no other package",
+   "Injected repro (ux-10): tile host that never answers: Firefox fails with the CI message, Chrome passes; fixed: 9/9 pass on both. Notes: repro/map-tiles-external-requests"
   ],
-  "fix_idea": "Check the failing run's trace for pending requests; if external, wait for 'domcontentloaded' or serve tiles locally in the e2e app",
-  "mechanism": "page.goto('/ux-map/basic?...') waits for 'load' and times out at 30 s mid-run on firefox-latest only (6 entries, Leaflet and Google); likely the load event waits on external map resources (Leaflet default tiles from tile.openstreetmap.org, Google Maps API); not reproduced",
+  "fix_idea": "Leaflet: answer the tiles with page.route() and keep \"load\" (it also covers the lazy stylesheet the clicks need); Google: waitUntil domcontentloaded. ux-10, branch fix-map-browser-tests-external-requests",
+  "mechanism": "The lazy-loaded Map controllers request external files (OpenStreetMap tiles, Google static files). Firefox waits for them before \"load\", Chrome has already fired it, so one stalled request blocks page.goto for 30 s on Firefox only. Likely: injected repro, no CI trace left",
   "ticket": "",
   "title": "symfony/ux Map browser tests: page.goto load timeout (30 s) on firefox-latest"
  },
