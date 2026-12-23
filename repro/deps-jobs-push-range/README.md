@@ -45,3 +45,4 @@ branch fails with the CI messages, the fix branch passes and locks `7.4.x-dev` /
 - Mutation (`repro.sh … 7.4 SecurityBundle forget-bump`): with the security constraints back to `^6.4|^7.0|^8.0`,
   low-deps installs v6.4.0 and the tests fail, although 7.4.x-dev is packaged.
 - No test or assertion changed. Not run: the workflow on GitHub Actions.
+- Independent review: GREEN on 79cb8dee10d (7.4 SecurityBundle replay, mutation and suite run again; 8.2 and FrameworkBundle not).
