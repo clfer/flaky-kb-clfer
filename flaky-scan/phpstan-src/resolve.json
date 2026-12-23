@@ -1,184 +1,180 @@
 [
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994226/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests PHPUnit 11.x (8.2, windows-latest)",
   "job_id": 106297994226,
   "lines": [
-   "unattributed (log truncated)"
+   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
+   "ERRORS!"
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "none",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994383/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Integration tests (windows-latest)",
   "job_id": 106297994383,
   "lines": [
-   "unattributed (log truncated)"
+   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
+   "ERRORS!"
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "none",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994434/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Integration tests (ubuntu-latest)",
   "job_id": 106297994434,
   "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
+   "ERRORS!"
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994438/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests PHPUnit 11.x (8.2, ubuntu-latest)",
   "job_id": 106297994438,
   "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
+   "ERRORS!"
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106390375801/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests PHPUnit 12.x (8.6, windows-latest)",
   "job_id": 106390375801,
-  "lines": [
-   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35617069232,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "staabm:bug13133",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106395860164/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests PHPUnit 12.x (8.6, windows-latest)",
   "job_id": 106395860164,
-  "lines": [
-   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35618497605,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481437/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests with old PHPUnit (7.4, windows-latest)",
   "job_id": 106403481437,
   "lines": [
-   "unattributed (log truncated)"
+   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in D:\\a\\phpstan-src\\phpstan-src\\src\\Php\\PhpVersions.php on line 113"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "none",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481535/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests with old PHPUnit (8.1, windows-latest)",
   "job_id": 106403481535,
   "lines": [
-   "unattributed (log truncated)"
+   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in D:\\a\\phpstan-src\\phpstan-src\\src\\Php\\PhpVersions.php on line 114"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "none",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481596/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests with old PHPUnit (8.0, ubuntu-latest)",
   "job_id": 106403481596,
   "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in /home/runner/work/phpstan-src/phpstan-src/src/Php/PhpVersions.php on line 114"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481668/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests with old PHPUnit (8.1, ubuntu-latest)",
   "job_id": 106403481668,
   "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in /home/runner/work/phpstan-src/phpstan-src/src/Php/PhpVersions.php on line 114"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481688/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests with old PHPUnit (7.4, ubuntu-latest)",
   "job_id": 106403481688,
   "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in /home/runner/work/phpstan-src/phpstan-src/src/Php/PhpVersions.php on line 113"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481689/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Tests with old PHPUnit (8.0, windows-latest)",
   "job_id": 106403481689,
   "lines": [
-   "unattributed (log truncated)"
+   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in D:\\a\\phpstan-src\\phpstan-src\\src\\Php\\PhpVersions.php on line 114"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "none",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "2.3.x",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106697266203/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Integration tests (windows-latest)",
   "job_id": 106697266203,
-  "lines": [
-   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35712831369,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
   "branch": "2.2.x",
-  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106698887340/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api ok",
   "job": "Integration tests (windows-latest)",
   "job_id": 106698887340,
-  "lines": [
-   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35713330040,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yml"
  },
  {
