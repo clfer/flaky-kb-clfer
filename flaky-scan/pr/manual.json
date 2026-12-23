@@ -5978,10 +5978,11 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#854d9dfa": {
+  "board": "fix-55-82",
   "cause": "httpclient-amp-backpressure-release-idle",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-27; watch after #68672\n2026-12-16: re-scan triage 2026-12-15: cause as in symfony; 4 hits Windows x86 minimal-exts (8.3:3, 8.2:1), 11-27..12-15",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-27; watch after #68672\n2026-12-16: re-scan triage 2026-12-15: cause as in symfony; 4 hits Windows x86 minimal-exts (8.3:3, 8.2:1), 11-27..12-15\n2026-12-23: fix-55-82: timeout 30 s instead of 2 s",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#ebd4e8b5": {
   "cause": "httpclient-amp-backpressure-release-idle",

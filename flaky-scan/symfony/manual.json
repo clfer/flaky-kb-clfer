@@ -2921,11 +2921,12 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#854d9dfa": {
+  "board": "fix-55-82",
   "cause": "httpclient-amp-backpressure-release-idle",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).\n2026-12-23: fix-55-82: timeout 30 s instead of 2 s",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureWhileOtherFibersRun#263da791": {
   "fixed_by": {

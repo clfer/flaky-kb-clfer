@@ -34,9 +34,9 @@ Expected: before the fix both fail with the CI message, on Native, AsyncDecorato
 
 ## Fix and verification
 - 7.4, branch `fix-httpclient-test-server-stalls`: up to 3 attempts when the request times out, in the shared `HttpClientTestCase`. Longer constants would add about 2.5 s to each test and client. No assertion changed.
-- 8.2, branch `fix-native-backpressure-next-timeout`: 30 s instead of 2 s. No assertion changed.
-- Mutations, failing on base and on the fix: a pause counted as idle time, the caller's time counted as idle time (4 clients each); a limited response never drained (8.2, fails after 30 s).
-- Independent reviews (2026-12-23): GREEN for both, at 4483cc9837e (7.4) and 21c809a5f38 (8.2). Neither fix was run on Windows.
+- 8.2, branch `fix-native-backpressure-next-timeout`: 30 s instead of 2 s, extended on 2026-12-23 to the two other backpressure tests with the same 2 s guard: `AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected` (7 idle timeouts on Windows, 11-27..12-22, cause `httpclient-amp-backpressure-release-idle`) and `testBackpressureAllowsOutOfOrderResponseConsumption` (Amp version tagged `transient-on-windows` by #68183, tag kept). `stall-next-82.patch` fails all three before, none after (Native, Curl, Amp). The delay was measured on Native only; on Amp it could also be the DNS lookup. No assertion changed.
+- Mutations, failing on base and on the fix: a pause counted as idle time, the caller's time counted as idle time (4 clients each); a limited response never drained (8.2, fails after 30 s, on Native, Curl and Amp).
+- Independent reviews (2026-12-23): GREEN for 7.4 at 4483cc9837e, and for the first, one-test version of 8.2 at 21c809a5f38. Neither fix was run on Windows.
 - Known local failure: `testMaxConnectDuration` on 8.2 (Native, Curl, AsyncDecorator) on the laptop, also without the fix.
 
 ## Not this cause: Amp timeout tests in the low-deps job

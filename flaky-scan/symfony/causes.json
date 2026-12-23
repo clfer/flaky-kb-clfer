@@ -93,7 +93,11 @@
   "title": "low/high-deps jobs install sibling components from the subtree split, which lags a cross-component merge"
  },
  "httpclient-amp-backpressure-release-idle": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-55-82",
   "evidence": [
    "job 148150429242 (sha 151314c758, 8.3, 2026-12-09): TimeoutException Idle timeout reached for \"http://localhost:8067/\"",
    "job 145608305769 (2ab9a328d3, PR lazerg:fix/issue-68696-..., 12-05): Failed asserting that a boolean is not empty",
@@ -101,6 +105,7 @@
   ],
   "fix_idea": "Raise the test client's 'timeout' from 2 to 30 (as getHttpClient() does) so only a real deadlock fails; keep delay(0.2) and the bounded-data assertions.",
   "mechanism": "The test builds its own AmpHttpClient(['timeout' => 2], null, 1) and streams a 4 MiB backpressure body through a single-slot client; on the Windows x86 job a stall makes the 2 s idle timeout fire ('Idle timeout reached for http://localhost:8067/') or the first fread() returns nothing ('a boolean is not empty').",
+  "ticket": "",
   "title": "Amp testBackpressureReleasesAResponseWhenAnotherResponseIsSelected: 2 s idle timeout and 8 KiB read on a stalled runner"
  },
  "httpclient-amp-lowdeps-uncaught-dns": {
