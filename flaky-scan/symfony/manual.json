@@ -7024,10 +7024,19 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testDifferentBatchSizesDoNotAcknowledgeMessagesBeforeAllHandlersFinish#263da791": {
+  "board": "fix-57",
   "cause": "messenger-worker-batch-idle-timeout",
+  "fixed_by": {
+   "commits": {
+    "8.1": "b4428d80e1",
+    "8.2": "1cbb8777cc"
+   },
+   "merged_at": "2026-12-10T07:50:46Z",
+   "pr": 69170
+  },
   "links_searched": "2026-12-09",
-  "notes": "single run, ack counts [0,2,2] vs [0,0,2] in unit (8.6); gate: fail",
-  "status": "triaged"
+  "notes": "single run, ack counts [0,2,2] vs [0,0,2] in unit (8.6); gate: fail\n2026-12-23: fix-57 step 0: already fixed upstream by #69170 (test-only). All failures (4 jobs, 11-01..12-10 07:03Z) ran commits without it. Injected second boundary inside handle(): the CI messages at 81e1fe6ce, no failure with the #69170 test change.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testFlushBatchOnStop#ff17c858": {
   "classification_override": "flaky",
@@ -7049,18 +7058,36 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testFlushMultipleBatchOnStop#ff17c858": {
+  "board": "fix-57",
   "cause": "messenger-worker-batch-idle-timeout",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.1": "b4428d80e1",
+    "8.2": "1cbb8777cc"
+   },
+   "merged_at": "2026-12-10T07:50:46Z",
+   "pr": 69170
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: same mechanism as testFlushBatchOnStop (#68856) but NOT fixed: still new DummyBatchHandler() with 1 s idle timeout at 81e1fe6c (12-08); next 8.2 unit run green; candidate for the same idleTimeout null fix\n2026-12-10: triage 2026-12-10: Same mechanism as testFlushBatchOnStop (fixed by #68856/a9596a43): fixture still uses new DummyBatchHandler() with 1 s idle timeout, compared in whole seconds, 81e1fe6 (12-08); next 8.2 unit run green. Not fixed yet.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: same mechanism as testFlushBatchOnStop (#68856) but NOT fixed: still new DummyBatchHandler() with 1 s idle timeout at 81e1fe6c (12-08); next 8.2 unit run green; candidate for the same idleTimeout null fix\n2026-12-10: triage 2026-12-10: Same mechanism as testFlushBatchOnStop (fixed by #68856/a9596a43): fixture still uses new DummyBatchHandler() with 1 s idle timeout, compared in whole seconds, 81e1fe6 (12-08); next 8.2 unit run green. Not fixed yet.\n2026-12-23: fix-57 step 0: already fixed upstream by #69170 (test-only). All failures (4 jobs, 11-01..12-10 07:03Z) ran commits without it. Injected second boundary inside handle(): the CI messages at 81e1fe6ce, no failure with the #69170 test change.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testGcCollectCyclesIsCalledOnIdleWorker#996886fe": {
+  "board": "fix-57",
   "cause": "messenger-worker-batch-idle-timeout",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.1": "b4428d80e1",
+    "8.2": "1cbb8777cc"
+   },
+   "merged_at": "2026-12-10T07:50:46Z",
+   "pr": 69170
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover state: gc_collect_cycles() at WorkerTest:3128 destroys the unacked Acknowledger left by the failed testFlushMultipleBatchOnStop in the same job (81e1fe6c), __destruct throws; goes with that fix\n2026-12-10: triage 2026-12-10: Leftover state: gc_collect_cycles() in WorkerTest destroys the unacked Acknowledger left by failed testFlushMultipleBatchOnStop in the same job (81e1fe6), __destruct throws; goes with that fix.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: leftover state: gc_collect_cycles() at WorkerTest:3128 destroys the unacked Acknowledger left by the failed testFlushMultipleBatchOnStop in the same job (81e1fe6c), __destruct throws; goes with that fix\n2026-12-10: triage 2026-12-10: Leftover state: gc_collect_cycles() in WorkerTest destroys the unacked Acknowledger left by failed testFlushMultipleBatchOnStop in the same job (81e1fe6), __destruct throws; goes with that fix.\n2026-12-23: fix-57 step 0: already fixed upstream by #69170 (test-only). All failures (4 jobs, 11-01..12-10 07:03Z) ran commits without it. Injected second boundary inside handle(): the CI messages at 81e1fe6ce, no failure with the #69170 test change.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791": {
   "board": "fix-30",
