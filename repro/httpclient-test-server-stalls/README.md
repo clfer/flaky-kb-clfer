@@ -36,6 +36,7 @@ Expected: before the fix both fail with the CI message, on Native, AsyncDecorato
 - 7.4, branch `fix-httpclient-test-server-stalls`: up to 3 attempts when the request times out, in the shared `HttpClientTestCase`. Longer constants would add about 2.5 s to each test and client. No assertion changed.
 - 8.2, branch `fix-native-backpressure-next-timeout`: 30 s instead of 2 s. No assertion changed.
 - Mutations, failing on base and on the fix: a pause counted as idle time, the caller's time counted as idle time (4 clients each); a limited response never drained (8.2, fails after 30 s).
+- Independent reviews (2026-12-23): GREEN for both, at 4483cc9837e (7.4) and 21c809a5f38 (8.2). Neither fix was run on Windows.
 - Known local failure: `testMaxConnectDuration` on 8.2 (Native, Curl, AsyncDecorator) on the laptop, also without the fix.
 
 ## Not this cause: Amp timeout tests in the low-deps job
