@@ -6600,7 +6600,13 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
-  "links_searched": "2026-12-09"
+  "board": "fix-55",
+  "cause": "httpclient-testserver-restart-race",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-23: fix-55: 4 PR failures 12-09..12-16, after #68211",
+  "owner": "scan",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
@@ -6884,7 +6890,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#4d1d6988": {
-  "cause": "httpclient-testserver-restart-race",
+  "cause": "httpclient-released-contracts-margin",
   "classification_override": "flaky",
   "links": [
    {
@@ -6937,7 +6943,7 @@
    }
   ],
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: low-deps, not a restart race; see the cause",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -7895,10 +7901,11 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
-  "cause": "httpclient-pause-body-timeout-margin",
+  "board": "fix-55",
+  "cause": "httpclient-testserver-restart-race",
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: same job 150661575544 as testPauseDuringBodyLongerThanTimeout: Idle timeout on :8057/ right after a pause longer than the timeout",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: same job 150661575544 as testPauseDuringBodyLongerThanTimeout: Idle timeout on :8057/ right after a pause longer than the timeout\n2026-12-23: fix-55: moved from httpclient-pause-body-timeout-margin, same test and mechanism as Native and Amp",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-16",
@@ -8234,11 +8241,12 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testBackpressureDuringInterleavedRequests#bb44804a": {
+  "board": "fix-55-82",
   "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).\n2026-12-23: fix-55-82: server answer later than 2 s; timeout 30 s",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testCrossOriginRedirectsCanBeDisabled#ff17c858": {
   "classification_override": "real",
@@ -8265,11 +8273,12 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseLongerThanTimeout#bb44804a": {
+  "board": "fix-55",
   "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).\n2026-12-23: fix-55: server answer later than 0.5 s; retried",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testSensitiveQueryParametersAreNotReportedWhenTheConnectionFails#18afcdb5": {
   "classification_override": "real",

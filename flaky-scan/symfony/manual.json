@@ -3397,10 +3397,12 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
+  "board": "fix-55",
+  "cause": "httpclient-testserver-restart-race",
   "links_searched": "2026-12-09",
-  "notes": "Rejected: idle timeout on 8057, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
+  "notes": "Rejected: idle timeout on 8057, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-23: fix-55: reopened, failed again on 12-08 (8.2) and 12-16 (8.3), after #68211",
   "owner": "scan",
-  "status": "wontfix"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
   "fixed_by": {
@@ -3729,7 +3731,7 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#4d1d6988": {
-  "cause": "httpclient-testserver-restart-race",
+  "cause": "httpclient-released-contracts-margin",
   "classification_override": "flaky",
   "links": [
    {
@@ -3758,7 +3760,7 @@
    }
   ],
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: not a restart race; 0.25 s against 0.3 s in the released contracts v3.4.4, see the cause",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -4006,6 +4008,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testNotATimeout#bb44804a": {
+  "board": "fix-55",
   "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
   "links": [
@@ -4043,9 +4046,9 @@
    }
   ],
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: server answer later than 0.9 s; retried",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testOnProgressCancel#c7c49e7b": {
   "cause": "httpclient-on-progress-cancel-stall",
@@ -4738,10 +4741,11 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testBackpressureDuringInterleavedRequests#bb44804a": {
+  "board": "fix-55-82",
   "cause": "httpclient-testserver-restart-race",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: 8.2 windows x86 lowest-php (0fd45f1f), fopen 127.0.0.1:8067 HTTP request failed, the cause card's own example",
-  "status": "triaged"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: 8.2 windows x86 lowest-php (0fd45f1f), fopen 127.0.0.1:8067 HTTP request failed, the cause card's own example\n2026-12-23: fix-55-82: server answer later than 2 s; timeout 30 s",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
   "board": "fix-51",

@@ -1,0 +1,12 @@
+diff --git a/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php b/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
+index e419e77..6f981e0 100644
+--- a/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
++++ b/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
+@@ -8,6 +8,7 @@ if ('cli-server' !== \PHP_SAPI) {
+ $port = getenv('SYMFONY_HTTP_CLIENT_TEST_PORT') ?: 8057;
+ 
+ $vars = [];
++if (in_array($_SERVER['REQUEST_URI'], ['/', '/timeout-header'], true) && isset($_SERVER['HTTP_USER_AGENT'])) { $f = sys_get_temp_dir().'/stall'.md5($_SERVER['REQUEST_URI']); if (!is_file($f)) { touch($f); usleep(1300000); } }
+ 
+ if (!$_POST) {
+     $_POST = json_decode(file_get_contents('php://input'), true);

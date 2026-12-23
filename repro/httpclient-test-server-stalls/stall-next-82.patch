@@ -1,0 +1,18 @@
+diff --git a/src/Symfony/Component/HttpClient/Tests/Fixtures/backpressure/index.php b/src/Symfony/Component/HttpClient/Tests/Fixtures/backpressure/index.php
+index 8e4a495..765343c 100644
+--- a/src/Symfony/Component/HttpClient/Tests/Fixtures/backpressure/index.php
++++ b/src/Symfony/Component/HttpClient/Tests/Fixtures/backpressure/index.php
+@@ -12,11 +12,13 @@
+ $path = parse_url($_SERVER['REQUEST_URI'], \PHP_URL_PATH);
+ 
+ if (!in_array($path, ['/body', '/chunked'], true)) {
++    $f = sys_get_temp_dir().'/stall'.$_SERVER['SERVER_PORT']; if (is_file($f)) { unlink($f); usleep(2500000); }
+     echo 'Success';
+ 
+     return;
+ }
+ 
++touch(sys_get_temp_dir().'/stall'.$_SERVER['SERVER_PORT']);
+ header('Content-Type: application/octet-stream');
+ header('/chunked' === $path ? 'Transfer-Encoding: chunked' : 'Content-Length: 4194304');
+ 

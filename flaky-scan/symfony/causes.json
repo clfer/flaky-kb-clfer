@@ -185,6 +185,21 @@
   "mechanism": "The test pauses 1.4 s with max_duration 1.5 against an endpoint whose headers come after 1 s; it needs the response not to complete in the 0.1 s left after the pause. A start-up stall shifts the clock so the TransportException is not thrown ('TransportException expected').",
   "title": "testTransferAfterPauseCountsTowardMaxDuration: 0.1 s margin between pause and max_duration"
  },
+ "httpclient-released-contracts-margin": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "jobs 157562469648, 157620148349, 157631974064, 158411332220: chain ends with 'TransportExceptionInterface expected' at vendor/symfony/http-client-contracts/Test/HttpClientTestCase.php:883",
+   "jobs 157629616914 (testTimeoutIsNotAFatalError) and 158242829581 (testTimeoutOnDestruct): same package, 7.4, 2026-12-22 and 12-23"
+  ],
+  "fix_idea": "A contracts release with #68514, then a higher minimum in HttpClient's composer.json. No test change possible in the released package.",
+  "mechanism": "low-deps installs http-client-contracts v3.4.4, whose tests expect a 0.25 s timeout before /timeout-header answers after 0.3 s; #68514 (2 s endpoint) is in no contracts release up to v3.8.1. The 'request was not processed' and 'connection refused' messages come from the destructors of the other responses, after the test stopped its servers.",
+  "ticket": "",
+  "title": "Amp timeout tests of the low-deps job run from the released contracts"
+ },
  "httpclient-respond-close-url-warning": {
   "actionable": "",
   "actionable_by": "",
@@ -219,14 +234,15 @@
   "actionable_why": "",
   "board": "fix-55",
   "evidence": [
-   "job 137645687913 (sha 4b236233cc, PR prateekbhujel:fix/jsonschema-sequentially-valid, 2026-11-23): testBackpressureDuringInterleavedRequests, fopen http://127.0.0.1:8067/ HTTP request failed",
-   "job 134162274157 (2bc2248f87, PR phcorp:tui-markdown-html-comments, 11-17): testPauseLongerThanTimeout, same on 127.0.0.1:8057",
-   "src/Symfony/Contracts/HttpClient/Test/TestHttpServer.php:30-62 (stop of self::$process[$port], @fopen readiness loop)"
+   "fork runs 51392575608 (7.4) and 51392728483 (8.2): 4/114, 1/114 and 1/130 answers over the test's timeout, nothing injected",
+   "jobs 149120212434, 149150303471, 137645687913: NativeHttpClientTest.php:84, the later request with timeout 2, not the first one after start()",
+   "job 157764955091: port 8057, not restarted before the test",
+   "job 134162274157: testPauseLongerThanTimeout, port 8057"
   ],
-  "fix_idea": "In TestHttpServer::start() wait for the old process to be fully stopped (Process::stop returns) and make readiness check the new process (is running plus a request answered by it), or retry the first request once on 'HTTP request failed'.",
-  "mechanism": "Unconfirmed: Native tests fail with 'fopen(http://127.0.0.1:8057|8067/): Failed to open stream: HTTP request failed!' on the Windows x86 job; TestHttpServer::start() stops the previous process on the port and its readiness loop (@fopen succeeds) can be satisfied by the dying old php -S, so the first request hits a closing server.",
+  "fix_idea": "7.4: retry testNotATimeout and testPauseLongerThanTimeout when the request times out (fix-55). 8.2: 30 s instead of 2 s in testBackpressureDuringInterleavedRequests (fix-55-82).",
+  "mechanism": "No restart involved. On the loaded Windows runner the php -S test server gets no CPU for longer than the short timeout of the request: Native fopen() fails with 'HTTP request failed!', Amp and Curl with 'Idle timeout reached'. Measured on the fork: up to 2.6 s (limit 0.9 s), 1.5 s (0.5 s), 4.1 s (2 s).",
   "ticket": "",
-  "title": "TestHttpServer::start() restart on the same port: Native 'HTTP request failed'"
+  "title": "HttpClient test server stalls longer than the request's timeout"
  },
  "httpclient-timeout-on-access-margin": {
   "actionable": "",
