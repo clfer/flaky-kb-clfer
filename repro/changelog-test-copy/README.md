@@ -20,7 +20,7 @@
 Expected: before the fix, `ParseError: Unterminated comment starting line 562`, 3/3 with 4, 6 and 7 pages (6 gives "unexpected identifier"); after it, the victim passes, 3/3.
 
 ## Fix and verification
-Branch `fix-changelog-test-copy`: the test copies the script, its templates, `system/CodeIgniter.php` and `docs/` to a temporary directory and runs the script there (it works from its own parent directory). Test only.
+Branch `fix-changelog-test-copy` (a99c88b8e7, reviewed GREEN): the test copies the script, its templates, `system/CodeIgniter.php` and `docs/` to a temporary directory and runs the script there (it works from its own parent directory). Test only.
 - Assertions: all kept, on the copy; one added, the file of the checkout is unchanged. Removed: the skip on uncommitted changes, which protected files the test no longer touches.
 - Mutations of the script, 6/6 caught in the three data sets: version not bumped, changelog index, upgrading index, nav not updated, upgrade guide not created, script writing in the checkout.
 - Real runner, 2 jobs, about 95 s: `system/CodeIgniter.php` changed 6 times before the fix, 0 after. `Cache`, `Config` and `Files` fail in the container before and after alike.
