@@ -27,9 +27,10 @@ The tests check that the Leaflet and Google controllers draw the map and its ele
 | none | Firefox | 9/9 and Google 1/1 pass | 9/9 and Google 1/1 pass |
 
 ## Fix and verification
-- Branch `fix-map-browser-tests-external-requests`, two test files. Leaflet: `page.route()` answers the tiles with an empty SVG, `load` kept. Google: `waitUntil: 'domcontentloaded'`.
+- Branch `fix-map-browser-tests-external-requests`, two test files. Leaflet: `page.route()` answers the tiles with an empty SVG, `load` kept. Google: `waitUntil: 'domcontentloaded'`, and 20 s instead of 5 s on the content assertion.
+- **Slow Google API script** (first review, CHANGES-NEEDED): `load` also absorbed a slow script. With `maps/api/js` delayed by 12 s (`page.route`), base passes on Firefox, `domcontentloaded` alone fails (`element(s) not found`), the 20 s wait passes on Firefox and Chrome.
 - **Rejected: `domcontentloaded` for Leaflet** (the triage's idea). The controller imports `leaflet.min.css` lazily, and in Firefox `load` waits for it. With that file delayed by 2 s (`page.route`), polygons and polylines fail on Firefox with `domcontentloaded` (`toHaveCount`, expected 1 popup, received 0) and pass 9/9 with the fix.
 - **Same race in Chrome, before any change:** with the 2 s delay the same two tests fail on `chrome-latest`. Not seen in CI, not in this fix.
 - Mutations (Firefox, on the built controller, `MOUNT`): no drawing created → 8/9 fail (basic map draws nothing); `doCreateMap()` throws → 9/9 fail; the Google loader throws → its test fails.
-- No assertion changed. No longer exercised: the download of real tiles.
+- What is asserted is unchanged; the Google assertion waits longer. No longer exercised: the download of real tiles.
 - Not run locally: `oxfmt`, `oxlint` (no AVX on this laptop); left to the fork's CI.
