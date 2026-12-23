@@ -53,13 +53,14 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `guzzle` | guzzle/guzzle | `8.6` | `guzzle-fork` | `gz-NN` | `guzzle` |
 | `phpspreadsheet` | PHPOffice/PhpSpreadsheet | `master` | `PhpSpreadsheet-fork` | `ps-NN` | `phpspreadsheet` |
 | `phpmyadmin` | phpmyadmin/phpmyadmin | `QA_5_2` | `phpmyadmin-fork` | `pma-NN` | `phpmyadmin` |
-| `codeigniter` | codeigniter4/CodeIgniter4 | `develop` | `CodeIgniter4-fork` | `ci4-NN` | `codeigniter4` |
+| `codeigniter` | codeigniter4/CodeIgniter4 | `develop` | `CodeIgniter4-fork` | `cig-NN` | `codeigniter4` |
 | `composer` (single fixes) | composer/composer | `main` | `composer-fork` | `cmp-NN` | `composer` |
+| `google-cloud-php` (single fixes) | googleapis/google-cloud-php | `main` | `google-cloud-php-fork` | `gcp-NN` | `google-cloud-php` |
 | `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | none |
 
 - Every record carries `repo`, and `fork_repo` (`clfer/<fork>`) once it has a fix branch: the board has no default for either.
 - `pr/` and `ai/` belong to the symfony coordinator (user decision 2026-12-03). `pipe` for symfony/symfony sums `symfony` and `pr`. `flaky-scan/symfony/cache/` holds the old root cache.
-- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `predis`, `google-cloud-php`, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoffs not yet taken: `cakephp`, `owncloud`.
+- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `predis`, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoffs not yet taken: `cakephp`, `owncloud`.
 - The symfony fork was named `clfer/symfony` until 2026-11-27: "clfer/symfony" in older text means it.
 - Each checklist is written and verified by its stack's coordinator (the cmp fixer for composer), every rule with a source.
 

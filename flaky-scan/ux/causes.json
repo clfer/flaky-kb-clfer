@@ -90,7 +90,11 @@
   "title": "importmap:install fails on jsDelivr 5xx"
  },
  "ux-map-firefox-goto-load-timeout": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "ux-10",
   "evidence": [
    "jobs 115027273027, 110731096792, 112649244048, 117810671074, 126462961612 (Leaflet), 109552485468 (Google, 40 s); the other Map tests of the same run pass; no chrome occurrence; split from ux-browser-config-no-retries-startup by the ux-08 fixer"
   ],
