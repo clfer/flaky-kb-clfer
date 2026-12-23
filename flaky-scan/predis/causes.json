@@ -21,7 +21,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "pd-01",
   "evidence": [
    "12 runs on 10 branches, 2026-11-12..12-18, Redis 8.12, 2 of them outside this card: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
    "run 49467490582 job 152279580197 (attempt 2 green), run 50332871166 job 155264885054, run 44266672372 job 134672807934 (push main), run 48756873879 job 149886467048 (push main)",
