@@ -27,6 +27,7 @@ Both tests query with `VectorUtility::toBlob([1, 2, 7, 8])`: squared distances 0
 - Without injection, 1000 repeats of both tests: 62 failures before (43 and 19), 0 after.
 - Mutations: dropping the alias of the vector search, of the text search or of the combination in `src/` each fails the fixed test.
 - `--group realm-stack`: 1381 tests green; disconnected tests green; php-cs-fixer and PHPStan clean. Relay runs: not run locally.
+- Independent review: GREEN on 85a62d81 (2026-12-23); its own repro failed 20/20 on the base and passed 200/200 on the fix.
 
 ## Left as it is
 - Four other tests keep the same ASCII vector: their assertions hold whichever neighbours come back.
