@@ -90,7 +90,11 @@
   "title": "importmap:install fails on jsDelivr 5xx"
  },
  "ux-map-firefox-goto-load-timeout": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "ux-10",
   "evidence": [
    "jobs 115027273027, 110731096792, 112649244048, 117810671074, 126462961612 (Leaflet), 109552485468 (Google, 40 s); the other Map tests of the same run pass; no chrome occurrence; split from ux-browser-config-no-retries-startup by the ux-08 fixer"
   ],
@@ -139,7 +143,11 @@
   "title": "shadcn dropdown-menu: first-item focus lost right after showPopover"
  },
  "ux-toolkit-screenshot-render-flake": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "ux-09",
   "evidence": [
    "job 147353258631: shadcn/sidebar-12/default dark 66 px diff, reported \"1 flaky\" (retry passed); PR touches only flowbite-5",
    "3.x 99cb4b7b7b: daisyui-5/drawer icon-only sidebar (light) 24 px then 29 px on retry (varying count)",
@@ -148,6 +156,7 @@
   ],
   "fix_idea": "In fixtures.ts add a settle step before toHaveScreenshot (await all document.getAnimations() finished + two rAFs, like settle() in dropdown-menu.spec.ts) and/or set expect.toHaveScreenshot.maxDiffPixels in src/Toolkit/assets/playwright.config.ts.",
   "mechanism": "Toolkit screenshot tests (examples.spec.ts and testState() in fixtures.ts) compare fullPage screenshots right after gotoExample/act with no wait for transitions/layout to settle and no pixel tolerance, so a few-pixel nondeterministic render (24, 29, 66 px) fails the first attempt.",
+  "ticket": "",
   "title": "symfony/ux Toolkit toHaveScreenshot diffs that pass on retry"
  }
 }

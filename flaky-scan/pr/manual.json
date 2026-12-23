@@ -6604,10 +6604,17 @@
   "board": "fix-55",
   "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ec670397efd"
+   },
+   "merged_at": "2026-12-23T20:41:00Z",
+   "pr": 70071
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-23: fix-55: 4 PR failures 12-09..12-16, after #68211",
   "owner": "scan",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
@@ -7904,9 +7911,16 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
   "board": "fix-55",
   "cause": "httpclient-testserver-restart-race",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ec670397efd"
+   },
+   "merged_at": "2026-12-23T20:41:00Z",
+   "pr": 70071
+  },
   "links_searched": "2026-12-15",
   "notes": "2026-12-16: re-scan triage 2026-12-15: same job 150661575544 as testPauseDuringBodyLongerThanTimeout: Idle timeout on :8057/ right after a pause longer than the timeout\n2026-12-23: fix-55: moved from httpclient-pause-body-timeout-margin, same test and mechanism as Native and Amp",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-16",
@@ -8277,9 +8291,16 @@
   "board": "fix-55",
   "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ec670397efd"
+   },
+   "merged_at": "2026-12-23T20:41:00Z",
+   "pr": 70071
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).\n2026-12-23: fix-55: server answer later than 0.5 s; retried",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testSensitiveQueryParametersAreNotReportedWhenTheConnectionFails#18afcdb5": {
   "classification_override": "real",
