@@ -1,0 +1,13 @@
+diff --git a/tests/Predis/Command/Redis/Search/FTHYBRID_Test.php b/tests/Predis/Command/Redis/Search/FTHYBRID_Test.php
+index d73c003d..2b36dd8a 100644
+--- a/tests/Predis/Command/Redis/Search/FTHYBRID_Test.php
++++ b/tests/Predis/Command/Redis/Search/FTHYBRID_Test.php
+@@ -1168,7 +1168,7 @@ class FTHYBRID_Test extends PredisCommandTestCase
+         }
+ 
+         $client->pipeline(static function (ClientContextInterface $pipe) use ($mergedItems) {
+-            for ($i = 0; $i < count($mergedItems); ++$i) {
++            foreach (array_reverse(array_keys($mergedItems)) as $i) {
+                 [$vec, $description] = $mergedItems[$i];
+ 
+                 $pipe->hmset("item:{$i}", [

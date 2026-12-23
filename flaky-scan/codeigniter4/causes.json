@@ -20,7 +20,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "cig-01",
   "evidence": [
    "12 runs, 2026-09-27..12-17, all test-random-execution.yml, one victim test each, 8 of them green on re-run: run 50031674718 job 154230779209 (attempt 2 green), run 47779888140 job 146496006218, run 38359669342 job 115170620069 (push develop), run 37936257821 job 113838958018",
    "develop on 2026-12-22: .github/scripts/random-tests-config.txt lists AutoReview; CreateNewChangelogTest rewrites then restores ./system/CodeIgniter.php (last changed by #10726, 11-09, and #10778 on 4.8)",
@@ -28,7 +28,7 @@
    "not attached: the include(CodeIgniter.php) \"Failed to open stream\" entries, 2026-09-27..10-26, probably the same file missing during git restore; no triage read them"
   ],
   "fix_idea": "Make CreateNewChangelogTest work on a copy of the files (temporary directory), or run AutoReview apart from the other components.",
-  "mechanism": "In the random-order workflow the components run in parallel in one checkout. The AutoReview component has CreateNewChangelogTest, which runs admin/create-new-changelog.php: it rewrites system/CodeIgniter.php in place (file_put_contents), then the test restores it with git restore. A test of another component that includes the file at that moment reads it half written: ParseError in a random victim test. Read in the code, not reproduced.",
+  "mechanism": "In the random-order workflow the components run in parallel in one checkout. AutoReview's CreateNewChangelogTest runs admin/create-new-changelog.php there: it rewrites system/CodeIgniter.php in place, then git restore writes it again. A test of another component that loads the file at that moment gets a truncated class: ParseError in a random victim. Confirmed: in 12 of 12 jobs the reported line is the end of a 4096-byte-multiple prefix of the file; reproduced with an injected pause (repro/changelog-test-copy).",
   "ticket": "",
   "title": "system/CodeIgniter.php rewritten by CreateNewChangelogTest while other components load it"
  }
