@@ -382,7 +382,11 @@
   "title": "AmqpExtIntegrationTest::testItReceivesSignals sends SIGTERM 100 ms after the banner"
  },
  "messenger-worker-batch-idle-timeout": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-56",
   "evidence": [
    "job 147491852711 sha 81e1fe6ce (8.2 unit 8.7): testFlushMultipleBatchOnStop 1 is identical to 0; testGcCollectCyclesIsCalledOnIdleWorker LogicException \"acknowledger was not called\" in same job",
    "job 124800039874 sha 99828386f (unit 8.6): testDifferentBatchSizes... ack counts [0,2,2] vs [0,0,2]",
@@ -391,6 +395,7 @@
   ],
   "fix_idea": "As a9596a43b: give DummyBatchHandler/SecondDummyBatchHandler and the coordinated handler an idleTimeout of null (getIdleTimeout()) in these tests.",
   "mechanism": "DummyBatchHandler()/SecondDummyBatchHandler/createCoordinatedBatchHandler use the default idle timeout (1 s) on the real clock; across a second boundary flush(false) acknowledges early, and the unacked Acknowledger left by the failed test throws in __destruct during testGcCollectCyclesIsCalledOnIdleWorker",
+  "ticket": "",
   "title": "WorkerTest batch handlers keep BatchHandlerTrait default 1 s idle timeout, compared in whole real seconds"
  },
  "mime-pgp-gpg-corrupted-protection": {
