@@ -27,10 +27,10 @@
    "run 49467490582 job 152279580197 (attempt 2 green), run 50332871166 job 155264885054, run 44266672372 job 134672807934 (push main), run 48756873879 job 149886467048 (push main)",
    "unchanged on main on 2026-12-22 (386cd7a)"
   ],
-  "fix_idea": "Raise ef above the number of items (ef must be at least k), or use the FLAT index field; check the other tests of the class that use ef(1).",
-  "mechanism": "FTHYBRID_Test::testHybridSearchQueryWithCombineScoreAliases asks the HNSW index for k(3) with ef(1), an approximate search, then requires a vsim_score on exactly item:0, item:1 and item:2. Likely cause, read in the code, not reproduced.",
+  "fix_idea": "Query with a real vector, VectorUtility::toBlob([1, 2, 7, 8]); raising ef or using the FLAT field does not help.",
+  "mechanism": "The query vector is the ASCII string abcd1234efgh5678: as FLOAT32 its values reach 4.4e24, every squared L2 distance overflows to infinity and the 3 nearest items are arbitrary, while the test requires item:0, item:1 and item:2. Reproduced (pd-01); ef(1) is not the cause.",
   "ticket": "",
-  "title": "FTHYBRID test expects exact neighbours from an approximate vector search"
+  "title": "FTHYBRID tests query with a vector whose distances overflow, so the nearest items tie"
  },
  "ftsearch-before-index-ready": {
   "actionable": "",
