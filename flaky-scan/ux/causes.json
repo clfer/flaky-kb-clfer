@@ -143,6 +143,22 @@
   "mechanism": "dropdown_menu_controller.open() calls showPopover() then focuses the first item synchronously; while the popover is still in its visibility transition the item cannot take focus, so toBeFocused on Profile times out (same mechanism as ux-03 navigation-menu).",
   "title": "shadcn dropdown-menu: first-item focus lost right after showPopover"
  },
+ "ux-toolkit-avatar-image-fallback": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "ux-11",
+  "evidence": [
+   "run 50372501945 shard 6: actual image of sidebar-07 default dark (66 px) shows the image and CN side by side",
+   "HTML paused before the fallback: unchanged tests fail with the CI counts (36, 29, 66 px)",
+   "45 tests in 35 of 85 app-toolkit runs, 2026-12-05..23, all passed on retry"
+  ],
+  "fix_idea": "Hide the fallback in CSS from the state of the image (branch fix-toolkit-avatar-fallback).",
+  "mechanism": "Avatar:Image hides the fallback from onload; when the image loads before the parser reaches the fallback, nothing is hidden and both stay visible (product bug).",
+  "ticket": "",
+  "title": "shadcn/flowbite Toolkit avatar: fallback shown next to the loaded image"
+ },
  "ux-toolkit-screenshot-render-flake": {
   "actionable": "",
   "actionable_by": "",
@@ -150,14 +166,13 @@
   "actionable_why": "",
   "board": "ux-09",
   "evidence": [
-   "job 147353258631: shadcn/sidebar-12/default dark 66 px diff, reported \"1 flaky\" (retry passed); PR touches only flowbite-5",
-   "3.x 99cb4b7b7b: daisyui-5/drawer icon-only sidebar (light) 24 px then 29 px on retry (varying count)",
-   "10-09 PR branch: shadcn/dropdown-menu nested radio group in a submenu (dark) diff, passed on retry",
-   "src/Toolkit/assets/test/browser/fixtures.ts testState(): `await act(page); await expect(page).toHaveScreenshot(name, { fullPage })`; examples.spec.ts:18 same"
+   "runs 50370875779, 50658753848: only the text and icons of the panel differ",
+   "panel held at 0, -20.25, -20.5, -20.75 px then released: 5 of 12 captures fail, 12 of 12 pass with will-change: auto",
+   "the failing commits already had the settle step (animations finished, two frames)"
   ],
-  "fix_idea": "In fixtures.ts add a settle step before toHaveScreenshot (await all document.getAnimations() finished + two rAFs, like settle() in dropdown-menu.spec.ts) and/or set expect.toHaveScreenshot.maxDiffPixels in src/Toolkit/assets/playwright.config.ts.",
-  "mechanism": "Toolkit screenshot tests (examples.spec.ts and testState() in fixtures.ts) compare fullPage screenshots right after gotoExample/act with no wait for transitions/layout to settle and no pixel tolerance, so a few-pixel nondeterministic render (24, 29, 66 px) fails the first attempt.",
+  "fix_idea": "will-change: auto in screenshot.css and new open-drawer baselines (branch fix-toolkit-drawer-screenshots).",
+  "mechanism": "will-change: transform on the sliding panel: Chromium keeps the text as drawn during the slide at a fractional offset, so the capture varies by 2 to 78 px.",
   "ticket": "",
-  "title": "symfony/ux Toolkit toHaveScreenshot diffs that pass on retry"
+  "title": "daisyui-5/drawer: open-panel text drawn at a random subpixel offset"
  }
 }
