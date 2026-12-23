@@ -5234,11 +5234,19 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testStaleContainerIsReusedWhenAConcurrentProcessAlreadyRebuiltIt#e50c8f47": {
+  "board": "fix-56",
   "cause": "httpkernel-kerneltest-stale-mtime",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "ae182c0176"
+   },
+   "merged_at": "2026-12-11T18:25:37Z",
+   "pr": 69271
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: same key#sig passed on re-run in PR run 47846831572; 6 commits 12-05..12-09 Linux+Windows since test added (2deedb52f7); a6da7d8b touches no Kernel/Config code, next 8.2 run green. Likely second-boundary mtime race (meta backdating vs +1 s touch)\n2026-12-10: triage 2026-12-10: Same key#sig passed on re-run in PR run 47846831572; 6 commits 12-05..12-09 on Linux+Windows since the test was added (2deedb52); a6da7d8 touches no Kernel/Config code, next 8.2 run green. Second-boundary mtime race (meta backdating vs +1 s touch).",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: same key#sig passed on re-run in PR run 47846831572; 6 commits 12-05..12-09 Linux+Windows since test added (2deedb52f7); a6da7d8b touches no Kernel/Config code, next 8.2 run green. Likely second-boundary mtime race (meta backdating vs +1 s touch)\n2026-12-10: triage 2026-12-10: Same key#sig passed on re-run in PR run 47846831572; 6 commits 12-05..12-09 on Linux+Windows since the test was added (2deedb52); a6da7d8 touches no Kernel/Config code, next 8.2 run green. Second-boundary mtime race (meta backdating vs +1 s touch).\n2026-12-23: fix-56 step 0: already fixed upstream by #69271 (test-only). All 7 failures (1 push, 6 PR runs on 8.2/8.3, 12-05..12-11 02:07Z) predate it; none in the scans after it, to 12-22. 7.4 and 8.1 keep the old test but do not backdate .meta (#67960 is 8.2+): not exposed.",
+  "status": "fixed"
  },
  "Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted#1a70fb86": {
   "classification_override": "real",
