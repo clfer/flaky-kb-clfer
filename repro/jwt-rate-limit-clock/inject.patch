@@ -1,20 +1,35 @@
 diff --git a/Jwt/tests/Unit/CachedKeySetTest.php b/Jwt/tests/Unit/CachedKeySetTest.php
-index 3488cf7..2f2364a 100644
+index 3488cf7cf..c2fe3803a 100644
 --- a/Jwt/tests/Unit/CachedKeySetTest.php
 +++ b/Jwt/tests/Unit/CachedKeySetTest.php
-@@ -379,6 +379,7 @@ class CachedKeySetTest extends TestCase
+@@ -379,6 +379,8 @@ class CachedKeySetTest extends TestCase
              true // enable rate limiting
          );
  
-+        if (false !== getenv('PAUSE_AFTER')) { while (fmod(microtime(true), 1) < 0.9 || fmod(microtime(true), 1) > 0.92) { usleep(1000); } }
++        while (fmod(microtime(true), 1) < 0.9 || fmod(microtime(true), 1) > 0.92) { usleep(1000); }
++        $calls = 0; $pause = function () use (&$calls) { if ($calls++ === (int) getenv('PAUSE_AFTER')) { usleep(150000); } };
          // Set the rate limit cache to expire after 1 second
          $cacheItem = $cachePool->getItem('jwksratelimitjwkshttpsjwk.uri');
          $cacheItem->set([
-@@ -391,6 +392,7 @@ class CachedKeySetTest extends TestCase
+@@ -390,11 +392,13 @@ class CachedKeySetTest extends TestCase
+ 
          $invalidKid = 'invalidkey';
          for ($i = 0; $i < $shouldBeCalledTimes; $i++) {
++            $pause();
              $this->assertFalse(isset($cachedKeySet[$invalidKid]));
-+            if ((string) ($i + 1) === getenv('PAUSE_AFTER')) { usleep(150000); }
          }
  
          // The next calls do not call HTTP
+         for ($i = 0; $i < $cachedTimes; $i++) {
++            $pause();
+             $this->assertFalse(isset($cachedKeySet[$invalidKid]));
+         }
+ 
+@@ -402,6 +406,7 @@ class CachedKeySetTest extends TestCase
+ 
+         // These calls DO call HTTP because the cache has expired
+         for ($i = 0; $i < $afterExpirationTimes; $i++) {
++            $pause();
+             $this->assertFalse(isset($cachedKeySet[$invalidKid]));
+         }
+     }

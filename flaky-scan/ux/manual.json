@@ -1149,15 +1149,17 @@
   "status": "triaged"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
+  "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
-  "notes": "page.goto 30 s timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
-  "status": "triaged"
+  "notes": "page.goto 30 s timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
+  "status": "fix-proposed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
+  "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
-  "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
-  "status": "triaged"
+  "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
+  "status": "fix-proposed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#e8baf3a0": {
   "board": "ux-08",
@@ -1168,14 +1170,16 @@
   "status": "fix-proposed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles#8db81b86": {
+  "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
-  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
-  "status": "triaged"
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
+  "status": "fix-proposed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and fit bounds to marker#8db81b86": {
+  "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
-  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
-  "status": "triaged"
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
+  "status": "fix-proposed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f": {
   "board": "ux-07",
@@ -1184,20 +1188,22 @@
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#8db81b86": {
+  "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
-  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
-  "status": "triaged"
+  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
+  "status": "fix-proposed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#da39a3ee": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: one occurrence, no excerpt parsed (sig da39a3ee = empty excerpt); watch",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86": {
+  "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
-  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
-  "status": "triaged"
+  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
+  "status": "fix-proposed"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input dark#a4325c4d": {
   "classification_override": "real",
@@ -1509,10 +1515,12 @@
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/sidebar-12/default dark#a4325c4d": {
-  "cause": "ux-toolkit-screenshot-render-flake",
+  "board": "ux-11",
+  "cause": "ux-toolkit-avatar-image-fallback",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: toHaveScreenshot 66 px diff (retry same) on sidebar-12 default dark, job 147353258631 reports \"1 flaky\"; PR touches only flowbite-5 kit, next commit 497f8e8b green with no shadcn change; same render nondeterminism as daisyui drawer verdict",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: toHaveScreenshot 66 px diff (retry same) on sidebar-12 default dark, job 147353258631 reports \"1 flaky\"; PR touches only flowbite-5 kit, next commit 497f8e8b green with no shadcn change; same render nondeterminism as daisyui drawer verdict\n2026-12-23: product bug: avatar image and fallback both visible; repro/toolkit-avatar-fallback",
+  "owner": "clfer",
+  "status": "fix-proposed"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/controlled dark#a4325c4d": {
   "classification_override": "real",
@@ -1643,14 +1651,19 @@
   "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (dark)#a4325c4d": {
+  "board": "ux-09",
   "cause": "ux-toolkit-screenshot-render-flake",
-  "status": "triaged"
+  "notes": "2026-12-23: text drawn at a fractional offset during the slide (will-change); repro/toolkit-drawer-screenshots",
+  "owner": "clfer",
+  "status": "fix-proposed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (light)#a4325c4d": {
+  "board": "ux-09",
   "cause": "ux-toolkit-screenshot-render-flake",
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.",
-  "status": "triaged"
+  "notes": "2026-12-09: triage 2026-12-09: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.\n2026-12-23: text drawn at a fractional offset during the slide (will-change); repro/toolkit-drawer-screenshots",
+  "owner": "clfer",
+  "status": "fix-proposed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/carousel › moves to the next slide on a click on the next button (dark)#a4325c4d": {
   "classification_override": "real",
@@ -1747,8 +1760,8 @@
   "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#a4325c4d": {
-  "cause": "ux-toolkit-screenshot-render-flake",
-  "notes": "new: screenshot diff passed on Playwright retry, 1 PR-branch occurrence 2026-10-09, none since; cause unconfirmed; gate: pass",
+  "classification_override": "unknown",
+  "notes": "new: screenshot diff passed on Playwright retry, 1 PR-branch occurrence 2026-10-09, none since; cause unconfirmed; gate: pass\n2026-12-23: left the cause (ux-09): the job had 45 failures from a branch with outdated baselines, the light twin failed both attempts; no repeat in the 85 runs of 2026-12-05..23. watch",
   "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (light)#a4325c4d": {
