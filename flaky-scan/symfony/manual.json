@@ -684,9 +684,9 @@
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 1 of 4 failures (7.4 low-deps), the others install routing from another branch's split",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsAListOfTheScalarsWrappedIntoAListByAcceptAndWrap#263da791": {
   "classification_override": "real",
@@ -1049,17 +1049,17 @@
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 2 of 4 failures (8.1 and 8.2 low-deps), likely 8.1 high-deps too, not 8.3 low-deps",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CacheAttributeListenerTest::testAnonymousUserWithoutEtag#c070a267": {
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 2 of 4 failures (8.1 and 8.2 low-deps), likely 8.1 high-deps too, not 8.3 low-deps",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#17fe69cd": {
   "classification_override": "flaky",
@@ -1487,7 +1487,7 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown#b779733e": {
   "cause": "deps-job-sibling-split-lag",
   "links_searched": "2026-12-09",
-  "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail\n2026-12-10: analysis 2026-12-10 no cause: single run, MockClock test, mechanism unknown, no repeat\n2026-12-10: analysis 2 2026-12-10 watch: Test added by #66843 (2026-10-12 13:38); failed once at 13:46 on low-deps only (second run after ensureKernelShutdown got 0 items), never again. Decides: run it on 8.2 low-deps (prefer-lowest) at 0fb88c43; fails every time means real.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; low-deps run 5 min after #66843 installed symfony/scheduler split 65868d8 without the kernel.test_state tag on cache.scheduler, so the pool survived ensureKernelShutdown",
+  "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail\n2026-12-10: analysis 2026-12-10 no cause: single run, MockClock test, mechanism unknown, no repeat\n2026-12-10: analysis 2 2026-12-10 watch: Test added by #66843 (2026-10-12 13:38); failed once at 13:46 on low-deps only (second run after ensureKernelShutdown got 0 items), never again. Decides: run it on 8.2 low-deps (prefer-lowest) at 0fb88c43; fails every time means real.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; low-deps run 5 min after #66843 installed symfony/scheduler split 65868d8 without the kernel.test_state tag on cache.scheduler, so the pool survived ensureKernelShutdown\n2026-12-22: not covered by fix-53: #66843 was in a push of its own 3 min earlier, plain split lag",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#17fe69cd": {
@@ -1608,7 +1608,7 @@
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -1990,17 +1990,17 @@
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 3 of 6 failures (7.4, 8.1, 8.2 low-deps), not the high-deps and 8.3 low-deps ones (another branch's split)",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\RememberMeTest::testRememberMeUsesTheProviderThatAuthenticatedTheUser#2f2c97c7": {
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: fix-53 (repro/deps-jobs-push-range): deps jobs packaged only the last merge of the 12-16 push; covers 3 of 6 failures (7.4, 8.1, 8.2 low-deps), not the high-deps and 8.3 low-deps ones (another branch's split)",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityRoutingIntegrationTest::testInvalidIpsInAccessControl#8ae4179f": {
   "board": "fix-43",
@@ -4864,7 +4864,7 @@
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -5063,7 +5063,7 @@
   "cause": "deps-job-sibling-split-lag",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -7644,7 +7644,7 @@
     "title": "[PropertyInfo] Fix resolving the PHPDoc types of trait methods and of classes using traits"
    }
   ],
-  "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single run, cause unconfirmed\n2026-12-10: analysis 2 2026-12-10 watch: Flaky (attempt 2 green, sha 4ba61fea, high-deps): 'dummy' resolved to DummyInAnotherNamespace at PhpStanExtractorTest:533, test added by #67948 the same hour; mechanism unproven. Decides: loop the test 30x on 8.1 high-deps; a failure points at import caching.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; high-deps run of merge-up 4ba61fea installed symfony/type-info 8.2.x-dev 66ef161, without the TypeContextFactory change of that merge-up",
+  "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single run, cause unconfirmed\n2026-12-10: analysis 2 2026-12-10 watch: Flaky (attempt 2 green, sha 4ba61fea, high-deps): 'dummy' resolved to DummyInAnotherNamespace at PhpStanExtractorTest:533, test added by #67948 the same hour; mechanism unproven. Decides: loop the test 30x on 8.1 high-deps; a failure points at import caching.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; high-deps run of merge-up 4ba61fea installed symfony/type-info 8.2.x-dev 66ef161, without the TypeContextFactory change of that merge-up\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
   "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#98f162cf": {
