@@ -1,180 +1,184 @@
 [
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994226/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests PHPUnit 11.x (8.2, windows-latest)",
   "job_id": 106297994226,
   "lines": [
-   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
-   "ERRORS!"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "full log",
+  "source": "none",
   "workflow": "tests.yml"
  },
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994383/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration tests (windows-latest)",
   "job_id": 106297994383,
   "lines": [
-   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
-   "ERRORS!"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "full log",
+  "source": "none",
   "workflow": "tests.yml"
  },
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994434/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration tests (ubuntu-latest)",
   "job_id": 106297994434,
   "lines": [
-   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
-   "ERRORS!"
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "zonuexe:10022/range-php83",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106297994438/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests PHPUnit 11.x (8.2, ubuntu-latest)",
   "job_id": 106297994438,
   "lines": [
-   "1) PHPStan\\Analyser\\RangePhp82Test::testFileAsserts",
-   "ERRORS!"
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
   ],
   "log_host": null,
   "run_id": 35588719989,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106390375801/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests PHPUnit 12.x (8.6, windows-latest)",
   "job_id": 106390375801,
-  "lines": [],
+  "lines": [
+   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
+  ],
   "log_host": null,
   "run_id": 35617069232,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "staabm:bug13133",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106395860164/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests PHPUnit 12.x (8.6, windows-latest)",
   "job_id": 106395860164,
-  "lines": [],
+  "lines": [
+   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
+  ],
   "log_host": null,
   "run_id": 35618497605,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481437/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests with old PHPUnit (7.4, windows-latest)",
   "job_id": 106403481437,
   "lines": [
-   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in D:\\a\\phpstan-src\\phpstan-src\\src\\Php\\PhpVersions.php on line 113"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "full log",
+  "source": "none",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481535/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests with old PHPUnit (8.1, windows-latest)",
   "job_id": 106403481535,
   "lines": [
-   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in D:\\a\\phpstan-src\\phpstan-src\\src\\Php\\PhpVersions.php on line 114"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "full log",
+  "source": "none",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481596/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests with old PHPUnit (8.0, ubuntu-latest)",
   "job_id": 106403481596,
   "lines": [
-   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in /home/runner/work/phpstan-src/phpstan-src/src/Php/PhpVersions.php on line 114"
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481668/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests with old PHPUnit (8.1, ubuntu-latest)",
   "job_id": 106403481668,
   "lines": [
-   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in /home/runner/work/phpstan-src/phpstan-src/src/Php/PhpVersions.php on line 114"
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481688/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests with old PHPUnit (7.4, ubuntu-latest)",
   "job_id": 106403481688,
   "lines": [
-   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in /home/runner/work/phpstan-src/phpstan-src/src/Php/PhpVersions.php on line 113"
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "phpstan-bot:create-pull-request/patch-salupum",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106403481689/logs failed: gh: Server Error (HTTP 410)",
   "job": "Tests with old PHPUnit (8.0, windows-latest)",
   "job_id": 106403481689,
   "lines": [
-   "PHP Fatal error:  Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() in D:\\a\\phpstan-src\\phpstan-src\\src\\Php\\PhpVersions.php on line 114"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 35620927470,
-  "source": "full log",
+  "source": "none",
   "workflow": "tests.yml"
  },
  {
   "branch": "2.3.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106697266203/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration tests (windows-latest)",
   "job_id": 106697266203,
-  "lines": [],
+  "lines": [
+   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
+  ],
   "log_host": null,
   "run_id": 35712831369,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "2.2.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/phpstan/phpstan-src/actions/jobs/106698887340/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration tests (windows-latest)",
   "job_id": 106698887340,
-  "lines": [],
+  "lines": [
+   "failure: The process 'C:\\Program Files\\PowerShell\\7\\pwsh.exe' failed with exit code 1"
+  ],
   "log_host": null,
   "run_id": 35713330040,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
@@ -10180,6 +10184,204 @@
   "lines": [],
   "log_host": null,
   "run_id": 50326957555,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "eafshary:bug-9214",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 155813714253,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50496880938,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "eafshary:bug-9214",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 155813714263,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50496880938,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "eafshary:bug-8080",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 155818288468,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50498345457,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "eafshary:bug-8080",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 155818288507,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50498345457,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "phpstan:readmit-determined-subclass",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 155895533177,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50523224783,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "bosue:fix-16068",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 156155268893,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50606553641,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "bosue:fix-16068",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 156155268895,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50606553641,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "phpstan:perf-2.4-releasable",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 156514069442,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50720386409,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "phpstan:union-receiver-expression-tie",
+  "fetch": "gh api ok",
+  "job": "Tests with old PHPUnit (8.1, windows-latest)",
+  "job_id": 156758876507,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50796283464,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "phpstan:bug-16011",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 156914238562,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50839847706,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "phpstan:bug-16011",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 156914238601,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50839847706,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "AJenbo:array-column-numbered-rows-of-unsealed-shape",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 158223803306,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51223790991,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "AJenbo:array-column-numbered-rows-of-unsealed-shape",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 158223803322,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51223790991,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "AJenbo:array-slice-offset-is-not-key",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 158227812350,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51224288085,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "AJenbo:array-slice-offset-is-not-key",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 158227812443,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51224288085,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "rela589n:fix/mixed-in-generic-arguments",
+  "fetch": "gh api ok",
+  "job": "Tests PHPUnit 12.x (8.4, ubuntu-latest)",
+  "job_id": 158601505915,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51337866317,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "rela589n:fix/mixed-in-generic-arguments",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 158641390014,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51348103235,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "rela589n:fix/mixed-in-generic-arguments",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 158641390049,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51348103235,
   "source": "full log",
   "workflow": "tests.yml"
  }

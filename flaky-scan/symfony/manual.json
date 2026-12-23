@@ -534,6 +534,13 @@
   "notes": "CI infra: repo.packagist.org port 443 timeout (curl 28) during composer update of Notifier/Bridge/JoliNotif; not a test",
   "status": "wontfix"
  },
+ "PHPUNIT-ERROR ?#4042f5e5": {
+  "cause": "phpunit-sourcemap-nested-vendor-race",
+  "classification_override": "flaky",
+  "notes": "2026-12-23: scan triage 2026-12-23: Mailer suite walks Mailomat/vendor while composer installs it, job 158945486430",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "PHPUNIT-ERROR ?#48de1a6b": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -3714,6 +3721,64 @@
   "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test (row testTimeoutOnDestruct); gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
   "status": "wontfix"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
+  "cause": "httpclient-released-contracts-margin",
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   },
+   {
+    "date": "2026-11-30",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68594,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Add crossorigin to assets rendered with an integrity"
+   },
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68316,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Skip CurlHttpClientTest::testTimeoutOnDestruct on Windows"
+   },
+   {
+    "date": "2026-09-03",
+    "matched": "testTimeoutOnDestruct",
+    "number": 65830,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Let an authenticator tell why it did not support the request"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: scan triage 2026-12-23: low-deps job 158242829581, already counted in the evidence of the cause",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "fixed_by": {
    "commits": {},
@@ -4610,6 +4675,64 @@
   "notes": "transient-on-windows on branch fix-curl-timeout-on-destruct-windows (7.4), precedent d6e861ab6\n2026-12-10: analysis 2 2026-12-10: \"TransportExceptionInterface expected\": 0.25 s timeout vs a 0.3 s endpoint lost to Windows stalls; #68514 (merged 11-28) points the tests at a 2 s endpoint; no such failure after.",
   "status": "fixed"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
+  "cause": "httpclient-curl-destruct-1s-bound",
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   },
+   {
+    "date": "2026-11-30",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68594,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Add crossorigin to assets rendered with an integrity"
+   },
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68316,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Skip CurlHttpClientTest::testTimeoutOnDestruct on Windows"
+   },
+   {
+    "date": "2026-09-03",
+    "matched": "testTimeoutOnDestruct",
+    "number": 65830,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Let an authenticator tell why it did not support the request"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: scan triage 2026-12-23: Windows x86, 1.379 s for a 1.0 s bound; single failure",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "fixed_by": {
    "commits": {},
@@ -5049,6 +5172,12 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
+  "status": "wontfix"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testSessionCookieOptions#7cca2ed5": {
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: scan triage 2026-12-23: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
+  "owner": "scan-triage",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\ValidateRequestListenerTest::testListenerThrowsWhenMainRequestHasInconsistentClientIps#f2f98815": {

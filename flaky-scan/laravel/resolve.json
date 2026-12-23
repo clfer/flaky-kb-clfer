@@ -1,7 +1,7 @@
 [
  {
   "branch": "13.x",
-  "fetch": "gh api --allow-escape-sequences repos/laravel/framework/actions/jobs/102290019685/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/102290019685/logs failed: gh: Server Error (HTTP 410)",
   "job": "PHP 8.3 - PHPUnit 11.5.50 - prefer-stable - Windows",
   "job_id": 102290019685,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "13.x",
-  "fetch": "gh api --allow-escape-sequences repos/laravel/framework/actions/jobs/102858600557/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/102858600557/logs failed: gh: Server Error (HTTP 410)",
   "job": "PHP 8.3 - PHPUnit 12.5.8 - prefer-lowest",
   "job_id": 102858600557,
   "lines": [
@@ -28,139 +28,214 @@
  },
  {
   "branch": "master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/103754947041/logs failed: gh: Server Error (HTTP 410)",
   "job": "Source Code",
   "job_id": 103754947041,
-  "lines": [],
+  "lines": [
+   "failure: Variable $key on left side of ?? always exists and is not nullable.",
+   "failure: Variable $key on left side of ?? always exists and is not nullable."
+  ],
   "log_host": null,
   "run_id": 34768974752,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/104003566618/logs failed: gh: Server Error (HTTP 410)",
   "job": "Source Code",
   "job_id": 104003566618,
-  "lines": [],
+  "lines": [
+   "failure: Variable $key on left side of ?? always exists and is not nullable.",
+   "failure: Variable $key on left side of ?? always exists and is not nullable."
+  ],
   "log_host": null,
   "run_id": 34852463543,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/104023431573/logs failed: gh: Server Error (HTTP 410)",
   "job": "Beanstalkd Driver (pda/pheanstalk:^7)",
   "job_id": 104023431573,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 34858274032,
-  "source": "full log",
+  "source": "none",
   "workflow": "queues.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/104876550330/logs failed: gh: Server Error (HTTP 410)",
   "job": "PHP 8.3 - PHPUnit 11.5.50 - prefer-lowest",
   "job_id": 104876550330,
-  "lines": [],
+  "lines": [
+   "failure: One or more containers failed to start.",
+   "failure: Failed to initialize container mysql:9.7"
+  ],
   "log_host": null,
   "run_id": 35120436054,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "tests.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107207513979/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107207513979,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 35868911202,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107224398536/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107224398536,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 35873802631,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107224717654/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107224717654,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 35873894790,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107225344471/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107225344471,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 35874079511,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107226265757/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107226265757,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 35874347079,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107781782579/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107781782579,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 36043675383,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107784408014/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107784408014,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 36044452520,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "13.x",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107784917571/logs failed: gh: Server Error (HTTP 410)",
   "job": "Types",
   "job_id": 107784917571,
-  "lines": [],
+  "lines": [
+   "failure: Expected type Illuminate\\Support\\LazyCollection<0, User>, actual: Illuminate\\Support\\LazyCollection<int, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<'foo', User>, actual: Illuminate\\Support\\LazyCollection<string, User>",
+   "failure: Expected type Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<'bar', User>>, actual: Illuminate\\Support\\LazyCollection<string, Illuminate\\Support\\LazyCollection<string, User>>",
+   "failure: Expected type Illuminate\\Support\\Collection<0, User>, actual: Illuminate\\Support\\Collection<int, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<'foo', User>, actual: Illuminate\\Support\\Collection<string, User>",
+   "failure: Expected type Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<'bar', User>>, actual: Illuminate\\Support\\Collection<string, Illuminate\\Support\\Collection<string, User>>",
+   "failure: Expected type true, actual: bool"
+  ],
   "log_host": null,
   "run_id": 36044604941,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "static-analysis.yml"
  },
  {
   "branch": "master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107794496791/logs failed: gh: Server Error (HTTP 410)",
   "job": "PHP 8.4 - PHPUnit 11.5.50 - prefer-lowest",
   "job_id": 107794496791,
   "lines": [
@@ -169,12 +244,12 @@
   ],
   "log_host": null,
   "run_id": 36047481235,
-  "source": "full log",
+  "source": "tail",
   "workflow": "tests.yml"
  },
  {
   "branch": "master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/laravel/framework/actions/jobs/107794716847/logs failed: gh: Server Error (HTTP 410)",
   "job": "PHP 8.4 - PHPUnit 11.5.50 - prefer-lowest",
   "job_id": 107794716847,
   "lines": [
@@ -183,7 +258,7 @@
   ],
   "log_host": null,
   "run_id": 36047542869,
-  "source": "full log",
+  "source": "tail",
   "workflow": "tests.yml"
  },
  {
@@ -902,5 +977,71 @@
   "run_id": 49360814406,
   "source": "full log",
   "workflow": "static-analysis.yml"
+ },
+ {
+  "branch": "master",
+  "fetch": "gh api ok",
+  "job": "PHP 8.4 - PHPUnit 13.0.3 - prefer-lowest - Windows",
+  "job_id": 154383036865,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50075802058,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "13.x",
+  "fetch": "gh api ok",
+  "job": "PHP 8.4 - PHPUnit 11.5.50 - prefer-lowest - Windows",
+  "job_id": 154385334634,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50076453804,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "13.x",
+  "fetch": "gh api ok",
+  "job": "PHP 8.4 - PHPUnit 11.5.50 - prefer-stable - Windows",
+  "job_id": 154393941924,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50078900287,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "13.x",
+  "fetch": "gh api ok",
+  "job": "PHP 8.3 - PHPUnit 12.5.8 - prefer-lowest - Windows",
+  "job_id": 154393942017,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50078900287,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "13.x",
+  "fetch": "gh api ok",
+  "job": "PHP 8.6 - PHPUnit 13.3 - prefer-stable - Windows",
+  "job_id": 154393942145,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50078900287,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "13.x",
+  "fetch": "gh api ok",
+  "job": "Facade DocBlocks",
+  "job_id": 155504645782,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50401433839,
+  "source": "full log",
+  "workflow": "facades.yml"
  }
 ]

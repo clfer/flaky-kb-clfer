@@ -961,6 +961,7 @@
  "Livewire\\Features\\SupportLazyLoading\\BrowserTest::test_can_defer_lazy_load_component_without_mount_using_route#13ee4452": {
   "cause": "livewire-virtual-props-lazy-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-23",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportLegacyModels\\Tests\\DataBindingModelsBrowserTest::test_it_enables_changing_model_attributes_that_have_not_been_initialized_using_entangle#483fff5a": {

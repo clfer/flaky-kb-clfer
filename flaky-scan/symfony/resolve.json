@@ -2323,5 +2323,16 @@
   "run_id": 51168139097,
   "source": "full log",
   "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2)",
+  "job_id": 158225267911,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51225365847,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
  }
 ]

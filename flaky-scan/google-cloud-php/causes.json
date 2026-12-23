@@ -1,4 +1,18 @@
 {
+ "auth-http-client-live-books-api": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 35617893922 job 106393217458 (2026-09-21): cURL error 35, connection reset by peer, two data sets of one run"
+  ],
+  "fix_idea": "Give the client a Guzzle MockHandler; the test is about the authorization header, not the API.",
+  "mechanism": "The unit test builds a Guzzle client on https://www.googleapis.com/books/v1/ and sends a real request for each data set, so a connection reset fails it. Read in the code and the log, not reproduced.",
+  "ticket": "",
+  "title": "FetchAuthTokenTest::testMakeHttpClient sends real requests to the Google Books API"
+ },
  "component-new-command-packagist": {
   "actionable": "",
   "actionable_by": "",
@@ -29,5 +43,37 @@
   "mechanism": "CachedKeySetTest::testRateLimitWithExpiresAfter stores a rate-limit entry that expires after 1 second, makes 12 calls, sleeps 1 second and expects an exact number of HTTP calls: when the entry expires earlier or later than the test assumes, the count is wrong (\"Some predictions failed\"). Likely cause, read in the code, not reproduced.",
   "ticket": "",
   "title": "CachedKeySetTest rate-limit test depends on a 1-second cache expiry"
+ },
+ "phpseclib4-random-key-not-loaded": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "3 runs on 2026-12-15: run 49608266329 job 152770168314, run 49627231379 job 152838263331, run 49653683658 job 152933084904, one test each, all with \"Unable to read key\"",
+   "phpseclib v4 is used since #9914 (2026-12-08)",
+   "upstream already has an open PR, googleapis/google-cloud-php#9953 (retry in the trait); the library fix is phpseclib/phpseclib#2474"
+  ],
+  "fix_idea": "Nothing to open: wait for #9953. Check that the installed phpseclib holds the library fix.",
+  "mechanism": "KeyPairGenerateTrait calls RSA4::createKey(); ASN1::extractBER() of phpseclib 4.0.4 can take random DER bytes for PEM armor and throws NoKeyLoadedException. Mechanism from the upstream PR, not reproduced here.",
+  "ticket": "",
+  "title": "phpseclib 4.0.4 now and then cannot read back an RSA key it has just generated"
+ },
+ "valuemapper-microtime-whole-second": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 47426051563 job 145366728639 (2026-12-04, Windows, PHP 8.4) and run 49379201735 job 151972921587 (2026-12-14, Ubuntu, PHP 8.4): \"Timestamp::__construct(): Argument #1 must be of type DateTimeInterface, false given\", ValueMapperTest.php:213",
+   "unchanged on main on 2026-12-23 (Firestore/tests/Unit/ValueMapperTest.php:212)",
+   "the same createFromFormat('U.u') is in Core/tests/Unit/TimestampTest.php, Spanner/src/Operation.php and two Spanner system tests: check them in the same fix"
+  ],
+  "fix_idea": "Use new DateTimeImmutable('now'), or sprintf('%.6F', microtime(true)). Spanner/src/Operation.php is product code: check whether it can fail the same way.",
+  "mechanism": "The data provider calls DateTimeImmutable::createFromFormat('U.u', (string) microtime(true)). When the float has no decimal part once cast to a string, the format does not match, createFromFormat() returns false and new Timestamp(false) throws a TypeError: the whole data provider is invalid. Read in the code and the logs, not reproduced.",
+  "ticket": "",
+  "title": "ValueMapperTest builds a date from microtime(true), which has no decimals once in a while"
  }
 }

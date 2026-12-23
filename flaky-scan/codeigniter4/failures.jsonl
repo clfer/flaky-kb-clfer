@@ -1136,6 +1136,7 @@
 {"key": "CodeIgniter\\HTTP\\IncomingRequestTest::testCanGrabRequestVars", "sig": "6da9367f", "kind": "test", "section": "error", "component": null, "excerpt": "Error: Call to private method CodeIgniter\\HTTP\\Request::fetchFromArray() from scope CodeIgniter\\HTTP\\IncomingRequest", "jobs": [108407361269, 108407361377, 108407361388, 108407361400, 108407361413]}
 {"key": "CodeIgniter\\HTTP\\IncomingRequestTest::testGetVarWorksWithJsonAndGetParams", "sig": "6da9367f", "kind": "test", "section": "error", "component": null, "excerpt": "Error: Call to private method CodeIgniter\\HTTP\\Request::fetchFromArray() from scope CodeIgniter\\HTTP\\IncomingRequest", "jobs": [108407361269, 108407361377, 108407361388, 108407361400, 108407361413]}
 {"key": "CodeIgniter\\HTTP\\RedirectResponseTest::testRedirectBack", "sig": "9388e36c", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two strings are identical.", "jobs": [129109580151, 129109580528, 129109580541, 129109580713, 129109580738, 129113051341]}
+{"key": "CodeIgniter\\Helpers\\ArrayHelperTest::testArrayGroupByFloatKey", "sig": "aa21396c", "kind": "test", "section": "error", "component": null, "excerpt": "ErrorException: unexpected NAN value was coerced to string", "jobs": [157806570222, 157806570915, 157806571162, 157806571198, 157806571760]}
 {"key": "CodeIgniter\\Helpers\\FilesystemHelperTest::testGetFilenamesWithSymlinks", "sig": "263da791", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two arrays are identical.", "jobs": [134241968093, 135488005865, 138288753394, 145779234684, 152480693736, 154333309019, 154708571653, 155117326022]}
 {"key": "CodeIgniter\\Helpers\\URLHelper\\AutoLinkTest::testAutoLinkBoth@email starting with \"www.\"", "sig": "9388e36c", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two strings are identical.", "jobs": [146119682674]}
 {"key": "CodeIgniter\\Helpers\\URLHelper\\AutoLinkTest::testAutoLinkBoth@test02", "sig": "9388e36c", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two strings are identical.", "jobs": [146119682674]}
@@ -2419,3 +2420,8 @@
 {"job_id": 155194615830, "run_id": 50312602706, "job": "PHP 8.5 - SQLSRV"}
 {"job_id": 155194616010, "run_id": 50312602706, "job": "PHP 8.5 - SQLite3"}
 {"job_id": 155431972313, "run_id": 50380076942, "job": "DatabaseLive (8.3, OCI8, 8.0) / tests"}
+{"job_id": 157806570222, "run_id": 51104047598, "job": "PHP 8.5 - SQLSRV"}
+{"job_id": 157806570915, "run_id": 51104047598, "job": "PHP 8.5 - OCI8"}
+{"job_id": 157806571162, "run_id": 51104047598, "job": "PHP 8.5 - SQLite3"}
+{"job_id": 157806571198, "run_id": 51104047598, "job": "PHP 8.5 - Postgre"}
+{"job_id": 157806571760, "run_id": 51104047598, "job": "PHP 8.5 - MySQLi"}

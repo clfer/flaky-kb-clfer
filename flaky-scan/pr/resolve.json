@@ -5768,5 +5768,53 @@
   "run_id": 50473630094,
   "source": "full log",
   "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "thunderer:var-dumper-property-made-public-in-child",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 158118178094,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
+  ],
+  "log_host": null,
+  "run_id": 51193467069,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:idempotency-poc",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 158315847493,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51252708614,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "nicolas-grekas:fix-lokalise-keys",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 158620035347,
+  "lines": [
+   "KO src\\Symfony/Component/Uid"
+  ],
+  "log_host": null,
+  "run_id": 51343361434,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "rabbybubun:i18n/bn-translations",
+  "fetch": "gh api ok",
+  "job": "Integration (8.2)",
+  "job_id": 158635562370,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51347880116,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
  }
 ]

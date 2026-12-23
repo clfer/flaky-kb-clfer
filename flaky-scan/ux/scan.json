@@ -60,7 +60,7 @@
  "repo": "symfony/ux",
  "since": "2026-08-30",
  "source": "mcp",
- "until": "2026-12-15",
+ "until": "2026-12-23",
  "workflows": [
   "app-benchmarks.yaml",
   "app-bundler.yaml",
@@ -68,7 +68,6 @@
   "app-encore.yaml",
   "app-toolkit.yaml",
   "browser-tests.yml",
-  "demo-native.yaml",
   "functional-tests.yml",
   "toolkit-lint-kits.yaml",
   "unit-tests.yaml"

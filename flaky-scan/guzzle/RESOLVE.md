@@ -14,3 +14,9 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 148030365593 | stop-keeping-earlier-curl-responses-8.7 | Build on Windows (8.6) | [48223803345](https://github.com/guzzle/guzzle/actions/runs/48223803345) | **full log** | - | gh api ok |  |
 | 149351859376 | 8.7 | Build on Windows (8.5) | [48602319547](https://github.com/guzzle/guzzle/actions/runs/48602319547) | **full log** | - | gh api ok |  |
 | 150885080795 | 8.8 | Build on Windows (8.3) | [49052642493](https://github.com/guzzle/guzzle/actions/runs/49052642493) | **full log** | - | gh api ok |  |
+| 152756435100 | test-more-libcurl-versions-8.7 | Build in containers (php:8.4-cli) | [49604464184](https://github.com/guzzle/guzzle/actions/runs/49604464184) | **full log** | - | gh api ok |  |
+| 152756435174 | test-more-libcurl-versions-8.7 | Build in containers (php:8.6-cli-alpine3.24) | [49604464184](https://github.com/guzzle/guzzle/actions/runs/49604464184) | **full log** | - | gh api ok |  |
+| 152756435349 | test-more-libcurl-versions-8.7 | Build in containers (php:7.4-cli) | [49604464184](https://github.com/guzzle/guzzle/actions/runs/49604464184) | **full log** | - | gh api ok |  |
+| 152756493270 | guzzle:test-more-libcurl-versions-8.7 | Build in containers (php:7.4-cli) | [49604479882](https://github.com/guzzle/guzzle/actions/runs/49604479882) | **full log** | - | gh api ok |  |
+| 152756493320 | guzzle:test-more-libcurl-versions-8.7 | Build in containers (php:8.6-cli-alpine3.24) | [49604479882](https://github.com/guzzle/guzzle/actions/runs/49604479882) | **full log** | - | gh api ok |  |
+| 152756493418 | guzzle:test-more-libcurl-versions-8.7 | Build in containers (php:8.4-cli) | [49604479882](https://github.com/guzzle/guzzle/actions/runs/49604479882) | **full log** | - | gh api ok |  |

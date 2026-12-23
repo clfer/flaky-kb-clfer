@@ -1,7 +1,7 @@
 [
  {
   "branch": "sa/ux-upload",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/99317830388/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/99317830388/logs failed: gh: Server Error (HTTP 410)",
   "job": "UX Upload PHP E2E",
   "job_id": 99317830388,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "dependabot/github_actions/github-actions-45ec9c34e0",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/101307154135/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/101307154135/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-lowest)",
   "job_id": 101307154135,
   "lines": [
@@ -27,7 +27,7 @@
  },
  {
   "branch": "ux-image",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/101331044323/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/101331044323/logs failed: gh: Server Error (HTTP 410)",
   "job": "php (dev, 8.5)",
   "job_id": 101331044323,
   "lines": [
@@ -40,7 +40,7 @@
  },
  {
   "branch": "3.x",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102109211363/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102109211363/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-lowest)",
   "job_id": 102109211363,
   "lines": [
@@ -53,7 +53,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832166709/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102832166709/logs failed: gh: Server Error (HTTP 410)",
   "job": "php (8.4, lowest)",
   "job_id": 102832166709,
   "lines": [
@@ -66,7 +66,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832167960/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102832167960/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, chrome-lowest)",
   "job_id": 102832167960,
   "lines": [
@@ -79,7 +79,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168075/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168075/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-latest)",
   "job_id": 102832168075,
   "lines": [
@@ -92,7 +92,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168100/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168100/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, chrome-latest)",
   "job_id": 102832168100,
   "lines": [
@@ -105,7 +105,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168238/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168238/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-lowest)",
   "job_id": 102832168238,
   "lines": [
@@ -118,7 +118,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168276/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168276/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, firefox-latest)",
   "job_id": 102832168276,
   "lines": [
@@ -131,7 +131,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168431/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168431/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, firefox-latest)",
   "job_id": 102832168431,
   "lines": [
@@ -144,101 +144,130 @@
  },
  {
   "branch": "ux-inspector",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/103610815956/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-latest)",
   "job_id": 103610815956,
-  "lines": [],
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
   "log_host": null,
   "run_id": 34715098175,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "browser-tests.yml"
  },
  {
   "branch": "ux-inspector",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/103610816065/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, firefox-latest)",
   "job_id": 103610816065,
-  "lines": [],
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
   "log_host": null,
   "run_id": 34715098175,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "browser-tests.yml"
  },
  {
   "branch": "ux-inspector",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/103610816090/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, firefox-latest)",
   "job_id": 103610816090,
-  "lines": [],
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
   "log_host": null,
   "run_id": 34715098175,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "browser-tests.yml"
  },
  {
   "branch": "ux-inspector",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/103610816094/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-lowest)",
   "job_id": 103610816094,
-  "lines": [],
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
   "log_host": null,
   "run_id": 34715098175,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "browser-tests.yml"
  },
  {
   "branch": "ux-inspector",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/103610816100/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, chrome-lowest)",
   "job_id": 103610816100,
-  "lines": [],
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
   "log_host": null,
   "run_id": 34715098175,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "browser-tests.yml"
  },
  {
   "branch": "ux-inspector",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/103610816171/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, chrome-latest)",
   "job_id": 103610816171,
-  "lines": [],
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
   "log_host": null,
   "run_id": 34715098175,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "browser-tests.yml"
  },
  {
   "branch": "feat/toolkit-component-dir",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/106066156121/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, firefox-latest)",
   "job_id": 106066156121,
-  "lines": [],
+  "lines": [
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 35506132294,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "browser-tests.yml"
  },
  {
   "branch": "feat/baseline-tooling",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/106737553759/logs failed: gh: Server Error (HTTP 410)",
   "job": "php (8.4, stable)",
   "job_id": 106737553759,
-  "lines": [],
+  "lines": [
+   "failure: KO Map/src/Bridge/Google",
+   "failure: \"/home/runner/work/ux/ux/src/Map/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 35725348470,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "unit-tests.yaml"
  },
  {
   "branch": "agents-skills-refresh",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/107840330414/logs failed: gh: Server Error (HTTP 410)",
   "job": "php (8.4, stable)",
   "job_id": 107840330414,
-  "lines": [],
+  "lines": [
+   "failure: KO Turbo",
+   "failure: \"/home/runner/work/ux/ux/src/TwigComponent/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 36061214433,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "unit-tests.yaml"
  },
  {
@@ -319,7 +348,7 @@
   "workflow": "app-bundler.yaml"
  },
  {
-  "branch": "?",
+  "branch": "toolkit-kit-preview",
   "fetch": "gh api ok",
   "job": "smoke",
   "job_id": 109284287073,
@@ -327,10 +356,10 @@
   "log_host": null,
   "run_id": 36530951752,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "app-toolkit.yaml"
  },
  {
-  "branch": "?",
+  "branch": "toolkit-visual-tests",
   "fetch": "gh api ok",
   "job": "smoke",
   "job_id": 109330581051,
@@ -338,7 +367,7 @@
   "log_host": null,
   "run_id": 36545436051,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "app-toolkit.yaml"
  },
  {
   "branch": "toolkit-shadcn-slider-track-focus",
@@ -4287,5 +4316,82 @@
   "run_id": 49155644997,
   "source": "full log",
   "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "nicolas-grekas:ux-784-props-lifetime",
+  "fetch": "gh api ok",
+  "job": "test",
+  "job_id": 153557136893,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49836189903,
+  "source": "full log",
+  "workflow": "app-benchmarks.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": "gh api ok",
+  "job": "changes",
+  "job_id": 155420706419,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50377594331,
+  "source": "full log",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": "gh api ok",
+  "job": "test",
+  "job_id": 155420706844,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50377594415,
+  "source": "full log",
+  "workflow": "app-benchmarks.yaml"
+ },
+ {
+  "branch": "Kocal:perf/twig-component-factory-mount",
+  "fetch": "gh api ok",
+  "job": "browser (8/8)",
+  "job_id": 155441248019,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50383208059,
+  "source": "full log",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "andreybolonin:perf/twig-component-render",
+  "fetch": "gh api ok",
+  "job": "browser (7/8)",
+  "job_id": 155441387880,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50383248373,
+  "source": "full log",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "Kocal:perf/twig-component-instantiable-components",
+  "fetch": "gh api ok",
+  "job": "browser (8/8)",
+  "job_id": 155484420263,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50395534865,
+  "source": "full log",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "Kocal:ux-core",
+  "fetch": "gh api ok",
+  "job": "php (8.4, 7.4.*, windows-latest)",
+  "job_id": 157824912384,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51109177237,
+  "source": "full log",
+  "workflow": "unit-tests.yaml"
  }
 ]

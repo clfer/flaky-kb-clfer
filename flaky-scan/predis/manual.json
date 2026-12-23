@@ -10,7 +10,18 @@
   "status": "not-flaky"
  },
  "Predis\\ClientTest::testClusterClientsCreateDifferentPersistentConnections#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\ClientTest::testCreatesClusterWithRelayConnection#463a1728": {
   "links_searched": "2026-12-19"
@@ -19,30 +30,108 @@
   "links_searched": "2026-12-19"
  },
  "Predis\\Command\\Redis\\CLUSTER_Test::testAddSlotsRangeToGivenNode#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\GET_Test::testThrowsExceptionOnWrongTypeUsingCluster#09898134": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\HEXPIREAT_Test::testHashExpiresCorrectlyWithFlags#263da791": {
   "cause": "expiry-second-boundary",
   "classification_override": "flaky",
+  "links_searched": "2026-12-23",
   "status": "triaged"
  },
  "Predis\\Command\\Redis\\HGETALL_Test::testReturnsAllTheFieldsAndTheirValuesUsingCluster#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\HGETALL_Test::testReturnsAllTheFieldsAndTheirValuesUsingCluster#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\HGET_Test::testReturnsValueOfSpecifiedFieldUsingCluster#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\HGET_Test::testReturnsValueOfSpecifiedFieldUsingCluster#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\HIMPORT_Test::testClusterRoutesSetByKeySlotAcrossShards#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\HOTKEYS_Test::testRetrieveHotKeys#0aabc76d": {
   "classification_override": "real",
@@ -299,13 +388,36 @@
  "Predis\\Command\\Redis\\HPEXPIREAT_Test::testHashExpiresCorrectlyWithNoFlags@with all fields expired#263da791": {
   "cause": "expiry-second-boundary",
   "classification_override": "flaky",
+  "links_searched": "2026-12-23",
   "status": "triaged"
  },
  "Predis\\Command\\Redis\\HSET_Test::testSetsValueOfSpecifiedFieldUsingCluster#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\HSET_Test::testThrowsExceptionOnWrongTypeUsingCluster#f9729ab2": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\PEXPIRETIME_Test::testReturnsCorrectExpirationTimeForGivenKey#4af63f9c": {
   "cause": "expiry-second-boundary",
@@ -350,7 +462,18 @@
   "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\SET_Test::testSetStringValueWithModifierXXUsingCluster#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\Search\\FTCREATE_Test::testSq8CompressedHnswVectorIsSearchable#7659000c": {
   "links_searched": "2026-12-19"
@@ -370,6 +493,17 @@
   "board": "pd-01",
   "cause": "fthybrid-approximate-search",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-12-23",
+    "matched": "testHybridSearchQueryWithCombineScoreAliases",
+    "number": 1819,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix FT.HYBRID score alias tests relying on tied vector distances"
+   }
+  ],
+  "links_searched": "2026-12-23",
   "notes": "2026-12-23: pd-01: query vector overflows L2 to infinity, all items tie; fixed with a real vector on fix-fthybrid-query-vector (repro/fthybrid-query-vector)",
   "status": "fix-proposed"
  },
@@ -377,7 +511,18 @@
   "links_searched": "2026-12-19"
  },
  "Predis\\Command\\Redis\\Search\\FTSEARCH_Test::testSearchQueryWithTimeoutFailPolicyThrowsException#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\Search\\FTSEARCH_Test::testSearchQueryWithTimeoutFailPolicyThrowsException#c3e3741c": {
   "links_searched": "2026-12-19"
@@ -503,6 +648,14 @@
   "status": "not-flaky"
  },
  "Predis\\Pipeline\\PipelineTest::testClusterExecutePipeline#7f79c1b5": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
   "links": [
    {
     "date": "2026-09-26",
@@ -529,9 +682,20 @@
     "title": "Handle -READONLY as a redirection signal for Redis Cluster (AWS ElastiCache support)"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Pipeline\\PipelineTest::testClusterExecutePipeline#80ddb298": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
   "links": [
    {
     "date": "2026-09-26",
@@ -558,9 +722,20 @@
     "title": "Handle -READONLY as a redirection signal for Redis Cluster (AWS ElastiCache support)"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Pipeline\\PipelineTest::testClusterExecutePipeline#9a1bbe44": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
   "links": [
    {
     "date": "2026-09-26",
@@ -587,7 +762,10 @@
     "title": "Handle -READONLY as a redirection signal for Redis Cluster (AWS ElastiCache support)"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Pipeline\\PipelineTest::testIntegrationWithServerExceptionInCallableBlock#38415f6f": {
   "links": [
@@ -616,21 +794,87 @@
   "links_searched": "2026-12-19"
  },
  "Predis\\Transaction\\MultiExecTest::testClusterFailedDiscardClosesThePhysicalSocket@0#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Transaction\\MultiExecTest::testClusterFailedDiscardClosesThePhysicalSocket@0#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Transaction\\MultiExecTest::testClusterFailedDiscardClosesThePhysicalSocket@1#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Transaction\\MultiExecTest::testClusterQueueErrorLeavesConnectionUsable@0#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Transaction\\MultiExecTest::testClusterQueueErrorLeavesConnectionUsable@0#80ddb298": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely the same cause as the CLUSTERDOWN entries, fixed by #1744: PHP 8.0 dies while PHPUnit prints the first failure, so the log shows no message; same cluster tests, same dates. The PHP 8.0 crash itself was handled by #1750 (2026-11-03)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Predis\\Transaction\\MultiExecTest::testClusterQueueErrorLeavesConnectionUsable@1#7f79c1b5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "06d2472c075"
+   },
+   "merged_at": "2026-10-12T14:50:19Z",
+   "pr": 1744
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
+  "owner": "scan-triage",
+  "status": "fixed"
  }
 }

@@ -109,6 +109,19 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #68146 CollectingLogger declaration fatal (same 2 low-deps jobs)",
   "status": "not-flaky"
  },
+ "FATAL Premature end of PHP process while the test suite was loaded.#e3512f12": {
+  "links": [
+   {
+    "date": "2026-11-15",
+    "matched": "Premature end of PHP process while the test suite was loaded. Premature",
+    "number": 68182,
+    "pr": false,
+    "state": "closed",
+    "title": "[RFC][HtmlRenderer] A standalone HTML and CSS rendering component"
+   }
+  ],
+  "links_searched": "2026-12-23"
+ },
  "FATAL Readonly class PHPUnit\\Framework\\TestStatus\\Error cannot extend non-readonly cla#a8872d5f": {
   "fixed_by": {
    "commits": {},
@@ -2826,6 +2839,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAccessControlGrantedOnTheScopesTheTokenCarries#cf53fd32": {
   "classification_override": "real",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAllowIfDeniedOnTheScopesItsChecksRequire#5c86c8b0": {
+  "links_searched": "2026-12-23"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAnAccessTokenSentWithTheRequestPrevailsOverLoginUser#cf53fd32": {
   "classification_override": "real",
@@ -7453,6 +7469,17 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseDuringBody#cd2a78aa": {
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "testPauseDuringBody",
+    "number": 66123,
+    "pr": true,
+    "state": "closed",
+    "title": "[Yaml] Fix the line offset handed to nested block parsers"
+   }
+  ],
+  "links_searched": "2026-12-23",
   "notes": "2026-12-22: re-scan triage 2026-12-22: watch: single hit, 0.78 s instead of 1 s or more, Windows x86, PR touches Messenger only",
   "owner": "symfony-triage",
   "status": "triaged"
@@ -8413,6 +8440,25 @@
   "notes": "2026-12-10: triage 2026-12-10: PHP 8.7.0-dev nightly change on 2026-12-05: handler gets write instead of updateTimestamp; 36 PRs on every base in unit (8.7) that day, push side real (branch breakage, 22 runs)"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\MongoDbSessionHandlerTest::testWrite#cd2a78aa": {
+  "links": [
+   {
+    "date": "2015-10-19",
+    "matched": "testWrite",
+    "number": 16287,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpFoundation] Check Mongo effective connection before starting tests"
+   },
+   {
+    "date": "2011-03-29",
+    "matched": "testWrite",
+    "number": 430,
+    "pr": true,
+    "state": "closed",
+    "title": "[Validator] APC cache"
+   }
+  ],
+  "links_searched": "2026-12-23",
   "notes": "2026-12-22: re-scan triage 2026-12-22: watch: single hit, stored time one second before the expected one, PR touches a translation only",
   "owner": "symfony-triage",
   "status": "triaged"
@@ -8590,6 +8636,17 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\NativeSessionStorageTest::testStarted#7cca2ed5": {
+  "links": [
+   {
+    "date": "2014-12-12",
+    "matched": "testStarted",
+    "number": 12961,
+    "pr": true,
+    "state": "closed",
+    "title": "fix session restart on PHP 5.3"
+   }
+  ],
+  "links_searched": "2026-12-23",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
   "status": "wontfix"
@@ -8965,6 +9022,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpKernelTest::testTerminateWithExceptionSendsHeadersUnlessAlreadySent#7cca2ed5": {
+  "links_searched": "2026-12-23",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
   "status": "wontfix"
@@ -11045,6 +11103,7 @@
     "5.4": "645d16dd4e9"
    }
   },
+  "links_searched": "2026-12-23",
   "notes": "2026-12-22: re-scan triage 2026-12-22: 1 s wall-clock bound on the Windows runner; 645d16dd4e9 (12-17) compares with a shorter input instead",
   "owner": "symfony-triage",
   "status": "fixed"
@@ -11111,6 +11170,7 @@
     "5.4": "645d16dd4e9"
    }
   },
+  "links_searched": "2026-12-23",
   "notes": "2026-12-22: re-scan triage 2026-12-22: 1 s wall-clock bound on the Windows runner; 645d16dd4e9 (12-17) compares with a shorter input instead",
   "owner": "symfony-triage",
   "status": "fixed"

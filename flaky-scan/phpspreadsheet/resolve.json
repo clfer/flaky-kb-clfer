@@ -1,7 +1,7 @@
 [
  {
   "branch": "kemo:streaming-writer",
-  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102353006940/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102353006940/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102353006940,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "kemo:streaming-writer",
-  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354116590/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354116590/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102354116590,
   "lines": [
@@ -27,7 +27,7 @@
  },
  {
   "branch": "kemo:streaming-writer",
-  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354586224/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354586224/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102354586224,
   "lines": [
@@ -40,7 +40,7 @@
  },
  {
   "branch": "n3crosis:fix/ole-cfb-root-conformance",
-  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759884/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759884/logs failed: gh: Server Error (HTTP 410)",
   "job": "phpcs",
   "job_id": 102723759884,
   "lines": [
@@ -53,7 +53,7 @@
  },
  {
   "branch": "n3crosis:fix/ole-cfb-root-conformance",
-  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759965/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759965/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102723759965,
   "lines": [
@@ -66,123 +66,188 @@
  },
  {
   "branch": "oleibman:badxmldate",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/104020028868/logs failed: gh: Server Error (HTTP 410)",
   "job": "coverage",
   "job_id": 104020028868,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 34857291762,
-  "source": "full log",
+  "source": "none",
   "workflow": "main.yml"
  },
  {
   "branch": "samuelwei:master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/104862109457/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 104862109457,
-  "lines": [],
+  "lines": [
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_trailing_whitespace",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_trailing_whitespace",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_trailing_whitespace",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_trailing_whitespace",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_trailing_whitespace"
+  ],
   "log_host": null,
   "run_id": 35116194595,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "samuelwei:master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/104862110122/logs failed: gh: Server Error (HTTP 410)",
   "job": "phpcs",
   "job_id": 104862110122,
-  "lines": [],
+  "lines": [
+   "failure: Whitespace found at end of line",
+   "failure: Whitespace found at end of line",
+   "failure: Whitespace found at end of line",
+   "failure: Whitespace found at end of line",
+   "failure: Whitespace found at end of line"
+  ],
   "log_host": null,
   "run_id": 35116194595,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "samuelwei:master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/104867186037/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 104867186037,
-  "lines": [],
+  "lines": [
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc"
+  ],
   "log_host": null,
   "run_id": 35117689046,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "samuelwei:master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/104871078640/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 104871078640,
-  "lines": [],
+  "lines": [
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc"
+  ],
   "log_host": null,
   "run_id": 35118828890,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "samuelwei:master",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/104871652620/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 104871652620,
-  "lines": [],
+  "lines": [
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: phpdoc_summary",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: phpdoc_summary",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: phpdoc_summary",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: phpdoc_summary"
+  ],
   "log_host": null,
   "run_id": 35118994431,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "gechuanpan:fix-value-product-description-4996",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/105557869603/logs failed: gh: Server Error (HTTP 410)",
   "job": "phpstan",
   "job_id": 105557869603,
-  "lines": [],
+  "lines": [
+   "failure: Cannot cast mixed to string.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 35331888529,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "u01jmg3:feature-box-whisker-chart",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/107146458746/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 107146458746,
-  "lines": [],
+  "lines": [
+   "warning: Found violation(s) of type: ordered_imports",
+   "warning: Found violation(s) of type: no_blank_lines_after_phpdoc",
+   "warning: Found violation(s) of type: php_unit_construct",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 35850404922,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "u01jmg3:feature-box-whisker-chart",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/107146458810/logs failed: gh: Server Error (HTTP 410)",
   "job": "phpstan",
   "job_id": 107146458810,
-  "lines": [],
+  "lines": [
+   "failure: You should use assertTrue() instead of assertSame() when expecting \"true\"",
+   "failure: Cannot call method getChartEx() on PhpOffice\\PhpSpreadsheet\\Chart\\Chart|null.",
+   "failure: Method PhpOffice\\PhpSpreadsheet\\Writer\\Xlsx\\ChartExDefinedNames::addDefinedName() has parameter $definedNames with no value type specified in iterable type array.",
+   "failure: Method PhpOffice\\PhpSpreadsheet\\Writer\\Xlsx\\ChartExDefinedNames::getDefinedNames() should return array<string, string> but returns array.",
+   "failure: Cannot cast mixed to string.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 35850404922,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "u01jmg3:feature-box-whisker-chart",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/107149256447/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 107149256447,
-  "lines": [],
+  "lines": [
+   "warning: Found violation(s) of type: phpdoc_trim",
+   "warning: Found violation(s) of type: no_superfluous_phpdoc_tags",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 35851266685,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
   "branch": "u01jmg3:feature-box-whisker-chart",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/107149256471/logs failed: gh: Server Error (HTTP 410)",
   "job": "phpstan",
   "job_id": 107149256471,
-  "lines": [],
+  "lines": [
+   "failure: Parameter #1 $rawTextData of method PhpOffice\\PhpSpreadsheet\\Shared\\XMLWriter::writeRawData() expects array<string>|string|null, mixed given.",
+   "failure: Method PhpOffice\\PhpSpreadsheet\\Writer\\Xlsx\\ChartExDefinedNames::getDefinedNames() return type has no value type specified in iterable type array.",
+   "failure: Property PhpOffice\\PhpSpreadsheet\\Writer\\Xlsx\\ChartEx::$definedNames (array<string, string>) does not accept array.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
   "log_host": null,
   "run_id": 35851266685,
-  "source": "full log",
+  "source": "annotations",
   "workflow": "main.yml"
  },
  {
@@ -875,6 +940,94 @@
   "lines": [],
   "log_host": null,
   "run_id": 48873687239,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "oleibman:issue4860",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 153957124212,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49949383056,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "TomasVotruba:readonly-private-properties",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 154773842844,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50186888223,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "TomasVotruba:first-class-callables",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 154773885213,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50186900695,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "gh-readonly-queue/master/pr-5249-16b1c7f8afbf8a06a7f790817434763f3fc2d7c4",
+  "fetch": "gh api ok",
+  "job": "coverage",
+  "job_id": 155418002599,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50376851571,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "gh-readonly-queue/master/pr-5249-16b1c7f8afbf8a06a7f790817434763f3fc2d7c4",
+  "fetch": "gh api ok",
+  "job": "PHP 8.3",
+  "job_id": 155418002675,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50376851571,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "gh-readonly-queue/master/pr-5249-16b1c7f8afbf8a06a7f790817434763f3fc2d7c4",
+  "fetch": "gh api ok",
+  "job": "PHPWin 8.6",
+  "job_id": 155418003180,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50376852124,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "gh-readonly-queue/master/pr-5249-16b1c7f8afbf8a06a7f790817434763f3fc2d7c4",
+  "fetch": "gh api ok",
+  "job": "coverage",
+  "job_id": 155418003475,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50376852124,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "gh-readonly-queue/master/pr-5249-16b1c7f8afbf8a06a7f790817434763f3fc2d7c4",
+  "fetch": "gh api ok",
+  "job": "PHP nightly",
+  "job_id": 155418003677,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50376852124,
   "source": "full log",
   "workflow": "main.yml"
  }

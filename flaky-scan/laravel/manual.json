@@ -40,6 +40,56 @@
   "classification_override": "real",
   "notes": "2026-12-09: triage 2026-12-09: 13.x branch breakage: 13 consecutive failing tests.yml runs 2026-11-02 15:18..11-03 00:15 (fixture mismatch KeyGenerateCommand options), green from 2026-11-03 14:35."
  },
+ "Illuminate\\Tests\\Database\\DatabaseMigrationRefreshCommandTest::testRefreshCommandCallsCommandsWithProperArguments#152c1555": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-21",
+    "matched": "testRefreshCommandCallsCommandsWithProperArguments",
+    "number": 63063,
+    "pr": true,
+    "state": "closed",
+    "title": "[14.x] Fail tests that end their DatabaseTransactions transaction"
+   },
+   {
+    "date": "2026-12-16",
+    "matched": "testRefreshCommandCallsCommandsWithProperArguments",
+    "number": 62976,
+    "pr": true,
+    "state": "closed",
+    "title": "[13.x] Add assertDatabaseCountWhere assertion"
+   }
+  ],
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: scan triage 2026-12-23: break of master, still open on 2026-12-23: every tests.yml run since 2026-12-16 fails both tests in the prefer-stable jobs, green on 12-14 (the arguments the test expects no longer match the ArrayInput it gets); cause not looked for",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Illuminate\\Tests\\Database\\DatabaseMigrationRefreshCommandTest::testRefreshCommandCallsCommandsWithStep#31e95355": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-21",
+    "matched": "testRefreshCommandCallsCommandsWithStep",
+    "number": 63063,
+    "pr": true,
+    "state": "closed",
+    "title": "[14.x] Fail tests that end their DatabaseTransactions transaction"
+   },
+   {
+    "date": "2026-12-16",
+    "matched": "testRefreshCommandCallsCommandsWithStep",
+    "number": 62976,
+    "pr": true,
+    "state": "closed",
+    "title": "[13.x] Add assertDatabaseCountWhere assertion"
+   }
+  ],
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: scan triage 2026-12-23: break of master, still open on 2026-12-23: every tests.yml run since 2026-12-16 fails both tests in the prefer-stable jobs, green on 12-14 (the arguments the test expects no longer match the ArrayInput it gets); cause not looked for",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Illuminate\\Tests\\Foundation\\FoundationHelpersTest::testFakeUsesLocale#94773b73": {
   "fixed_by": {
    "commits": {},

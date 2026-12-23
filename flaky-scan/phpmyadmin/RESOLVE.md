@@ -168,3 +168,5 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 151964055860 | QA_5_2 | Selenium (SqlQuery) | [49376694359](https://github.com/phpmyadmin/phpmyadmin/actions/runs/49376694359) | **full log** | - | gh api ok | ERRORS! |
 | 152713863690 | thabungm:pma-20399-monitor-int-cast | Selenium (Database/Procedures) | [49590936848](https://github.com/phpmyadmin/phpmyadmin/actions/runs/49590936848) | **full log** | - | gh api ok | ERRORS! |
 | 152713863959 | thabungm:pma-20399-monitor-int-cast | Selenium (Table/Structure) | [49590936848](https://github.com/phpmyadmin/phpmyadmin/actions/runs/49590936848) | **full log** | - | gh api ok | ERRORS! |
+| 157558803422 | liviuconcioiu:twig | Selenium (Table/Structure) | [51031748623](https://github.com/phpmyadmin/phpmyadmin/actions/runs/51031748623) | **full log** | - | gh api ok | ERRORS! |
+| 157575802847 | QA_5_2 | Selenium (Table/Structure) | [51037108092](https://github.com/phpmyadmin/phpmyadmin/actions/runs/51037108092) | **full log** | - | gh api ok | ERRORS! |

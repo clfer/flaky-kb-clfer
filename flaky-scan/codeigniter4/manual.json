@@ -76,7 +76,12 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testAddNamespaceWorks#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testLoadHelpers#49f6e319": {
   "board": "cig-01",
@@ -115,10 +120,20 @@
   "status": "fix-proposed"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testSanitizationAllowsWindowsFilepaths#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testSanitizationRegexError#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Autoloader\\FileLocatorCachedTest::testDeleteCache#8d66df13": {
   "fixed_by": {
@@ -144,6 +159,8 @@
   "status": "fixed"
  },
  "CodeIgniter\\Autoloader\\FileLocatorCachedTest::testLocateFileNotNamespacedFindsInAppDirectory#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2023-05-11",
@@ -154,48 +171,118 @@
     "title": "Add Windows tests to GHA"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\BaseCommandTest::testCallingOtherCommands#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\BaseCommandTest::testMagicGetAndIsset#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\BaseCommandTest::testRunCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\BaseCommandTest::testShowError#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\BaseCommandTest::testShowHelp#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testBeep#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testBeep4#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testColor#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testColorEmtpyString#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testColorExceptionBackground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testColorExceptionForeground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testColorSupportOnHyperTerminals#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testColorSupportOnNoColor#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testError#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2024-07-10",
@@ -206,39 +293,94 @@
     "title": "refactor: `FileCollection`"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testErrorBackground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testErrorForeground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testErrorOutsideCliWritesToStdoutWithoutColor#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testGenerateDimensionsDoesNotLeakSttyErrorToStderr#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testGenerateDimensionsDoesNotLeakTputErrorToStderrWhenTermIsUnset#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testInputReportsTheEndOfTheInput#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testInputWritesPrefixToStdout#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testMarkAnsiNonPrintingWrapsEscapeSequences#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testMixedWriteError#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testMockInputOutputKeepsAnEmptyAnswerBeforeTheLastAsAnEmptyLine#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testNew#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-06-22",
@@ -249,15 +391,30 @@
     "title": "Add PHP 8.2 to Unit Tests GHA"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testNewLine#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testParseCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testParseCommandMixed#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2020-07-26",
@@ -268,66 +425,166 @@
     "title": "Sync CLIRequest::parseCommand"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testParseCommandMultipleOptions#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testParseCommandOption#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPrint#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPrintBackground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPrintForeground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPrompt#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByKey#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByKeyInputNothing#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByKeyInputZero#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByKeyPassesPromptTextToInputReader#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByMultipleKeys#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByMultipleKeysAcceptsAKeyAboveTheLast#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByMultipleKeysAsksAgainForAMissingKeyBelowTheLast#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByMultipleKeysDefaultsToTheFirstKey#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByMultipleKeysInputNothing#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByMultipleKeysInputZero#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptByMultipleKeysPassesPromptTextToInputReader#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptInputNothing#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptInputZero#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptPassesDefaultOptionInPromptText#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-08-30",
@@ -338,48 +595,113 @@
     "title": "Bug: CLI:prompt() with readline backspace removes label."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptPassesPromptTextToInputReader#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptsStopAskingWhenTheInputEnds@prompt#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptsStopAskingWhenTheInputEnds@prompt#f6eb35bf": {
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptsStopAskingWhenTheInputEnds@promptByKey#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptsStopAskingWhenTheInputEnds@promptByMultipleKeys#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testReadlinePromptDependsOnLibrary@GNU readline gets the prompt with non-printing markers#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testReadlinePromptDependsOnLibrary@WinEditLine gets no prompt so the caller writes it#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testReadlinePromptDependsOnLibrary@libedit gets the raw prompt#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testReadlinePromptWithoutPrefixReturnsNull#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testShowProgress#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testShowProgressWithoutBar#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testStreamSupports#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testStrlen#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testTable@0#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-01-10",
@@ -398,9 +720,14 @@
     "title": "Bug: getCompiledUpdate() & getCompiledInsert() throws DatabaseException"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testTable@1#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-01-10",
@@ -419,9 +746,14 @@
     "title": "Bug: getCompiledUpdate() & getCompiledInsert() throws DatabaseException"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testTable@2#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-01-10",
@@ -440,9 +772,14 @@
     "title": "Bug: getCompiledUpdate() & getCompiledInsert() throws DatabaseException"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testTable@3#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-01-10",
@@ -461,9 +798,14 @@
     "title": "Bug: getCompiledUpdate() & getCompiledInsert() throws DatabaseException"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testTable@4#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-01-10",
@@ -482,12 +824,22 @@
     "title": "Bug: getCompiledUpdate() & getCompiledInsert() throws DatabaseException"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWait#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWaitZero#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2023-06-23",
@@ -506,9 +858,14 @@
     "title": "CLITest::testWaitZero failed"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWindow#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2023-09-08",
@@ -519,9 +876,14 @@
     "title": "[PHP 8.3] refactor: ReflectionProperty::setValue() signature deprecation"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWrap#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2020-06-28",
@@ -548,9 +910,14 @@
     "title": "CLI::getWidth return 0 for unittest testWrap"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWrite#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2020-04-19",
@@ -561,15 +928,30 @@
     "title": "Bug: Automatic no CLI colors for Windows terminals"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWriteBackground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWriteForeground#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWriteForegroundWithColorAfter#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-02-24",
@@ -580,24 +962,54 @@
     "title": "refactor: make random-order CLI tests deterministic"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWriteForegroundWithColorBefore#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testWriteForegroundWithColorTwice#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testDestructiveCommandIsNotRisky#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testDiscoverCommandsDoNotRunTwice#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testDiscoverCommandsWithNoFiles#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testDiscoveredCommandsCanBeOverridden#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-09-15",
@@ -608,43 +1020,101 @@
     "title": "test: keep CommandsTest out of app/Commands so parallel runs do not race"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnAbstractCommandCannotBeRun#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnAbstractLegacyCommandCannotBeRun#9388e36c": {
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnKnownCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnUnknownCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnUnknownCommandButWithMultipleAlternatives#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnUnknownCommandButWithOneAlternative#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testBadCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testHeader#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testHelpArgumentAndHelpOptionCombined#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testHelpCommandDetails#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testHelpCommandUsingHelpOption#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testHelpOptionIsOnlyPassed#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testHelpOptionIsOnlyPassed#8f8631a8": {
   "board": "cig-01",
@@ -655,9 +1125,16 @@
   "status": "fix-proposed"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testNoHeader#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testRun#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-05",
@@ -676,16 +1153,33 @@
     "title": "Fix options are not passed to Command $params"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testRunEventsPostCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testRunEventsPreCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testUnknownCommandRunsConfirmedSuggestion#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch spark-verbosity, in several databases of one run, with other ConsoleTest failures: its own change",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CLI\\ConsoleTest::testUnknownCommandSelectingNoneExitsWithError#9388e36c": {
   "cause": "console-suggestions-leaked-command",
@@ -708,49 +1202,124 @@
   "status": "fix-proposed"
  },
  "CodeIgniter\\CLI\\SignalTest::testCustomSignalHandlerCall#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testFallbackSignalHandlerCall#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testProcessState#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testProcessStateIncludesPosixInfo#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testResetState#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testRunningState#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testRunningState#e348db04": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testSignalBlocking#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testSignalHandlerUpdatesRunningState#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testSignalMethodMapping#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testSignalNameGeneration#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testSignalRegistration#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testSignalRegistrationFiltersPosixDependentSignals#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testSignalRegistrationWithoutPcntl#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\SignalTest::testUnregisterSignals#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Cache\\Handlers\\RedisHandlerTest::testDeleteMatching@prefix#ff17c858": {
   "links": [
@@ -793,18 +1362,39 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Cache\\ClearCacheTest::testClearCacheDiscardsSharedLocatorCache#e348db04": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Cache\\ClearCacheTest::testClearCacheFails#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Cache\\ClearCacheTest::testClearCacheInvalidHandler#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Cache\\ClearCacheTest::testClearCacheWorks#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Cache\\InfoCacheTest::testInfoCacheCanSeeFoo#70c80e76": {
+  "classification_override": "unknown",
   "links": [
    {
     "date": "2026-10-30",
@@ -815,7 +1405,10 @@
     "title": "test: keep `FileHandlerTest::testSaveMode` inside its own cache directory"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: the key just saved is missing from the list, 2 runs (2026-10-19 and 10-30), none since. In both the previous test is of the same class, and the Cache and HTTP components were still running; no writer of cache/FileHandlerCommands found outside Commands, so the mechanism is not known",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\CreateDatabaseTest::testSqlitePromptsForInvalidExtension#9388e36c": {
   "links_searched": "2026-12-19"
@@ -1201,7 +1794,19 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\DatabaseCommandsTest::testSeedPromptsForSeederNameWhenMissing#f13c3607": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #10923 (one database per component; all shared one before)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\MigrateStatusTest::testMigrateAllWithWithTwoNamespaces#0afafef4": {
   "fixed_by": {
@@ -1227,6 +1832,8 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\MigrateStatusTest::testMigrateAllWithWithTwoNamespaces#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-05-03",
@@ -1237,7 +1844,10 @@
     "title": "`MigrateStatusTest::testMigrateAllWithWithTwoNamespaces` fails"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\MigrateStatusTest::testMigrateAllWithWithTwoNamespaces#739cdc12": {
   "fixed_by": {
@@ -1286,7 +1896,12 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\MigrateStatusTest::testMigrateWithWithTwoNamespaces#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\MigrateStatusTest::testMigrateWithWithTwoNamespaces#ce8f03f9": {
   "fixed_by": {
@@ -1377,6 +1992,8 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-11-15",
@@ -1387,7 +2004,10 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#8ac00704": {
   "fixed_by": {
@@ -1465,6 +2085,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#df083d0e": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-11-15",
@@ -1475,7 +2096,10 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the runner of these PR branches (random-tests-oci8, #10924; session-random-order, #10870) gives each component its own table prefix, and the test expects \"db_\": their own change, not in develop",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#1ce28b28": {
   "links": [
@@ -1504,6 +2128,8 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-05-09",
@@ -1514,7 +2140,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#91507209": {
   "fixed_by": {
@@ -1592,6 +2221,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#df083d0e": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -1602,7 +2232,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the runner of these PR branches (random-tests-oci8, #10924; session-random-order, #10870) gives each component its own table prefix, and the test expects \"db_\": their own change, not in develop",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#ee09950c": {
   "fixed_by": {
@@ -1660,7 +2293,12 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#a81b96f4": {
   "fixed_by": {
@@ -1704,7 +2342,11 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#df083d0e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the runner of these PR branches (random-tests-oci8, #10924; session-random-order, #10870) gives each component its own table prefix, and the test expects \"db_\": their own change, not in develop",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableErrorsWhenTableNotFoundAndNonInteractive#595c2afa": {
   "fixed_by": {
@@ -1782,6 +2424,8 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-12-17",
@@ -1792,7 +2436,10 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#6cf8661b": {
   "fixed_by": {
@@ -1870,6 +2517,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#df083d0e": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-17",
@@ -1880,7 +2528,10 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the runner of these PR branches (random-tests-oci8, #10924; session-random-order, #10870) gives each component its own table prefix, and the test expects \"db_\": their own change, not in develop",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#1ce28b28": {
   "links": [
@@ -1932,6 +2583,8 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-05-09",
@@ -1942,7 +2595,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#b0744fec": {
   "links": [
@@ -1997,6 +2653,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#df083d0e": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2007,7 +2664,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the runner of these PR branches (random-tests-oci8, #10924; session-random-order, #10870) gives each component its own table prefix, and the test expects \"db_\": their own change, not in develop",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#1ce28b28": {
   "links_searched": "2026-12-19"
@@ -2016,7 +2676,12 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#7354bc31": {
   "fixed_by": {
@@ -2057,7 +2722,11 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#df083d0e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the runner of these PR branches (random-tests-oci8, #10924; session-random-order, #10870) gives each component its own table prefix, and the test expects \"db_\": their own change, not in develop",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableReportsNoTablesWhenDatabaseIsEmpty#b2763f14": {
   "fixed_by": {
@@ -2079,7 +2748,12 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#b0744fec": {
   "links_searched": "2026-12-19"
@@ -2120,9 +2794,15 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#df083d0e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the runner of these PR branches (random-tests-oci8, #10924; session-random-order, #10870) gives each component its own table prefix, and the test expects \"db_\": their own change, not in develop",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShowsDBConfig#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2023-11-03",
@@ -2141,7 +2821,10 @@
     "title": "feat: improve CLI input testability"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShowsDBConfig#b2763f14": {
   "fixed_by": {
@@ -2175,7 +2858,12 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShowsWithInvalidDBGroup#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableSortsDescWhenTableHasNoIdColumn#31869914": {
   "fixed_by": {
@@ -2212,51 +2900,130 @@
   "status": "fix-proposed"
  },
  "CodeIgniter\\Commands\\Generators\\ControllerGeneratorTest::testGenerateController#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Generators\\ControllerGeneratorTest::testGenerateControllerWithOptionBare#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Generators\\ControllerGeneratorTest::testGenerateControllerWithOptionRestful#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Generators\\ControllerGeneratorTest::testGenerateControllerWithOptionRestfulPresenter#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Generators\\ControllerGeneratorTest::testGenerateControllerWithOptionSuffix#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\HelpCommandTest::testHelpCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\HelpCommandTest::testHelpCommandOnInexistentCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\HelpCommandTest::testHelpCommandOnInexistentCommandButWithAlternatives#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\HelpCommandTest::testHelpCommandOnSpecificCommand#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\HelpCommandTest::testHelpCommandWithMissingUsage#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\MigrationIntegrationTest::testMigrationWithRollbackHasSameNameFormat#0afafef4": {
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Commands\\MigrationIntegrationTest::testMigrationWithRollbackHasSameNameFormat#a5174bbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #10923 (one database per component; all shared one before)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testShowBadTranslation#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testShowNewSkipsKeysAlreadyTranslatedByFramework#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testShowNewTranslation#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testUpdateDefaultLocale#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2023-09-04",
@@ -2267,9 +3034,14 @@
     "title": "feat: Language translations finder and update"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testUpdateWithEmptyDirOption#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2023-09-04",
@@ -2280,12 +3052,22 @@
     "title": "feat: Language translations finder and update"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testUpdateWithIncorrectDirOption#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testUpdateWithIncorrectLocaleOption#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2025-06-04",
@@ -2296,9 +3078,14 @@
     "title": "refactor: Deprecated method of returning `void' in Сommands"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testUpdateWithLocaleOption#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2023-09-04",
@@ -2309,18 +3096,38 @@
     "title": "feat: Language translations finder and update"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Translation\\LocalizationFinderTest::testWriteSkipsKeysAlreadyTranslatedByFramework#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Utilities\\FilterCheckTest::testFilterCheckDefinedRoute#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Utilities\\FilterCheckTest::testFilterCheckInvalidRoute#6bc962d1": {
-  "links_searched": "2026-12-19"
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Utilities\\Routes\\AutoRouteCollectorTest::testGet#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-07-04",
@@ -2371,9 +3178,14 @@
     "title": "Fixing build on php 7.2 env"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Commands\\Utilities\\Routes\\FilterCollectorTest::testGet#6bc962d1": {
+  "cause": "random-order-codeigniter-php-rewritten",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-07-04",
@@ -2424,7 +3236,10 @@
     "title": "Fixing build on php 7.2 env"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Config\\BaseConfigTest::testSetsDefaultValuesEncryptionUsingHex2Bin#49f6e319": {
   "board": "cig-01",
@@ -2467,7 +3282,11 @@
   "status": "fix-proposed"
  },
  "CodeIgniter\\Database\\DatabaseSeederTest::testCallOnEmptySeeder#1365d9c8": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testBatchWritesAndDeletes#a21e538e": {
   "links_searched": "2026-12-19"
@@ -2542,31 +3361,67 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host/ServiceName#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host/ServiceName:ServerType/InstanceName#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host/ServiceNameWithDots#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host:InstanceName#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host:Port#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host:Port/ServiceName#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host:Port/ServiceNameWithDots#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@HostOnly#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@IPv6Address:Port/ServiceName#a496dc76": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: job without the oci8 extension (setup failure of one 4.8 run): every OCI8 test fails",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Debug\\Inspection\\FramesTest::testFromExceptionUsesTheCapturedTraceByDefault#9388e36c": {
   "links_searched": "2026-12-19"
@@ -3032,6 +3887,14 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Session\\Handlers\\FileHandlerTest::testUpdateTimestampTouchesExistingSession#7a2ef224": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "develop": "ac2afe43923"
+   },
+   "merged_at": "2026-12-06T16:05:18Z",
+   "pr": 10855
+  },
   "links": [
    {
     "date": "2026-12-06",
@@ -3042,7 +3905,10 @@
     "title": "test: clear the stat cache before reading the touched session file mtime"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #10855 (stat cache not cleared before reading the mtime); both failures on 2026-12-06 before the merge",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\MemcachedHandlerTest::testReadDifferentSessionIdsWithoutCloseReleasesPreviousLock#9388e36c": {
   "links": [
@@ -3071,6 +3937,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Session\\SessionTest::testStartScopesInvalidSessionCookieRemovalToSessionCookie#fe6fb561": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-19",
@@ -3089,7 +3956,10 @@
     "title": "fix(Session): sync Request cookie global when unsetting invalid session cookie"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: break of 4.8 by the merge of develop on 2026-11-19 (84d84d34f6), in every separate-process job until #10799 (2026-11-20 12:32Z)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\SuperglobalsTest::testGetRequestDataMergesCookie#f308c7f0": {
   "links": [
@@ -4486,6 +5356,7 @@
   "status": "fixed"
  },
  "FATAL Declaration of CodeIgniter\\Test\\Mock\\MockConnection@anonymous::query(string $sql#cec56883": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-18",
@@ -4536,6 +5407,15 @@
     "title": "test: enable Session in random-order config"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "INFRA composer: packagist network timeout#5e03a58d": {
+  "classification_override": "infra",
+  "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable from the runner: outside the repository",
+  "owner": "scan-triage",
+  "status": "wontfix"
  }
 }

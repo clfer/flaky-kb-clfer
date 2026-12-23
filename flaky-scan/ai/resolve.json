@@ -97,5 +97,38 @@
   "run_id": 49228097337,
   "source": "full log",
   "workflow": "ci.yaml"
+ },
+ {
+  "branch": "main",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Store / Doctrine",
+  "job_id": 156340772609,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50666482282,
+  "source": "full log",
+  "workflow": "ci.yaml"
+ },
+ {
+  "branch": "main",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Store / Redis",
+  "job_id": 156340772766,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50666482282,
+  "source": "full log",
+  "workflow": "ci.yaml"
+ },
+ {
+  "branch": "main",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Examples / PHP 8.6",
+  "job_id": 156341084931,
+  "lines": [],
+  "log_host": null,
+  "run_id": 50666482282,
+  "source": "full log",
+  "workflow": "ci.yaml"
  }
 ]

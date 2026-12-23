@@ -1,5 +1,5 @@
 {
- "note": "googleapis/google-cloud-php first check (local session, 2026-12-19), window 2026-09-20..2026-12-19, full logs through gh; causes and fixes recorded 2026-12-22. Verdict partial: only the two causes were read in the logs.",
+ "note": "googleapis/google-cloud-php first check (local session, 2026-12-19), window 2026-09-20..2026-12-19, full logs through gh; causes and fixes recorded 2026-12-22. Triaged on 2026-12-23 (SCAN-2026-12-23.md).",
  "candidate_min_branches": 2,
  "repo": "googleapis/google-cloud-php",
  "workflows": [
@@ -33,5 +33,5 @@
   "same_commit_rule": "majority"
  },
  "since": "2026-09-20",
- "until": "2026-12-19"
+ "until": "2026-12-23"
 }

@@ -401,6 +401,30 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: \"did not remove its own exception handlers\": new package PR failing 4+ consecutive runs 2026-09-12 (34715098195...), deterministic PHPUnit risky check"
  },
+ "Symfony\\UX\\LiveComponent\\Tests\\Functional\\EventListener\\LiveComponentSubscriberTest::testStreamedAndBufferedDownloadsProduceTheSameWireFormat#9388e36c": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e3c3e1d39dc"
+   },
+   "merged_at": "2026-12-18T21:43:11Z",
+   "pr": 4536
+  },
+  "links": [
+   {
+    "date": "2026-12-18",
+    "matched": "testStreamedAndBufferedDownloadsProduceTheSameWireFormat",
+    "number": 4536,
+    "pr": true,
+    "state": "closed",
+    "title": "[LiveComponent] Fix two tests that depend on the time they run at"
+   }
+  ],
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #4536 (the rendered props carried an expiry and a checksum, so the length changed with the second); both failures at 20:35Z, before the merge",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#2e4c0506": {
   "classification_override": "real",
   "links": [
@@ -526,6 +550,23 @@
   "notes": "product bug: Grid cell key ($gridX << 16) | $gridY collides in PHP hash buckets (low bits = gridY), ~12x slower at zoom 8; branch fix-map-grid-clustering-cell-key (clfer/ux-fork)",
   "owner": "ux-01",
   "status": "fix-proposed"
+ },
+ "Symfony\\UX\\Router\\Tests\\UrlGeneratorParityTest::testFixtureIsUpToDate#252a862f": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-17",
+    "matched": "testFixtureIsUpToDate",
+    "number": 4325,
+    "pr": true,
+    "state": "closed",
+    "title": "[Toolkit][DaisyUI] Add daisyUI kit with Button recipe"
+   }
+  ],
+  "links_searched": "2026-12-23",
+  "notes": "scan triage 2026-12-23: the committed fixture was out of date: 3.x runs failed from 2026-11-26 to 11-28, in up to 9 jobs each, until #4390 (merged 11-28 10:09Z) updated it; the 12-16 failure is on a PR that changes the router (router-encoded-slash)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\UX\\Router\\Tests\\UxRouterBundleTest::testBootKernel#cc204a31": {
   "classification_override": "real",
@@ -1018,6 +1059,12 @@
   "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (failed mid-run in page.goto, Target page closed, firefox-latest); moved to cause ux-browser-firefox-target-closed",
   "status": "triaged"
  },
+ "src/Autocomplete/assets/test/browser/dynamic-form.test.ts › Autocomplete with Dynamic Forms › should not throw \"Tom Select already initialized\" error when switching between dynamic autocomplete fields#b860a652": {
+  "classification_override": "unknown",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: 12 of the 13 failures are on sa/live-idiomorph-upgrade, every browser job, so its own change; one real candidate, run 49761463195 (12-16, green on attempt 2): 5 options instead of 1, 5 s limit, on a PR that changes how the options load",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "src/Autocomplete/assets/test/browser/dynamic-form.test.ts › Autocomplete with Dynamic Forms › should not throw \"Tom Select already initialized\" error when switching between dynamic autocomplete fields#e8baf3a0": {
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
@@ -1145,7 +1192,10 @@
   "status": "fixed"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#3ebd708d": {
-  "notes": "2026-12-16: re-scan triage 2026-12-15: one occurrence, expect(locator).toBeVisible() failed; possibly the Google Maps API load (cf. ux-map-firefox-goto-load-timeout) but different symptom; watch",
+  "cause": "ux-map-firefox-goto-load-timeout",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: one occurrence, expect(locator).toBeVisible() failed; possibly the Google Maps API load (cf. ux-map-firefox-goto-load-timeout) but different symptom; watch\n2026-12-23: scan triage 2026-12-23: second failure (run 51079115964, 12-22, 2.x, chrome-latest): the live Google Maps script rendered nothing within 5 s. Not the Firefox load timeout of this card, but the same external script and the same fix: ux-10 waits 20 s on this assertion (repro/map-tiles-external-requests, \"Slow Google API script\"). ux-10 targets 3.x: 2.x needs it as well",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
@@ -1649,6 +1699,13 @@
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/with-action light#79817616": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens from the navbar (dark)#a4325c4d": {
+  "cause": "ux-toolkit-screenshot-render-flake",
+  "classification_override": "flaky",
+  "notes": "2026-12-23: scan triage 2026-12-23: same drawer panel, run 50370875779 job 155397132121",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (dark)#a4325c4d": {
   "board": "ux-09",

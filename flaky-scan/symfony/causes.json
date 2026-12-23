@@ -146,6 +146,21 @@
   "ticket": "",
   "title": "AmpHttpClientTest wall-clock bounds fail when the Windows x86 test process is starved (DNS fallback refuted)"
  },
+ "httpclient-curl-destruct-1s-bound": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 51229864999 job 158240261196 (2026-12-23, push 7.4, x86 / all extensions / lowest-php): 1.379 is less than 1.0",
+   "the same bound fails for AsyncDecoratorTraitTest (fix-12) and AmpHttpClientTest (fix-41)"
+  ],
+  "fix_idea": "Decide it together with fix-41: the same treatment for the Curl test.",
+  "mechanism": "The test lets four responses time out in their destructor (0.25 s each when they run one after the other) and expects less than 1.0 s in all; a starved Windows x86 test process measures 1.38 s. Same bound and same likely cause as the Amp test of httpclient-amp-windows-loop-stalls (fix-41), whose fix covers Amp only. Read in the log, not reproduced for Curl.",
+  "ticket": "",
+  "title": "CurlHttpClientTest::testTimeoutOnDestruct: four 0.25 s timeouts under a 1.0 s bound on Windows x86"
+ },
  "httpclient-guzzle-delay-lower-bound": {
   "board": "",
   "evidence": [
@@ -404,6 +419,20 @@
   "mechanism": "GnuPG nvc_set_private_key (common/name-value.c) collapses whitespace inside quoted strings: when the random salt/nonce of the key gpg-agent re-protects at import prints as a quoted string with a space after a space or parenthesis, it reads back 1 byte short and agent_unprotect returns CORRUPTED_PROTECTION (~5.6e-5 per key); sign (PgpProcess) and decrypt (test helper) paths",
   "ticket": "",
   "title": "Mime PGP tests: gpg 'Corrupted protection' on the first use of a key imported without --batch"
+ },
+ "phpunit-sourcemap-nested-vendor-race": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 51437343219 job 158945486430 (2026-12-23, push 7.4, unit 8.2 low-deps): SourceMapper stack in the Mailer suite, \"Failed to open directory\" on Mailomat/vendor/composer/09e88bef, while Mailomat ran composer update --prefer-lowest"
+  ],
+  "fix_idea": "Exclude the bridges' vendor directories before the walk, install every suite's dependencies before the first PHPUnit run, or use a php-file-iterator that skips vanished directories (6.0.2, PHPUnit 12).",
+  "mechanism": "PHPUnit 11.5 builds a source map of the component before a test in a separate process. In the low-deps job the suites run in parallel, so Mailer's PHPUnit walks Mailer/Bridge/Mailomat/vendor/composer/<hash>, a temporary directory composer removes at that moment; php-file-iterator 5.x does not skip a directory that vanishes. Same defect as the Windows row of targets/symfony/PATTERNS.md (#67790, #68270), another writer. Read in the log, not reproduced.",
+  "ticket": "",
+  "title": "low-deps: PHPUnit walks src/ while a bridge suite installs its vendor/ in parallel"
  },
  "process-idle-timeout-startup-stall": {
   "board": "",

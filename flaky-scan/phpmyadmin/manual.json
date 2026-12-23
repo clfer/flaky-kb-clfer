@@ -1,5 +1,18 @@
 {
+ "/home/runner/work/phpmyadmin/phpmyadmin/src/ConfigStorage/Relation.php:1407#6167ce80": {
+  "classification_override": "unknown",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: one job of master (2026-09-30, highest dependencies), undefined array keys triggered by TokenRequestParamCheckingTest; probably relation parameters left by another test, not read further",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "/home/runner/work/phpmyadmin/phpmyadmin/src/ConfigStorage/Relation.php:254#c7550ff2": {
+  "classification_override": "unknown",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: one job of master (2026-09-30, highest dependencies), undefined array keys triggered by TokenRequestParamCheckingTest; probably relation parameters left by another test, not read further",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "FATAL Premature end of PHP process when running PhpMyAdmin\\Tests\\Dbal\\DbiPdoTest::test#6efdd3f9": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-18",
@@ -50,9 +63,13 @@
     "title": "[Bug]: Successful SQL import redirects to GET /import and shows Incorrect format parameter"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running PhpMyAdmin\\Tests\\Dbal\\DbiPdoTest::test#865313ad": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-18",
@@ -103,7 +120,10 @@
     "title": "[Bug]: Successful SQL import redirects to GET /import and shows Incorrect format parameter"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpMyAdmin\\Tests\\Command\\TwigLintCommandTest::testGetFilesInfo#263da791": {
   "links": [
@@ -2774,6 +2794,7 @@
   "links_searched": "2026-12-19"
  },
  "PhpMyAdmin\\Tests\\Server\\SysInfo\\SysInfoTest::testGetSysInfo#ecfb8bba": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-17",
@@ -2792,7 +2813,10 @@
     "title": "\"Call to a member function setAjax() on null\" when testing"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: every Windows PHP 8.2 job of 2026-10-17 until the test was corrected the same day (5e5fe6a72f): it did not handle a platform with no supported reader",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpMyAdmin\\Tests\\TrackerTest::testChangeTrackingData#9c1b4e07": {
   "links": [

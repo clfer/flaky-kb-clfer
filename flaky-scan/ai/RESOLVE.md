@@ -13,3 +13,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 148398068134 | Gumbraise:cursor-platform | Code Quality / PHPStan / Demo | [48330660218](https://github.com/symfony/ai/actions/runs/48330660218) | **full log** | - | gh api ok |  |
 | 148398068279 | Gumbraise:cursor-platform | Tests / Integration / Demo | [48330660218](https://github.com/symfony/ai/actions/runs/48330660218) | **full log** | - | gh api ok |  |
 | 151445705357 | wachterjohannes:mate-1994-delete-plugin | Tests / Integration / Examples / PHP 8.2 / Symfony 7.4.* | [49228097337](https://github.com/symfony/ai/actions/runs/49228097337) | **full log** | - | gh api ok |  |
+| 156340772609 | main | Tests / Integration / Store / Doctrine | [50666482282](https://github.com/symfony/ai/actions/runs/50666482282) | **full log** | - | gh api ok |  |
+| 156340772766 | main | Tests / Integration / Store / Redis | [50666482282](https://github.com/symfony/ai/actions/runs/50666482282) | **full log** | - | gh api ok |  |
+| 156341084931 | main | Tests / Integration / Examples / PHP 8.6 | [50666482282](https://github.com/symfony/ai/actions/runs/50666482282) | **full log** | - | gh api ok |  |

@@ -331,6 +331,7 @@
   "links_searched": "2026-12-19"
  },
  "Composer\\Test\\Package\\Archiver\\PharArchiverTest::testTarArchive#7af6aca0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2021-08-05",
@@ -341,9 +342,13 @@
     "title": "PHP 8.1 compatibility"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: 2.2 passed an object to FilesystemIterator, which PHP 5.3 refuses: every PHP 5.3 job failed from 2026-10-22 until #13160 (2026-10-23 14:14Z)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Archiver\\PharArchiverTest::testZipArchive#7af6aca0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2021-08-05",
@@ -362,7 +367,10 @@
     "title": "Tests *fail* if the zip extension is not loaded"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: 2.2 passed an object to FilesystemIterator, which PHP 5.3 refuses: every PHP 5.3 job failed from 2026-10-22 until #13160 (2026-10-23 14:14Z)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a bigger-or-eq above the installed version untouched#d27275ae": {
   "links_searched": "2026-12-19"
@@ -413,7 +421,11 @@
   "links_searched": "2026-12-19"
  },
  "Composer\\Test\\Repository\\FilesystemRepositoryTest::testSafelyLoadInstalledVersions#f6a62562": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: break of the security merge of 2026-11-24 07:59Z on Windows (main and 2.2), fixed 40 minutes later (0ae78a399, 3fa1d60da)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Repository\\Vcs\\GitHubDriverTest::testPrivateRepositoryNoInteraction#5d96eda2": {
   "links_searched": "2026-12-19"
@@ -432,10 +444,18 @@
   "links_searched": "2026-12-19"
  },
  "Composer\\Test\\Util\\AuthHelperTest::testPromptAuthIfNeededGitLabNoAuthChange#d0832b2e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: TypeError in VcsAccess.php, the class the PR branches allow-vcs and safe-mode add",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Util\\GitTest::testRunCommandPrivateBitbucketRepositoryDoesNotRetrySameSshUrl#c3a9a261": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: TypeError in VcsAccess.php, the class the PR branches allow-vcs and safe-mode add",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Util\\Http\\CurlDownloaderTest::testInitDownloadFailureAfterFopenClosesBothHandlesAndUnlinksPartialFile#3b2c3df9": {
   "links_searched": "2026-12-19"
@@ -453,9 +473,20 @@
   "status": "not-flaky"
  },
  "Composer\\Test\\Util\\ProcessExecutorTest::testExecuteAsyncCancel#58241ce1": {
-  "links_searched": "2026-12-19"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: one failure, 0.546 s for a 0.5 s limit on Windows (2.2 only; main allows 2 s). A second one is enough to copy the limit of main to 2.2",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "FATAL Cannot use Composer\\Util\\Filesystem as Filesystem because the name is already in#e18c03db": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: break of main, duplicate use statement (Filesystem) in every full CI run from 2026-12-04 to 12-07, 10 runs, no failure since",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Class 'Acme\\ClassWhichDoesNotExist' not found on line 14#2689bb4b": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2011-09-14",
@@ -466,10 +497,17 @@
     "title": "Clarify recommends vs suggests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Declaration of Composer\\Util\\ProcessRestarter::requiresRestart(bool $default): b#a48fccc1": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "UNATTRIBUTED CI (7.4, macos-latest, locked, false)#40b9188f": {
   "cause": "execute-async-cancel-kills-phpunit",

@@ -108,5 +108,71 @@
   "run_id": 49052642493,
   "source": "full log",
   "workflow": "ci.yml"
+ },
+ {
+  "branch": "test-more-libcurl-versions-8.7",
+  "fetch": "gh api ok",
+  "job": "Build in containers (php:8.4-cli)",
+  "job_id": 152756435100,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49604464184,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "test-more-libcurl-versions-8.7",
+  "fetch": "gh api ok",
+  "job": "Build in containers (php:8.6-cli-alpine3.24)",
+  "job_id": 152756435174,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49604464184,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "test-more-libcurl-versions-8.7",
+  "fetch": "gh api ok",
+  "job": "Build in containers (php:7.4-cli)",
+  "job_id": 152756435349,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49604464184,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "guzzle:test-more-libcurl-versions-8.7",
+  "fetch": "gh api ok",
+  "job": "Build in containers (php:7.4-cli)",
+  "job_id": 152756493270,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49604479882,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "guzzle:test-more-libcurl-versions-8.7",
+  "fetch": "gh api ok",
+  "job": "Build in containers (php:8.6-cli-alpine3.24)",
+  "job_id": 152756493320,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49604479882,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "guzzle:test-more-libcurl-versions-8.7",
+  "fetch": "gh api ok",
+  "job": "Build in containers (php:8.4-cli)",
+  "job_id": 152756493418,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49604479882,
+  "source": "full log",
+  "workflow": "ci.yml"
  }
 ]

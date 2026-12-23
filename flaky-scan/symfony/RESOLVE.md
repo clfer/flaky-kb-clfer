@@ -198,3 +198,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 154659369458 | 8.2 | x86 / minimal-exts / lowest-php | [50154135759](https://github.com/symfony/symfony/actions/runs/50154135759) | **full log** | - | gh api ok |  |
 | 154992799363 | 7.4 | Integration (8.2) | [50253037095](https://github.com/symfony/symfony/actions/runs/50253037095) | **full log** | - | gh api ok |  |
 | 158030725687 | 8.2 | unit (8.4, high-deps) | [51168139097](https://github.com/symfony/symfony/actions/runs/51168139097) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Form |
+| 158225267911 | 7.4 | unit (8.2) | [51225365847](https://github.com/symfony/symfony/actions/runs/51225365847) | **full log** | - | gh api ok |  |

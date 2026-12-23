@@ -1,4 +1,10 @@
 {
+ "FATAL Class Google\\ApiCore\\Transport\\GrpcFallbackTransport contains 1 abstract method #555c938a": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Firebase\\JWT\\CachedKeySetTest::testRateLimitWithExpiresAfter#abd9b4a9": {
   "board": "gcp-01",
   "cause": "jwt-rate-limit-one-second-expiry",
@@ -14,6 +20,14 @@
   "links_searched": "2026-12-19"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@0#30be80dd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -24,9 +38,20 @@
     "title": "[CI] Unit Tests: PHP 8.5 (ubuntu-latest) segfaults in GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint and b"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820 (ZEND_DONT_UNLOAD_MODULES: gRPC crashed at shutdown on PHP 8.5); last failure 2026-10-28 on commits without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@1#30be80dd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -37,9 +62,20 @@
     "title": "[CI] Unit Tests: PHP 8.5 (ubuntu-latest) segfaults in GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint and b"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820 (ZEND_DONT_UNLOAD_MODULES: gRPC crashed at shutdown on PHP 8.5); last failure 2026-10-28 on commits without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@2#30be80dd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -50,9 +86,20 @@
     "title": "[CI] Unit Tests: PHP 8.5 (ubuntu-latest) segfaults in GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint and b"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820 (ZEND_DONT_UNLOAD_MODULES: gRPC crashed at shutdown on PHP 8.5); last failure 2026-10-28 on commits without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@3#30be80dd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -63,9 +110,20 @@
     "title": "[CI] Unit Tests: PHP 8.5 (ubuntu-latest) segfaults in GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint and b"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820 (ZEND_DONT_UNLOAD_MODULES: gRPC crashed at shutdown on PHP 8.5); last failure 2026-10-28 on commits without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@4#30be80dd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -76,9 +134,20 @@
     "title": "[CI] Unit Tests: PHP 8.5 (ubuntu-latest) segfaults in GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint and b"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820 (ZEND_DONT_UNLOAD_MODULES: gRPC crashed at shutdown on PHP 8.5); last failure 2026-10-28 on commits without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@5#30be80dd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -89,9 +158,20 @@
     "title": "[CI] Unit Tests: PHP 8.5 (ubuntu-latest) segfaults in GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint and b"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820 (ZEND_DONT_UNLOAD_MODULES: gRPC crashed at shutdown on PHP 8.5); last failure 2026-10-28 on commits without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@6#30be80dd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -102,7 +182,10 @@
     "title": "[CI] Unit Tests: PHP 8.5 (ubuntu-latest) segfaults in GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint and b"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820 (ZEND_DONT_UNLOAD_MODULES: gRPC crashed at shutdown on PHP 8.5); last failure 2026-10-28 on commits without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\Middleware\\TracingMiddlewareTest::testUnaryCallServerFailureAttributesWithInMemoryExporter@0#531c9ad3": {
   "links_searched": "2026-12-19"
@@ -111,6 +194,14 @@
   "links_searched": "2026-12-19"
  },
  "Google\\Auth\\Tests\\AccessTokenTest::testGetCertsFromUrl@1#cd2a78aa": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "2a846d16c"
+   },
+   "merged_at": "2026-10-28T16:58:10Z",
+   "pr": 9820
+  },
   "links": [
    {
     "date": "2026-10-27",
@@ -121,7 +212,10 @@
     "title": "fix(tests): prevent PHP 8.5 grpc shutdown segfault in unit tests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #9820: the live endpoint served one certificate on 2026-10-28 and the test wanted two; it now accepts one. The test still calls the network",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Google\\Auth\\Tests\\Cache\\RaceConditionTest::testRaceCondition@0#6a3b58e7": {
   "fixed_by": {
@@ -139,16 +233,34 @@
   "links_searched": "2026-12-19"
  },
  "Google\\Auth\\Tests\\FetchAuthTokenTest::testMakeHttpClient@3#9833f3bd": {
-  "links_searched": "2026-12-19"
+  "cause": "auth-http-client-live-books-api",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: one run",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Auth\\Tests\\FetchAuthTokenTest::testMakeHttpClient@5#9833f3bd": {
-  "links_searched": "2026-12-19"
+  "cause": "auth-http-client-live-books-api",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: one run",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Auth\\Tests\\HttpHandler\\Guzzle7HttpHandlerTest::testLoopbackDoesNotFollowRedirectsAcrossOrigins#ac647568": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: test added by the PR auth/disallow-http-redirects (#9922) and changed before its merge: the loopback server now chooses its port and prints it, so this message no longer exists",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\BigQuery\\Tests\\Snippet\\JobTest::testWaitUntilComplete#c4cccca6": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHPUnit risky remark, in every job of every run: not a failure",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\BigQuery\\Tests\\Unit\\ValueMapperTest::testMapsFromBigQuery@8#58675804": {
   "fixed_by": {
@@ -173,15 +285,28 @@
   "status": "fixed"
  },
  "Google\\Cloud\\Core\\Tests\\Unit\\LongRunning\\OperationResponseTraitTest::testLroCallable#ff6f8f3c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: type mismatch between the split packages on the gax-v2 and longrunning-v1 branches only: the change of these branches",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Core\\Tests\\Unit\\LongRunning\\OperationResponseTraitTest::testOperationWithError#ff6f8f3c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: type mismatch between the split packages on the gax-v2 and longrunning-v1 branches only: the change of these branches",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Core\\Tests\\Unit\\LongRunning\\OperationResponseTraitTest::testOperationWithResponse#ff6f8f3c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: type mismatch between the split packages on the gax-v2 and longrunning-v1 branches only: the change of these branches",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Datastore\\Tests\\System\\DatastoreMultipleDbTest::testQueryMultipleDbClients@multiDbRestClient#ccf814b8": {
+  "classification_override": "unknown",
   "links": [
    {
     "date": "2026-09-21",
@@ -192,7 +317,10 @@
     "title": "test(Datastore): stop the emulator from simulating eventual consistency"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: one failure (2026-09-21) in a system test against a real Datastore; the entities come back in another order or twice, the code comments already mention slow visibility after the insert",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponent#566d6fe0": {
   "links_searched": "2026-12-19"
@@ -228,19 +356,41 @@
   "links_searched": "2026-12-19"
  },
  "Google\\Cloud\\Firestore\\Tests\\Unit\\ValueMapperTest::testEncodeValues#e7bb2a74": {
-  "links_searched": "2026-12-19"
+  "cause": "valuemapper-microtime-whole-second",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: 2 failures, Windows and Linux",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Cloud\\PubSub\\Tests\\Snippet\\BatchPublisherTest::testClass#c4cccca6": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHPUnit risky remark, in every job of every run: not a failure",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\PubSub\\Tests\\Snippet\\BatchPublisherTest::testPublish#c4cccca6": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHPUnit risky remark, in every job of every run: not a failure",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\PubSub\\Tests\\Snippet\\TopicTest::testBatchPublisher#c4cccca6": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHPUnit risky remark, in every job of every run: not a failure",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Snippet\\StorageObjectTest::testSignedUrl#032e02b1": {
-  "links_searched": "2026-12-19"
+  "cause": "phpseclib4-random-key-not-loaded",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: upstream PR #9953 open",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy ACL matching#5648ff78": {
   "links_searched": "2026-12-19"
@@ -488,9 +638,16 @@
   "links_searched": "2026-12-19"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\StorageObjectTest::testBeginSignedUploadSession@2#032e02b1": {
-  "links_searched": "2026-12-19"
+  "cause": "phpseclib4-random-key-not-loaded",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: upstream PR #9953 open",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\StorageObjectTest::testDownloadsToFileShouldNotCreateFileWhenObjectNotFound#032e02b1": {
+  "cause": "phpseclib4-random-key-not-loaded",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2025-10-14",
@@ -509,7 +666,10 @@
     "title": "fix(storage): seeking object before file creation"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: upstream PR #9953 open",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testChunkGranularityScenario#97068e90": {
   "links_searched": "2026-12-19"

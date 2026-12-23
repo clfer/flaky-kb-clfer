@@ -1,5 +1,78 @@
 {
+ "/home/runner/work/phpstan-src/phpstan-src/src/Type/Constant/ConstantFloatType.php:115#378750d7": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "/home/runner/work/phpstan-src/phpstan-src/src/Type/Constant/ConstantScalarToBooleanTrait.php:12#8e224c83": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "/home/runner/work/phpstan-src/phpstan-src/src/Type/IntegerRangeType.php:133#378750d7": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "/home/runner/work/phpstan-src/phpstan-src/src/Type/IntegerRangeType.php:155#378750d7": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "/home/runner/work/phpstan-src/phpstan-src/src/Type/Traits/ConstantNumericComparisonTypeTrait.php:44#8e224c83": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "/home/runner/work/phpstan-src/phpstan-src/src/Type/Traits/ConstantNumericComparisonTypeTrait.php:61#8e224c83": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "D:/a/phpstan-src/phpstan-src/src/Type/Constant/ConstantFloatType.php:115#378750d7": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "D:/a/phpstan-src/phpstan-src/src/Type/Constant/ConstantScalarToBooleanTrait.php:12#8e224c83": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "D:/a/phpstan-src/phpstan-src/src/Type/IntegerRangeType.php:133#378750d7": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "D:/a/phpstan-src/phpstan-src/src/Type/IntegerRangeType.php:155#378750d7": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "D:/a/phpstan-src/phpstan-src/src/Type/Traits/ConstantNumericComparisonTypeTrait.php:44#8e224c83": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "D:/a/phpstan-src/phpstan-src/src/Type/Traits/ConstantNumericComparisonTypeTrait.php:61#8e224c83": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 8.5+ NAN coercion warnings in every PHPUnit 12 job of the two feature branches of 2026-11-04 that share this work; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "FATAL #da39a3ee": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-19",
@@ -50,9 +123,13 @@
     "title": "Drop ternary condition narrowings an arm writes over"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot red#411c2534": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-16",
@@ -103,21 +180,47 @@
     "title": "Fix global constant discovery after class name tokens"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot redeclar#c61fec40": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Cannot redeclare PHPStan\\Php\\PhpVersions::supportsNativeTypesInClassConstants() #16871a99": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot redeclare PHPStan\\autoloadFunctions() (previously#2ba6fc22": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot redeclare function PHPStan\\autoloadFunctions()#fc4f28c8": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot use 'PHPStan\\Reflection\\BetterReflection\\SourceLocator\\null' as class nam#1bf76a6f": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot use ::class with dynamic class name on line 140#e695a985": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-07",
@@ -152,9 +255,13 @@
     "title": "Increment/decrement operators should change type of union of IntegerRangeTypes"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot use ::class with dynamic class name on line 2514#e695a985": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2023-07-07",
@@ -165,9 +272,13 @@
     "title": "Simplify access to class reflections in InClassNode rules."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot use ::class with dynamic class name on line 334#e695a985": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2020-10-08",
@@ -178,9 +289,13 @@
     "title": "PHP 8 signatures"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot use ::class with dynamic class name on line 60#e695a985": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2019-12-17",
@@ -191,9 +306,13 @@
     "title": "Implement ext-ds generics"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot use ::class with dynamic class name#e9d19a03": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-09",
@@ -244,9 +363,13 @@
     "title": "Re-analyse only the files using a symbol a changed stub file declares"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Constant expression contains invalid operations#589e5834": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-02",
@@ -265,12 +388,20 @@
     "title": "Interpret array shape keys as `@template` types when a template of that name is in scope"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Declaration of PHPStan\\BetterReflection\\Reflection\\Adapter\\ReflectionParameter::#8c6d91e7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: break of 2.3.x on PHP 8.6 on 2026-10-23 (new ReflectionParameter::getDocComment()), 2 runs, no failure since",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Null can not be used as a standalone type on line 124#0fb3bb49": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2020-01-30",
@@ -281,9 +412,19 @@
     "title": "float params can accept integers as defaults"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught Error: Class \"AttributeServicesFixtures\\Unloadable\\MissingParentClass\" #efc661c2": {
+  "classification_override": "real",
+  "notes": "2026-12-23: scan triage 2026-12-23: break of 2.4.x on PHPUnit 9 jobs, 13 runs of 2026-12-19 and 12-20: a separate process of testBug16052 loads a fixture whose parent class is missing; fixed by 5948e9cec5 (2026-12-20 09:06Z)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Uncaught Error: Class \"Symfony#a07a81d0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-08-31",
@@ -334,9 +475,13 @@
     "title": "merge variableTypes and moreSpecificTypes"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Uncaught Error: Class \"Symfony\\Component#fd89f601": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-10-26",
@@ -347,12 +492,20 @@
     "title": "merge variableTypes and moreSpecificTypes"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Uncaught Error: Class \"Symfony\\Component\\String\\UnicodeStr#2e4b9b2a": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Uncaught Error: Class#dd671c88": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-22",
@@ -403,10 +556,23 @@
     "title": "Report non-stringable names in variable variables, dynamic method calls and dynamic static property/method access"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal of the code of one PR branch or of a group of related ones, never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Uncaught RuntimeException: PHPUnit 11.5.58 by Sebastian Bergmann and contributor#fe5b55c1": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: the levels matrix step dies on an error of the branch itself (e.g. constant FILTER_THROW_ON_FAILURE not found), 3 PR branches",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "INFRA composer: packagist network timeout#5e03a58d": {
+  "classification_override": "infra",
+  "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable from the runner: outside the repository",
+  "owner": "scan-triage",
+  "status": "wontfix"
  },
  "PHPStan\\Analyser\\AnalyserIntegrationTest::testBug15959#b779733e": {
   "links_searched": "2026-12-19"
@@ -527,6 +693,14 @@
   "links_searched": "2026-12-19"
  },
  "PHPStan\\Analyser\\ExpressionResultTest::testIsAlwaysTerminating#6ddb4220": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
   "links": [
    {
     "date": "2026-09-03",
@@ -553,18 +727,62 @@
     "title": "Support `for` endless loops"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #6361 (cache keyed by the object id of a freed closure node); last failing run created 05:20Z, before the merge",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testConcreteReturnTypeKeepsExistingMarkers#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testContextsAndConstraintsRemainUnchangedByResolution#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testInvariantSendResolvesToTheFirstAcceptingSend#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testLowerBoundsUnionWithTheInitialUnlessASendWins#a6b330f7": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
   "links": [
    {
     "date": "2026-10-24",
@@ -575,25 +793,94 @@
     "title": "Generalize a template argument resolution when writes widen the object beyond its initial type"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testMixedAndTemplateTargetsAreNotSends#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testNoAcceptingSendKeepsTheInitialType#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testNothingInferredResolvesToTheBoundOrToTheSend#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testReturnTypeCacheDistinguishesImmutableResolutions#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testSendThroughAncestorAndUnionsAndNestedSites#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\Generics\\TemplateArgumentResolverTest::testVariance#a6b330f7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: container left by the previous file on PHPUnit 9 (MissingStaticAccessorInstanceException); last failure 2026-09-24",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Analyser\\LooseConstComparisonPhp8Test::testFileAsserts#5c3853d6": {
   "links": [
@@ -1053,6 +1340,14 @@
   "status": "fixed"
  },
  "PHPStan\\Command\\ErrorFormatter\\BaselineNeonErrorFormatterIntegrationTest::testErrorWithTrait#a56cbcdc": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.3.x": "43a651b204c"
+   },
+   "merged_at": "2026-10-24T12:49:59Z",
+   "pr": 6797
+  },
   "links": [
    {
     "date": "2025-10-04",
@@ -1063,9 +1358,20 @@
     "title": "Report float and null offset based on PHP version"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6797 (parallel processes share the temporary directory, and one deletes the container another has just written); the test hides the exception, so the link is by symptom and date: 9 failures 2026-09-23..10-24 10:14Z, none since the merge",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Command\\ErrorFormatter\\BaselineNeonErrorFormatterIntegrationTest::testErrorWithTrait#baed1669": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.3.x": "43a651b204c"
+   },
+   "merged_at": "2026-10-24T12:49:59Z",
+   "pr": 6797
+  },
   "links": [
    {
     "date": "2025-10-04",
@@ -1076,10 +1382,24 @@
     "title": "Report float and null offset based on PHP version"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6797 (parallel processes share the temporary directory, and one deletes the container another has just written); the test hides the exception, so the link is by symptom and date: 9 failures 2026-09-23..10-24 10:14Z, none since the merge",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Command\\ErrorFormatter\\BaselineNeonErrorFormatterIntegrationTest::testGenerateBaselineAndRunAgainWithIt#a56cbcdc": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.3.x": "43a651b204c"
+   },
+   "merged_at": "2026-10-24T12:49:59Z",
+   "pr": 6797
+  },
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6797 (parallel processes share the temporary directory, and one deletes the container another has just written); the test hides the exception, so the link is by symptom and date: 9 failures 2026-09-23..10-24 10:14Z, none since the merge",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Command\\Neon2Attributes\\Neon2AttributesMigratorTest::testSymlinkedDirectory#be21c1e0": {
   "links_searched": "2026-12-19"
@@ -1147,16 +1467,32 @@
   "status": "fixed"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesDirectoriesResolverTest::testAllErrorsAreCollected#b779733e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 7.4 jobs of the PR branches that add the attributeServicesDirectories section, which needs PHP 8.0; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesDirectoriesResolverTest::testDirectoryOutsideComposerProjects#336c3820": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 7.4 jobs of the PR branches that add the attributeServicesDirectories section, which needs PHP 8.0; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesDirectoriesResolverTest::testMissingDirectory#369f1f6e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 7.4 jobs of the PR branches that add the attributeServicesDirectories section, which needs PHP 8.0; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesDirectoriesResolverTest::testUncoveredDirectory#056963bc": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP 7.4 jobs of the PR branches that add the attributeServicesDirectories section, which needs PHP 8.0; never on a maintained branch",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesIntegrationTest::testErrors#39205774": {
   "links_searched": "2026-12-19"
@@ -1171,6 +1507,7 @@
   "links_searched": "2026-12-19"
  },
  "PHPStan\\Generics\\GenericsIntegrationTest::testLevels#3c697107": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2024-02-14",
@@ -1197,9 +1534,13 @@
     "title": "fix windows tests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Levels\\LevelsIntegrationTest::testLevels#3c697107": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2024-02-14",
@@ -1226,9 +1567,20 @@
     "title": "fix windows tests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Reflection\\BetterReflection\\SourceLocator\\OptimizedDirectorySourceLocatorFactoryTest::testUnchangedFileIsTrustedByItsSignature#0961b3f9": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.3.x": "302cd806bfa"
+   },
+   "merged_at": "2026-11-26T13:35:57Z",
+   "pr": 7194
+  },
   "links": [
    {
     "date": "2026-11-26",
@@ -1239,7 +1591,10 @@
     "title": "Fix version-dependent and racy PHPUnit tests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: fixed by #7194 (the clock of a new file lags time() by a few ms)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Rules\\Arrays\\NonexistentOffsetInArrayDimFetchRuleTest::testArrayDimFetchAfterArrayKeyFirstOrLast#a020bd8c": {
   "links_searched": "2026-12-19"
@@ -1258,16 +1613,32 @@
   "links_searched": "2026-12-19"
  },
  "PHPStan\\Rules\\Functions\\CallToFunctionParametersRuleTest::testArrayWalkCallback#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\CallToFunctionParametersRuleTest::testBug11587Invariant#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\CallToFunctionParametersRuleTest::testBug11587InvariantBound#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\CallToFunctionParametersRuleTest::testRecursiveBuiltinParameters#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\CsvEscapeParameterRuleTest::testFix#9388e36c": {
   "links": [
@@ -1352,6 +1723,7 @@
   "links_searched": "2026-12-19"
  },
  "PHPStan\\Rules\\Functions\\FunctionCallableRuleTest::testBug15976#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-08",
@@ -1362,7 +1734,10 @@
     "title": "Locate built-ins every PHP build has before userland declarations"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Generics\\ClassAncestorsRuleTest::testBug11552#a020bd8c": {
   "links_searched": "2026-12-19"
@@ -1398,10 +1773,18 @@
   "status": "not-flaky"
  },
  "PHPStan\\Rules\\Methods\\ReturnTypeRuleTest::testBug8223#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Methods\\ReturnTypeRuleTest::testBug9157#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: rule output changed by the PR itself: the same jobs fail on Linux and Windows, or the expected error list differs, on feature branches only, never on a maintained branch. Inferred from the branches and the jobs, not checked commit by commit",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Operators\\InvalidBinaryOperationRuleTest::testBug10349#a020bd8c": {
   "links_searched": "2026-12-19"
@@ -1434,6 +1817,14 @@
   "links_searched": "2026-12-19"
  },
  "PHPStan\\Type\\IntersectionTypeTest::testIsAcceptedBy#019a52a7": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
   "links": [
    {
     "date": "2026-09-24",
@@ -1484,9 +1875,20 @@
     "title": "Install the right container before every test and data provider on PHPUnit 9 too"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: on PHPUnit 9 no test reinstalled its own container, so a reused ParaTest worker kept the settings of the previous file; no failure after 2026-09-25, the last run (36099515016, 2.3.x, 05:40Z) predates the merge up at 05:56Z. #6255 (2026-11-01) also isolates the test",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Type\\IntersectionTypeTest::testIsAcceptedBy#380bc3a3": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
   "links": [
    {
     "date": "2026-09-24",
@@ -1537,9 +1939,20 @@
     "title": "Install the right container before every test and data provider on PHPUnit 9 too"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: on PHPUnit 9 no test reinstalled its own container, so a reused ParaTest worker kept the settings of the previous file; no failure after 2026-09-25, the last run (36099515016, 2.3.x, 05:40Z) predates the merge up at 05:56Z. #6255 (2026-11-01) also isolates the test",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Type\\IntersectionTypeTest::testIsAcceptedBy#db3376b7": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.2.x": "08e3736efd2"
+   },
+   "merged_at": "2026-09-25T05:30:38Z",
+   "pr": 6361
+  },
   "links": [
    {
     "date": "2026-09-24",
@@ -1590,7 +2003,10 @@
     "title": "Install the right container before every test and data provider on PHPUnit 9 too"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: likely fixed by #6361: on PHPUnit 9 no test reinstalled its own container, so a reused ParaTest worker kept the settings of the previous file; no failure after 2026-09-25, the last run (36099515016, 2.3.x, 05:40Z) predates the merge up at 05:56Z. #6255 (2026-11-01) also isolates the test",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnion#2cdd833e": {
   "links": [
