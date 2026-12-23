@@ -20,6 +20,7 @@ The symfony stack also covers its amphp side PRs and symfony/ai. Forks, ids and 
 - **Pitfall — proxy:** the container's `http(s)_proxy`/`no_proxy` variables make `HttpClient` `testProxy*` fail. Unset them, or expect those 2 failures.
 - **6.4 vs 7.4 Windows:** 6.4 runs HttpClient sequentially (windows.yml:119-121, 133-135); 7.4 runs it concurrently, which explains why timing flakes there are 7.4+ only.
 - **Pitfall — `AmpHttpClientTest::testUnixSocket`** errors locally (`Connection to 'docker:80' failed`), also on unmodified 7.4. Ignore it.
+- **Pitfall — `ProcessTest::testWaitStoppedDeadProcess`** fails in the `sf-php84` container (`255 is identical to 0`, no pcntl in the image), also on unmodified 7.4. Ignore it.
 - **Pitfall — shared ports:** never run a second HttpClient test process while a loop runs: both use `TestHttpServer` on 8057/8067 and kill each other's server (`Connection to tcp://localhost:8057 refused`). Discard such a loop.
 
 ## Investigation lessons

@@ -35,8 +35,10 @@ Branch `fix-process-onempty-timeout` (test-only, one file): `start()`, then `wai
 - Mutations, each fails the fixed test: `InputStream` before ea259160873 (`The onEmpty callback is called in a busy loop.` on the empty iterator and the empty generator, the two cases that commit fixed; the same 2 of 4 as before the fix, also with a 0.7 s child delay); `checkTimeout()` stops the process without throwing (4/4, `A ProcessTimedOutException should have been thrown.`); the written input is dropped (`null` case run: timeout of 60 s in `waitUntil()`, so this regression takes 60 s per case to report instead of 0.5 s).
 - Process suite on 7.4 (`sf-php84`): 233 tests, 1 failure, `testWaitStoppedDeadProcess`, the same on unmodified 7.4.
 - Merges cleanly into 8.1, 8.2 and 8.3.
+- Independent reviewer (2026-12-23): GREEN. Its own runs also pass with a 5 s child delay; lost input fails 4/4; a busy loop on `null` is caught.
 - Not checked: a Windows run.
 
 ## Links
 - Pattern row (`targets/symfony/PATTERNS.md`): the `'ping'` row.
+- PR text: `pr-body.md` (`XXX`: the review page, on the board).
 - Same mechanism: fix-42 (`repro/process-iterator-tests-bounds`).
