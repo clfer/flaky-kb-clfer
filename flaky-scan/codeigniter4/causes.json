@@ -20,7 +20,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "cig-01",
   "evidence": [
    "12 runs, 2026-09-27..12-17, all test-random-execution.yml, one victim test each, 8 of them green on re-run: run 50031674718 job 154230779209 (attempt 2 green), run 47779888140 job 146496006218, run 38359669342 job 115170620069 (push develop), run 37936257821 job 113838958018",
    "develop on 2026-12-22: .github/scripts/random-tests-config.txt lists AutoReview; CreateNewChangelogTest rewrites then restores ./system/CodeIgniter.php (last changed by #10726, 11-09, and #10778 on 4.8)",
