@@ -33,4 +33,5 @@ The tests check that the Leaflet and Google controllers draw the map and its ele
 - **Same race in Chrome, before any change:** with the 2 s delay the same two tests fail on `chrome-latest`. Not seen in CI, not in this fix.
 - Mutations (Firefox, on the built controller, `MOUNT`): no drawing created → 8/9 fail (basic map draws nothing); `doCreateMap()` throws → 9/9 fail; the Google loader throws → its test fails.
 - What is asserted is unchanged; the Google assertion waits longer. No longer exercised: the download of real tiles.
-- Not run locally: `oxfmt`, `oxlint` (no AVX on this laptop); left to the fork's CI.
+- Fork CI on 018b2b3fc: 6/6 Browser Tests jobs pass (166 tests each, `chrome-lowest` included), JavaScript Formatting and Linting pass (`oxfmt` and `oxlint` do not run on this laptop, no AVX).
+- Independent review: CHANGES-NEEDED (slow Google script, above), then GREEN.

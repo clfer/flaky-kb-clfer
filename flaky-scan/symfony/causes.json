@@ -281,14 +281,19 @@
   "title": "testTimeoutOnAccess: 0.1 s timeout vs 0.3 s endpoint leaves a 0.2 s margin"
  },
  "httpkernel-kerneltest-stale-mtime": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-56",
   "evidence": [
    "job 147736248067 sha a6da7d8b2 (8.2 Windows): waiting kernel should not rebuild the container",
    "6 hits on 6 commits 12-05..12-09 since the test was added (2deedb52); passed on re-run of PR run 47846831572",
    "src/Symfony/Component/HttpKernel/Tests/KernelTest.php l.~520: touch($cachePath.'.meta', filemtime(...) + 1)"
   ],
-  "fix_idea": "Make the test independent of the real second: set explicit mtimes with touch($f, $fixedTime) (e.g. time()-10 for the initial files, +60 for the concurrent rebuild) or use ClockMock.",
-  "mechanism": "The test touches the rebuilt container and meta +1 s after boot; when the second boundary falls between the build and the touches, the waiting kernel sees the meta not newer and rebuilds",
+  "fix_idea": "Already fixed upstream, test-only, by #69271 (708faa107e8, 8.2, 2026-12-11): the .meta mtime is read before the concurrent rebuild and set to that value + 1.",
+  "mechanism": "SelfCheckingResourceChecker memoizes freshness per resource and .meta mtime; since #67960 (8.2+) write() backdates .meta by the build time, so when a second boundary falls during the concurrent build, -1 s and the test's +1 s give the initial mtime again: the waiting kernel gets the memoized 'stale' answer and rebuilds.",
+  "ticket": "",
   "title": "KernelTest::testStaleContainerIsReused... is a second-boundary mtime race"
  },
  "keymgmt-datacollector-memory-ceiling": {
@@ -392,15 +397,21 @@
   "title": "AmqpExtIntegrationTest::testItReceivesSignals sends SIGTERM 100 ms after the banner"
  },
  "messenger-worker-batch-idle-timeout": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-57",
   "evidence": [
    "job 147491852711 sha 81e1fe6ce (8.2 unit 8.7): testFlushMultipleBatchOnStop 1 is identical to 0; testGcCollectCyclesIsCalledOnIdleWorker LogicException \"acknowledger was not called\" in same job",
+   "job 148752601391 sha fe2edbba6 (8.2 unit 8.6) and PR job 148966301914 sha 5a21be6ec (unit 8.6): same two failures",
    "job 124800039874 sha 99828386f (unit 8.6): testDifferentBatchSizes... ack counts [0,2,2] vs [0,0,2]",
-   "a9596a43b fixed testFlushBatchOnStop the same way (idleTimeout: null)",
-   "src/Symfony/Component/Messenger/Tests/WorkerTest.php l.2976 new DummyBatchHandler(), l.3794 createCoordinatedBatchHandler"
+   "none of the 4 failing commits contains 1af504a1c (#69170)",
+   "fix-57 2026-12-23: at 81e1fe6ce, sleeping to the next second inside handle() at the 4th message gives [0,2,2], at the 7th 1 is identical to 0, at the 8th also the gc LogicException; with the #69170 WorkerTest change alone, and at 8.2 456835f34, every position passes"
   ],
-  "fix_idea": "As a9596a43b: give DummyBatchHandler/SecondDummyBatchHandler and the coordinated handler an idleTimeout of null (getIdleTimeout()) in these tests.",
-  "mechanism": "DummyBatchHandler()/SecondDummyBatchHandler/createCoordinatedBatchHandler use the default idle timeout (1 s) on the real clock; across a second boundary flush(false) acknowledges early, and the unacked Acknowledger left by the failed test throws in __destruct during testGcCollectCyclesIsCalledOnIdleWorker",
+  "fix_idea": "Already fixed upstream, test-only, by #69170 (1af504a1c; 8.1 b4428d80e, 8.2 1cbb8777c): no idle timeout for the batch handlers of tests that are not about it",
+  "mechanism": "The fixture batch handlers kept BatchHandlerTrait's default 1 s idle timeout, on the real clock in whole seconds. When a second ends inside handle(), between storing lastMessageAt and the shouldFlush() call right after it, a partial batch is flushed and acknowledged early (no idle flush(false) is involved). testGcCollectCyclesIsCalledOnIdleWorker only fails after testFlushMultipleBatchOnStop, in the same process: gc_collect_cycles() destroys the acknowledger the failed test left",
+  "ticket": "",
   "title": "WorkerTest batch handlers keep BatchHandlerTrait default 1 s idle timeout, compared in whole real seconds"
  },
  "mime-pgp-gpg-corrupted-protection": {

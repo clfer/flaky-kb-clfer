@@ -19,6 +19,8 @@ Each Toolkit example must render like its committed baseline in both themes (`ex
 - Branch `fix-toolkit-avatar-fallback`: the fallback hides itself in CSS (`group-has-[…avatar-image…:not(.hidden)]/avatar:hidden`), `onload` only shows the image. One regression test per kit writes the page in two parts with `document.write()`, the image loaded in between: 3 of 3 fail before, pass after.
 - Fallback still visible when the image request fails: checked in the three kits (temporary probe). No assertion changed, no screenshot changed.
 - 357 of 357 browser tests of the recipes that use an avatar. PHPUnit: 37 rendering snapshots updated (class and `onload` only); the 9 errors left are the zip extension missing from the local image.
+- Independent review (2026-12-23, 2a8c41f93): GREEN. Mutations: a fallback never hidden fails 5 of 5 tests, one always hidden fails the two flowbite `placeholder` examples.
+- Not run locally: the full Toolkit browser suite, `oxfmt` and `oxlint` (no AVX on this laptop); the fork's CI runs them.
 
 ## Links
 - Pattern row (KNOWLEDGE.md key Patterns): `toHaveScreenshot` with a fixed pixel count
