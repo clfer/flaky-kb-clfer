@@ -6707,7 +6707,7 @@
    "commits": {
     "7.4": "cc3c1c9a3d8"
    },
-   "merged_at": "2026-11-23T09:07:50Z",
+   "merged_at": "2026-11-23T09:08:11Z",
    "pr": 68318
   },
   "links": [
@@ -6722,7 +6722,7 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed fix-11; 6.4: fix-proposed on branch fix-amp-pause-during-body-transient-windows-6.4 (e14184276), @group transient-on-windows like #68318 on 7.4. 6.4 runs HttpClient on its own on Windows, so the stall is not ",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
   "board": "fix-55",

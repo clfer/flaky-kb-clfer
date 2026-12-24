@@ -3483,7 +3483,7 @@
    "commits": {
     "7.4": "cc3c1c9a3d8"
    },
-   "merged_at": "2026-11-23T09:07:50Z",
+   "merged_at": "2026-11-23T09:08:11Z",
    "pr": 68318
   },
   "links": [
@@ -3498,7 +3498,7 @@
   ],
   "notes": "6.4: fix-proposed on branch fix-amp-pause-during-body-transient-windows-6.4 (e14184276), @group transient-on-windows like #68318 on 7.4. 6.4 runs HttpClient on its own on Windows, so the stall is not contention from the suite; mechanism (Amp v2): body read ahead during the pause, only EOF left at expiry; the 0.3 s select slot after <2> ends ~1 ms before expiry, and a >=0.3 s main-thread stall right after it fails the check before the loop runs again. Injected stall: fails from 0.305 s, never at <=0.295 s.",
   "owner": "fix-11",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
   "board": "fix-55",
