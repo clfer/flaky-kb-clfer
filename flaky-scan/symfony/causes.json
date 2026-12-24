@@ -340,8 +340,8 @@
    "Failures of 2026-11-27, 12-14 and 12-23 (job 158497460493) are on commits that hold b78cc10dc, which capped the Windows parallelism on 2026-11-16: the cap is not enough",
    "Earlier attempt fix-24, released 2026-12-24: no branch, no fix tried on these two tests. testSetExpiration of the same trait was fixed upstream by 6a86df90c (TTL 1 s to 10 s)"
   ],
-  "fix_idea": "Not a plain copy of 6a86df90c: both tests then sleep 3 * getClockDelay() until the lock expires, so a longer TTL slows every store that uses the trait. Look for a way to give putOffExpiration more room without a longer sleep. Sibling cause with its own 1.9 s constant: lock-dbal-fractional-ttl-windows-stall",
-  "mechanism": "Both tests call putOffExpiration($key, 2 * getClockDelay()), 2 s in PdoStoreTest and DoctrineDbalStoreTest. The key's lifetime starts before the UPDATE and checkNotExpired() reads it after, so a stall of 2 s or more in the UPDATE throws LockExpiredException \"Failed to store\". Mostly the Windows x86 lowest-php job, twice a Linux unit job",
+  "fix_idea": "Done in fix-63: PRAGMA synchronous = OFF and journal_mode = MEMORY on the test database, no TTL or sleep change. The sibling lock-dbal-fractional-ttl-windows-stall needs the same line on its own connection",
+  "mechanism": "Both tests give the lock 2 s in PdoStoreTest and DoctrineDbalStoreTest. The lifetime starts before the UPDATE and checkNotExpired() reads it after; committing to the SQLite file (journal file, flushes) took up to 3.5 s beside the Windows suite (measured, repro/lock-expiring-ttl), so the store throws LockExpiredException \"Failed to store\"",
   "ticket": "",
   "title": "ExpiringStoreTestTrait testExpiration and testRefreshLock: a 2 s lock must survive putOffExpiration (Pdo, DoctrineDbal)"
  },
@@ -485,13 +485,18 @@
   "title": "low-deps: PHPUnit walks src/ while a bridge suite installs its vendor/ in parallel"
  },
  "process-idle-timeout-startup-stall": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-64",
   "evidence": [
    "job 109095079977 (8.1, 2026-09-28, Windows x86): 'A general timeout is expected.' (idle timeout fired first); job 112700195873 (8.1, 2026-10-07): ProcessTimedOutException 'exceeded the timeout of 1 seconds' from the polling loop; run attempts 2 and 3 green on the same shas",
    "src/Symfony/Component/Process/Tests/ProcessTest.php:1131-1155 (8.2 head, still setTimeout(1) before start())"
   ],
   "fix_idea": "Raise the timeouts (general 10 s, idle 2 s with the child output continuous) or arm them only after the first 'foo' has been read, keeping the same assertions.",
   "mechanism": "The test sets setTimeout(1) before start() and then waits for the first 'foo' (so the 1 s general timeout covers proc_open and the php boot) and sets setIdleTimeout(0.5) while the child prints every 1 ms; a stall of the child (idle 0.5 s hit first: 'A general timeout is expected') or a slow boot (general 1 s exceeded in the polling loop) fails it on the 2-core Windows runner.",
+  "ticket": "",
   "title": "ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent: 1 s general and 0.5 s idle timeouts include the php child start-up"
  },
  "process-onempty-timeout-includes-start": {
