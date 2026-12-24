@@ -509,14 +509,28 @@
   "board": "pd-01",
   "cause": "fthybrid-approximate-search",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "9785f0dbb96"
+   },
+   "merged_at": "2026-12-23T21:43:17Z",
+   "pr": 1819
+  },
   "links_searched": "2026-12-19",
-  "notes": "2026-12-23: pd-01: query vector overflows L2 to infinity, all items tie; fixed with a real vector on fix-fthybrid-query-vector (repro/fthybrid-query-vector)",
-  "status": "fix-proposed"
+  "notes": "2026-12-23: pd-01: query vector overflows L2 to infinity, all items tie; fixed with a real vector on fix-fthybrid-query-vector (repro/fthybrid-query-vector)\n2026-12-24: pd-01 merged on main",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\Search\\FTHYBRID_Test::testHybridSearchQueryWithCombineScoreAliases#68613f57": {
   "board": "pd-01",
   "cause": "fthybrid-approximate-search",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "9785f0dbb96"
+   },
+   "merged_at": "2026-12-23T21:43:17Z",
+   "pr": 1819
+  },
   "links": [
    {
     "date": "2026-12-23",
@@ -528,8 +542,8 @@
    }
   ],
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: pd-01: query vector overflows L2 to infinity, all items tie; fixed with a real vector on fix-fthybrid-query-vector (repro/fthybrid-query-vector)",
-  "status": "fix-proposed"
+  "notes": "2026-12-23: pd-01: query vector overflows L2 to infinity, all items tie; fixed with a real vector on fix-fthybrid-query-vector (repro/fthybrid-query-vector)\n2026-12-24: pd-01 merged on main",
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\Search\\FTHYBRID_Test::testHybridSearchQueryWithCursor#9d6296ae": {
   "classification_override": "real",
