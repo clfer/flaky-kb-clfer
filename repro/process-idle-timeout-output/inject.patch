@@ -1,0 +1,29 @@
+--- a/src/Symfony/Component/Process/Process.php
++++ b/src/Symfony/Component/Process/Process.php
+@@ -342,6 +342,10 @@
+ 
+         if (\is_array($commandline = $this->commandline)) {
+             $commandline = array_values(array_map(strval(...), $commandline));
++            if ('-r' === ($commandline[1] ?? null)) { // injected
++                [$at, $length] = explode(',', getenv('FLAKY_CHILD_STALL') ?: '0,0');
++                $commandline[2] = 'usleep('.(int) getenv('FLAKY_CHILD_DELAY').'); $s = microtime(true); '.str_replace('while (true) {', 'while (true) {if ('.(int) $length.' && !isset($z) && microtime(true) - $s > '.(int) $at.' / 1e6) {$z = 1; usleep('.(int) $length.');} ', $commandline[2]);
++            }
+         } else {
+             $commandline = $this->replacePlaceholders($commandline, $env);
+         }
+@@ -426,6 +430,7 @@
+             return;
+         }
+ 
++        usleep((int) getenv('FLAKY_START_DELAY')); // injected
+         // updateStatus() can already read some output: keep it for the callback of waitUntil(), which is not known yet
+         $previousCallback = $this->callback;
+         $this->callback = $startCallback = function (string $type, string $data) use ($previousCallback): bool {
+@@ -494,6 +499,7 @@
+ 
+         $this->startOutput = [];
+         $this->updateStatus(false);
++        usleep((int) getenv('FLAKY_PARENT_STALL')); // injected
+ 
+         if (null !== $callback) {
+             if (!$this->processPipes->haveReadSupport()) {
