@@ -5063,10 +5063,11 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\GuzzleHttpHandlerTest::testDelayOptionPausesResponse#cd2a78aa": {
+  "board": "fix-65",
   "cause": "httpclient-guzzle-delay-lower-bound",
   "links_searched": "2026-12-09",
-  "notes": "Guzzle delay measured 38.7 ms vs >= 40 ms for 50 ms delay; fix: tolerance or hrtime; gate: pass",
-  "status": "triaged"
+  "notes": "Guzzle delay measured 38.7 ms vs >= 40 ms for 50 ms delay; fix: tolerance or hrtime; gate: pass\n2026-12-24: fix-65: MockResponse has no pause handler, so the handler calls usleep(50 ms); on Windows it can end up to one clock tick (15.6 ms) early. Fix: 200 ms, bound 160 ms, hrtime(); base 8.1, branch fix-guzzle-delay-lower-bound, review pending. repro/guzzle-delay-short-sleep-windows",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#854d9dfa": {
   "board": "fix-27",
@@ -5855,6 +5856,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testExpiration#2fa47e92": {
+  "board": "fix-63",
   "cause": "lock-expiring-trait-2s-ttl-stall",
   "classification_override": "flaky",
   "links": [
@@ -5899,8 +5901,8 @@
     "title": "[Cache] Symfony PSR-6 implementation"
    }
   ],
-  "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c",
-  "status": "triaged"
+  "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c\n2026-12-24: fix-63: the stall is the SQLite file commit (journal and flushes), up to 3.5 s measured on Windows; fix = no flush and in-memory journal in getStore(), repro/lock-expiring-ttl",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#6a3b58e7": {
   "classification_override": "flaky",
@@ -5922,6 +5924,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
+  "board": "fix-63",
   "cause": "lock-expiring-trait-2s-ttl-stall",
   "classification_override": "flaky",
   "links": [
@@ -5934,8 +5937,8 @@
     "title": "[Console] Support max column width in Table"
    }
   ],
-  "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c",
-  "status": "triaged"
+  "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c\n2026-12-24: fix-63: the stall is the SQLite file commit (journal and flushes), up to 3.5 s measured on Windows; fix = no flush and in-memory journal in getStore(), repro/lock-expiring-ttl",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration#bcce262e": {
   "board": "fix-24",
@@ -6011,6 +6014,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testExpiration#2fa47e92": {
+  "board": "fix-63",
   "cause": "lock-expiring-trait-2s-ttl-stall",
   "classification_override": "flaky",
   "links": [
@@ -6056,8 +6060,8 @@
    }
   ],
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: LockExpiredException from save() (ExpiringStoreTrait.php:27 via PdoStore.php:206) in ExpiringStoreTestTrait::testExpiration, not the LockTest 0.1 s provider (lock-locktest-short-ttl-provider does not fit); one occurrence",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: LockExpiredException from save() (ExpiringStoreTrait.php:27 via PdoStore.php:206) in ExpiringStoreTestTrait::testExpiration, not the LockTest 0.1 s provider (lock-locktest-short-ttl-provider does not fit); one occurrence\n2026-12-24: fix-63: the stall is the SQLite file commit (journal and flushes), up to 3.5 s measured on Windows; fix = no flush and in-memory journal in getStore(), repro/lock-expiring-ttl",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
   "board": "fix-24",
