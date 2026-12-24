@@ -6,12 +6,12 @@
   "actionable_why": "",
   "board": "pma-02",
   "evidence": [
-   "counted by hand in the job logs: Change column 8 runs, 2026-10-03..12-15, all on QA_5_2 or its pull requests",
+   "9 job logs read on 2026-12-24, 2026-10-03..12-22, all at StructureTest.php:82: 7 StaleElementReferenceException, 2 NoSuchElementException (jobs 122555778341, 157575802847)",
    "run 40609029787 job 122555778341 (attempt 2 green), run 39044024731 job 117429091067 (push QA_5_2)",
-   "the scanner reads no test name in this log format (testdox), so the card holds the job entry: 10 failed jobs, 2 of them (2026-09-20, 11-03) failed before any test and one (run 44333807030, 11-18) with the whole Selenium suite"
+   "the scanner reads no test name in this log format (testdox), so the card holds the job entry: 3 more failed jobs are not this cause, 2 of them (2026-10-02, 11-03) failed before any test and one (run 44333807030, 11-18) with the whole Selenium suite"
   ],
-  "fix_idea": "Look the element up again after the Ajax reload (wait for the old one to go stale) before reading it.",
-  "mechanism": "StructureTest::testChangeColumn (test/selenium, QA_5_2) uses an element that the page replaced in the meantime: StaleElementReferenceException. The test clicks Structure and reads the table while the page reloads: likely the place, not reproduced.",
+  "fix_idea": "Wait for #tablestructure of the page that follows the save, click Structure, then wait for that table to go stale (repro/change-column-stale/).",
+  "mechanism": "Likely: 'Save' on the Change page is a plain POST that loads a new page; WebDriver's click() returns before the navigation starts, so the 'Structure' menu link is found in the old page and is gone when clicked (StructureTest.php:82).",
   "ticket": "",
   "title": "Selenium Table/Structure: stale element in Change column"
  },

@@ -2887,8 +2887,11 @@
   "status": "fixed"
  },
  "UNATTRIBUTED Selenium (Table/Structure)#40b9188f": {
+  "board": "pma-02",
   "cause": "selenium-change-column-stale",
   "classification_override": "flaky",
-  "status": "triaged"
+  "notes": "2026-12-24: All 9 failures are the click on the Structure menu link right after Save (StructureTest.php:82), not the table read; repro/change-column-stale/",
+  "owner": "pma-02-fixer",
+  "status": "fix-proposed"
  }
 }
