@@ -5461,19 +5461,41 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testDenormalizeXml#9f59d95f": {
+  "board": "fix-59",
   "cause": "lock-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "08c4a54c222",
+    "8.1": "5fbccac7190",
+    "8.2": "3bf51bf31dc",
+    "8.3": "ce2b73d9696"
+   },
+   "merged_at": "2026-12-23T18:35:41Z",
+   "pr": 70059
+  },
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: 0.9979 vs 0.9999 with a 0.001 delta, as testNormalizeAndDenormalize (job of 8.3, 12-22)",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: 0.9979 vs 0.9999 with a 0.001 delta, as testNormalizeAndDenormalize (job of 8.3, 12-22)\n2026-12-24: fix-59 step 0: already fixed upstream by #70059 (test-only, delta 0.001 -> 0.1, merged 2026-12-23 18:35Z). All 5 failing jobs (09-18..12-23) ran commits without it. Injected 3 ms stall between the two reads: CI message before the fix, passes after (also at 50 ms, fails at 120 ms).",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
+  "board": "fix-59",
   "cause": "lock-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "08c4a54c222",
+    "8.1": "5fbccac7190",
+    "8.2": "3bf51bf31dc",
+    "8.3": "ce2b73d9696"
+   },
+   "merged_at": "2026-12-23T18:35:41Z",
+   "pr": 70059
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner. Same sig on testDenormalizeXml in PR runs (11-23)\n2026-12-10: triage 2026-12-10: Compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner (6759101). Same sig on testDenormalizeXml in PR runs (11-23); no upstream fix.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner. Same sig on testDenormalizeXml in PR runs (11-23)\n2026-12-10: triage 2026-12-10: Compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner (6759101). Same sig on testDenormalizeXml in PR runs (11-23); no upstream fix.\n2026-12-24: fix-59 step 0: already fixed upstream by #70059 (test-only, delta 0.001 -> 0.1, merged 2026-12-23 18:35Z). All 5 failing jobs (09-18..12-23) ran commits without it. Injected 3 ms stall between the two reads: CI message before the fix, passes after (also at 50 ms, fails at 120 ms).",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",

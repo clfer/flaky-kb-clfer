@@ -333,14 +333,19 @@
   "title": "FlockStoreRemoveOnReleaseTest waiter child gets no lock on Windows"
  },
  "lock-keynormalizer-lifetime-delta": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-59",
   "evidence": [
    "job 105686719769 sha 67591014c (8.1): 0.9964170 vs expected 0.9988489",
    "job 137961001607 (PR run 11-23): 0.997 vs 0.999 in testDenormalizeXml",
    "src/Symfony/Component/Lock/Tests/Serializer/LockKeyNormalizerTest.php l.33 and l.50: assertEqualsWithDelta(..., 0.001)"
   ],
-  "fix_idea": "In LockKeyNormalizerTest freeze the clock (time-sensitive group / ClockMock for Key) or widen the delta to ~0.5 s: the test only checks the lifetime survives the round trip.",
-  "mechanism": "testNormalizeAndDenormalize/testDenormalizeXml assert key and copy getRemainingLifetime() with delta 0.001, but each read uses the real clock; on the Windows runner they were 2.4 ms apart",
+  "fix_idea": "Done upstream: symfony/symfony#70059 widens the delta to 0.1 s",
+  "mechanism": "The tests compare getRemainingLifetime() of the key and of its copy within 0.001 s, but each call reads the real clock: a runner pause of a few ms between the two reads (1.9-3.0 ms in the 5 failures, Linux and Windows) fails them",
+  "ticket": "",
   "title": "LockKeyNormalizerTest compares two real-clock lifetimes within 1 ms"
  },
  "lock-locktest-short-ttl-provider": {
