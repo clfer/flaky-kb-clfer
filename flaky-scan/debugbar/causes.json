@@ -1,0 +1,18 @@
+{
+ "livewire-view-ajax-race": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "dbg-01",
+  "evidence": [
+   "22 runs, 60 jobs, 2026-09-28..2026-11-20, on master (push and nightly) and pull requests",
+   "nightly run 38491935564, one failed job out of the matrix; push run 38217769800, 4 failed jobs",
+   "no failure after the merge of #2109 (2026-12-07) up to 2026-12-24"
+  ],
+  "fix_idea": "waitForText instead of assertSee (done)",
+  "mechanism": "testLivewireCollectsView waited for the counter text, then called assertSee on the debugbar at once, while the debugbar had not yet loaded the data of the AJAX request. A slow job reads too early.",
+  "ticket": "",
+  "title": "LivewireBrowserTest reads the Views tab before the Livewire request is stored"
+ }
+}
