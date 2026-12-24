@@ -1,0 +1,127 @@
+{
+ "D:/a/sentry-php/sentry-php/tests/phpt-oom/php85/out_of_memory_fatal_error_increases_memory_limit.phpt#208314a1": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-25: both Windows 8.5 jobs of every run failed 2026-11-02..03: new PHP patch releases no longer raise the limit on Windows. #2307 skips the test there.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Allowed memory size of 67108864 bytes exhausted (tried to allocate 1073741856 by#d6884060": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-25: output of the OOM phpt tests, whose expected text stopped matching on every job from 2026-10-21; #2291 loosened it on 2026-10-22. One run after it (2026-10-27) is on a branch cut before.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Allowed memory size of 67108864 bytes exhausted (tried to allocate 33554432 byte#d6884060": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-25: output of the OOM phpt tests, whose expected text stopped matching on every job from 2026-10-21; #2291 loosened it on 2026-10-22. One run after it (2026-10-27) is on a branch cut before.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Class Sentry\\Tests\\TestClass contains 1 abstract method and must therefore be de#472f3a48": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-25: change of the branch fatal-stack-traces itself.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "INFRA GitHub codeload: archive download refused or failed#5e03a58d": {
+  "cause": "github-codeload-download",
+  "notes": "full analysis 2026-12-25: download refused before the tests.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA setup-php: PHP 8.6 extensions missing (Windows job)#5e03a58d": {
+  "cause": "setup-php-86-windows",
+  "notes": "full analysis 2026-12-25: PHP 8.6 development build.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Sentry\\Tests\\HttpClient\\AgentClientTest::testClientLazilyInitializesFallbackFactoryOnlyWhenNeeded#3609d3ff": {
+  "cause": "test-agent-fixed-port",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "269f7a5b355"
+   },
+   "merged_at": "2026-09-30T13:37:33Z",
+   "pr": 2222
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: the 5 failing commits do not contain the fix (compared through the API); none since.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Sentry\\Tests\\Integration\\OTLPIntegrationTest::testSetupOnceCreatesTracerProviderWhenMissing#cb07160e": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: the branch ci-audit-cleanup changed how CI installs packages; one commit, not seen elsewhere. Inferred from the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Sentry\\Tests\\Integration\\OTLPIntegrationTest::testSetupOnceUsesCollectorUrlWithoutSentryAuthHeader#cb07160e": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: the branch ci-audit-cleanup changed how CI installs packages; one commit, not seen elsewhere. Inferred from the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Sentry\\Tests\\Profiling\\ContinuousProfilerTest::testPauseCapturesTheChunksEndingWithTheIdleTime#263da791": {
+  "cause": "excimer-own-clock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: the last sample has a stack; cause inferred.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Sentry\\Tests\\Profiling\\ContinuousProfilerTest::testStartAndStopCapturesProfileChunk#fbd78660": {
+  "cause": "excimer-own-clock",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "de7bffb"
+   },
+   "merged_at": "2026-11-05T16:10:18Z",
+   "pr": 2303
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed on the feature branch only; the version merged by #2303 has a 0.1 s tolerance.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Sentry\\Tests\\Profiling\\ContinuousProfilerTest::testStopDiscardsProfileChunkWithOnlyIdleSamples#263da791": {
+  "cause": "excimer-random-first-sample",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: cause read in excimer.c; the extra report is insufficient_data => 1 in the 2 logs read. Not reproduced. Best candidate.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Sentry\\Tests\\Profiling\\ContinuousProfilerTest::testStopRecordsClientReportForProfileChunkWithTooFewSamples#263da791": {
+  "cause": "profiler-one-chunk-assumed",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "3b1dfdef7b2"
+   },
+   "merged_at": "2026-11-11T14:08:06Z",
+   "pr": 2345
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: fixed the day after the last failure.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Sentry\\Tests\\Tracing\\GuzzleTracingMiddlewareTest::testTrace@1#24dcfe4b": {
+  "cause": "sample-rand-rounds-to-one",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: one failure; likely, from the code and the arithmetic (round(0.9999999995, 6) = 1.0). Product bug: a user at rate 1 loses about 1 transaction in 2 million.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED Tests (ubuntu-latest, 8.1, lowest)#40b9188f": {
+  "classification_override": "unknown",
+  "notes": "full analysis 2026-12-25: watch: run 44503264793 (master, green after a re-run): one test failed around number 1274 of 2152, then PHPUnit stopped on 'Class Sentry\\Options is declared final and cannot be doubled' before naming it.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ }
+}

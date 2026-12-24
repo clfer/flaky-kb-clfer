@@ -1,0 +1,103 @@
+{
+ "excimer-own-clock": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "2 runs, 2 jobs: 38900058524 (2026-10-16, green after a re-run) and 47098898433 (2026-12-03)"
+  ],
+  "fix_idea": "testStartAndStop has a 0.1 s tolerance since #2303. testPauseCaptures: look for the idle sample instead of taking the last one",
+  "mechanism": "Excimer dates its samples with its own clock, which does not agree exactly with microtime(). A sample taken just before the end can be dated after it. Read for testStartAndStop (about 12 microseconds late); inferred for testPauseCaptures, where the idle sample is then no longer the last one.",
+  "ticket": "",
+  "title": "Profiler tests compare Excimer sample times with microtime()"
+ },
+ "excimer-random-first-sample": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "9 runs, 9 jobs, 2026-11-23..2026-12-24, 5 of them pushes to master, Linux jobs of 7 PHP versions",
+   "first run 45178265254 job 137705075404, last run 51552388484 job 159327351723",
+   "green after a re-run: 46852169945, 48063795271, 48295551113, 48568862598, 51552388484"
+  ],
+  "fix_idea": "Make the idle-only chunk certain instead of likely (e.g. repeat until no sample was taken, or feed completeChunk() idle entries only); keep the assertion that an idle-only chunk records no report",
+  "mechanism": "Excimer takes its first sample after a random delay between 0 and one period (10.1 ms; `initial = php_mt_rand() * period / UINT32_MAX` in excimer.c). Now and then it falls between start() and pause(): the chunk then has 1 real sample, and an `insufficient_data` client report is recorded where the test expects none.",
+  "ticket": "",
+  "title": "ContinuousProfilerTest::testStopDiscardsProfileChunkWithOnlyIdleSamples expects no sample between start() and pause()"
+ },
+ "github-codeload-download": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "4 runs, 6 jobs, 2026-11-03..2026-12-10; green after a re-run: 41638811987, 42056481864, 48553191636"
+  ],
+  "fix_idea": "Give Composer a token (GITHUB_TOKEN) so that downloads are authenticated",
+  "mechanism": "Composer packages get HTTP 429 and the setup-php action archive fails to download, before any test runs.",
+  "ticket": "",
+  "title": "GitHub refuses or fails archive downloads (codeload.github.com)"
+ },
+ "profiler-one-chunk-assumed": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "3 runs, 3 jobs, 2026-11-09..2026-11-10, 1 green after a re-run (42797424743); none since the fix"
+  ],
+  "fix_idea": "One chunk per sample and a lower bound (done, #2345)",
+  "mechanism": "usleep(50000) was expected to give exactly 1 Excimer sample; the number varies.",
+  "ticket": "",
+  "title": "testStopRecordsClientReportForProfileChunkWithTooFewSamples counted on a single sample"
+ },
+ "sample-rand-rounds-to-one": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "1 run, 1 job: 42047061641 job 127312784242, 2026-11-05, master, Windows PHP 7.2",
+   "GuzzleTracingMiddlewareTest::testTrace, `captureEvent` expected once, called 0 times"
+  ],
+  "fix_idea": "Round down (floor to 6 decimals) in TransactionMetadata, PropagationContext and TraceHeaderParserTrait",
+  "mechanism": "TransactionMetadata does round(random, 6) on a float below 1; from 0.9999995 up it gives 1.0, and `sampleRand < sampleRate` is false at rate 1, so captureEvent is never called. About 1 in 2 million per transaction, over many sampled transactions per run. A product bug, still on master (Random::float(), 6). Likely, from the code; not reproduced.",
+  "ticket": "",
+  "title": "sample_rand rounded to 6 decimals can be 1.0: a transaction at sample rate 1 is not sampled"
+ },
+ "setup-php-86-windows": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "2 runs, 3 jobs, 2026-11-05..2026-11-08; green after a re-run: 42465517973"
+  ],
+  "fix_idea": "None in the tests",
+  "mechanism": "PhpManager stops with `Unable to find a locally available extension`: PHP 8.6 is a development build.",
+  "ticket": "",
+  "title": "setup-php finds no openssl, curl, mbstring for PHP 8.6 on Windows"
+ },
+ "test-agent-fixed-port": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "5 runs, 5 jobs on 5 branches, 2026-09-30..2026-10-01, 4 green after a re-run; all 5 commits lack the fix"
+  ],
+  "fix_idea": "A free port per agent (done, #2222)",
+  "mechanism": "A previous agent still shutting down answered the readiness probe in place of the new one, and the envelope never arrived (from the fix).",
+  "ticket": "",
+  "title": "The HTTP test agent reused one fixed port"
+ }
+}

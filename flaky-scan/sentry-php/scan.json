@@ -1,0 +1,48 @@
+{
+ "note": "getsentry/sentry-php first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. Only ci.yml runs tests.",
+ "repo": "getsentry/sentry-php",
+ "workflows": [
+  "ci.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "master",
+  "4.x"
+ ],
+ "base_branch": "master",
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "failed_step",
+   "infra",
+   "ci_error"
+  ],
+  "ci_errors": true,
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "Sentry\\Tests\\",
+    "tests/"
+   ]
+  ],
+  "infra": [
+   [
+    "https://codeload\\.github\\.com/\\S+ file could not be downloaded \\(HTTP/2 429|Failed to download archive 'https://codeload\\.github\\.com/",
+    "INFRA GitHub codeload: archive download refused or failed"
+   ],
+   [
+    "Unable to find a locally available extension with name \\(or handle\\)",
+    "INFRA setup-php: PHP 8.6 extensions missing (Windows job)"
+   ]
+  ]
+ },
+ "since": "2026-09-27",
+ "until": "2026-12-25"
+}
