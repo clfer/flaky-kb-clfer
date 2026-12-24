@@ -529,6 +529,13 @@
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#07f97813": {
   "board": "ux-01",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "5783f904740"
+   },
+   "merged_at": "2026-12-05T11:30:19Z",
+   "pr": 4402
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -540,7 +547,7 @@
    }
   ],
   "notes": "2026-12-10: triage 2026-12-10: wall-clock 2.0 s limit (2.063 s) in ClusteringPerformanceTest on php dev 8.5, job 115799203842; KNOWLEDGE section 6 row, unrelated PR, next runs green\n2026-12-10: analysis 2026-12-10: covered by ux-01",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#fedfb5a4": {
   "board": "ux-01",
