@@ -1,0 +1,93 @@
+{
+ "Fruitcake\\LaravelDebugbar\\Tests\\CollectJobsTest::testItStoresFailedJobsWithoutLeakingIntoTheNextJob#53797bef": {
+  "fixed_by": {
+   "commits": {
+    "master": "6a1fca27532"
+   },
+   "merged_at": "2026-12-07T19:06:11Z",
+   "pr": 2117
+  },
+  "notes": "full analysis 2026-12-24: not flaky: resolveQueuedJobClass() does not exist on Laravel 11, introduced by #2105, fixed by #2117 the same day.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Fruitcake\\LaravelDebugbar\\Tests\\Controllers\\AssetControllerTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
+  "fixed_by": {
+   "commits": {
+    "master": "0e284bcc40a"
+   },
+   "merged_at": "2026-12-07T09:05:07Z",
+   "pr": 2107
+  },
+  "notes": "full analysis 2026-12-24: not flaky: a newer symfony/http-foundation matches IPv4-mapped IPv6 addresses against IPv4 ranges (comment of the fix), so data set #12 failed in every run 2026-11-05..12-07; fixed by #2107. The dependency release as the trigger is read from that comment, not from a version diff.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Fruitcake\\LaravelDebugbar\\Tests\\Controllers\\CacheControllerTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
+  "fixed_by": {
+   "commits": {
+    "master": "0e284bcc40a"
+   },
+   "merged_at": "2026-12-07T09:05:07Z",
+   "pr": 2107
+  },
+  "notes": "full analysis 2026-12-24: not flaky: a newer symfony/http-foundation matches IPv4-mapped IPv6 addresses against IPv4 ranges (comment of the fix), so data set #12 failed in every run 2026-11-05..12-07; fixed by #2107. The dependency release as the trigger is read from that comment, not from a version diff.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Fruitcake\\LaravelDebugbar\\Tests\\Controllers\\OpenHandlerControllerTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
+  "fixed_by": {
+   "commits": {
+    "master": "0e284bcc40a"
+   },
+   "merged_at": "2026-12-07T09:05:07Z",
+   "pr": 2107
+  },
+  "notes": "full analysis 2026-12-24: not flaky: a newer symfony/http-foundation matches IPv4-mapped IPv6 addresses against IPv4 ranges (comment of the fix), so data set #12 failed in every run 2026-11-05..12-07; fixed by #2107. The dependency release as the trigger is read from that comment, not from a version diff.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Fruitcake\\LaravelDebugbar\\Tests\\Controllers\\QueriesControllerTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
+  "fixed_by": {
+   "commits": {
+    "master": "0e284bcc40a"
+   },
+   "merged_at": "2026-12-07T09:05:07Z",
+   "pr": 2107
+  },
+  "notes": "full analysis 2026-12-24: not flaky: a newer symfony/http-foundation matches IPv4-mapped IPv6 addresses against IPv4 ranges (comment of the fix), so data set #12 failed in every run 2026-11-05..12-07; fixed by #2107. The dependency release as the trigger is read from that comment, not from a version diff.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Fruitcake\\LaravelDebugbar\\Tests\\DebugbarTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
+  "fixed_by": {
+   "commits": {
+    "master": "0e284bcc40a"
+   },
+   "merged_at": "2026-12-07T09:05:07Z",
+   "pr": 2107
+  },
+  "notes": "full analysis 2026-12-24: not flaky: a newer symfony/http-foundation matches IPv4-mapped IPv6 addresses against IPv4 ranges (comment of the fix), so data set #12 failed in every run 2026-11-05..12-07; fixed by #2107. The dependency release as the trigger is read from that comment, not from a version diff.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Fruitcake\\LaravelDebugbar\\Tests\\LivewireBrowserTest::testLivewireCollectsView#3318319b": {
+  "cause": "livewire-view-ajax-race",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "f14d5888b54"
+   },
+   "merged_at": "2026-12-07T09:04:34Z",
+   "pr": 2109
+  },
+  "notes": "full analysis 2026-12-24: dbg-01, assertSee right after an AJAX request; fixed by #2109, waitForText. 22 runs before the merge, none after.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "INFRA composer: corrupted dist download (not a zip archive)#5e03a58d": {
+  "notes": "full analysis 2026-12-24: one composer dist download that was not a zip (run 38217691728, job 114706179172); CI network, nothing to fix in the tests.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ }
+}
