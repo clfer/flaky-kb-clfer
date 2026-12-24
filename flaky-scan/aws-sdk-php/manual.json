@@ -61,10 +61,18 @@
   "status": "fixed"
  },
  "Aws\\Test\\FunctionsTest::testPreservesQuotedIniValuesContainingEquals@0#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch fix-process-credential-parsing: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Aws\\Test\\FunctionsTest::testPreservesQuotedIniValuesContainingEquals@1#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch fix-process-credential-parsing: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Aws\\Test\\MiddlewareTest::testCanTimeSuccessfulHandlers#7e59ea45": {
   "cause": "timer-lower-bound-windows",

@@ -575,7 +575,11 @@
   "status": "wontfix"
  },
  "PHPStan\\Analyser\\AnalyserIntegrationTest::testBug15959#b779733e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch fix-15959-mixed-witness-recursion (the test of that fix): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\AnalyserIntegrationTest::testPartialFunctionApplicationPositions#d63e172c": {
   "links_searched": "2026-12-19"

@@ -3565,6 +3565,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Router\\DefinedRouteCollectorTest::testCollect#263da791": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2024-06-12",
@@ -3575,10 +3576,17 @@
     "title": "fix: TypeError in DefinedRouteCollector::collect()"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch phpstan-errors (three runs in a row): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Router\\RouteCollectionTest::testBasicAddCallable#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch phpstan-errors (three runs in a row): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testGC#8fa0e77d": {
   "links": [
@@ -3847,6 +3855,7 @@
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testReadSuccess#c4492242": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-12-22",
@@ -3865,13 +3874,20 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch test/session-random-order (#10870), which adds the Session component to the parallel random runs: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testSecondaryReadAfterClose#9388e36c": {
   "links_searched": "2026-12-19"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testSecondaryReadAfterClose#c4492242": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch test/session-random-order (#10870), which adds the Session component to the parallel random runs: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testWrite#6a3b58e7": {
   "links": [

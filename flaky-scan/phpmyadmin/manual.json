@@ -126,6 +126,7 @@
   "status": "not-flaky"
  },
  "PhpMyAdmin\\Tests\\Command\\TwigLintCommandTest::testGetFilesInfo#263da791": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-05",
@@ -144,7 +145,10 @@
     "title": "There were 39 skipped tests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch windows-ci, which adds the Windows jobs: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpMyAdmin\\Tests\\ConfigStorage\\RelationTest::testFixPmaTablesNormalFixTables#cd81d3bc": {
   "links_searched": "2026-12-19"
@@ -156,7 +160,11 @@
   "links_searched": "2026-12-19"
  },
  "PhpMyAdmin\\Tests\\ConfigStorage\\RelationTest::testGetDefaultPmaTableNames#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch windows-ci, which adds the Windows jobs: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpMyAdmin\\Tests\\Container\\ContainerBuilderTest::testContainerEntries@1#c332b007": {
   "fixed_by": {
@@ -2769,7 +2777,11 @@
   "links_searched": "2026-12-19"
  },
  "PhpMyAdmin\\Tests\\Controllers\\Table\\IndexRenameControllerTest::testPreviewSqlWithOldStatement#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch windows-ci, which adds the Windows jobs: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpMyAdmin\\Tests\\ErrorHandlerTest::testAddErrorWithFatalErrorAndHeadersNotSent#cae6a418": {
   "links_searched": "2026-12-19"
@@ -2778,7 +2790,11 @@
   "links_searched": "2026-12-19"
  },
  "PhpMyAdmin\\Tests\\Import\\SimulateDmlControllerTest::testStatementWithParsingError#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch windows-ci, which adds the Windows jobs: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpMyAdmin\\Tests\\OpenDocumentTest::testCreateDocument#0b266880": {
   "links": [

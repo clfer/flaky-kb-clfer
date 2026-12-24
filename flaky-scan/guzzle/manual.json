@@ -99,6 +99,12 @@
   "notes": "2026-12-10: triage 2026-12-10: fopen SSL handshake timed out against local TLS test server on shared runner; push run of same sha c46054fa74 green (job 147708382662).",
   "status": "triaged"
  },
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly#11770d95": {
+  "classification_override": "unknown",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: Windows, response headers not received before the timeout, one failure (run 49826209267)",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly#c210a822": {
   "cause": "guzzle-ci-test-server-no-readiness",
   "classification_override": "flaky",

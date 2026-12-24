@@ -110,6 +110,7 @@
   "status": "not-flaky"
  },
  "FATAL Premature end of PHP process while the test suite was loaded.#e3512f12": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-15",
@@ -120,7 +121,10 @@
     "title": "[RFC][HtmlRenderer] A standalone HTML and CSS rendering component"
    }
   ],
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: scan triage 2026-12-23: PHP fatal at load in the low-deps job of the PR branch scheduler-one-time-tasks, two runs in a row",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Readonly class PHPUnit\\Framework\\TestStatus\\Error cannot extend non-readonly cla#a8872d5f": {
   "fixed_by": {

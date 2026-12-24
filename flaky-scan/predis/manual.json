@@ -24,10 +24,18 @@
   "status": "fixed"
  },
  "Predis\\ClientTest::testCreatesClusterWithRelayConnection#463a1728": {
-  "links_searched": "2026-12-19"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: connection refused on the cluster port, two jobs of one run (36006647671, 2026-09-24)",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Predis\\Command\\Redis\\BZMOVE_Test::testMovesMembersBetweenSortedSets#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\CLUSTER_Test::testAddSlotsRangeToGivenNode#80ddb298": {
   "classification_override": "flaky",
@@ -550,31 +558,67 @@
   "links_searched": "2026-12-19"
  },
  "Predis\\Command\\Redis\\ZMOVEMEMBER_Test::testMovesMembersBetweenSortedSets@NX skips members present in destination#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVEMEMBER_Test::testMovesMembersBetweenSortedSets@XX moves only members present in destination#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVEMEMBER_Test::testMovesMembersBetweenSortedSets@missing members move nothing#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVEMEMBER_Test::testMovesMembersBetweenSortedSets@moves given members, overwriting destination score#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVE_Test::testMovesMembersBetweenSortedSets@BYSCORE moves score range#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVE_Test::testMovesMembersBetweenSortedSets@BYSCORE with COUNT limits batch#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVE_Test::testMovesMembersBetweenSortedSets@BYSCORE with no matches moves nothing#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVE_Test::testMovesMembersBetweenSortedSets@MAX with COUNT moves highest members#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVE_Test::testMovesMembersBetweenSortedSets@MIN moves single lowest member#263da791": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch vv-8.12-set-commands (score returned as float, the commands it adds): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Connection\\Cluster\\RedisClusterTest::testCreatesRelayConnectionsCluster#08eacbc2": {
   "links_searched": "2026-12-19"

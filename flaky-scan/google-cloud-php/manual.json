@@ -350,7 +350,12 @@
   "links_searched": "2026-12-19"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentUpdateDepsCommandTest::testUpdateDeps@5#e6129ab7": {
-  "links_searched": "2026-12-19"
+  "cause": "component-new-command-packagist",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable, run 46480582012: already named in the evidence of the cause",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\RepoSplitCommandTest::testFirstReleasePausesRepoSettingsAndTeamPermissions#ff17c858": {
   "links_searched": "2026-12-19"
@@ -672,54 +677,119 @@
   "status": "triaged"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testChunkGranularityScenario#97068e90": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testHappyPathUpload#97068e90": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testNonFatalErrorOnChunkUploadRecovery#97068e90": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testNonFatalErrorOnQueryRecovery#97068e90": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testNonFatalErrorOnStartRecovery#97068e90": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlChunkDeadlineExceededConvertsToUploadStalledWhenGlobalDeadlineNotExceeded#88b1fe34": {
-  "links_searched": "2026-12-19"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: three stall tests of one job (run 37991465851, 2026-10-09): the 1 s curl timeout reported instead of the expected stall",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlChunkDeadlineExceededConvertsToUploadStalledWhenGlobalDeadlineNotExceeded#e7dc542d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlDisabledWhenOnlyOneOptionProvided#97068e90": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlHappyPath#97068e90": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlThrowsDeadlineExceededWhenGlobalDeadlineExceeded#62bb3463": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlUploadStalledAfterOffset#88b1fe34": {
-  "links_searched": "2026-12-19"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: three stall tests of one job (run 37991465851, 2026-10-09): the 1 s curl timeout reported instead of the expected stall",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlUploadStalledAfterOffset#e7dc542d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlUploadStalledOnDelay#88b1fe34": {
-  "links_searched": "2026-12-19"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: three stall tests of one job (run 37991465851, 2026-10-09): the 1 s curl timeout reported instead of the expected stall",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Generator\\Tests\\Conformance\\ResumableUploadTest::testStallControlUploadStalledOnDelay#e7dc542d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch auth/disallow-http-redirects (upload origin check, #9922): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ShowcaseTest::testFailWithDetails@0#b47cceb8": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch feat/observability-t1-config-re… (invalid apiEndpoint localhost:7469:443): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ShowcaseTest::testFailWithDetails@1#b47cceb8": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch feat/observability-t1-config-re… (invalid apiEndpoint localhost:7469:443): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ShowcaseTest::testPqc@0#b47cceb8": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-24",
@@ -730,9 +800,13 @@
     "title": "chore: add the PQC conformance tests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch feat/observability-t1-config-re… (invalid apiEndpoint localhost:7469:443): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Generator\\Tests\\Conformance\\ShowcaseTest::testPqc@1#b47cceb8": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-24",
@@ -743,6 +817,9 @@
     "title": "chore: add the PQC conformance tests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch feat/observability-t1-config-re… (invalid apiEndpoint localhost:7469:443): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  }
 }
