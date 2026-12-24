@@ -1,0 +1,44 @@
+{
+ "note": "fruitcake/laravel-debugbar first scan (local session, 2026-12-24), window 2026-09-26..2026-12-24, full logs through gh. integration-tests.yml runs no PHPUnit and is not scanned.",
+ "repo": "fruitcake/laravel-debugbar",
+ "workflows": [
+  "unit-tests.yml",
+  "livewire-tests.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request",
+  "schedule"
+ ],
+ "maintained_branches": [
+  "master"
+ ],
+ "base_branch": "master",
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "infra",
+   "ci_error"
+  ],
+  "ci_errors": true,
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "Fruitcake\\LaravelDebugbar\\Tests\\",
+    "tests/"
+   ]
+  ],
+  "infra": [
+   [
+    "is not a zip archive",
+    "INFRA composer: corrupted dist download (not a zip archive)"
+   ]
+  ]
+ },
+ "since": "2026-09-26",
+ "until": "2026-12-24"
+}

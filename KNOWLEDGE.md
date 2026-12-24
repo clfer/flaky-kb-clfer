@@ -56,7 +56,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `codeigniter` | codeigniter4/CodeIgniter4 | `develop` | `CodeIgniter4-fork` | `cig-NN` | `codeigniter4` |
 | `composer` (single fixes) | composer/composer | `main` | `composer-fork` | `cmp-NN` | `composer` |
 | `google-cloud-php` (single fixes) | googleapis/google-cloud-php | `main` | `google-cloud-php-fork` | `gcp-NN` | `google-cloud-php` |
-| `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | none |
+| `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | `debugbar` |
 | `predis` | predis/predis | `main` | `predis-fork` | `pd-NN` | `predis` |
 
 - Every record carries `repo`, and `fork_repo` (`clfer/<fork>`) once it has a fix branch: the board has no default for either.
