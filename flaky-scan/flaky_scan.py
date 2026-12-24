@@ -4733,8 +4733,10 @@ PR_REF = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$"  # owner/repo#123, or the addr
 # What the public site never holds: a claude.ai address (board, artifact, session), a session or scheduled-task id, a token.
 PRIVATE_TEXT = re.compile(r"claude\.ai/|\bsession_01[A-Za-z0-9]{20,}|\b(?:cse|trig)_[A-Za-z0-9]{10,}|\blocal_[0-9a-f]{8}-"
                           r"|\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bsk-ant-[A-Za-z0-9-]{10,}")
-PAGE_FILES = ("index.html", "candidates.js", "style.css")  # board/pages/, copied with BUILD_MARK replaced by the commit
-BUILD_MARK = "__BUILD__"
+PAGE_FILES = ("index.html", "candidates.js", "style.css", "icon.svg")  # board/pages/, copied with the marks replaced
+BUILD_MARK = "__BUILD__"  # by the commit
+ICON_MARKS = {"light": "__ICON_LIGHT__", "dark": "__ICON_DARK__"}  # by the tab icon's colours, on a light and a dark tab
+ICON_DEFAULT = {"light": "#4a4f5a", "dark": "#d5d8de"}  # neutral grey
 
 
 def private_texts(x, where=""):
@@ -4754,6 +4756,17 @@ def pull_requests(path):
     if bad:
         sys.exit(f"{path}: not a board id with an \"owner/repo#123\" pull request or a merge request address: {', '.join(bad)}")
     return prs
+
+
+def icon_colors(path):
+    """site.json, {"icon": {"light": "#rrggbb", "dark": "#rrggbb"}}: the colours of the site's tab icon. No file:
+    ICON_DEFAULT."""
+    x = jload(path, {"icon": ICON_DEFAULT})
+    icon = x["icon"] if isinstance(x, dict) and set(x) == {"icon"} else None
+    if not isinstance(icon, dict) or set(icon) != set(ICON_MARKS) or not all(
+            isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v) for v in icon.values()):
+        sys.exit(f'{path}: not {{"icon": {{"light": "#rrggbb", "dark": "#rrggbb"}}}}')
+    return icon
 
 
 def fix_states(path):
@@ -4812,6 +4825,7 @@ def cmd_pages(args, here=None):
                                 capture_output=True, text=True).stdout
         sys.exit(f"pages: the scan directories differ from the commit: commit or set aside these files first\n{status}")
     prs, fixes = pull_requests(os.path.join(here, "pull-requests.json")), fix_states(os.path.join(here, "fix-states.json"))
+    marks = {BUILD_MARK: commit, **{ICON_MARKS[k]: v for k, v in icon_colors(os.path.join(here, "site.json")).items()}}
     pipe = []
     for d in with_progress("pages: scan directories", dirs):
         _ACTIVE_STEPS[-1].note = os.path.basename(d)
@@ -4846,7 +4860,9 @@ def cmd_pages(args, here=None):
     page = {}
     for n in PAGE_FILES:
         with open(os.path.join(page_dir, n), encoding="utf-8") as f:
-            page[n] = f.read().replace(BUILD_MARK, commit)
+            page[n] = f.read()
+        for mark, value in marks.items():
+            page[n] = page[n].replace(mark, value)
     hits = private_texts({**data, **page})
     if hits:
         sys.exit("pages: nothing written, private text in what the site would publish: "
@@ -4865,29 +4881,56 @@ def cmd_pages(args, here=None):
 PENDING_FAILURES = 2  # a cause with fewer failures is not pending: the fixer gate's minimum (PROTOCOL.md section 1)
 
 
-def pending_work(backlog, causes, skip=(), cutoff=""):
-    """What the Candidates site shows as work with no board record, beyond pipe_counts' two counts: the cards of
-    PENDING_FAILURES failures or more (a CI card unless parked), the entries of `todo` / `ci` and `todo` / `nocause`, and
-    the failures back after a fix that has a record. Over the whole backlog, since a card also sums entries `candidates` leaves out.
-    One state directory at a time: a cause with one failure in each of two directories is not seen."""
-    recs, n = [], 0
-    for eid, e in backlog.items():
-        if not e["occurrences"]:
-            continue
-        group, board = board_group(e, causes, skip, cutoff), effective_board(e, causes)
-        n += group in (["todo", "ci"], ["todo", "nocause"]) or (group == ["regressed", "again"] and bool(board))
-        recs.append({"test": e["key"], "sig": e["sig"], "group": group, "board": board,
-                     "cause": e["cause"] if e.get("cause") in causes else "", "occurrences": len(e["occurrences"]),
-                     "last_seen": max(o["date"] for o in e["occurrences"]), "branches": []})
-    return n + sum(1 for g in cause_groups(recs, causes, "")
-                   if not g["board"] and g["failures"] >= PENDING_FAILURES and g["group"] != ["ci", "parked"])
+def pending_work(merged):
+    """{directory: count} of what waits for someone in the merged rows of board_merge, under the directory of each row's primary
+    copy: the cards with no board record and PENDING_FAILURES failures or more (a CI card unless parked), the entries to
+    triage, the verdicts with no cause, and the failures back after a fix. Merged, so a cause two directories share counts once."""
+    n = {}
+    def add(r):
+        n[r["dir"]] = n.get(r["dir"], 0) + 1
+    for g in merged["groups.json"]:
+        if not g["board"] and g["failures"] >= PENDING_FAILURES and g["group"] != ["ci", "parked"]:
+            add(g)
+    for name in ("candidates.json", "others.json"):
+        for r in merged[name]:
+            if r["group"] in (["todo", "ci"], ["todo", "nocause"], ["regressed", "again"]) or (
+                    name == "candidates.json" and r["group"][0] == "todo"):  # others.json: the single-branch noise
+                add(r)
+    return n
+
+
+def dir_pipe(d):
+    """(directory name, repository, pipe_counts) of a state directory, its out/candidates written. Inputs are not."""
+    a = argparse.Namespace(dir=d, repo=None, kb=None, keep_inputs=True)
+    load_repo_config(a)
+    cmd_classify(a)
+    a.classified = True
+    cmd_candidates(a)
+    return os.path.basename(d), REPO, pipe_counts(a)
+
+
+def repo_pipes(dirs):
+    """{repository: {to_classify, candidates, pending, at, dirs}} over the state directories `dirs`: the `pipe` field of each
+    repository's board document. `at`: the oldest `until`. Writes in out/ only. Four processes: each holds one directory's
+    configuration, which is global."""
+    from concurrent.futures import ProcessPoolExecutor
+    out, repo_of = {}, {}
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        for name, repo, n in pool.map(dir_pipe, dirs):
+            repo_of[name] = repo
+            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "pending": 0, "at": n["until"], "dirs": []})
+            r["to_classify"] += n["to_classify"]
+            r["candidates"] += n["candidates"]
+            r["at"] = min(r["at"], n["until"])
+            r["dirs"].append(name)
+    for d, k in pending_work(board_merge(dirs)[0]).items():
+        out[repo_of[d]]["pending"] += k
+    return out
 
 
 def pipe_counts(args):
-    """out/backlog.json -> {to_classify, candidates, pending, until}: the board's pipe counts for this state dir. `pending`, the
-    other two included, is what the board's Repos tab reads: above 0, the repository has pending candidates (pending_work).
-    The other two are
-    counted among the entries `candidates` lists (same scopes and single-branch noise filter),
+    """out/backlog.json -> {to_classify, candidates, until}: what waits for a triage in this state dir (the site's Scans table;
+    the board reads repo_pipes). Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
@@ -4913,11 +4956,16 @@ def pipe_counts(args):
             n["to_classify"] += 1
         elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
-    return {**n, "pending": sum(n.values()) + pending_work(backlog, causes, skip, cutoff), "until": scan.get("until") or ""}
+    return {**n, "until": scan.get("until") or ""}
 
 
 def cmd_pipe(args):
-    print(json.dumps(pipe_counts(args), sort_keys=True))
+    if args.all:
+        dirs = tracked_state_dirs(os.path.dirname(os.path.abspath(__file__)))
+        for repo, r in sorted(repo_pipes(dirs).items()):
+            print(json.dumps({"repo": repo, **r}))
+    else:
+        print(json.dumps(pipe_counts(args), sort_keys=True))
 
 
 def cmd_all(args):
@@ -6276,27 +6324,20 @@ def cmd_selftest(args):
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
-    # pending_work: what the board's Repos tab calls pending
-    def pw(status="triaged", cls="flaky", n=2, kind="test", **kw):
-        e = {"key": "A::t", "sig": "s", "kind": kind, "classification": cls, "status": status, **kw,
-             "occurrences": [{"branch": "b", "date": f"2026-11-0{i + 1}"} for i in range(n)]}
-        return pending_work({"A::t#s": e}, pcs)
-    pcs = {"new": {"title": "N", "board": ""}, "held": {"title": "H", "board": "fix-1"},
-           "no": {"title": "C", "board": "", "actionable": "no", "actionable_on": "2026-11-09"},
-           "again": {"title": "C", "board": "", "actionable": "no", "actionable_on": "2026-11-01"}}
-    one = {"key": "A::u", "sig": "s", "kind": "test", "classification": "flaky", "status": "triaged", "cause": "new",
-           "occurrences": [{"branch": "b", "date": "2026-11-01"}]}
+    # pending_work: what the board's Repos tab calls pending, from the merged rows
+    def pw(group, name="groups.json", failures=2, board="", d="a"):
+        row = {"dir": d, "group": group, "board": board, "failures": failures}
+        return pending_work({"groups.json": [], "candidates.json": [], "others.json": [], name: [row]}).get(d, 0)
     pending = {
-        "a cause with no record": pw(cause="new") == 1,
-        "a cause that failed once is not": pw(cause="new", n=1) == 0,
-        "failures summed over the cause, counted once": pending_work({"a": one, "b": dict(one, key="A::v")}, pcs) == 1,
-        "a cause or an entry with a record is not": (pw(cause="held"), pw(board="fix-2")) == (0, 0),
-        "a flaky verdict with no cause": pw(n=1) == 1,
-        "a CI cause with no verdict, and one failing again after a no": (pw(cls="infra", cause="new"), pw(cls="infra", cause="again")) == (1, 1),
-        "a parked CI cause is not": pw(cls="infra", cause="no") == 0,
-        "ruled, fixed and real entries are not": [pw(s, cause="new") for s in ("not-flaky", "wontfix")] + [pw(cls="real")] == [0, 0, 0],
-        "failures back after a fix that has a record": pw("regressed", board="fix-2") == 1,
-        "new entries are left to the other counts": (pw("new"), pw("regressed")) == (0, 0),
+        "a cause with no record": pw(["analyzed", ""]) == 1,
+        "not one that failed once, nor one with a record": (pw(["analyzed", ""], failures=1), pw(["board", ""], board="fix-1")) == (0, 0),
+        "CI causes unless parked or held": [pw(["ci", s]) for s in ("torule", "repeat", "fix", "parked")]
+                                           + [pw(["ci", "torule"], board="fix-1")] == [1, 1, 1, 0, 0],
+        "entries to triage": [pw(["todo", s], "candidates.json") for s in ("flakysig", "unknown", "nocause")] == [1, 1, 1],
+        "of the entries with no candidate file, CI ones and verdicts without a cause only": [
+            pw(["todo", s], "others.json") for s in ("flakysig", "unknown", "ci", "nocause")] == [0, 0, 1, 1],
+        "failures back after a fix, with a record or not": (pw(["regressed", "again"], "candidates.json", board="fix-1"),
+                                                            pw(["regressed", "open"], "candidates.json")) == (1, 0),
     }
     cases = dict(cases, pending_work=None)
     st.done = len(cases)
@@ -8220,6 +8261,7 @@ def selftest_pages():
     global REPO
     import contextlib
     import io
+    from xml.etree import ElementTree
     def found(x):
         return [t for _, t in private_texts(x)]
     c = {"private text: an id after a line break": found({"a": ["note\ntrig_abcdefghijkl"]}) == ["trig_abcdefghijkl"],
@@ -8227,6 +8269,18 @@ def selftest_pages():
              "https://claude" + ".ai/x", "session_01" + "a" * 22, "local_0a1b2c3d-", "cse_" + "a" * 12, "ghp_" + "a" * 36,
              "github_pat_" + "a" * 22, "sk-ant-" + "a" * 12])) == 7,
          "private text: PHP's session functions pass": found(["T::t@session_regenerate_id: {", "session_start()", "local_x"]) == []}
+    real = {}
+    for n in ("index.html", "icon.svg"):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "pages", n), encoding="utf-8") as f:
+            real[n] = f.read()
+    try:
+        ElementTree.fromstring(real["icon.svg"])
+        c["icon.svg is well formed, each colour mark once"] = all(real["icon.svg"].count(m) == 1 for m in ICON_MARKS.values())
+    except ElementTree.ParseError:
+        c["icon.svg is well formed, each colour mark once"] = False
+    c["the page links icon.svg and its policy lets it load"] = (
+        f'<link rel="icon" type="image/svg+xml" href="icon.svg?v={BUILD_MARK}">' in real["index.html"]
+        and "img-src 'self'" in real["index.html"])
     repo, cfg, env = REPO, dict(CFG), os.environ.pop("GITHUB_REPOSITORY", None)
     try:
         with tempfile.TemporaryDirectory() as fx:
@@ -8234,7 +8288,7 @@ def selftest_pages():
             os.makedirs(os.path.join(fx, "board", "pages"))
             for n in PAGE_FILES:
                 with open(os.path.join(fx, "board", "pages", n), "w", encoding="utf-8") as f:
-                    f.write(f"{n} v={BUILD_MARK}\n")
+                    f.write(f"{n} v={BUILD_MARK}\n" + (" ".join(ICON_MARKS.values()) if n == "icon.svg" else ""))
 
             def git(*a):
                 return subprocess.run(["git", "-C", fx, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c",
@@ -8281,6 +8335,10 @@ def selftest_pages():
                    for n in ("candidates", "others", "groups", "realsig", "pipe")}
             commit = git("rev-parse", "HEAD")
             c["tracked directories only"] = [r["dir"] for r in got["pipe"]["rows"]] == ["one"]
+            with contextlib.redirect_stderr(io.StringIO()):
+                pipes = repo_pipes(tracked_state_dirs(here))
+            c["pipe --all: one row per repository, its oldest day"] = [
+                (k, v["at"], v["dirs"]) for k, v in pipes.items()] == [("o/r", "2026-11-20", ["one"])]
             c["manual.json is not rewritten"] = open(manual, encoding="utf-8").read() == before
             c["meta: plain values, no repository outside Actions"] = (
                 got["others"]["meta"].get("commit"), got["others"]["meta"].get("realsig"), got["others"]["meta"].get("realsig_by_dir"),
@@ -8289,8 +8347,21 @@ def selftest_pages():
                 x.get("pr") for n in ("candidates", "groups") for x in got[n]["rows"]] == ["o/r#7", "o/r#7"]
             c["real bug records apart, trimmed"] = ([r["test"] for r in got["realsig"]["rows"]] == ["R::t"] and not any(
                 k in r for r in got["realsig"]["rows"] for k in (*BOARD_DROPPED, "board")) and got["others"]["rows"] == [])
-            c["the page carries the commit"] = all(open(os.path.join(out, n), encoding="utf-8").read() == f"{n} v={commit}\n"
-                                                   for n in PAGE_FILES)
+            def text(n):
+                with open(os.path.join(out, n), encoding="utf-8") as f:
+                    return f.read()
+            c["the page carries the commit"] = all(text(n).startswith(f"{n} v={commit}\n") for n in PAGE_FILES)
+            c["no site.json: a grey icon"] = text("icon.svg").endswith("\n#4a4f5a #d5d8de")
+            site = os.path.join(here, "site.json")
+            jdump(site, {"icon": {"light": "#009cde", "dark": "#009cdf"}})
+            build()
+            c["the icon takes the colours of site.json"] = text("icon.svg").endswith("\n#009cde #009cdf")
+            stopped = []
+            for bad in ({"icon": {"light": "blue", "dark": "#009cde"}}, {"icno": ICON_DEFAULT}, {}, []):
+                jdump(site, bad)
+                stopped.append("site.json" in build("site2"))
+            c["a malformed site.json stops it"] = all(stopped)
+            os.remove(site)
             c["no fix-states.json: no date, the pull request decides"] = (
                 got["groups"]["meta"].get("states_read_on"), [r["group"] for r in got["groups"]["rows"]]) == ("", [["board", "open"]])
             states = os.path.join(here, "fix-states.json")
@@ -9219,7 +9290,8 @@ def main():
     bf.add_argument("--remote", default="origin")
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--refresh", action="store_true")
-    pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates, pending) as JSON")
+    pp = sub.add_parser("pipe", help="print what waits for a triage in --dir as JSON")
+    pp.add_argument("--all", action="store_true", help="no --dir: one JSON line per repository, the `pipe` field of its board document")
     cd = sub.add_parser("candidates", help="write candidates/*.md, candidates.json, others.json and groups.json")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/); targets/ and repro/ are read next to it")
     sr = sub.add_parser("scan-report", help="the totals of a SCAN-<date>.md against a commit, each with a second count")
@@ -9267,6 +9339,8 @@ def main():
         return cmd_selftest(args)
     if args.cmd == "pages":
         return cmd_pages(args)
+    if args.cmd == "pipe" and args.all:
+        return cmd_pipe(args)
     if args.cmd == "close":
         return cmd_close(args)
     if args.cmd == "release":
