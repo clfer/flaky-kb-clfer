@@ -214,7 +214,7 @@
   "evidence": [
    "jobs 157562469648, 157620148349, 157631974064, 158411332220: chain ends with 'TransportExceptionInterface expected' at vendor/symfony/http-client-contracts/Test/HttpClientTestCase.php:883",
    "job 158242829581 (testTimeoutOnDestruct): same, line 916, 7.4, 2026-12-23",
-   "repro/released-contracts-timeouts: injected stall, Destruct fails from 170 ms, Initialize from 250 ms",
+   "repro/released-contracts-timeouts: injected stall, 20 runs per value: 100 ms fails 3 and 1 times, 200 ms and more always",
    "not this cause: job 157629616914 (testTimeoutIsNotAFatalError, /timeout-body), a margin #68514 does not change"
   ],
   "fix_idea": "Skip both tests in the component's HttpClientTestCase when the installed contracts have no /timeout-header-slow, as #67860 did for another route (fix-58, user's choice 2026-12-24).",

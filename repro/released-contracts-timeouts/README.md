@@ -24,7 +24,14 @@ In a detached worktree of 7.4: a root `composer.json` that requires only `symfon
     git apply <kb>/repro/released-contracts-timeouts/inject-stall.patch
     STALL_MS=300 <root>/phpunit --do-not-fail-on-deprecation --filter 'AmpHttpClientTest::testTimeoutOnDestruct$'
 
-Measured, one run per value: Destruct passes at 0 to 150 ms and fails at 170 to 500; Initialize passes at 0 to 200 and fails at 250 to 500.
+Measured with the lowest dependencies on PHP 8.2, 20 runs per value, failures all with the CI message:
+
+| stall | 0 | 100 ms | 200 | 300 | 500 | 300, with the fix |
+|---|---|---|---|---|---|---|
+| Destruct | 0 | 3 | 20 | 20 | 20 | 0 (skipped) |
+| Initialize | 0 | 1 | 20 | 20 | 20 | 0 (skipped) |
+
+The reviewer, with its own runs, saw Initialize fail 3 times in 11 at 300 ms: the rate depends on where the stall falls.
 
 ## Fix and verification
 Branch `fix-released-contracts-timeouts` (7.4): the component's `HttpClientTestCase` skips both tests when the test server of the installed contracts has no `/timeout-header-slow` route (user's choice, 2026-12-24; same approach as #67860). No assertion changes. No longer checked: these two tests in the jobs that install a contracts release without the route, until one has #68514.
@@ -34,6 +41,8 @@ Branch `fix-released-contracts-timeouts` (7.4): the component's `HttpClientTestC
 - HttpClient suite without the IPv6 tests: passes on 7.4 with PHP 8.4. With the lowest dependencies on PHP 8.2, 8 IDN tests fail, also without the fix (the image has no `intl`).
 
 Alternative not kept: a copy of both tests in the component on `/timeout-long` (1 s, present in v3.4.4). Tried by editing the installed contracts, it passes with stalls of 0 to 600 ms and still fails under the same mutation; it duplicates about 60 lines.
+
+Reviewer: GREEN on 97a39d7d445.
 
 ## Links
 - Pattern row (`targets/symfony/PATTERNS.md`): `The request was not processed and can be safely retried`
