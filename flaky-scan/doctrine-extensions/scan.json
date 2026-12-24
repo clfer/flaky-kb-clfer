@@ -1,0 +1,37 @@
+{
+ "note": "doctrine-extensions/DoctrineExtensions first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. Only continuous-integration.yml runs tests.",
+ "repo": "doctrine-extensions/DoctrineExtensions",
+ "workflows": [
+  "continuous-integration.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "main"
+ ],
+ "base_branch": "main",
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "failed_step",
+   "infra",
+   "ci_error"
+  ],
+  "ci_errors": true,
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "Gedmo\\Tests\\",
+    "tests/Gedmo/"
+   ]
+  ]
+ },
+ "since": "2026-09-27",
+ "until": "2026-12-25"
+}

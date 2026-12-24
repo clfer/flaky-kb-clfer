@@ -1,0 +1,44 @@
+{
+ "Gedmo\\Tests\\Mapping\\RevisionableORMMappingTest::testRevisionableCompositeMapping@Model with annotations#4eb07189": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: a test the pull request itself adds; one commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Gedmo\\Tests\\Mapping\\RevisionableORMMappingTest::testRevisionableCompositeRelationMapping@Model with annotations#9c7703c8": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: a test the pull request itself adds; one commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Gedmo\\Tests\\Mapping\\RevisionableORMMappingTest::testRevisionableMapping@Model with annotations#3e712ef0": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: a test the pull request itself adds; one commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Gedmo\\Tests\\Mapping\\RevisionableORMMappingTest::testRevisionableWithEmbedded@Model with annotations#23d0ac16": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: a test the pull request itself adds; one commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Gedmo\\Tests\\Translatable\\PersonalTranslationUninitializedCollectionTest::testLoadTranslationsQueriesWhenPersonalTranslationCollectionIsUninitialized#7d803cdb": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: a test the pull request itself adds; one commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Gedmo\\Tests\\Translatable\\PersonalTranslationUninitializedCollectionTest::testLoadTranslationsReadsAnInitializedPersonalTranslationCollection#7d803cdb": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: a test the pull request itself adds; one commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ }
+}
