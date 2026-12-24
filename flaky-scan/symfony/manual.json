@@ -728,6 +728,13 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6": {
   "board": "fix-13",
+  "fixed_by": {
+   "commits": {
+    "7.4": "54446318c72"
+   },
+   "merged_at": "2026-11-28T09:31:47Z",
+   "pr": 68497
+  },
   "links": [
    {
     "date": "2026-10-25",
@@ -739,11 +746,18 @@
    }
   ],
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); dir src/Symfony/Component/HttpKernel/Tests/Fixtures/var, 8.2 to 10-24: check the HttpKernel fix #13 reached 8.2; gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-13",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#bff733bf": {
   "board": "fix-13",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "54446318c72"
+   },
+   "merged_at": "2026-11-28T09:31:47Z",
+   "pr": 68497
+  },
   "links": [
    {
     "date": "2026-10-25",
@@ -755,11 +769,18 @@
    }
   ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-13",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#fa059686": {
   "board": "fix-13",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "54446318c72"
+   },
+   "merged_at": "2026-11-28T09:31:47Z",
+   "pr": 68497
+  },
   "links": [
    {
     "date": "2026-10-25",
@@ -771,7 +792,7 @@
    }
   ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-13",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\ConfigurationTest::testMailerSmimeEncrypterCipherAsConstantName#17fe69cd": {
   "classification_override": "flaky",

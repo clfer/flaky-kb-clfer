@@ -1587,7 +1587,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6": {
   "board": "fix-13",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "54446318c72"
+   },
    "pr": 68497
   },
   "links": [
