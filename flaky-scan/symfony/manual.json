@@ -4731,7 +4731,7 @@
    }
   ],
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: scan triage 2026-12-23: Windows x86, 1.379 s for a 1.0 s bound; single failure",
+  "notes": "2026-12-23: scan triage 2026-12-23: Windows x86, 1.379 s for a 1.0 s bound; single failure\n2026-12-24: watch: fixer triage 2026-12-24, no fix started: user decision, wait for a repeat. Failing SHA 002c9b9163 has the 2 s endpoint of #68514 plus #69339 and #69696, none of which covers this Curl test (its tag of #68316 went with #68514). The 5 PR hits in pr/ predate #68514. On a repeat, consider CurlHttpClientTest::testTimeoutOnInitialize with it: same bound, 2 PR hits after #68514 (jobs 151950501593, 152680091040), now wontfix. Mechanism not reproduced for Curl.",
   "owner": "scan-triage",
   "status": "triaged"
  },
