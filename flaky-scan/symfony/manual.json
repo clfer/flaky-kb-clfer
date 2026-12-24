@@ -3875,6 +3875,13 @@
   "board": "fix-58",
   "cause": "httpclient-released-contracts-margin",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "092240262d0"
+   },
+   "merged_at": "2026-12-24T16:14:31Z",
+   "pr": 70169
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -3928,7 +3935,7 @@
   "links_searched": "2026-12-23",
   "notes": "2026-12-23: scan triage 2026-12-23: low-deps job 158242829581, already counted in the evidence of the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long\n2026-12-24: fix-58: skipped when the installed contracts have no /timeout-header-slow (branch fix-released-contracts-timeouts)",
   "owner": "scan-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "fixed_by": {
@@ -4007,6 +4014,13 @@
   "board": "fix-58",
   "cause": "httpclient-released-contracts-margin",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "092240262d0"
+   },
+   "merged_at": "2026-12-24T16:14:31Z",
+   "pr": 70169
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -4036,7 +4050,7 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: not a restart race; 0.25 s against 0.3 s in the released contracts v3.4.4, see the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long\n2026-12-24: fix-58: skipped when the installed contracts have no /timeout-header-slow (branch fix-released-contracts-timeouts)",
   "owner": "symfony-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "cause": "httpclient-amp-windows-loop-stalls",
