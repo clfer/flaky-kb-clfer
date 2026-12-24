@@ -1,0 +1,2545 @@
+{
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllDeduplicatesSymlinkRoots#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllDeduplicatesSymlinkRoots#b779733e": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllIdentifiesNestedPlugin#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@backslash separators#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@broad glob#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@custom plugin directory#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@direct source file#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@excluded file#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@excluded path regex#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@excluded source subdirectory#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@recursive source glob#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@source and config#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllRequiresPluginDirectoryBoundary#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\MemcachedEngineTest::testClear#414f762b": {
+  "links": [
+   {
+    "date": "2022-02-16",
+    "matched": "testClear",
+    "number": 16329,
+    "pr": false,
+    "state": "closed",
+    "title": "`Cache::clear()` with empty prefix"
+   },
+   {
+    "date": "2020-11-12",
+    "matched": "testClear",
+    "number": 15154,
+    "pr": true,
+    "state": "closed",
+    "title": "[2.x] php-8.0-compat: fix \"Error: Unknown named parameter $subject\""
+   },
+   {
+    "date": "2012-12-26",
+    "matched": "testClear",
+    "number": 1050,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix testClear() case"
+   },
+   {
+    "date": "2011-10-19",
+    "matched": "testClear",
+    "number": 264,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed failing smtp tests when testing on host other then hardcoded 'localhost'."
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClear#3d6aa0c8": {
+  "links": [
+   {
+    "date": "2022-02-16",
+    "matched": "testClear",
+    "number": 16329,
+    "pr": false,
+    "state": "closed",
+    "title": "`Cache::clear()` with empty prefix"
+   },
+   {
+    "date": "2020-11-12",
+    "matched": "testClear",
+    "number": 15154,
+    "pr": true,
+    "state": "closed",
+    "title": "[2.x] php-8.0-compat: fix \"Error: Unknown named parameter $subject\""
+   },
+   {
+    "date": "2012-12-26",
+    "matched": "testClear",
+    "number": 1050,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix testClear() case"
+   },
+   {
+    "date": "2011-10-19",
+    "matched": "testClear",
+    "number": 264,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed failing smtp tests when testing on host other then hardcoded 'localhost'."
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClearBlocking#53f42345": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClearBlockingWithFlush#53f42345": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClearWithFlush#3d6aa0c8": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testGetEventsAreFired#99f2b875": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testReadAndWriteCache#d6c1e146": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testSetWithTtl#d6c1e146": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Command\\I18nExtractCommandTest::testLegacyExtractOverrideReadsTranslations#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Console\\ConsoleInputArgumentTest::testValidateChoiceSeparatorSuccess@2#ecb13f82": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Container\\ContainerTest::testNonExistentClassCausesException#f18fe5bf": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Container\\Inflector\\InflectorAggregateTest::testNoInflectionIsAttemptedOnNonObjects#c6029025": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Container\\Inflector\\InflectorAggregateTest::testNoInflectionIsAttemptedOnNonObjects#ff17c858": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsNoPluginsConfig#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsSimple#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsUnknownPlugin#c83f1da9": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsWithOptions#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testInvalidComposerJson#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testNoPluginConfig#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testOnlyOnePlugin#263da791": {
+  "links": [
+   {
+    "date": "2026-11-26",
+    "matched": "testOnlyOnePlugin",
+    "number": 19837,
+    "pr": true,
+    "state": "closed",
+    "title": "Isolate plugin configuration tests from cached state"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testSimpleConfiWithVersions#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testSimpleConfig#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testSpecificEnvironmentsAndHooks#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testUnknownPlugin#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpression#151d0129": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpression#717dc981": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpressionsInUpdateQuery#151d0129": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpressionsWithTheSamePrefix#151d0129": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpressionsWithTheSamePrefix#405c3bb1": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testNamedWindowsWithTheSamePrefix#047fdac9": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\QueryTests\\CommonTableExpressionQueryTest::testWithInDeleteQuery#ed55efc2": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\QueryTests\\CommonTableExpressionQueryTest::testWithInUpdateQuery#ed55efc2": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\QueryTests\\FunctionsQueryTest::testJsonValue@null#2892a313": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\QueryTests\\FunctionsQueryTest::testJsonValue@string#9388e36c": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testAddConstraintSql#7d78e4df": {
+  "links": [
+   {
+    "date": "2021-05-26",
+    "matched": "testAddConstraintSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnDefinitionSqlUnmappedTypeUnsigned#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@0#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@1#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@10#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@11#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@12#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@13#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@14#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@15#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@16#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@17#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@18#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@19#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@2#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@20#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@21#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@22#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@23#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@24#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@25#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@26#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@27#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@28#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@29#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@3#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@30#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@31#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@32#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@33#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@34#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@35#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@36#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@37#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@38#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@39#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@4#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@40#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@41#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@42#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@43#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@44#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@45#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@46#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@47#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@48#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@49#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@5#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@50#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@51#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@52#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@53#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@54#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@55#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@56#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@57#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@58#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@59#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@6#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@60#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@61#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@62#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@63#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@64#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@65#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@66#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@67#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@68#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@69#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@7#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@70#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@71#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@72#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@73#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@74#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@75#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@76#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@77#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@78#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@79#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@8#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@80#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@81#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@82#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@83#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@84#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@85#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@86#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@87#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@88#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@89#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@9#7d78e4df": {
+  "links": [
+   {
+    "date": "2026-09-18",
+    "matched": "testColumnSql",
+    "number": 19627,
+    "pr": true,
+    "state": "closed",
+    "title": "Keep the unsigned attribute on column types with no abstract mapping"
+   },
+   {
+    "date": "2021-05-26",
+    "matched": "testColumnSql",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSqlPrimaryKey#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@0#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@1#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@2#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@3#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@4#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@5#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@6#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@7#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@8#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateSql#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateSqlCompositeIntegerKey#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateSqlJson#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateTemporary#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testDropConstraintSql#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testDropSql#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testIndexSql@0#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testIndexSql@1#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testTruncateSql#7d78e4df": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeJson#490de1e2": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeTable#d376f1a0": {
+  "links": [
+   {
+    "date": "2022-07-29",
+    "matched": "testDescribeTable",
+    "number": 16656,
+    "pr": false,
+    "state": "closed",
+    "title": "MysqlSchemaTest::testDescribeTable fails with latest mysql version"
+   },
+   {
+    "date": "2019-11-05",
+    "matched": "testDescribeTable",
+    "number": 13843,
+    "pr": true,
+    "state": "closed",
+    "title": "Added TableSchema::TYPE_CHAR to replace fixed-length strings"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeTableGeometry#ed55efc2": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeTableIndexes#1ca6dc3b": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaTest::testDescribeTable#d22e39be": {
+  "links": [
+   {
+    "date": "2022-07-29",
+    "matched": "testDescribeTable",
+    "number": 16656,
+    "pr": false,
+    "state": "closed",
+    "title": "MysqlSchemaTest::testDescribeTable fails with latest mysql version"
+   },
+   {
+    "date": "2019-11-05",
+    "matched": "testDescribeTable",
+    "number": 13843,
+    "pr": true,
+    "state": "closed",
+    "title": "Added TableSchema::TYPE_CHAR to replace fixed-length strings"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Error\\ErrorLoggerTest::testLogExceptionContextWithQueryException#62ecff95": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Error\\ErrorLoggerTest::testLogExceptionContextWithRegularException#62ecff95": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Error\\Renderer\\WebExceptionRendererTest::testRenderMissingOptionalTemplateNotLogged#62ecff95": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Http\\Client\\Adapter\\CurlTest::testNetworkException#6c4628e7": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Http\\Client\\Adapter\\CurlTest::testSendLiveResponseCheck#af36eac7": {
+  "links": [
+   {
+    "date": "2026-11-02",
+    "matched": "testSendLiveResponseCheck",
+    "number": 19765,
+    "pr": true,
+    "state": "closed",
+    "title": "Drop six assertions that cannot run after the expected exception"
+   },
+   {
+    "date": "2026-10-06",
+    "matched": "testSendLiveResponseCheck",
+    "number": 19658,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix order-dependent tests"
+   },
+   {
+    "date": "2019-02-16",
+    "matched": "testSendLiveResponseCheck",
+    "number": 12982,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix return type issues reported by psalm."
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Http\\RateLimit\\Lock\\LockTest::testFileLockRetriesWhenFileWasUnlinked#e0f275b0": {
+  "links_searched": "2026-12-24",
+  "suggested": {
+   "evidence": "tests/TestCase/Http/RateLimit/Lock/LockTest.php changed by every failing commit since its merge-base: 7173c947ba (merge-base 8ba029950e with 5.x)",
+   "rule": "T",
+   "verified": [
+    "7173c947ba"
+   ]
+  }
+ },
+ "Cake\\Test\\TestCase\\Http\\SessionTest::testRenew#566d6fe0": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Http\\SessionTest::testTimeoutUsesTestClock#011207f2": {
+  "links": [
+   {
+    "date": "2026-12-07",
+    "matched": "testTimeoutUsesTestClock",
+    "number": 19891,
+    "pr": true,
+    "state": "closed",
+    "title": "Refactor usage of time() in DatabaseSession and Session"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\I18n\\NumberTest::testToReadableSize#9388e36c": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Lock\\Engine\\DatabaseLockEngineTest::testInitUnsupportedDriver#c4f091fd": {
+  "links_searched": "2026-12-24",
+  "suggested": {
+   "evidence": "tests/TestCase/Lock/Engine/DatabaseLockEngineTest.php changed by every failing commit since its merge-base: d1e9f333ba (merge-base 810d77eee7 with 5.next)",
+   "rule": "T",
+   "verified": [
+    "d1e9f333ba"
+   ]
+  }
+ },
+ "Cake\\Test\\TestCase\\Lock\\Engine\\DatabaseLockEngineTest::testLockReleasedOnDisconnect#c070a267": {
+  "links_searched": "2026-12-24",
+  "suggested": {
+   "evidence": "tests/TestCase/Lock/Engine/DatabaseLockEngineTest.php changed by every failing commit since its merge-base: d1e9f333ba (merge-base 810d77eee7 with 5.next)",
+   "rule": "T",
+   "verified": [
+    "d1e9f333ba"
+   ]
+  }
+ },
+ "Cake\\Test\\TestCase\\Log\\Engine\\FileLogTest::testRotation#a2f5ec6f": {
+  "links": [
+   {
+    "date": "2026-10-06",
+    "matched": "testRotation",
+    "number": 19658,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix order-dependent tests"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Mailer\\Transport\\SmtpTransportTest::testSendHeadersStripCrlf#3de3c680": {
+  "links": [
+   {
+    "date": "2026-10-06",
+    "matched": "testSendHeadersStripCrlf",
+    "number": 19657,
+    "pr": true,
+    "state": "closed",
+    "title": "Restore frozen test time and save points after the tests that change them"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Mailer\\Transport\\SmtpTransportTest::testSerializeCleanupSocket#acd4fc11": {
+  "links": [
+   {
+    "date": "2026-10-06",
+    "matched": "testSerializeCleanupSocket",
+    "number": 19658,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix order-dependent tests"
+   },
+   {
+    "date": "2022-02-05",
+    "matched": "testSerializeCleanupSocket",
+    "number": 16297,
+    "pr": true,
+    "state": "closed",
+    "title": "Remove unneeded null type from properties."
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveAppendSaveStrategy#ff17c858": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveReplaceSaveStrategyNotAdding#b779733e": {
+  "links": [
+   {
+    "date": "2026-10-06",
+    "matched": "testSaveReplaceSaveStrategyNotAdding",
+    "number": 19653,
+    "pr": true,
+    "state": "closed",
+    "title": "Stop SelectQueryTest leaking identifier quoting into later tests"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testFindSingleLocaleAssociatedEnv#263da791": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testTranslationsHasMany#ccf814b8": {
+  "links": [
+   {
+    "date": "2026-12-13",
+    "matched": "testTranslationsHasMany",
+    "number": 19949,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix translation tests failing in random order"
+   },
+   {
+    "date": "2026-10-06",
+    "matched": "testTranslationsHasMany",
+    "number": 19656,
+    "pr": true,
+    "state": "closed",
+    "title": "Remove stale database test skips"
+   },
+   {
+    "date": "2021-05-04",
+    "matched": "testTranslationsHasMany",
+    "number": 15488,
+    "pr": true,
+    "state": "closed",
+    "title": "Skip TranslateBehaviorTest::testTranslationsHasMany on mysql8"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testTranslationsHasManyWithOverride#ccf814b8": {
+  "links": [
+   {
+    "date": "2026-12-13",
+    "matched": "testTranslationsHasManyWithOverride",
+    "number": 19949,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix translation tests failing in random order"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testNestedMatchingConditionsStayOnTheirOwnJoin#01dcbe31": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testSubqueryStrategyDeduplicatesPaginatedResults#2e7fbc86": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testFormatResultsBelongsToMany#ccf814b8": {
+  "links": [
+   {
+    "date": "2016-10-28",
+    "matched": "testFormatResultsBelongsToMany",
+    "number": 9669,
+    "pr": true,
+    "state": "closed",
+    "title": "Proposed fix for #9634"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testSelectRandomIsNotConstant#7a2ef224": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\TableTest::testDebugInfo#ccf814b8": {
+  "links": [
+   {
+    "date": "2016-07-08",
+    "matched": "testDebugInfo",
+    "number": 9084,
+    "pr": false,
+    "state": "closed",
+    "title": "The check \"$result instanceof ResultSet\" in Cake\\ORM\\Query::_decorateResults always fails"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\TableTest::testDeleteDependent#d0422cc2": {
+  "links": [
+   {
+    "date": "2026-10-06",
+    "matched": "testDeleteDependent",
+    "number": 19658,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix order-dependent tests"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\TableTest::testDeleteNoDependentNoCascade#ab844eef": {
+  "links": [
+   {
+    "date": "2026-12-14",
+    "matched": "testDeleteNoDependentNoCascade",
+    "number": 19959,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix order-dependent ORM table tests"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\TableTest::testLoadIntoMany#ccf814b8": {
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\TableTest::testSaveHasMany#c070a267": {
+  "links": [
+   {
+    "date": "2026-12-14",
+    "matched": "testSaveHasMany",
+    "number": 19959,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix order-dependent ORM table tests"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\ORM\\TableTest::testSaveHasManyOverwrite#ab844eef": {
+  "links": [
+   {
+    "date": "2026-12-14",
+    "matched": "testSaveHasManyOverwrite",
+    "number": 19959,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix order-dependent ORM table tests"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\Routing\\Middleware\\AssetMiddlewareTest::testPluginAssetHeaders#9388e36c": {
+  "links": [
+   {
+    "date": "2026-11-27",
+    "matched": "testPluginAssetHeaders",
+    "number": 19846,
+    "pr": true,
+    "state": "closed",
+    "title": "Use the test clock in AssetMiddleware and DateTime::listTimezones()"
+   }
+  ],
+  "links_searched": "2026-12-24"
+ },
+ "Cake\\Test\\TestCase\\View\\Helper\\HtmlHelperTest::testPluginScriptTimestamping#4cd155e4": {
+  "links_searched": "2026-12-24"
+ },
+ "FATAL During inheritance of Cake\\ORM\\Locator\\LocatorInterface, while autoloading Cake\\#5f963904": {
+  "links_searched": "2026-12-24"
+ },
+ "FATAL During inheritance of Cake\\ORM\\Locator\\LocatorInterface, while autoloading Cake\\#e7813f9e": {
+  "links_searched": "2026-12-24"
+ }
+}

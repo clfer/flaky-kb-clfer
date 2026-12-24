@@ -1,0 +1,90 @@
+{
+ "note": "cakephp/cakephp first scan (local session, 2026-12-24), window 2026-09-26..2026-12-24, full logs through gh. Tests run with --order-by=random.",
+ "repo": "cakephp/cakephp",
+ "workflows": [
+  "ci.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "4.x",
+  "5.x",
+  "5.next",
+  "6.x"
+ ],
+ "base_branch": "5.x",
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "failed_step",
+   "infra",
+   "ci_error"
+  ],
+  "ci_errors": true,
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "Cake\\Test\\",
+    "tests/"
+   ]
+  ],
+  "infra": [
+   [
+    "LocalDB was not ready after|Sqlcmd: Error: .*Login timeout expired",
+    "INFRA SQL Server: LocalDB not ready (Windows job)"
+   ],
+   [
+    "phive: line \\d+: syntax error near unexpected token|Failed to download load https://api\\.github\\.com/\\S+: HTTP Code \\d+",
+    "INFRA phive: tool download failed"
+   ]
+  ],
+  "failed_step": {
+   "rules": [
+    [
+     "composer rector-",
+     "",
+     "setup",
+     "rector"
+    ],
+    [
+     "vendor/bin/structarmed",
+     "",
+     "setup",
+     "structarmed (layer rules)"
+    ],
+    [
+     "vendor/bin/phpcs",
+     "",
+     "setup",
+     "code style (phpcs)"
+    ],
+    [
+     "php contrib/",
+     "",
+     "setup",
+     "contrib validation scripts"
+    ],
+    [
+     "composer require --dev dereuromark/composer-prefer-lowest",
+     "",
+     "setup",
+     "prefer-lowest check"
+    ],
+    [
+     "",
+     "Parse error: syntax error",
+     "setup",
+     "PHP parse error"
+    ]
+   ]
+  }
+ },
+ "since": "2026-09-26",
+ "until": "2026-12-24"
+}
