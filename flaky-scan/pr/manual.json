@@ -11127,10 +11127,18 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus#263da791": {
-  "classification_override": "unknown",
+  "board": "fix-66",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "8.2": "b5512573dc"
+   },
+   "merged_at": "2026-10-04T14:13:27Z",
+   "pr": 66615
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/triaged; 5 runs in 2 days (10-03..04) in unit (8.4, low-deps) 8.2 only: likely breakage during the Messenger batch work; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/triaged; 5 runs in 2 days (10-03..04) in unit (8.4, low-deps) 8.2 only: likely breakage during the Messenger batch work; gate: pass\n2026-12-24: fix-66: already fixed upstream by #66615 (test-only). All 15 failures ran commits without it, none since. Not a breakage of the Messenger batch work: a suspended fiber of ParallelExecutionStrategyTest is destroyed by the GC while an exception unwinds, and PHP before 8.4.28 skips the catch. Skipping the catch of ReflectionExtractor::getMutatorMethod() gives the CI diff (likely spot).",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsRetriedFromAFailureTransportThatSignsEveryMessage#11ead5fc": {
   "classification_override": "real",

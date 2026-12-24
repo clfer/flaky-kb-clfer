@@ -435,6 +435,23 @@
   "mechanism": "The test waits for \"Receiving messages...\" then usleep(100ms) and signals; the child may not have fetched the message and entered the handler (sleep(30)) yet on a loaded runner, so the SIGTERM is not honoured and the process is still running after 10 s",
   "title": "AmqpExtIntegrationTest::testItReceivesSignals sends SIGTERM 100 ms after the banner"
  },
+ "messenger-suspended-fiber-gc": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-66",
+  "evidence": [
+   "all 15 failures of testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus (5 push, 10 PR, 2026-10-03..04, low-deps) predate #66615; none since, to 2026-12-23",
+   "fix-66: 7 of the 16 ParallelExecutionStrategyTest tests leave a fiber behind at ed4c60b1ca, none with #66615",
+   "fix-66, PHP 8.4.26 (the CI version): a suspended fiber destroyed during unwinding in RoutableMessageBus::dispatch() or ClaimCheckSerializer::retrieveClaim() makes the exception escape Worker::run(); every injection passes on 8.4.28",
+   "fix-66: skipping by hand the catch of ReflectionExtractor::getMutatorMethod() gives the CI diff ([] instead of [command.bus]); likely spot, not reached with a real collection"
+  ],
+  "fix_idea": "Done upstream: symfony/symfony#66615 collects the fibers in tearDown() of ParallelExecutionStrategyTest",
+  "mechanism": "ParallelExecutionStrategyTest leaves amphp receives suspended in reference cycles; when the garbage collector destroys such a fiber while a later test's exception unwinds, PHP before 8.4.28 can skip the catch that should handle it (php/php-src#24117)",
+  "ticket": "",
+  "title": "Suspended fibers left by ParallelExecutionStrategyTest make PHP skip a catch in FailureIntegrationTest"
+ },
  "messenger-worker-batch-idle-timeout": {
   "actionable": "",
   "actionable_by": "",
