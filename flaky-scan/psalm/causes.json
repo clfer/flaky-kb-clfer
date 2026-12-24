@@ -42,6 +42,22 @@
   "ticket": "",
   "title": "6.x Windows jobs: OPcache shares a Config class that is still final"
  },
+ "overlay-process-dies-php83": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 51317976312 job 158533777519 (2026-12-23, branch encapsulated-string-analyzer): OverlayEndToEndTest::testSignatureChangeAnalysesTheDependentsTheIndexNames, \"The analysis stopped without an answer\"",
+   "run 51285628980 job 158423737609 (2026-12-23, branch fix/owner-location): OverlayEndToEndTest::testIssuesInDependentFiles, \"A worker stopped without an answer\"",
+   "both on Linux PHP 8.3 1/8, two unrelated branches; in the second run the same tests passed on every other PHP version"
+  ],
+  "fix_idea": "Print the STDERR of the dead process in the failure message, then look for a PHP 8.3 crash (JIT or fork)",
+  "mechanism": "Not known: the analysis process or one of its workers stops without an answer (crash or out of memory); the log does not hold its STDERR",
+  "ticket": "",
+  "title": "Overlay analysis: the process or a worker dies without an answer on PHP 8.3"
+ },
  "pool-late-fork-inherits-event-loop": {
   "actionable": "",
   "actionable_by": "",
@@ -80,7 +96,8 @@
   "board": "",
   "evidence": [
    "MatchTest (5 s): 15 failures on 14 branches, Windows, 2026-11-27..29, passed on re-run; vimeo/psalm#15464 removed the timing",
-   "TaintFlowGraphTest (2 s): 2.02 s on PHP 8.6 and 2.15 s on PHP 8.3, two unrelated branches, all peers green; the limit is still on master (tests/TaintFlowGraphTest.php, read 2026-12-15)"
+   "TaintFlowGraphTest (2 s): 2.02 s on PHP 8.6 and 2.15 s on PHP 8.3, two unrelated branches, all peers green; the limit is still on master (tests/TaintFlowGraphTest.php, read 2026-12-15)",
+   "OverlayCommandEndToEndTest::testDeadlineCountsFromTheStart (2 s): 2.09 s on Windows, run 51451061663 job 158992339654 (2026-12-23); vimeo/psalm#18306 raised the limit to 3 s before its merge"
   ],
   "fix_idea": "Count the work done (flows visited) instead of timing it, as vimeo/psalm#15464 did for MatchTest",
   "mechanism": "The test asserts that a step takes less than 2 s or 5 s of hrtime; a loaded runner exceeds the limit with correct results",

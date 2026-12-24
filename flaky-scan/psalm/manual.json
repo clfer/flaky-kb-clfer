@@ -1,4 +1,10 @@
 {
+ "/home/runner/work/psalm/psalm/tests/EndToEnd/PsalmMcpEndToEndTest.php:857#9b29a411": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: fails in every PHP version of the PR branch simplify-project-analyzer (#18026): its own change.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "D:/a/psalm/psalm/tests/EndToEnd/CachesPsalmInit.php:45#5ff0a316": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -180,6 +186,12 @@
   "notes": "2026-12-24: scan triage 2026-12-23: fixed by #17662 for the Windows failures: tempnam() keeps 3 characters of the prefix and 16 random bits on Windows, so test classes running in parallel got the same directory; every failing run was created before the merge. Verdict for the whole group of end-to-end tests, from the job, the messages and the dates, not log by log",
   "owner": "scan-triage",
   "status": "fixed"
+ },
+ "D:/a/psalm/psalm/tests/EndToEnd/PsalmMcpEndToEndTest.php:857#9b29a411": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: fails in every PHP version of the PR branch simplify-project-analyzer (#18026): its own change.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "D:/a/psalm/psalm/tests/EndToEnd/PsalmShepherdEndToEndTest.php:241#9b29a411": {
   "classification_override": "flaky",
@@ -557,6 +569,12 @@
   "notes": "2026-12-24: scan triage 2026-12-23: fixed by #17662 for the Windows failures: tempnam() keeps 3 characters of the prefix and 16 random bits on Windows, so test classes running in parallel got the same directory; every failing run was created before the merge. Verdict for the whole group of end-to-end tests, from the job, the messages and the dates, not log by log",
   "owner": "scan-triage",
   "status": "fixed"
+ },
+ "D:/a/psalm/psalm/tests/LanguageServer/CompletionTest.php:873#801a8f13": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17870: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Cannot use function strtolower as strtolower because the name is already in use #75abfe8d": {
   "classification_override": "real",
@@ -4262,6 +4280,12 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "Psalm\\Tests\\AssertAnnotationTest::testValidCode@assertOnKeyedArrayWithClassStringOffset#018a9825": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17813: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\AssertAnnotationTest::testValidCode@assertTemplateKeyedArrayTemplateKeyedArrayIfTrueFalseCompareFalsy#0927b073": {
   "links": [
    {
@@ -4319,6 +4343,12 @@
   "classification_override": "real",
   "notes": "[B] no PHP version passes it on these commits, and the case fails in 3 or more jobs of another commit or under another signature: 6520e4a0 (orklah:mixed-into-template-param)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\AssertAnnotationTest::testValidCode@assertWithEmptyStringOnKeyedArray#018a9825": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17813: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\AssertAnnotationTest::testValidCode@assertionOfABuiltinThatReturnsZeroHoldsWhenItIsComparedToFalse#385d249c": {
@@ -5368,6 +5398,24 @@
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 5 jobs of every failing commit (PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 102014be (danog:merge-6x-20261027)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Cache\\CapabilityRestrictionCacheTest::testDiffRunsFromTheCacheMatchARunOfAllTheCode#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17500: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Cache\\ContentsAfterAnalysisTest::testAnEditorKeepsTheContents#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #16806: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Cache\\ContentsAfterAnalysisTest::testIssuesReportedAfterTheAnalysisOfTheirFileReadItAgain#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #16806: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\Cache\\PluginCacheDependenciesTest::testAPluginClassAmongTheProjectFilesDependsOnlyOnItsFile#263da791": {
@@ -6510,6 +6558,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\CapabilityRestrictionTest::testRestrictionsChangeNoOtherIssue#1ea6282d": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17500: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\CastTest::testValidCode@strvalAndInterpolationConvertLikeAStringCast#1006d495": {
   "links": [
    {
@@ -6563,10 +6617,22 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "Psalm\\Tests\\CastTest::testValidCode@strvalAndInterpolationConvertLikeAStringCast#3cb79418": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #16893: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\CastTest::testValidCode@strvalAndInterpolationConvertLikeAStringCast#867ea74b": {
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): d27380e1 (jirkace:fix-11567) and 1 more commits",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\ClassLikeStringTest::testInvalidCode@genericTypeWithoutAnyValidType#96e2c03e": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17984: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\ClassStringLiteralConfigTest::testEnabledDoesNotAcceptInvalidClassNames@notCallable#ea6dde65": {
@@ -7042,6 +7108,12 @@
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 7045045a (jirkace:fix/11461-unsafe-new-object)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\ClosureTest::testInvalidCode@closureUnsettingAnElementOfAVariableVariableDropsTheClausesOnItsByRefCaptures#6eabbbc6": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18062: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\ClosureTest::testValidCode@FirstClassCallable:InstanceMethod:ClassTemplatesAndStatic#263da791": {
@@ -8064,6 +8136,24 @@
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 154db597 (jirkace:fix/9618-typed-property-before-php74)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Config\\ConfigTest::testSinksOfExtensionsComposerJsonDoesntRequire@PDOStatement::fetchObject#9a22d170": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17726: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Config\\ConfigTest::testSinksOfExtensionsComposerJsonDoesntRequire@mysqli_fetch_object#f17ea6c8": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17726: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Config\\ConfigTest::testSinksOfExtensionsComposerJsonDoesntRequire@mysqli_result::fetch_object#f17ea6c8": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17726: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\Config\\ConfigTest::testSinksOfExtensionsWithoutTheirStubs@DOMXPath::evaluate#6aab9e66": {
@@ -9233,9 +9323,29 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\EndToEnd\\OverlayCommandEndToEndTest::testDeadlineCountsFromTheStart#2a89d83a": {
+  "cause": "wall-clock-limit-in-test",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "82c64f3d41a"
+   },
+   "merged_at": "2026-12-23T22:45:33Z",
+   "pr": 18306
+  },
+  "notes": "2026-12-24: full analysis 2026-12-24: the limit of 2 s was already on master and was missed by 0.09 s on Windows; fixed by #18306, which raised it to 3 s. Read in the log and the code.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testAFileInAnotherCase#263da791": {
   "classification_override": "real",
   "notes": "2026-12-24: scan triage 2026-12-23: only on the branches that write the overlay and cache-identity features: their own change, inferred from the branches",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testAFileInAnotherCaseIsNoFileOfTheProject#515fefb3": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
@@ -9248,6 +9358,18 @@
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testAMissingBaselineIsAConfigFailure#263da791": {
   "classification_override": "real",
   "notes": "2026-12-24: scan triage 2026-12-23: only on the branches that write the overlay and cache-identity features: their own change, inferred from the branches",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testAnAnswerThatCannotBeWrittenExits255#978df8b5": {
+  "classification_override": "unknown",
+  "notes": "2026-12-24: full analysis 2026-12-24: watch: proc_open() gave no process, Windows, one failure (run 45033254284, 2026-11-22), passed on re-run of the same commit; the test now opens the process through a shared helper. A second failure is needed to name a cause.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testAnOverlayCannotChangeTheConstantsAndClassAliasesOfAnAutoloadedFile#1d775c2a": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: the test aliases an internal class, which PHP refuses before 8.3: only the PHP 8.2 job failed; the PR #17952 was merged later with every job green or corrected.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
@@ -9298,6 +9420,13 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testIssuesInDependentFiles@issue in a trait that another class has already#e5fc6128": {
+  "cause": "overlay-process-dies-php83",
+  "classification_override": "flaky",
+  "notes": "2026-12-24: full analysis 2026-12-24: the overlay process died without an answer on PHP 8.3 only, in two different tests on two unrelated branches the same day: flaky, mechanism not known.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testNotCheckedListsWhatTheConfigRuns#94dc0e84": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -9311,6 +9440,12 @@
   "notes": "2026-12-24: scan triage 2026-12-23: process timeout on Windows; #18306 (2026-12-23) splits the class, which ran 10 minutes in one worker, and starts fewer processes: likely fixed, by symptom and date",
   "owner": "scan-triage",
   "status": "fixed"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testNotModelledListsThePlugins#19c61bf1": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #13778: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testNotModelledListsThePlugins#94ac2ba2": {
   "classification_override": "real",
@@ -9380,10 +9515,17 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testServerWithoutForkAnswersUnsupportedAndTheSessionRunsTheCommand#e8b8c36e": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: segmentation fault (signal 11) on PHP 8.2 and 8.3 in every run of three branches of the overlay work, on the same day: a break of that work, not an intermittent failure.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testSignatureChangeAnalysesTheDependentsTheIndexNames#6a35a2c4": {
-  "classification_override": "unknown",
+  "cause": "overlay-process-dies-php83",
+  "classification_override": "flaky",
   "links_searched": "2026-12-24",
-  "notes": "2026-12-24: scan triage 2026-12-23: watch: a worker of the overlay analysis stopped without an answer, one failure (run 51317976312, Linux, PHP 8.3)",
+  "notes": "2026-12-24: scan triage 2026-12-23: watch: a worker of the overlay analysis stopped without an answer, one failure (run 51317976312, Linux, PHP 8.3)\n2026-12-24: full analysis 2026-12-24: the overlay process died without an answer on PHP 8.3 only, in two different tests on two unrelated branches the same day: flaky, mechanism not known.",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -9398,6 +9540,60 @@
   "links_searched": "2026-12-12",
   "notes": "[E] case added by the branch; the next green run edits this test's file: d5713d52 (alies-dev:overlay-4-server-api) and 1 more commits",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@class constant an autoload file is made of#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@constant another autoload file is made of#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@constant that two functions define, one of them changed#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@constant with one of two values, one of them changed#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@file with a constant whose type the scan does not know#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@function that gives the value of a constant#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@included file that gives the value of a constant#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@removed class_alias behind a condition#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayOracleTest::testNoAnswerWhereOnlyRunningTheProjectTells@removed class_alias of an autoload file#0b5d2574": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17952: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\EndToEnd\\ParallelAutoloadScanTest::testAutoloadFilesAreRegisteredInOrder@a constant defined from the type of a constant of another file#31db5ea2": {
@@ -12382,6 +12578,11 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Psalm\\Tests\\EndToEnd\\PsalmReadOnlyCacheEndToEndTest::testNamesWhatTheClosestCacheDiffersIn#9388e36c": {
+  "notes": "2026-12-24: full analysis 2026-12-24: flaky in the PR read-only-cache (#17945): two caches are equally close and either may be named; one failure on PHP 8.3 only. The test was dropped before the merge and is not on master (checked 2026-12-24): nothing to fix. Mechanism read from the message, not reproduced.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "Psalm\\Tests\\EndToEnd\\PsalmShepherdEndToEndTest::testPsalmAddsOnlyTheSchemeToAShepherdHost#0508d10d": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -13297,6 +13498,36 @@
   "links_searched": "2026-12-12",
   "notes": "new test of the branch expects 'src\\Preloaded.php' but Psalm prints 'src/Preloaded.php' on Windows; deterministic",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmTimeoutEndToEndTest::testARunStoppedWhileScanningAnalysesNothing#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: new tests of the open PR #18178 (--timeout), Windows: they compare output with other line endings, or fail in the same way in several runs in a row.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmTimeoutEndToEndTest::testATimeoutThatCannotBeKeptIsRejected@a baseline#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: new tests of the open PR #18178 (--timeout), Windows: they compare output with other line endings, or fail in the same way in several runs in a row.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmTimeoutEndToEndTest::testATimeoutThatCannotBeKeptIsRejected@given twice#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: new tests of the open PR #18178 (--timeout), Windows: they compare output with other line endings, or fail in the same way in several runs in a row.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmTimeoutEndToEndTest::testATimeoutThatCannotBeKeptIsRejected@no seconds#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: new tests of the open PR #18178 (--timeout), Windows: they compare output with other line endings, or fail in the same way in several runs in a row.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmTimeoutEndToEndTest::testTheAnalysisStoppedAtTheDeadlineReportsTheFilesItAnalysed#b5653b35": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: new tests of the open PR #18178 (--timeout), Windows: they compare output with other line endings, or fail in the same way in several runs in a row.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\EndToEnd\\PsalterEndToEndTest::testAMissingRelativeRootDirectoryIsShownFromTheCurrentDirectory#03330de5": {
@@ -16093,6 +16324,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#50a6b6e2": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: the PR #18007 makes Psalm load the class Socket, which the fixture refuses; the same test failed in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#6b1ad504": {
   "classification_override": "real",
   "links": [
@@ -16375,6 +16612,12 @@
    }
   ],
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\EnumTest::testValidCode@traitWithTheMethodsOfAnEnum#0ddca76b": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: PHP 8.6 only, new test of #18282; the test and the code were corrected by the next commit of the branch (8124e0f8), read in its diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\ExtensionRequirementTest::testInvalidCode@unparseableExtensionRequirementIsAnIssue#4a3cee5a": {
   "classification_override": "real",
@@ -16753,6 +16996,12 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "Psalm\\Tests\\FileManipulation\\ParamTypeManipulationTest::testValidCode@addMissingParamTypeBeforeACommentWithAnAmpersandOrAnEllipsis#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: the test used a comment PHP 8.2 does not accept there; corrected by the next commit of the branch (c06e7ed3), read in its diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\FileManipulation\\UnusedVariableManipulationTest::testValidCode@dontRemoveAssignmentReadAfterPossiblyUndefinedFix#9388e36c": {
   "links": [
    {
@@ -16924,6 +17173,24 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "Psalm\\Tests\\FileUpdates\\AnalyzedMethodTest::testValidInclude@basicRequire#aa4ff16e": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: PR #12405, which moves the tests to a new PHPUnit version: named and positional arguments mixed in its data sets.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\FileUpdates\\AnalyzedMethodTest::testValidInclude@dontInvalidateTraitMethods#aa4ff16e": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: PR #12405, which moves the tests to a new PHPUnit version: named and positional arguments mixed in its data sets.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\FileUpdates\\AnalyzedMethodTest::testValidInclude@rescanPropertyAssertingMethod#aa4ff16e": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: PR #12405, which moves the tests to a new PHPUnit version: named and positional arguments mixed in its data sets.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\FileUpdates\\ErrorAfterUpdateTest::testErrorAfterUpdate@invalidateAfterConstantChange#334a936c": {
   "links_searched": "2026-12-12"
  },
@@ -16962,6 +17229,12 @@
  },
  "Psalm\\Tests\\FileUpdates\\ErrorAfterUpdateTest::testErrorAfterUpdate@unusedPropertyReferencedInMethod#334a936c": {
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\FileUpdates\\ErrorFixTest::testCapabilityRestrictionKeepsTheRecordsOfSkippedMethods#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17500: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\FileUpdates\\ErrorFixTest::testErrorFix@addReturnTypesToSingleMethod#ff17c858": {
   "links": [
@@ -18421,6 +18694,12 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "Psalm\\Tests\\FunctionCallTest::testValidCode@callGivenAnObjectIsNotRemembered#d2739af9": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18308: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\FunctionCallTest::testValidCode@explodeWithDynamicDelimiterAndSmallPositiveLimit#263da791": {
   "links": [
    {
@@ -18955,6 +19234,12 @@
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 62ebc41f (jirkace:fix/15868-strpos-empty-needle)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\FunctionCallTest::testValidCode@sodiumSecretstreamPushTagIsAnIntBelowPhp80#14d77c6d": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #16956: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\FunctionCallTest::testValidCode@trimThatIsNotOfOneLiteralKeepsTheStubType#263da791": {
@@ -20505,6 +20790,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\IssueSuppressionTest::testUnusedSuppressionAfterTwoOthersIsReportedWhereItsNameIs#22c351a2": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17612: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\LanguageServer\\DiagnosticTest::testABurstOfChangesIsAnalyzedOnceAtTheLatestVersion#263da791": {
   "classification_override": "real",
   "links": [
@@ -20981,6 +21272,24 @@
    }
   ],
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\Loop\\ForeachTest::testValidCode@foreachOverATemplateTakesTheValuesOfEveryTypeOfItsBound#ff977228": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17981: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Loop\\ForeachTest::testValidCode@mongodbCursorInterfaceWithTypeArgumentsYieldsItsKeysAndDocuments#f5a35541": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17448: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Loop\\ForeachTest::testValidCode@mongodbCursorInterfaceWithoutTypeArgumentsYieldsDocuments#d13d0ada": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17448: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\Loop\\LoopPassesTest::testPassesOverTheLoopBody@nestedLoopWithABreakStartsOver#ff17c858": {
   "classification_override": "real",
@@ -22476,6 +22785,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\MissingExtensionRequirementTest::testValidCode@objectIsAnInstanceOfOneOfTwoClassesOfTheExtension#d5d7ca16": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17288: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\MixinAnnotationTest::testInvalidCode@unparseableMixinTypeIsAnIssue#c68a0005": {
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 8797eb1d (jirkace:fix/16735-type-ending-in-comma)",
@@ -22925,6 +23240,18 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\ProjectCheckerTest::testAFileAsPathArgumentReportsTheIssuesOfAProjectTraitItUsesLikeAFullRun#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18136: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\ProjectCheckerTest::testAFileOutsideTheProjectAsPathArgumentReportsItsIssuesWithHideExternalErrors#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18136: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\ProjectCheckerTest::testCheck#d4c3d567": {
   "classification_override": "real",
   "links_searched": "2026-12-12",
@@ -23015,6 +23342,18 @@
   "links_searched": "2026-12-12",
   "notes": "[D] case added by the branch, fails again on later commits: 5b2c7e05 (xtrime-ru:diff-improvements) and 3 more commits",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\ProjectCheckerTest::testFilesAsPathArgumentsHideTheIssuesOfTheCodeOutsideTheProjectWithHideExternalErrors#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18136: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\ProjectCheckerTest::testFilesAsPathArgumentsReportTheIssuesOfTheCodeOutsideTheProjectThatTheyUse#da049fd9": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18136: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\ProjectCheckerTest::testPartialRunInvalidatesTheFullAnalysisSnapshot#dc6b25e7": {
@@ -24942,6 +25281,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\ReturnTypeTest::testInvalidCode@objectCastFromArrayWithMissingKey#4c00804d": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18308: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\ReturnTypeTest::testValidCode@infersCallableReturnTypes#263da791": {
   "links": [
    {
@@ -25386,6 +25731,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\StubTest::testOwnPropertyOfClassUsingStubbedTraitConstructorIsNotInitialized#e1705b8a": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17707: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\StubTest::testPhpStormMetaParsingFile#53b0ddfc": {
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): f27283f8 (jirkace:feat/wrong-case-function)",
@@ -25408,6 +25759,12 @@
   "classification_override": "real",
   "notes": "[E] case added by the branch; the next green run edits this test's file: 9b19ddfa (alies-dev:alies-dev/fix-stub-scan-cache-6x)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPropertyShadowingAPrivateOneOfStubbedParentIsNotInitialized#0c15741c": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17707: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\StubTest::testStaticCallOfInstanceMethodOfAStubReportsTheStubMethod#e8132455": {
@@ -29687,6 +30044,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\Taint\\TaintCases4Test::testValidCode@taintOfABranchThatThrowsIsReplacedByTheCatch#2c456fa0": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17115: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\Taint\\TaintCases4Test::testValidCodeTrackingUnusedVariables@queryInAVariableIsReadFromWhatItStartsWithWhenKnownTextFollows#48e9f112": {
   "links": [
    {
@@ -29704,6 +30067,12 @@
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): bc7fb1e6 (danog:database-taint-rows)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Taint\\TaintCases4Test::testValidCodeTrackingUnusedVariables@taintOfABranchThatThrowsIsReplacedByTheCatch#2c456fa0": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17115: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\Taint\\TaintCases5Test::testInvalidCode@aDespecializedHelperReturnsWhatReachedItThroughASpecializedFunctionInALaterRound#334a936c": {
@@ -36105,6 +36474,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\TypeReconciliation\\ConditionalTest::testValidCode@callableOffsetIsset#c9975074": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #16093: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\TypeReconciliation\\ConditionalTest::testValidCode@classResolvesBackToSelfAfterComparison#263da791": {
   "links": [
    {
@@ -40015,6 +40390,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\TypeReconciliation\\ValueTest::testValidCode@notCountableCallableOrIterable#ae8d4be2": {
+  "classification_override": "real",
+  "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #18081: its own change. The same test also failed on that branch under another signature, in every PHP version on Linux.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\TypeReconciliation\\ValueTest::testValidCode@notLiteralEmptyKeepsKindOfString#472d4f8b": {
   "classification_override": "real",
   "notes": "[B] no PHP version passes it on these commits, and the case fails in 3 or more jobs of another commit or under another signature: 51c7ec62 (danog:webmozart-assert-plugin) and 1 more commits",
@@ -40440,11 +40821,23 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "UNATTRIBUTED Build and test the phar#40b9188f": {
+  "classification_override": "infra",
+  "notes": "2026-12-24: full analysis 2026-12-24: github.com refused the connection of the checkout step (run 50378386907, master, 34 of 44 jobs failed): outside the repository. Read in the log of one job, the others by the same run.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "UNATTRIBUTED Check PHP syntax#40b9188f": {
   "classification_override": "real",
   "notes": "Every log read by pattern: 2 error of the branch itself",
   "owner": "psalm-triage",
   "status": "not-flaky"
+ },
+ "UNATTRIBUTED Code Style Analysis#40b9188f": {
+  "classification_override": "infra",
+  "notes": "2026-12-24: full analysis 2026-12-24: github.com refused the connection of the checkout step (run 50378386907, master, 34 of 44 jobs failed): outside the repository. Read in the log of one job, the others by the same run.",
+  "owner": "scan-triage",
+  "status": "wontfix"
  },
  "UNATTRIBUTED Hack conformance#40b9188f": {
   "classification_override": "unknown",
