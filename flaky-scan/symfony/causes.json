@@ -217,7 +217,7 @@
    "repro/released-contracts-timeouts: injected stall, Destruct fails from 170 ms, Initialize from 250 ms",
    "not this cause: job 157629616914 (testTimeoutIsNotAFatalError, /timeout-body), a margin #68514 does not change"
   ],
-  "fix_idea": "In the component's HttpClientTestCase: skip both tests when the installed contracts have no /timeout-header-slow (as #67860), or copy them on /timeout-long (1 s, in v3.4.4). User decision pending (fix-58).",
+  "fix_idea": "Skip both tests in the component's HttpClientTestCase when the installed contracts have no /timeout-header-slow, as #67860 did for another route (fix-58, user's choice 2026-12-24).",
   "mechanism": "low-deps installs http-client-contracts v3.4.4, whose tests expect a 0.25 s timeout before /timeout-header answers after 0.3 s; a stall around the timeout lets the answer in first (reproduced by injection, fix-58; the stall is not visible in the CI logs). #68514 (2 s endpoint) is in no contracts release up to v3.8.1. The other messages come from the destructors of the remaining responses, after the servers stopped.",
   "ticket": "",
   "title": "Amp timeout tests of the low-deps job run from the released contracts"

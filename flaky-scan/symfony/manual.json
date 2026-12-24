@@ -3776,9 +3776,9 @@
    }
   ],
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: scan triage 2026-12-23: low-deps job 158242829581, already counted in the evidence of the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long",
+  "notes": "2026-12-23: scan triage 2026-12-23: low-deps job 158242829581, already counted in the evidence of the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long\n2026-12-24: fix-58: skipped when the installed contracts have no /timeout-header-slow (branch fix-released-contracts-timeouts)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "fixed_by": {
@@ -3877,9 +3877,9 @@
    }
   ],
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: not a restart race; 0.25 s against 0.3 s in the released contracts v3.4.4, see the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: not a restart race; 0.25 s against 0.3 s in the released contracts v3.4.4, see the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long\n2026-12-24: fix-58: skipped when the installed contracts have no /timeout-header-slow (branch fix-released-contracts-timeouts)",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "cause": "httpclient-amp-windows-loop-stalls",

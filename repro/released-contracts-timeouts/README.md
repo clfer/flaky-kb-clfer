@@ -27,7 +27,13 @@ In a detached worktree of 7.4: a root `composer.json` that requires only `symfon
 Measured, one run per value: Destruct passes at 0 to 150 ms and fails at 170 to 500; Initialize passes at 0 to 200 and fails at 250 to 500.
 
 ## Fix and verification
-None yet: the user chooses between skipping both tests when the installed contracts have no `/timeout-header-slow` (as #67860 did for another route) and copying them into the component on `/timeout-long` (1 s, present in v3.4.4). The copy was tried by editing the installed contracts: Amp and Curl pass with stalls of 0 to 600 ms, and all four fail on the 1.0 s bound once `$multi->lastTimeout ??= $lastActivity` is removed.
+Branch `fix-released-contracts-timeouts` (7.4): the component's `HttpClientTestCase` skips both tests when the test server of the installed contracts has no `/timeout-header-slow` route (user's choice, 2026-12-24; same approach as #67860). No assertion changes. No longer checked: these two tests in the jobs that install a contracts release without the route, until one has #68514.
+
+- Contracts v3.4.4: skipped for Amp, Curl and AsyncDecoratorTrait, so the injected stall no longer fails them.
+- Contracts of the checkout: Amp and Curl (both tests) and AsyncDecoratorTrait (destruct) run and pass. With `$multi->lastTimeout ??= $lastActivity` removed, all five fail on the 1.0 s bound.
+- HttpClient suite without the IPv6 tests: passes on 7.4 with PHP 8.4. With the lowest dependencies on PHP 8.2, 8 IDN tests fail, also without the fix (the image has no `intl`).
+
+Alternative not kept: a copy of both tests in the component on `/timeout-long` (1 s, present in v3.4.4). Tried by editing the installed contracts, it passes with stalls of 0 to 600 ms and still fails under the same mutation; it duplicates about 60 lines.
 
 ## Links
 - Pattern row (`targets/symfony/PATTERNS.md`): `The request was not processed and can be safely retried`
