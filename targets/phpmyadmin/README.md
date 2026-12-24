@@ -9,3 +9,5 @@ Ids and scan directory: `KNOWLEDGE.md` "This analysis". Upstream PR rules: `CHEC
 ## Lessons
 - The Selenium jobs print testdox, which the scanner does not read: take the exception and the `...Test.php` line numbers from each job log. The line, not the test name, gives the cause: failures of three tests were all in one `setUp()` helper (pma-01).
 - `waitAjax()` reads `AJAX.active`, which only the page loader sets: it does not wait for the `$.post` of a query, nor for an animation.
+- Links with the class `disableAjax` (the tabs of the menu) and forms whose page does not load the script that handles them load a whole new page. The web server's log (`docker logs <name>-web`) shows it: no `ajax_request` in the URL (pma-02).
+- A killed `selenium.sh test` leaves its container and its browser session behind, and the next test waits for the session: remove the container, then `down` and `up`.
