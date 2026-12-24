@@ -867,8 +867,15 @@
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#0b64fd0f": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#1ab42895": {
   "fixed_by": {
@@ -907,8 +914,15 @@
  },
  "PHPUNIT-ERROR Symfony\\Component\\Mailer\\Tests\\Exception\\UnsupportedSchemeExceptionTest#a0178cda": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony/Bundle/FrameworkBundle/Tests/Functional/MailerTest#49d4581f": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: watch: single Linux hit (unit 8.5, job 117099812145, nicolas-grekas:di-reset-on-shutdown) rmdir(/tmp/FBMailerTest): Directory not empty; the Windows card does not apply",
@@ -5719,6 +5733,13 @@
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#99d93a60": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2024-03-16",
@@ -5731,7 +5752,7 @@
   ],
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a .xxx Fixtures dir removed by another suite (KNOWLEDGE s6, fix-13/fix-18) in DI AutowirePassTest (job 138540660742); unrelated PR\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\PhpConfigReferenceDumpPassTest::testProcessGeneratesExpectedReferenceFile#208314a1": {
   "classification_override": "real",
@@ -11984,6 +12005,13 @@
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#048c620e": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2026-10-03",
@@ -11996,7 +12024,7 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#58675804": {
   "classification_override": "real",
@@ -12363,9 +12391,16 @@
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\CompiledClassMetadataCacheWarmerTest::testItImplementsCacheWarmerInterface#048c620e": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a Tests/Fixtures/.!!xxx dir another suite removes (KNOWLEDGE s6, fix-13/fix-18); unrelated PR, Linux jobs green, next run green (job 121180691571)\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
   "board": "fix-35",
@@ -13000,9 +13035,16 @@
  "Symfony\\Component\\Validator\\Tests\\ConstraintTest::testSetProperties#e7320c8c": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a Tests/Fixtures/.!!xxx dir another suite removes (KNOWLEDGE s6, fix-13/fix-18); unrelated PR, Linux jobs green, next run green (job 121180691571)\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Validator\\Tests\\Constraints\\AudioValidatorTest::testDurationTooLong#58675804": {
   "classification_override": "real",

@@ -597,14 +597,28 @@
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#68f739e9": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#8e76eb62": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#9685ca64": {
   "classification_override": "flaky",
@@ -618,26 +632,54 @@
  "PHPUNIT-ERROR Symfony\\Component\\Dotenv\\Tests\\Command\\DebugCommandTest#a0178cda": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\Mailer\\Tests\\Exception\\UnsupportedSchemeExceptionTest#1e04f4c8": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\Process\\Tests\\ExecutableFinderTest#1e04f4c8": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\Security\\Csrf\\Tests\\TokenStorage\\NativeSessionTokenStorageTest#a0178cda": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony/Bundle/SecurityBundle/Tests/Functional/FormLoginTest#37b9dd8f": {
   "classification_override": "unknown",
@@ -1663,9 +1705,16 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#e7320c8c": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAllowIfDeniedOnTheScopesItsChecksRequire#5c86c8b0": {
   "cause": "deps-job-sibling-split-lag",
@@ -2143,6 +2192,13 @@
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testAssetsAreCompiled#12719404": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2024-04-27",
@@ -2154,7 +2210,7 @@
    }
   ],
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testEventIsDispatched#12719404": {
   "classification_override": "flaky",
@@ -5194,9 +5250,16 @@
  "Symfony\\Component\\HttpKernel\\Tests\\DependencyInjection\\AddAnnotatedClassesToCachePassTest::testExpandClasses#020980f4": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\ControllerAttributesListenerTest::testFailureBeforeTheArgumentsAreResolvedIsThrownWhenNoParameterIsTypedToReceiveIt#e51abdcc": {
   "classification_override": "real",
@@ -5601,15 +5664,29 @@
  },
  "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#67fbc46b": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-09",
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#919219f8": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-09",
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testDenormalizeXml#9f59d95f": {
   "board": "fix-59",
@@ -7697,9 +7774,16 @@
  },
  "Symfony\\Component\\OptionsResolver\\Tests\\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption#048c620e": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-09",
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c": {
   "board": "fix-32",
@@ -8093,6 +8177,13 @@
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#67fbc46b": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2026-10-03",
@@ -8104,7 +8195,7 @@
    }
   ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#919219f8": {
   "board": "fix-13",
@@ -8133,6 +8224,13 @@
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#e7320c8c": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2026-10-03",
@@ -8144,7 +8242,7 @@
    }
   ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports#58675804": {
   "cause": "deps-job-sibling-split-lag",
@@ -8644,9 +8742,16 @@
  "Symfony\\Component\\TypeInfo\\Tests\\TypeFactoryTest::testCannotCreateIterableList#048c620e": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
   "fixed_by": {
