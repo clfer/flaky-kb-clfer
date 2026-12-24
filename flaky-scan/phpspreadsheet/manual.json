@@ -201,6 +201,12 @@
   "notes": "2026-12-10: triage 2026-12-10: Network: test loads image from phpspreadsheet.readthedocs.io, 0 of 1; same sha 2ad3b70018 run attempt 2 green (job 105257740725).",
   "status": "triaged"
  },
+ "PhpOffice\\PhpSpreadsheetTests\\Shared\\FloatToStringTest::testWriteAndReload#7c02b660": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#5263, open) adds the test; 1.0E+25 cast to int is refused on PHP 8.5+ in 4 jobs over 2 commits (job 158124021484); the next commit passes.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "PhpOffice\\PhpSpreadsheetTests\\Shared\\StringHelperLocale2Test::testIntlLocales@3#9388e36c": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: Runner libpng/CLDR update (iCCP warning, it_CH apostrophe) broke the suite on 2 commits (jobs 130864760023, 130912301383); fixed by #5108 merged 2026-11-12."
@@ -316,5 +322,76 @@
  "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\Streaming\\StreamingLimitsTest::testInvalidWidthsLeaveExistingWidthsUnchanged@NaN#dbca7b0c": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own bug in kemo:streaming-writer: NAN coerced to string in StreamingSheet.php:329; 4 consecutive failing commits 09-08/09, green on 9e7653ca4d."
+ },
+ "UNATTRIBUTED PHP 8.2#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 149408720030, raymondelooff:fix-xls-lowercase-tab-colo).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.3#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 2 job(s), read in the job logs: 1x syntax error in the data provider the PR adds (ReferenceHelperTest) (job 139742414442, b84330808:xlsx-shared-formula-sheet-refe); 1x network to github.com failed (job 155418002675, gh-readonly-queue/master/pr-5249-16b1c7f).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 149512436422, gh-readonly-queue/master/pr-5177-5aadaca).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 150257531102, HawkForge:value-percent-text).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.6#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 149427784352, gh-readonly-queue/master/pr-5180-7e85291).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP nightly#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 4 job(s), read in the job logs: 2x apt install failed on the runner image (job 149415686650, gh-readonly-queue/master/pr-5193-82e8227); 1x composer download from codeload.github.com answered HTTP 429 (job 142771436934, PHPOffice:dependabot/composer/friendsofp); 1x network to github.com failed (job 155418003677, gh-readonly-queue/master/pr-5249-16b1c7f).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHPWin 8.5#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 1x the new workflow step of the PR lacks an input (job 115125445631, oleibman:winci); 1x syntax error in the data provider the PR adds (ReferenceHelperTest) (job 139742414407, b84330808:xlsx-shared-formula-sheet-refe).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHPWin 8.6#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 1x composer download from codeload.github.com answered HTTP 429 (job 140689865515, HawkForge:fix/if-array-condition); 1x network to github.com failed (job 155418003180, gh-readonly-queue/master/pr-5249-16b1c7f).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHPWin nightly#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 3 job(s), read in the job logs: 2x setup-php could not install PHP or its extensions (job 128698479194, oleibman:issue5087); 1x composer download from codeload.github.com answered HTTP 429 (job 140691737874, HawkForge:fix/if-array-condition).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED coverage#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 6 job(s), read in the job logs: 3x a download of the CI tooling (coveralls, cs2pr) failed (HTTP 504 or expired link) (job 104020028868, oleibman:badxmldate); 2x network to github.com failed (job 155418002599, gh-readonly-queue/master/pr-5249-16b1c7f); 1x data provider of the PR invalid (job 139742414430, b84330808:xlsx-shared-formula-sheet-refe).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED php-cs-fixer#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 21 job(s), read in the job logs still available: 17x coding-style findings (job 104862109457, samuelwei:master); 4x log expired (HTTP 410) (job 102353006940, kemo:streaming-writer).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED phpcs#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 8 job(s), read in the job logs still available: 5x coding-style findings (job 104862110122, samuelwei:master); 2x a download of the CI tooling (coveralls, cs2pr) failed (HTTP 504 or expired link) (job 128698478991, oleibman:issue5087); 1x log expired (HTTP 410) (job 102723759884, n3crosis:fix/ole-cfb-root-conformance).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED phpstan#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 32 job(s), read in the job logs: 32x PHPStan findings (job 105557869603, gechuanpan:fix-value-product-description).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  }
 }
