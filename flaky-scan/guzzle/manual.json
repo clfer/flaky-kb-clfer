@@ -83,6 +83,13 @@
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testNestedRequestDoesNotClearResponseDeadline#7bbd312f": {
   "board": "gz-01",
+  "fixed_by": {
+   "commits": {
+    "8.6": "02c5a3ad2bb"
+   },
+   "merged_at": "2026-12-05T17:25:31Z",
+   "pr": 4110
+  },
   "links": [
    {
     "date": "2026-12-04",
@@ -95,7 +102,7 @@
   ],
   "notes": "2026-12-04: same 0.8 s deadline vs 0.8 s drip-timeout-headers block as gz-01 (fails 5/5 with 99 ms ticks); covered by fix-stream-header-deadline-overrun-margin. Run 44330640981 failed on re-run too, so that occurrence may still be branch-local.",
   "owner": "guzzle fixer gz-01",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testReadsStreamedChunkedTlsBodyAsItArrives#0a0e801e": {
   "cause": "guzzle-tls-chunked-handshake-timeout",
@@ -156,6 +163,13 @@
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
+  "fixed_by": {
+   "commits": {
+    "8.6": "02c5a3ad2bb"
+   },
+   "merged_at": "2026-12-05T17:25:31Z",
+   "pr": 4110
+  },
   "links": [
    {
     "date": "2026-12-04",
@@ -168,10 +182,17 @@
   ],
   "notes": "2026-12-04: test bug: drip-timeout-headers ends its header block 0.8 s after receipt = the 0.8 s deadline; overrun only ms (node ticks can fire ~1 ms early). Repro: 99 ms ticks 10/10. Fix branch fix-stream-header-deadline-overrun-margin (1.2 s raw-parts header block). 7.17 has no such test.",
   "owner": "guzzle fixer gz-01",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsStreamedResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
+  "fixed_by": {
+   "commits": {
+    "8.6": "02c5a3ad2bb"
+   },
+   "merged_at": "2026-12-05T17:25:31Z",
+   "pr": 4110
+  },
   "links": [
    {
     "date": "2026-12-04",
@@ -184,7 +205,7 @@
   ],
   "notes": "2026-12-04: test bug: drip-timeout-headers ends its header block 0.8 s after receipt = the 0.8 s deadline; overrun only ms (node ticks can fire ~1 ms early). Repro: 99 ms ticks 10/10. Fix branch fix-stream-header-deadline-overrun-margin (1.2 s raw-parts header block). 7.17 has no such test.",
   "owner": "guzzle fixer gz-01",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\PoolTest::testPoolHandlesInvalidResponseStatusAsResponseLessRejection#33c7e0b7": {
   "classification_override": "real",
