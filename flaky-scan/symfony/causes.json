@@ -485,13 +485,18 @@
   "title": "low-deps: PHPUnit walks src/ while a bridge suite installs its vendor/ in parallel"
  },
  "process-idle-timeout-startup-stall": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-64",
   "evidence": [
    "job 109095079977 (8.1, 2026-09-28, Windows x86): 'A general timeout is expected.' (idle timeout fired first); job 112700195873 (8.1, 2026-10-07): ProcessTimedOutException 'exceeded the timeout of 1 seconds' from the polling loop; run attempts 2 and 3 green on the same shas",
    "src/Symfony/Component/Process/Tests/ProcessTest.php:1131-1155 (8.2 head, still setTimeout(1) before start())"
   ],
   "fix_idea": "Raise the timeouts (general 10 s, idle 2 s with the child output continuous) or arm them only after the first 'foo' has been read, keeping the same assertions.",
   "mechanism": "The test sets setTimeout(1) before start() and then waits for the first 'foo' (so the 1 s general timeout covers proc_open and the php boot) and sets setIdleTimeout(0.5) while the child prints every 1 ms; a stall of the child (idle 0.5 s hit first: 'A general timeout is expected') or a slow boot (general 1 s exceeded in the polling loop) fails it on the 2-core Windows runner.",
+  "ticket": "",
   "title": "ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent: 1 s general and 0.5 s idle timeouts include the php child start-up"
  },
  "process-onempty-timeout-includes-start": {
