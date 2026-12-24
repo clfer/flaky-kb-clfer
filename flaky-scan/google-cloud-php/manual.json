@@ -14,10 +14,18 @@
   "status": "fix-proposed"
  },
  "Google\\ApiCore\\Tests\\Unit\\ClientOptionsTraitTest::testCreateCredentialsWrapperWithMismatchedUniverseDomainAndRegionalAccessBoundaryThrows#eeae39c4": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: tests changed by the PR (#9859, open), which need its Auth change; the lowest-dependencies job installs a released Auth without it (run 44838156383).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\ApiCore\\Tests\\Unit\\CredentialsWrapperTest::testCheckUniverseDomainOnGceCredentialsChecksWhenRegionalAccessBoundaryEnabled#eeae39c4": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: tests changed by the PR (#9859, open), which need its Auth change; the lowest-dependencies job installs a released Auth without it (run 44838156383).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\ApiCore\\Tests\\Unit\\GapicClientTraitTest::testBuildClientOptionsRegionalEndpoint@0#30be80dd": {
   "classification_override": "flaky",
@@ -188,10 +196,18 @@
   "status": "fixed"
  },
  "Google\\ApiCore\\Tests\\Unit\\Middleware\\TracingMiddlewareTest::testUnaryCallServerFailureAttributesWithInMemoryExporter@0#531c9ad3": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new tests of the PR (#9776, open); the protobuf extension reports another JSON error text, on 3 commits.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\ApiCore\\Tests\\Unit\\Telemetry\\TracingTestPlanTest::testF2_3_HttpT3ServerFailures#531c9ad3": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new tests of the PR (#9776, open); the protobuf extension reports another JSON error text, on 3 commits.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Auth\\Tests\\AccessTokenTest::testGetCertsFromUrl@1#cd2a78aa": {
   "classification_override": "flaky",
@@ -230,7 +246,12 @@
   "status": "fixed"
  },
  "Google\\Auth\\Tests\\ExecutableHandler\\ExecutableHandlerTest::testTimeoutMs#4ea7f123": {
-  "links_searched": "2026-12-19"
+  "cause": "auth-executable-handler-bash-start",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky: a 3 s process timeout covers the start of bash on a Windows runner, for a command that sleeps 0.1 s (ExecutableHandlerTest.php:39, job 128175102880). The PR does not touch Auth.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Auth\\Tests\\FetchAuthTokenTest::testMakeHttpClient@3#9833f3bd": {
   "cause": "auth-http-client-live-books-api",
@@ -323,7 +344,11 @@
   "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponent#566d6fe0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9718, merged) removes the pull request templates these tests look for (job 106512761559); the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentCommonProtosWithAllOptions#e6129ab7": {
   "cause": "component-new-command-packagist",
@@ -332,7 +357,11 @@
   "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithCustomOptions#566d6fe0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9718, merged) removes the pull request templates these tests look for (job 106512761559); the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithPartialOptionsAndProtoPath#23da9981": {
   "cause": "component-new-command-packagist",
@@ -347,7 +376,11 @@
   "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithUpdateComponent#566d6fe0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9718, merged) removes the pull request templates these tests look for (job 106512761559); the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentUpdateDepsCommandTest::testUpdateDeps@5#e6129ab7": {
   "cause": "component-new-command-packagist",
@@ -358,7 +391,17 @@
   "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\RepoSplitCommandTest::testFirstReleasePausesRepoSettingsAndTeamPermissions#ff17c858": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9951, merged) changes the Packagist webhook code this test runs (job 152724479588); the next commit passes.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Google\\Cloud\\Dev\\Tests\\Unit\\ComponentTest::testSimplestSample#ab0e8d08": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9961, open) regenerates the sample get_location.php this test compares (job 158010979571, inferred from the diff); the next commit passes.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Firestore\\Tests\\Unit\\ValueMapperTest::testEncodeValues#e7bb2a74": {
   "cause": "valuemapper-microtime-whole-second",
@@ -398,201 +441,462 @@
   "status": "triaged"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy ACL matching#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Cache-Control File Header#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Character Escaping#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Simple Bucket Bound Hostname HTTP#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Simple Bucket Bound Hostname#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Simple Virtual Hosted Style#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Simple#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Success With Redirect#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Success With Status#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testPostPolicy@POST Policy Within Content-Range#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Customer-supplied encryption key#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Forward Slashes should not be stripped#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@HTTP Bucket Bound Hostname Support CNAME backwards compatibility#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@HTTP Bucket Bound Hostname Support#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@HTTPS Bucket Bound Hostname Support CNAME backwards compatibility#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@HTTPS Bucket Bound Hostname Support#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Header Ordering#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Header value with multiple inline values#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Headers should be trimmed#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@List Objects#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@POST for resumable uploads#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Query Parameter Encoding#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Query Parameter Ordering#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Signed Payload Instead of UNSIGNED-PAYLOAD#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Simple GET#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Simple PUT#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Simple headers#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Slashes in object name should not be URL encoded#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Vary bucket and object#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Vary expiration and timestamp#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\ConformanceTest::testSignedUrlConformance@Virtual Hosted Style#5648ff78": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testCnameStillWorks@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testCnameStillWorks@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testCnameStillWorks@2#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testCnameStillWorks@3#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testCnameStillWorks@4#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testExpirations@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testExpirations@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testExpirations@2#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testGetSigningCredentialsInvalidKeyfilePath#dc05d181": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testGetSigningCredentialsRejectsUniverseDomainMismatch#4fcd3911": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testGetSigningCredentialsWithKeyfile@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testGetSigningCredentialsWithKeyfile@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testGetSigningCredentialsWithKeyfileCustomScopes@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testGetSigningCredentialsWithKeyfileCustomScopes@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testInvalidExpiration@0#dc05d181": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testInvalidExpiration@1#dc05d181": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2BucketBoundHostnameFix@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2BucketBoundHostnameFix@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2BucketBoundHostnameFix@2#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2BucketBoundHostnameFix@3#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2BucketBoundHostnameFix@4#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2CanonicalRequestAndBucketBoundHostname#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2InvalidHeaders@0#dc05d181": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2InvalidHeaders@1#dc05d181": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2Sign#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2SignParams@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2SignParams@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2SignParams@2#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV2SignUsesConnectionUniverseDomain#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4BucketBoundHostnameFix@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4BucketBoundHostnameFix@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4BucketBoundHostnameFix@2#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4BucketBoundHostnameFix@3#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4BucketBoundHostnameFix@4#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4PostPolicyInvalidEncodingThrowsException#dc05d181": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-27",
@@ -603,15 +907,27 @@
     "title": "fix(storage): serialize v4 post policy with JsonTrait::jsonEncode"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4PostPolicyJsonEncoding#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4PostPolicyUsesConnectionUniverseDomain#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4Sign#6b76585d": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2019-04-22",
@@ -622,25 +938,52 @@
     "title": "Potentially flaky v4 signing test"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4SignCanonicalRequestAndBucketBoundHostname#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4SignCanonicalRequestSaveAsName#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4SignInvalidExpiration#dc05d181": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testV4SignUsesConnectionUniverseDomain#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testVirtualHostedStyle@0#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\SigningHelperTest::testVirtualHostedStyle@1#6b76585d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#9877, merged) uses RequestWrapper methods its Core change adds; the lowest-dependencies job installs a released Core without them (runs 47442576211, 47443940221). Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Google\\Cloud\\Storage\\Tests\\Unit\\StorageObjectTest::testBeginSignedUploadSession@2#032e02b1": {
   "cause": "phpseclib4-random-key-not-loaded",
@@ -819,6 +1162,107 @@
   ],
   "links_searched": "2026-12-19",
   "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch feat/observability-t1-config-re… (invalid apiEndpoint localhost:7469:443): its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED GAPIC Showcase Conformance Tests#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 12 job(s), read in the job logs: 12x the setup step cache-extensions failed to install the PHP extension dependencies (job 128091724290, googleapis:gax-v2-operation-response).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.2 Unit Test (no gRPC) (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 16 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227564, googleapis:gax-v2-remove-deprecations); 7x the setup step cache-extensions failed to install the PHP extension dependencies (job 128092469084, googleapis:longrunning-v1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.2 Unit Test (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 16 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227679, googleapis:gax-v2-remove-deprecations); 7x the setup step cache-extensions failed to install the PHP extension dependencies (job 128092469164, googleapis:longrunning-v1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.2 Unit Test (windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 9 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227475, googleapis:gax-v2-remove-deprecations).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.2 Unit Test + protobuf extension (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 16 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227558, googleapis:gax-v2-remove-deprecations); 7x the setup step cache-extensions failed to install the PHP extension dependencies (job 128092469203, googleapis:longrunning-v1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.3 Unit Test (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 16 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227464, googleapis:gax-v2-remove-deprecations); 7x the setup step cache-extensions failed to install the PHP extension dependencies (job 128092469153, googleapis:longrunning-v1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.3 Unit Test (windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 9 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227531, googleapis:gax-v2-remove-deprecations).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.4 Unit Test (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 16 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227317, googleapis:gax-v2-remove-deprecations); 7x the setup step cache-extensions failed to install the PHP extension dependencies (job 128092469061, googleapis:longrunning-v1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.4 Unit Test (windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 9 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227493, googleapis:gax-v2-remove-deprecations).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.5 Unit Test (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 16 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227521, googleapis:gax-v2-remove-deprecations); 7x the setup step cache-extensions failed to install the PHP extension dependencies (job 128092469149, googleapis:longrunning-v1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.5 Unit Test (windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 9 job(s), read in the job logs: 9x PHP parse or fatal error in the code of the branch (job 110161227632, googleapis:gax-v2-remove-deprecations).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Unit Tests: Dev Commands#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 2 job(s), read in the job logs: 1x PHPUnit stops on an unserializable Closure in the snippet tests of the PR (job 131416352963, googleapis:docs/async-guide); 1x composer download from codeload.github.com answered HTTP 429 (job 143787608731, googleapis:fix-projectid).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Unit Tests: PHP 8.2 (no gRPC) (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x PHPUnit stops on an unserializable Closure in the snippet tests of the PR (job 131416353362, googleapis:docs/async-guide).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Unit Tests: PHP 8.2 (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 2 job(s), read in the job logs: 1x PHPUnit stops on an unserializable Closure in the snippet tests of the PR (job 131416353178, googleapis:docs/async-guide); 1x the setup step cache-extensions failed to install the PHP extension dependencies (job 135124771946, googleapis:gax-v2-remove-deprecations).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Unit Tests: PHP 8.2 + protobuf ext (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x PHPUnit stops on an unserializable Closure in the snippet tests of the PR (job 131416353627, googleapis:docs/async-guide).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Unit Tests: PHP 8.3 (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x PHPUnit stops on an unserializable Closure in the snippet tests of the PR (job 131416353267, googleapis:docs/async-guide).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Unit Tests: PHP 8.4 (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x PHPUnit stops on an unserializable Closure in the snippet tests of the PR (job 131416353104, googleapis:docs/async-guide).",
   "owner": "scan-triage",
   "status": "not-flaky"
  }
