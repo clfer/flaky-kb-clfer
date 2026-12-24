@@ -15,5 +15,34 @@
   "mechanism": "On the macOS PHP 7.4 job of 2.2 PHPUnit itself is terminated (Terminated: 15, exit 143) and the log names no test. The test cancels a \"sleep 2\" (SIGINT, then SIGTERM through symfony/process 2.8 stop). Why the SIGTERM reaches PHPUnit is not known, not reproduced.",
   "ticket": "",
   "title": "ProcessExecutorTest::testExecuteAsyncCancel kills PHPUnit on macOS (2.2, PHP 7.4)"
+ },
+ "perforce-p4-missing-broken-pipe": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 45231584290 job 137892239201 (2026-11-23, PHP 8.6): fwrite(): Write of 471 bytes failed with errno=32, Perforce.php:381 < PerforceDriverTest.php:134, PR #13290 unrelated"
+  ],
+  "fix_idea": "Pass a mocked Perforce (the test class has getMockPerforce) or a ProcessExecutor mock, so no real process starts.",
+  "mechanism": "testInitializeCapturesVariablesFromRepoConfig runs the real Perforce::connectClient(), which starts \"p4 client -i\" with the client spec on stdin; p4 is not installed, so the process exits at once and Process::start() may write to a closed pipe (errno 32), which PHPUnit turns into a failure. Read in the code and the trace, not reproduced.",
+  "ticket": "",
+  "title": "PerforceDriverTest: broken pipe on a p4 that is not installed"
+ },
+ "tests-live-packagist-github": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 36890548216 job 110464779225 (2026-10-01): list.json HTTP 504",
+   "run 45267774571 job 138019148090 (2026-11-23): git clone of class-map-generator, HTTP 403"
+  ],
+  "fix_idea": "Use a local package list and a local git repository, or skip on a transport error.",
+  "mechanism": "CompletionFunctionalTest::testComplete downloads packagist.org/packages/list.json and StatusCommandTest (source data set) clones from github.com; a 504 or 403 of the service fails the test.",
+  "ticket": "",
+  "title": "CompletionFunctionalTest and StatusCommandTest use packagist.org and github.com"
  }
 }
