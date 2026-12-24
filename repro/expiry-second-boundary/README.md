@@ -29,7 +29,7 @@ Flag tests: one read of the clock, expiries 10 s apart (+10, +20, +30 for +1, +2
 - Natural rate, 5000 repeats per test: 3 (HPEXPIREAT flags), 2 (HEXPIREAT flags) and 6 of 10000 (both PEXPIRETIME tests) before; 0 after.
 - Mutations in `src/`, each fails the fixed tests: flag dropped, GT and LT swapped, extra field sent, PEXPIRETIME sent as EXPIRETIME, (H)PEXPIREAT sent as (H)PEXPIRE.
 - Default suite on Redis 8.12.0: green but for 11 SSL, timeout and pub/sub tests that need servers not run locally; the same 11 fail on the base. php-cs-fixer and PHPStan clean on the three files. Relay runs and the `realm-stack` group: not run.
-- Independent review: pending.
+- Independent review: GREEN on a1ae9ba3 (2026-12-24); its own repro failed 8 of the 10 connected tests on the base and none on the fix.
 
 ## Left as it is
 `SEXPIREAT_Test` (KeyDB), `HGETEX_Test` and `HSETEX_Test` also use `time() + 1`; no failure of theirs is in this cause and they were not analysed.
