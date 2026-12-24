@@ -47,8 +47,10 @@ Branch `fix-process-idle-timeout-output` (test-only, one file). Both timeouts ar
 - **Mutations**, each fails the test before and after the fix with `A general timeout is expected.`: output never resets the idle time; only the first output does; output read by `wait()` does not; the idle timeout is counted from the start of the process. On Windows `wait()` looks only every 0.2 s, so it can step over the 0.1 s between the two timeouts and miss such a bug there; the Linux jobs catch it.
 - Process suite on 7.4 (`sf-php84`): 1 failure, `testWaitStoppedDeadProcess`, the same on unmodified 7.4.
 - Applies cleanly to 8.1 and 8.2.
+- Independent reviewer (2026-12-24): GREEN. Its own 0.6 s and 0.95 s stalls in `wait()` fail 9/9 before and pass 9/9 after; its own mutations fail the fixed test.
 - Not checked: a Windows run.
 
 ## Links
 - Pattern row (`targets/symfony/PATTERNS.md`): `A general timeout is expected.`
+- PR text: `pr-body.md` (`XXX`: the review page, on the board).
 - Same family: fix-42 (`repro/process-iterator-tests-bounds`), fix-54 (`repro/process-onempty-timeout`).
