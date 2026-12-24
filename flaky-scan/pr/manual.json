@@ -2346,9 +2346,14 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses#b779733e": {
   "classification_override": "unknown",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-10-09T16:09:42Z",
+   "pr": 66744
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/triaged; warmer wrote 0 files, unit (8.4, high-deps) on 8.1/8.2 same day 10-09: likely dependency breakage; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/triaged; warmer wrote 0 files, unit (8.4, high-deps) on 8.1/8.2 same day 10-09: likely dependency breakage; gate: pass\n2026-12-24: 2026-12-24: fixed by #66744 (2026-10-09T16:09:42Z), as in symfony/; every failure here ran before that merge",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses#d9ad2347": {
   "classification_override": "real",
@@ -2821,9 +2826,14 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1": {
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-02T09:14:41Z",
+   "pr": 67790
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass\n2026-12-24: 2026-12-24: fixed by #67790 (2026-11-02T09:14:41Z), as in symfony/; every failure here ran before that merge",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\SecurityExtensionTest::testAsVoterCannotBeUsedOnAServiceThatIsAlreadyAVoter#5197065b": {
   "classification_override": "real",
@@ -5406,6 +5416,11 @@
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
   "board": "fix-40",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-12-05T08:20:46Z",
+   "pr": 68678
+  },
   "links": [
    {
     "date": "2026-12-03",
@@ -5417,9 +5432,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "fix-40: same mechanism as fix #3 (time() read after dumpFile() set the meta mtime; 1 s over-backdating). Test-only: #[Group(time-sensitive)] on 8.2, branch fix-config-same-second-before-load. Deterministic repro: repro/config-same-second-before-load.",
+  "notes": "fix-40: same mechanism as fix #3 (time() read after dumpFile() set the meta mtime; 1 s over-backdating). Test-only: #[Group(time-sensitive)] on 8.2, branch fix-config-same-second-before-load. Deterministic repro: repro/config-same-second-before-load.\n2026-12-24: 2026-12-24: fixed by #68678 (2026-12-05T08:20:46Z), as in symfony/; every failure here ran before that merge",
   "owner": "symfony fixer fix-40",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsNotFreshWhenResourceIsModifiedInSameSecondAfterBeingLoaded#c070a267": {
   "links_searched": "2026-12-10"
@@ -5594,9 +5609,14 @@
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#a87dfd38": {
   "board": "fix-52",
   "cause": "console-streamoutput-win-child-deadline",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-12-17T20:43:04Z",
+   "pr": 69658
+  },
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: test added by f0278bfa53 (8.3, 12-04); php child writing 1 MB exceeds Process timeout 10 s (StreamOutputTest.php:85), 6 hits on 6 branches 12-10..12-15, Windows x86 minimal-exts only; 565 green Windows 8.3 PR runs since 12-05\n2026-12-17: fix-52: the 10 s bound covers starting the php child on a 2-core runner with up to 12 suites at once; no retry loop on Windows (stream_set_blocking() is not implemented there for plain streams). Injected 12 s child start reproduces the message; fix: bound 60 s, assertions kept (fix-console-stream-output-child-timeout, 8a3f28f202f)",
-  "status": "fix-proposed"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: test added by f0278bfa53 (8.3, 12-04); php child writing 1 MB exceeds Process timeout 10 s (StreamOutputTest.php:85), 6 hits on 6 branches 12-10..12-15, Windows x86 minimal-exts only; 565 green Windows 8.3 PR runs since 12-05\n2026-12-17: fix-52: the 10 s bound covers starting the php child on a 2-core runner with up to 12 suites at once; no retry loop on Windows (stream_set_blocking() is not implemented there for plain streams). Injected 12 s child start reproduces the message; fix: bound 60 s, assertions kept (fix-console-stream-output-child-timeout, 8a3f28f202f)\n2026-12-24: 2026-12-24: fixed by #69658 (2026-12-17T20:43:04Z), as in symfony/; every failure here ran before that merge",
+  "status": "fixed"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#ec336605": {
   "links": [
@@ -6698,6 +6718,11 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
   "board": "fix-39",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-12-05T22:02:22Z",
+   "pr": 68677
+  },
   "links": [
    {
     "date": "2026-12-03",
@@ -6709,9 +6734,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "Client stall >= 0.5 s merges <1><2> in one read (repro/amp-seek-async-stream: 0.48 s pass, 0.52 s fail). Test-only fix on 8.2: fread($stream, 3) (branch fix-amp-seek-async-stream-chunks), green; drops only the incidental seek-laziness check (stated in the PR).",
+  "notes": "Client stall >= 0.5 s merges <1><2> in one read (repro/amp-seek-async-stream: 0.48 s pass, 0.52 s fail). Test-only fix on 8.2: fread($stream, 3) (branch fix-amp-seek-async-stream-chunks), green; drops only the incidental seek-laziness check (stated in the PR).\n2026-12-24: 2026-12-24: fixed by #68677 (2026-12-05T22:02:22Z), as in symfony/; every failure here ran before that merge",
   "owner": "fix-39 fixer",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutIsNotAFatalError#5a9aede9": {
   "links": [
@@ -7064,6 +7089,11 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-28T15:16:52Z",
+   "pr": 68514
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -7091,8 +7121,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-09-08; watch after #68672",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-09-08; watch after #68672\n2026-12-24: 2026-12-24: fixed by #68514 (2026-11-28T15:16:52Z), as in symfony/; every failure here ran before that merge",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
   "cause": "httpclient-amp-windows-loop-stalls",
@@ -7596,6 +7626,11 @@
   "board": "fix-50",
   "cause": "httpclient-timeout-on-access-margin",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-12-17T20:42:31Z",
+   "pr": 69656
+  },
   "links": [
    {
     "date": "2022-09-12",
@@ -7607,8 +7642,8 @@
    }
   ],
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: same shared HttpClientTestCase::testTimeoutOnAccess, no TransportException; jobs 151067100433 (8.1, 12-13), 152483516185 (8.3, 12-15), Windows x86 minimal-exts\n2026-12-17: fix-50: fix-httpclient-timeout-on-access (da80dddb871, 7.4), test-only: /timeout-header-slow on its own port 8067, 0.1 s timeout and assertion kept; injected freeze >= 0.3 s fails with the CI message before, passes to 1.5 s after. Notes: repro/httpclient-timeout-on-access",
-  "status": "fix-proposed"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: same shared HttpClientTestCase::testTimeoutOnAccess, no TransportException; jobs 151067100433 (8.1, 12-13), 152483516185 (8.3, 12-15), Windows x86 minimal-exts\n2026-12-17: fix-50: fix-httpclient-timeout-on-access (da80dddb871, 7.4), test-only: /timeout-header-slow on its own port 8067, 0.1 s timeout and assertion kept; injected freeze >= 0.3 s fails with the CI message before, passes to 1.5 s after. Notes: repro/httpclient-timeout-on-access\n2026-12-24: 2026-12-24: fixed by #69656 (2026-12-17T20:42:31Z), as in symfony/; every failure here ran before that merge",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#04e5a358": {
   "board": "fix-12",
@@ -9015,9 +9050,14 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge#9388e36c": {
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-10-18T13:35:04Z",
+   "pr": 67120
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass\n2026-12-24: 2026-12-24: fixed by #67120 (2026-10-18T13:35:04Z), as in symfony/; every failure here ran before that merge",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeAndSharedMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "fixed_by": {
@@ -9766,6 +9806,11 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#ce8af4fc": {
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-10-19T16:33:32Z",
+   "pr": 67190
+  },
   "links": [
    {
     "date": "2026-10-19",
@@ -9777,8 +9822,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass\n2026-12-24: 2026-12-24: fixed by #67190 (2026-10-19T16:33:32Z), as in symfony/; every failure here ran before that merge",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mailer\\Bridge\\Amazon\\Tests\\Transport\\SesApiAsyncAwsTransportTest::testSendWithTenant#50a123ee": {
   "classification_override": "real",
