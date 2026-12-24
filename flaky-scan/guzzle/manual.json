@@ -76,6 +76,11 @@
   "notes": "2026-12-10: triage 2026-12-10: Shared test-server state: node test server answered 500 instead of 200 (leftover/queue state); re-run passed on c6643f800d (job 136327224637).",
   "status": "triaged"
  },
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testDebugAttributeWritesToStream#91799d52": {
+  "notes": "full analysis 2026-12-24: watch: connect to the local node server timed out once on Windows, just after the same server had accepted the queue request (job 153479091186). The PR (#4237) does not change plain-http connects. Missing: a second failure, or the server state at that moment; not the start-up race of guzzle-ci-test-server-no-readiness.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testNestedRequestDoesNotClearResponseDeadline#7bbd312f": {
   "board": "gz-01",
   "links": [
@@ -128,6 +133,19 @@
   ],
   "notes": "2026-12-10: triage 2026-12-10: Windows fopen to local test server 127.0.0.1:8126 (drip-timeout-gzip) failed: timing/port on slow runner (job 117416744936); same family as timeout-margin PRs #3818/#3892.",
   "status": "triaged"
+ },
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutAbortsDrainingWhileStackedCodingsAreDecoded#017079b7": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "9.0": "b6f7d0a72"
+   },
+   "merged_at": "2026-12-17T02:33:59Z",
+   "pr": 4243
+  },
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #4243 (b6f7d0a72, 2026-12-17, \"Allow for an early wake in the stacked codings timeout test\"): the sink slept 1.5 s against TIMEOUT 1.5, no margin, and usleep() can return early on Windows (job 153954591820).",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse#7bbd312f": {
   "cause": "guzzle-interim-response-timeout-margin",
@@ -183,5 +201,58 @@
  "INFRA test server: node.js test server not reachable at bootstrap (Windows)#5e03a58d": {
   "cause": "guzzle-windows-node-server-start",
   "status": "triaged"
+ },
+ "UNATTRIBUTED Build in containers (php:7.4-cli)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 2x phpunit prints its usage: wrong arguments in the new container step of the PR (job 152756435349, test-more-libcurl-versions-8.7).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Build in containers (php:8.4-cli)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 2x phpunit prints its usage: wrong arguments in the new container step of the PR (job 152756435100, test-more-libcurl-versions-8.7).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Build in containers (php:8.6-cli-alpine3.24)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 2x phpunit prints its usage: wrong arguments in the new container step of the PR (job 152756435174, test-more-libcurl-versions-8.7).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Build lowest version#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not download composer (job 146968852941, guzzle:classify-curl-cut-off-responses-8).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Build on Windows (8.0)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x only the step \"Post Checkout code\" failed, after a green test step (job 146216657390, guzzle:fix-curl-tunnel-request-replay-8.).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Build on Windows (8.2)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x only the step \"Post Checkout code\" failed, after a green test step (job 136420540231, allow-ssl-options-8.6).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Build on Windows (8.3)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 1x only the step \"Post Checkout code\" failed, after a green test step (job 117525398235, experiment/phase2-g1-read-timeout); 1x composer could not write a downloaded zip on the runner (job 150885080795, 8.8).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Build on Windows (8.4)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer could not write a downloaded zip on the runner (job 145958722670, fix-stream-handler-content-coding-case-8).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Build on Windows (8.5)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x only the step \"Post Checkout code\" failed, after a green test step (job 149351859376, 8.7).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Build on Windows (8.6)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x only the step \"Post Checkout code\" failed, after a green test step (job 147707334298, guzzle:redact-stream-request-body-in-tra).",
+  "owner": "scan-triage",
+  "status": "wontfix"
  }
 }
