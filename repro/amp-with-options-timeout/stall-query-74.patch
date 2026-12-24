@@ -1,0 +1,9 @@
+diff --git a/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php b/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
+--- a/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
++++ b/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
+@@ -8,4 +8,5 @@ if ('cli-server' !== \PHP_SAPI) {
+ $port = getenv('SYMFONY_HTTP_CLIENT_TEST_PORT') ?: 8057;
+ 
+ $vars = [];
++if ('/?b=c&a=a' === $_SERVER['REQUEST_URI']) { usleep(5500000); }
+ 

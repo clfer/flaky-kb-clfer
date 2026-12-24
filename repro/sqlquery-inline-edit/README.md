@@ -18,7 +18,9 @@ From the worktree, two versions of the page: the real slide repeated 11 times, a
     WEB_OPTS="-v /tmp/sql-rep11.js:$PWD/js/dist/sql.js:ro" <kb>/targets/phpmyadmin/selenium.sh up
     <kb>/targets/phpmyadmin/selenium.sh test pma test/selenium/SqlQueryTest.php
 
-Before the fix: repeated slide 3/3 then 2/3 tests fail, with the message of `:106`; stretched slide 2/3 fail, one with each CI message. After it: 3/3 pass on both. Unmodified page: 3/3 before, 2 x 3/3 after.
+Before the fix: repeated slide 3/3 then 2/3 tests fail, 4 with the message of `:106`, 1 on the click on "Go" (`:114`); stretched slide 2/3 fail, one with each CI message. After it: 3/3 pass on both. Unmodified page: 3/3 before, 2 x 3/3 after.
 
 ## Fix and verification
 Wait for the end of the animation before the click. No assertion removed or weakened. Mutations of `js/dist/functions.js`: the link opens no editor, 3/3 fixed tests fail; "Go" of the inline editor submits nothing, the database and table tests fail. The server test passes the second one, before the fix as after it: the first cell of its first result is already `1`, the value expected from the inline query.
+
+Independent review GREEN on 51e867ab8c (2026-12-24): repro and mutations confirmed, whole Selenium suite 55/55.
