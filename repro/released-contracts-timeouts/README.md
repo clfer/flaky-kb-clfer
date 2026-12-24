@@ -1,0 +1,34 @@
+# fix-58: AmpHttpClientTest::testTimeoutOnInitialize
+
+- Board record: `fix-58` · entry ids: `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testTimeoutOnInitialize#4d1d6988` and `…::testTimeoutOnDestruct#854d9dfa` · repository: `symfony/symfony` · base branch: `7.4`
+- CI failures (low-deps, 7.4): jobs 157562469648, 157620148349, 157631974064, 158411332220 (Initialize) and 158242829581 (Destruct). The chain ends with `TransportExceptionInterface expected`.
+
+## Intent
+Four concurrent requests with a 0.25 s timeout must each time out, and all of them within 1 s: the timeouts must not be counted one after the other when responses are read or destructed in turn (#42896, named in #68514).
+
+## Mechanism
+low-deps installs `symfony/http-client-contracts` v3.4.4 (`~3.4.4|^3.5.2`) and runs its tests (`HttpClientTestCase.php:883` and `:916`): 0.25 s timeout against `/timeout-header`, which answers after 0.3 s. A test process that stalls around the timeout reads the answer first, and nothing is thrown. The other messages of the chain come from the destructors of the remaining responses, once the servers are stopped.
+
+The stall is not visible in the CI logs: its origin (runner load) is likely, not proven. The five failures fall on 2026-12-22 and 12-23; nothing found explains why they start then.
+
+Not this cause: job 157629616914 (`testTimeoutIsNotAFatalError`) uses `/timeout-body` (0.5 s), which #68514 does not change.
+
+## Deterministic repro
+`inject-stall.patch` sleeps once, `STALL_MS` ms, when the idle time reaches 0.2 s. Three conditions, or the result means nothing:
+- **PHP 8.2**, as in CI. On 8.4 the DNS worker of amphp/dns 0.9 dies, every request fails at once with a `TransportException`, and the tests pass without waiting for any timeout.
+- Composer with `.github/composer-config.json` as its config: the default `audit.block-insecure` refuses amphp/http-client v4.2.1 and installs v4.4.0.
+- PHPUnit installed once (`./phpunit install`) before parallel runs.
+
+In a detached worktree of 7.4: a root `composer.json` that requires only `symfony/phpunit-bridge`, then in `src/Symfony/Component/HttpClient` `composer update --prefer-lowest --prefer-stable`, then:
+
+    git apply <kb>/repro/released-contracts-timeouts/inject-stall.patch
+    STALL_MS=300 <root>/phpunit --do-not-fail-on-deprecation --filter 'AmpHttpClientTest::testTimeoutOnDestruct$'
+
+Measured, one run per value: Destruct passes at 0 to 150 ms and fails at 170 to 500; Initialize passes at 0 to 200 and fails at 250 to 500.
+
+## Fix and verification
+None yet: the user chooses between skipping both tests when the installed contracts have no `/timeout-header-slow` (as #67860 did for another route) and copying them into the component on `/timeout-long` (1 s, present in v3.4.4). The copy was tried by editing the installed contracts: Amp and Curl pass with stalls of 0 to 600 ms, and all four fail on the 1.0 s bound once `$multi->lastTimeout ??= $lastActivity` is removed.
+
+## Links
+- Pattern row (`targets/symfony/PATTERNS.md`): `The request was not processed and can be safely retried`
+- PR: none
