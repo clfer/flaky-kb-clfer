@@ -28,3 +28,7 @@ Before the fix 4/4 fail with the CI message at the CI calls; after it 4/4 pass.
 
 ## Fix and verification
 Branch `fix-modal-confirm-click`: wait for the button with the existing `waitUntilElementIsVisible(…, 30)` instead of its presence, in the two tests and in the 8 other clicks on `#functionConfirmOkButton` (same modal, same race, no failure seen there). No assertion removed or weakened.
+
+Mutations: the server reports the drop without running it, `CreateDropDatabaseTest` fails at line 87; it reports the tracking data as deleted without deleting it, `testDropTracking` fails at line 175. End-to-end suite of `master` with the fix, unmodified page: 21 files, 60 tests, all pass. Independent review: GREEN on fe757f82ff (repro and mutations confirmed, the 9 changed files pass).
+
+`QA_5_2` has the same click without a wait (`test/selenium/CreateDropDatabaseTest.php:76`); no failure seen there, not fixed.
