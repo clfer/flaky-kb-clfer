@@ -651,6 +651,13 @@
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest#6a3b58e7": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f7ef9406791"
+   },
+   "merged_at": "2026-11-30T13:04:50Z",
+   "pr": 68590
+  },
   "links": [
    {
     "date": "2026-11-30",
@@ -663,15 +670,22 @@
   ],
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequestWithASeriesGeneratedByTheHandler#6a3b58e7": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f7ef9406791"
+   },
+   "merged_at": "2026-11-30T13:04:50Z",
+   "pr": 68590
+  },
   "links_searched": "2026-12-09",
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bridge\\PsrHttpMessage\\Tests\\Functional\\CovertTest::testConvertResponseMultipleTimes#9f59d95f": {
   "cause": "psrhttp-response-age-second-boundary",
@@ -2048,10 +2062,17 @@
   "board": "fix-43",
   "cause": "security-env-unset-before-reboot",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "fc83961627c"
+   },
+   "merged_at": "2026-12-14T12:12:20Z",
+   "pr": 69341
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10 watch: cascade of 222 SecurityBundle errors after AccessTokenTest env-var boot failed (RESOURCE_URL not found), kernel left booted; parent and child commits passed the same job; trigger unknown, a re-run or second cascade decides\n2026-12-10: analysis 2 2026-12-10: Cascade after AccessTokenTest env-var test fails on kernel reboot (2 pushes 12-05, unit 8.5/8.6); 12-09 PR hits are a separate PR break (FirewallListener::reset undefined).\n2026-12-11: 2026-12-12 fix-43: fix proposed on branch fix-security-env-unset-before-reboot (8.2, 43c726e9db7): AccessTokenTest env-var test disables the kernel reboot between its two requests; mechanism and repro in repro/security-env-unset-before-reboot (the 7.4 high-deps hits of 12-09 are another break)\n2026-12-12: 2026-12-12 fix-43: reviewer GREEN; PR text prepared (user opens it from the board link)",
   "owner": "local fixer-fix-43",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Impersonate\\ImpersonateUrlGeneratorTest::testExitPathsEncodeTheHostThatBrowsersReadInTheCurrentUri#9388e36c": {
   "classification_override": "real",
@@ -2245,6 +2266,13 @@
  },
  "Symfony\\Component\\AssetMapper\\Tests\\MapperAwareAssetPackageIntegrationTest::testDefaultAssetPackageIsDecorated#12719404": {
   "board": "fix-18",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -2257,7 +2285,7 @@
   ],
   "notes": "Deleting side of the fix #18 race: MapperAwareAssetPackageIntegrationTest::tearDown removes the AssetMapperTestAppKernel project dir var/ under Tests/Fixtures; on Windows rename/rmdir fails while another suite source walk holds a handle on it. No upstream change since 11-04. Covered by fix-asset-mapper-tests-temp-dir (kernel project dir moved to sys_get_temp_dir()); Windows handle behaviour not reproducible on Linux.",
   "owner": "fix-18",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest::testInsulatedRequests#98e27fad": {
   "classification_override": "flaky",
@@ -2412,6 +2440,13 @@
  "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testDefaultLifeTime#c070a267": {
   "board": "fix-15",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "009ae18dfc1"
+   },
+   "merged_at": "2026-11-28T15:16:52Z",
+   "pr": 68517
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -2432,7 +2467,7 @@
   ],
   "notes": "fix-15: confirmed from kv_engine v6.5.1 source: memcached_uptime is whole seconds, advanced by a 1 s timer on the main thread (daemon/mc_time.cc:44,208); reads expire only when exptime < now (stored-value.h:261). A TTL-2 item lives 2-3 s (measured 2.009-2.997 s), so the check at save+3 s has a few ms of margin against a late server clock tick. Injected stop of the clock thread: 10/10 fail vs 0/10 (repro/couchbase-expiry). Fix (test-only, 7.4): skip testDefaultLifeTime like Memcached/Redis/APCu; testExpiration override sleep(3)->sleep(4). Branch fix-couchbase-default-lifetime 50aaeb911. PHPUnit Couchbase tests not run: pecl.php.net and packages.couchbase.com blocked.",
   "owner": "fix-15",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testExpiration#c070a267": {
   "board": "fix-15",
@@ -3826,6 +3861,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
   "cause": "httpclient-amp-windows-loop-stalls",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -3854,7 +3896,7 @@
   ],
   "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass\n2026-12-10: 2026-12-10 fix-41 step 0-1: DNS fallback refuted (0/6 failing logs carry the amphp/dns warning; amphp/dns v2 loads the Windows config once, async). Starved test process under windows.yml's concurrent HttpClient + 12-suite layout; CPU contention reproduces the message on Amp v4 and v5. testTimeoutOnInitialize failures returned when #68514 removed #66077's tag (8.x: 7.5% -> ~0% -> 2.5%). 7.4 never fails (open). No deterministic fix; tag route waits for the user.\n2026-12-10: 2026-12-10 fix-41: user chose the tag route; 7.4 branch fix-amp-timing-tests-transient-windows (1b1318b7182) restores #66077's transient-on-windows override (removed by #68514), with the three tests of #68672's offer. Mutation (timeout carry-over disabled) still fails it off Windows.",
   "owner": "fix-41",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#4d1d6988": {
   "board": "fix-58",
@@ -3893,6 +3935,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "cause": "httpclient-amp-windows-loop-stalls",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -3921,7 +3970,7 @@
   ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail\n2026-12-10: 2026-12-10 fix-41 step 0-1: DNS fallback refuted (0/6 failing logs carry the amphp/dns warning; amphp/dns v2 loads the Windows config once, async). Starved test process under windows.yml's concurrent HttpClient + 12-suite layout; CPU contention reproduces the message on Amp v4 and v5. testTimeoutOnInitialize failures returned when #68514 removed #66077's tag (8.x: 7.5% -> ~0% -> 2.5%). 7.4 never fails (open). No deterministic fix; tag route waits for the user.\n2026-12-10: 2026-12-10 fix-41: user chose the tag route; 7.4 branch fix-amp-timing-tests-transient-windows (1b1318b7182) restores #66077's transient-on-windows override (removed by #68514), with the three tests of #68672's offer. Mutation (timeout carry-over disabled) still fails it off Windows.",
   "owner": "fix-41",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStream#263da791": {
   "links": [
@@ -4037,17 +4086,31 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError#b1dc896a": {
   "board": "fix-51",
   "cause": "httpclient-respond-close-url-warning",
+  "fixed_by": {
+   "commits": {
+    "7.4": "840fd67b191"
+   },
+   "merged_at": "2026-12-17T21:04:20Z",
+   "pr": 69657
+  },
   "links_searched": "2026-12-16",
   "notes": "2026-12-16: re-scan triage 2026-12-15: Malformed URL \"http://127.0.0.1:56902...\" on push 8.3, same as the pr/ entry already in this cause\n2026-12-17: fix-51: likely product bug in Process: start() reads the address before waitUntil() has its callback, so waitUntil() returns on the accept warning 10 s later (not a 10 s stall). Fix on 7.4, branch fix-process-wait-until-start-output; notes repro/process-wait-until-start-output",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
   "board": "fix-51",
   "cause": "httpclient-respond-close-url-warning",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "840fd67b191"
+   },
+   "merged_at": "2026-12-17T21:04:20Z",
+   "pr": 69657
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86: test URL is 'http://'.$server->getOutput().'/', and the respond-and-close server printed a stream_socket_accept() timeout warning into that same stdout (job 148047402594), i.e. client connected late under 2-core contention. Unrelated PRs/branches, next runs green.\n2026-12-17: fix-51: likely product bug in Process: start() reads the address before waitUntil() has its callback, so waitUntil() returns on the accept warning 10 s later (not a 10 s stall). Fix on 7.4, branch fix-process-wait-until-start-output; notes repro/process-wait-until-start-output",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testDestruct#2a89d83a": {
   "links": [
@@ -4075,6 +4138,13 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ba0fd2a791a"
+   },
+   "merged_at": "2026-12-18T11:36:46Z",
+   "pr": 69696
+  },
   "links": [
    {
     "date": "2022-09-12",
@@ -4087,7 +4157,7 @@
   ],
   "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). usleep after the first chunk: <=0.09 s pass, >=0.11 s fails with the CI message (3/3 each) -> 0.1 s margin (0.5 s server pause vs 0.4 s idle timeout). Precedents #66077, #68318\n2026-12-17: fix-12 rework 2026-12-17: branch fix-async-decorator-timing-windows (7.4): commit 1 81ff2d2cb6c retries a stalled attempt (up to 3), commit 2 ccf608155c7 reverts it and adds transient-on-windows (Windows-load fallback, droppable). One-shot injected stall: base fails with the CI message, commit 1 passes. Review GREEN.",
   "owner": "fix-12",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testNonBlockingStream#9388e36c": {
   "links": [
@@ -4357,6 +4427,13 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-12",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "ba0fd2a791a"
+   },
+   "merged_at": "2026-12-18T11:36:46Z",
+   "pr": 69696
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -4409,7 +4486,7 @@
   ],
   "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). Injected usleep after each CurlHttpClient::request(): 4x0.15 s pass, 4x0.2 s fails \"1.055 is less than 1.0\" (3/3); baseline ~0.255 s. A stall inside __destruct gives the sibling \"TransportExceptionInterface expected\" instead. Precedents #66077, #68316\n2026-12-17: fix-12 rework 2026-12-17: branch fix-async-decorator-timing-windows (7.4): commit 1 81ff2d2cb6c retries a stalled attempt (up to 3), commit 2 ccf608155c7 reverts it and adds transient-on-windows (Windows-load fallback, droppable). One-shot injected stall: base fails with the CI message, commit 1 passes. Review GREEN.",
   "owner": "fix-12",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnStream#263da791": {
   "links": [
@@ -5168,18 +5245,32 @@
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f7ef9406791"
+   },
+   "merged_at": "2026-11-30T13:04:50Z",
+   "pr": 68590
+  },
   "links_searched": "2026-12-09",
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted#9388e36c": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f7ef9406791"
+   },
+   "merged_at": "2026-11-30T13:04:50Z",
+   "pr": 68590
+  },
   "links_searched": "2026-12-09",
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testSessionCookieNotWrittenCookieGiven#7cca2ed5": {
   "links_searched": "2026-12-22",
@@ -5202,6 +5293,13 @@
  "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\FragmentHandlerTest::testRender#1b60bd89": {
   "board": "fix-10",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "9cc6da61e64"
+   },
+   "merged_at": "2026-11-28T09:32:51Z",
+   "pr": 68494
+  },
   "links": [
    {
     "date": "2026-11-27",
@@ -5238,7 +5336,7 @@
   ],
   "notes": "REQUEST_TIME second boundary between setUp() and testRender() Request::create() calls (test not time-sensitive, real clock on all branches). Injected \\usleep to next second fails it on 6.4 and 7.4; fix ignores REQUEST_TIME like #68321. Branch fix-fragment-handler-test-request-time-7.4 (7.4, 15e42d55873; retargeted from 6.4, which left bug-fix maintenance in 0c59c9423ee). HttpKernel suite green on 7.4 (1667).",
   "owner": "fix-10",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\InlineFragmentRendererTest::testHeadersPossiblyResultingIn304AreNotAssignedToSubrequest#c28b516e": {
   "classification_override": "flaky",
@@ -5511,14 +5609,28 @@
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "ca964666997"
+   },
+   "merged_at": "2026-12-14T12:12:55Z",
+   "pr": 69342
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes\n2026-12-12: fix-44 rework after review: the case test uses a resource of at most 64 chars (<short class>::<method>, lower/upper-cased) so it still covers names a store could use raw; commit 00d566a421d replaces 151865eb8da",
   "owner": "local fixer-fix-44",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDsnConstructor#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "ca964666997"
+   },
+   "merged_at": "2026-12-14T12:12:55Z",
+   "pr": 69342
+  },
   "links": [
    {
     "date": "2026-07-27",
@@ -5531,19 +5643,33 @@
   ],
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes\n2026-12-12: fix-44 rework after review: the case test uses a resource of at most 64 chars (<short class>::<method>, lower/upper-cased) so it still covers names a store could use raw; commit 00d566a421d replaces 151865eb8da",
   "owner": "local fixer-fix-44",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testExistsOnKeyClone#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "ca964666997"
+   },
+   "merged_at": "2026-12-14T12:12:55Z",
+   "pr": 69342
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes\n2026-12-12: fix-44 rework after review: the case test uses a resource of at most 64 chars (<short class>::<method>, lower/upper-cased) so it still covers names a store could use raw; commit 00d566a421d replaces 151865eb8da",
   "owner": "local fixer-fix-44",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testResourcesDifferingOnlyByCase#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "ca964666997"
+   },
+   "merged_at": "2026-12-14T12:12:55Z",
+   "pr": 69342
+  },
   "links": [
    {
     "date": "2026-12-01",
@@ -5556,23 +5682,37 @@
   ],
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): previous test testDeleteReleasesTheResourceWhenLockIsLost ends holding foo, freed only when MySQL ends that session after disconnect; save at line 280 lost the race. FrameworkBundle-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes\n2026-12-12: fix-44 rework after review: the case test uses a resource of at most 64 chars (<short class>::<method>, lower/upper-cased) so it still covers names a store could use raw; commit 00d566a421d replaces 151865eb8da",
   "owner": "local fixer-fix-44",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testStoresAreStateless#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "ca964666997"
+   },
+   "merged_at": "2026-12-14T12:12:55Z",
+   "pr": 69342
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes\n2026-12-12: fix-44 rework after review: the case test uses a resource of at most 64 chars (<short class>::<method>, lower/upper-cased) so it still covers names a store could use raw; commit 00d566a421d replaces 151865eb8da",
   "owner": "local fixer-fix-44",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testStringifiedFetches#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "ca964666997"
+   },
+   "merged_at": "2026-12-14T12:12:55Z",
+   "pr": 69342
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes\n2026-12-12: fix-44 rework after review: the case test uses a resource of at most 64 chars (<short class>::<method>, lower/upper-cased) so it still covers names a store could use raw; commit 00d566a421d replaces 151865eb8da",
   "owner": "local fixer-fix-44",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testCreatesTableInTransaction#fcda587b": {
   "classification_override": "flaky",
@@ -7410,6 +7550,13 @@
  "Symfony\\Component\\Mime\\Tests\\Part\\AbstractPartTest::testUnserializeCallsWakeupOfMultipartSubclasses#99d93a60": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2026-10-25",
@@ -7422,10 +7569,17 @@
   ],
   "notes": "Caused by AssetMapper tests removing dirs under Tests/Fixtures (Filesystem::remove renames to .<rand>/d) during the PHPUnit 11.5 source walk. Deterministic repro (is_dir hook in remove + paused php-file-iterator walk): ImportMapConfigReaderTest, ImportMapGeneratorTest, AssetMapperCompileCommandTest fail with the CI shape. Fix branch fix-asset-mapper-tests-temp-dir: all writes moved to sys_get_temp_dir(), test kernels project dir in temp (like #67790/#68497).",
   "owner": "fix-18",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Part\\MessagePartTest::testSerialize#972074b4": {
   "board": "fix-25",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f7ef9406791"
+   },
+   "merged_at": "2026-11-30T13:04:50Z",
+   "pr": 68590
+  },
   "links": [
    {
     "date": "2026-11-30",
@@ -7478,7 +7632,7 @@
   ],
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Notifier\\Bridge\\Mailjet\\Tests\\MailjetTransportFactoryTest::testIncompleteDsnException#b68cb51a": {
   "classification_override": "real",
@@ -7676,14 +7830,28 @@
   "board": "fix-42",
   "cause": "process-test-windows-tight-bounds",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "bcdcf1e0e69"
+   },
+   "merged_at": "2026-12-14T12:10:01Z",
+   "pr": 69340
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: also 3 PR branches 11-13..11-23 (pr dir): Windows x86, sleep(5) process exceeds 0.5 s timeout path; candidate\n2026-12-10: triage 2026-12-10: Windows x86: setTimeout(0.5) then $p->start() on c:\\php\\php.exe; proc_open + updateStatus took >0.5 s under contention so start() itself throws via checkTimeout (stack Process.php:432). 5 hits on 5 unrelated commits/PRs 10-12..12-08.\n2026-12-11: fix-42 (7.4, fix-process-iterator-tests-bounds 7ca17b222db): setTimeout(0.5) moved after start(); repro usleep(600 ms) before start() final updateStatus/checkTimeout fails base with the CI ProcessTimedOutException (test l.246), fixed passes up to 3 s; mutation (waitUntil finally always restores the callback) still fails the fixed test (10 iterations).\n2026-12-11: fix-42 reviewed GREEN 2026-12-12; branch fix-process-iterator-tests-bounds not pushed yet (user pushes, then opens the PR).",
   "owner": "local fixer-fix-42",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a": {
   "board": "fix-42",
   "cause": "process-test-windows-tight-bounds",
+  "fixed_by": {
+   "commits": {
+    "7.4": "bcdcf1e0e69"
+   },
+   "merged_at": "2026-12-14T12:10:01Z",
+   "pr": 69340
+  },
   "links": [
    {
     "date": "2026-09-21",
@@ -7704,7 +7872,7 @@
   ],
   "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (0.2 s write latency); gate: pass\n2026-12-11: fix-42 (7.4, 7ca17b222db): the 1 s total bound replaced by a count of gaps >= 0.75*TIMEOUT_PRECISION (< 4). Reverting #65498 gives 8 gaps of 0.2 s = 1.6 s on 7.4 Linux (not the 3.8 s of #66204 commit message), so widening the bound (triage idea ~10 s, even 3 s) would lose the intent. Repro: 70 ms per UnixPipes::readAndWrite turn fails base \"1.33 is less than 1\"; fixed passes 60/120 ms per turn and 3 stalls of 0.5 s; mutation fails it \"8 is less than 4\".\n2026-12-11: fix-42 reviewed GREEN 2026-12-12; branch fix-process-iterator-tests-bounds not pushed yet (user pushes, then opens the PR).",
   "owner": "local fixer-fix-42",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput#263da791": {
   "fixed_by": {
@@ -7899,6 +8067,13 @@
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#919219f8": {
   "board": "fix-13",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "54446318c72"
+   },
+   "merged_at": "2026-11-28T09:31:47Z",
+   "pr": 68497
+  },
   "links": [
    {
     "date": "2026-10-03",
@@ -7911,7 +8086,7 @@
   ],
   "notes": "fix-13 11-27: CONFIRMED + fix pushed: fix-kernel-test-var-dir-in-temp da97be214 (7.4). Only PHPUnit 11.5 jobs (php-file-iterator 5.1.1, no CATCH_GET_CHILD); PHPUnit 12 (php-file-iterator 6.0.2) skips vanished dirs. Repro: hook in the real 5.1.1 ExcludeIterator::accept + real Filesystem::remove gives the CI exception incl. .2Gs/d; natural Linux loop (walker vs KernelTest x15): before 85/5684 walks fail, after 0/5405. KernelTest kernels now write cache/log/http_cache under sys_get_temp_dir()/sf_kernel_test_<rand>, like #67790. Latent siblings: AssetMapper tests writing/removing Fixtures/* (ImportMapConfigReaderTest, ImportMapManagerTest, ImportMapGeneratorTest, RemotePackageDownloaderTest, LocalPublicAssetsFilesystemTest, CompiledAssetMapperConfigReaderTest, Gzip/Zstandard/Chain/BrotliCompressorTest, AssetMapperCompileCommandTest + ImportMapRequireCommandTest + MapperAwareAssetPackageIntegrationTest remove Fixtures/var and public).",
   "owner": "fix-13",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#e7320c8c": {
   "board": "fix-18",
@@ -8306,6 +8481,13 @@
  "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f7ef9406791"
+   },
+   "merged_at": "2026-11-30T13:04:50Z",
+   "pr": 68590
+  },
   "links": [
    {
     "date": "2026-11-30",
@@ -8318,7 +8500,7 @@
   ],
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
   "classification_override": "flaky",
@@ -8344,6 +8526,13 @@
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7": {
   "board": "fix-35",
+  "fixed_by": {
+   "commits": {
+    "7.4": "98f86cee6d8"
+   },
+   "merged_at": "2026-12-05T07:18:55Z",
+   "pr": 68748
+  },
   "links": [
    {
     "date": "2026-12-05",
@@ -8356,7 +8545,7 @@
   ],
   "notes": "watch: 2/60 Windows 8.2 runs 10-20..10-23, 0/262 after; not fixed upstream. Likely Windows tempnam() (GetTempFileName: 'sf_' 3-char prefix, 65535 time-seeded names) name reused by a concurrent 'sf*' tempnam after setUp's remove(); no repro on Linux. On a repeat: random dir name instead of tempnam+remove\n2026-12-04: fix-35: confirmed on windows-2022 fork runs (ci-repro-fix35, ci-repro-fix35-after): Windows tempnam() hands a name freed by remove() to tempnam(sf_...) of a parallel process, which creates it as a file; mkdir(<name>/translations) then fails with this ENOENT. setUp pattern alone 0/20000, 8 parallel workers 150/35000 (path is a file after each failure); fixed pattern (stable sf_translation_<xxh32 __FILE__> dir) 0/70000 next to the old one at 108/15000. Fix proposed: branch fix-translation-command-tests-tempnam (8.2).\n2026-12-04: fix-35 rework (reviewer): base moved to 7.4 (same pattern in FrameworkBundle Translation*CommandTest + TranslationProviderTestCase; merge-up to 8.1/8.2 is clean), branch fix-translation-command-tests-tempnam-7.4 (438fbdf2b). Deterministic repro (ci-repro-fix35-74[-after]): right after setUp() removes the tempnam file, a helper process calls tempnam(sf_) keeping every file, so it must reach the freed name: before 3/3 fail with the CI message (name handed out after 26k-65k calls), after 0/3 (all 65535 names used, never the test dir).",
   "owner": "symfony fixer fix-35",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslationBundleTest::testTranslationResourcesAreDiscovered#aa6a5d28": {
   "classification_override": "real",
@@ -8382,19 +8571,33 @@
   "board": "fix-49",
   "cause": "tui-usleep-2ms-vs-1ms-timer",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.1": "77ac98e72a1"
+   },
+   "merged_at": "2026-12-17T17:13:35Z",
+   "pr": 69617
+  },
   "links_searched": "2026-12-16",
   "notes": "2026-12-16: re-scan triage 2026-12-15: data set \"from a scheduled callback\": scheduleInterval(0.001) + usleep(2000) + tick(); callback not yet due on Windows\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows\n2026-12-16: fix-49: cause confirmed on Windows (fork run 49899691348): 294 of 5000 usleep(2000) end before 1 ms; Tui suite 104/400 runs fail without the fix, 0/400 with it",
   "owner": "local fixer-fix-49",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Tui\\Tests\\Widget\\LoaderTest::testAnimationResumesWhenAStoppedTuiStartsAgain#ecfb8bba": {
   "board": "fix-49",
   "cause": "tui-usleep-2ms-vs-1ms-timer",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.1": "77ac98e72a1"
+   },
+   "merged_at": "2026-12-17T17:13:35Z",
+   "pr": 69617
+  },
   "links_searched": "2026-12-16",
   "notes": "2026-12-16: re-scan triage 2026-12-15: Windows only, interval 1 ms, usleep 2 ms, one tick (LoaderTest.php:233-245)\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows\n2026-12-16: fix-49: cause confirmed on Windows (fork run 49899691348): 294 of 5000 usleep(2000) end before 1 ms; Tui suite 104/400 runs fail without the fix, 0/400 with it",
   "owner": "local fixer-fix-49",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\TypeInfo\\Tests\\TypeFactoryTest::testCannotCreateIterableList#048c620e": {
   "board": "fix-18",
@@ -9054,9 +9257,16 @@
   "board": "fix-48",
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "1b65fd0484c"
+   },
+   "merged_at": "2026-12-17T17:11:51Z",
+   "pr": 69616
+  },
   "notes": "2026-12-16: re-scan triage 2026-12-15: setUp tempnam()+unlink()+mkdir() on the same path: mkdir(): File exists on Windows (delete pending)\n2026-12-16: fix-48: not a pending delete: same cause as fix-35, a parallel process's tempnam('sf_...') gets the name setUp() just freed and creates it as a file, so mkdir() says 'File exists'. Fix on 7.4, branch fix-routing-router-test-tempnam (35dbca57367): stable per-file dir, as #68520/#68748. Also PR job 103909593198 (09-14).",
   "owner": "symfony fixer fix-48",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Symfony/Component/Runtime/Tests/phpt/kernel-loop.phpt#208314a1": {
   "classification_override": "flaky",

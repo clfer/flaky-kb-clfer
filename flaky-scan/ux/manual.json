@@ -473,6 +473,13 @@
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#baf83871": {
   "board": "ux-02",
+  "fixed_by": {
+   "commits": {
+    "3.x": "f41b00dca5c"
+   },
+   "merged_at": "2026-12-05T11:52:06Z",
+   "pr": 4403
+  },
   "links": [
    {
     "date": "2026-11-29",
@@ -517,7 +524,7 @@
   ],
   "notes": "product bug: createFromFormat() without |/! takes the time of a date-only LiveProp format from the clock; a second boundary between the two hydrations fails. Fix branch fix-livecomponent-hydrator-date-clock (clfer/ux-fork).",
   "owner": "ux-02",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#07f97813": {
   "board": "ux-01",
@@ -537,6 +544,13 @@
  },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#fedfb5a4": {
   "board": "ux-01",
+  "fixed_by": {
+   "commits": {
+    "3.x": "5783f904740"
+   },
+   "merged_at": "2026-12-05T11:30:19Z",
+   "pr": 4402
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -549,7 +563,7 @@
   ],
   "notes": "product bug: Grid cell key ($gridX << 16) | $gridY collides in PHP hash buckets (low bits = gridY), ~12x slower at zoom 8; branch fix-map-grid-clustering-cell-key (clfer/ux-fork)",
   "owner": "ux-01",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\UX\\Router\\Tests\\UrlGeneratorParityTest::testFixtureIsUpToDate#252a862f": {
   "classification_override": "real",
@@ -1115,9 +1129,16 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "8c0bb66faae"
+   },
+   "merged_at": "2026-12-18T16:04:44Z",
+   "pr": 4529
+  },
   "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element#970aa571": {
   "classification_override": "real",
@@ -1158,33 +1179,61 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "8c0bb66faae"
+   },
+   "merged_at": "2026-12-18T16:04:44Z",
+   "pr": 4529
+  },
   "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Dropzone/assets/test/browser/placeholder.test.ts › Can see homepage#e8baf3a0": {
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "8c0bb66faae"
+   },
+   "merged_at": "2026-12-18T16:04:44Z",
+   "pr": 4529
+  },
   "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Inspector/assets/test/browser/activity-drawer.test.js › component activity grows with visible events, caps, and preserves manual resizing#e8baf3a0": {
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "8c0bb66faae"
+   },
+   "merged_at": "2026-12-18T16:04:44Z",
+   "pr": 4529
+  },
   "notes": "2026-12-10: triage 2026-12-10: Playwright 'read ECONNRESET' on local webserver connection in job 111378425405 (attempt 2); same test passes in sibling jobs 7.4/8.1 chrome and firefox of attempt 2; no code relation (no assertion).\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/LiveComponent/assets/test/browser/live-component.test.ts › Can filters examples from homepage#e8baf3a0": {
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "8c0bb66faae"
+   },
+   "merged_at": "2026-12-18T16:04:44Z",
+   "pr": 4529
+  },
   "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/LiveComponent/assets/test/unit/controller/basic.test.ts › LiveController Basic Tests > creates the Component object#294bc679": {
   "classification_override": "real",
@@ -1261,9 +1310,16 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "8c0bb66faae"
+   },
+   "merged_at": "2026-12-18T16:04:44Z",
+   "pr": 4529
+  },
   "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts; next commit e850fe5b green\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles#8db81b86": {
   "board": "ux-10",
