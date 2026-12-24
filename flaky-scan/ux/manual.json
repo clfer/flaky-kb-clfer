@@ -1564,6 +1564,12 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/sidebar-07/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-24: scan triage 2026-12-23: only on the npm dependency update branch, in a job where other screenshots differ by the same number of pixels at each try (420, 420): rendering changed by the update, inferred",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/sidebar-12/default dark#a4325c4d": {
   "board": "ux-11",
   "cause": "ux-toolkit-avatar-image-fallback",
@@ -1704,6 +1710,13 @@
   "cause": "ux-toolkit-screenshot-render-flake",
   "classification_override": "flaky",
   "notes": "2026-12-23: scan triage 2026-12-23: same drawer panel, run 50370875779 job 155397132121",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens from the navbar (light)#a4325c4d": {
+  "cause": "ux-toolkit-screenshot-render-flake",
+  "classification_override": "flaky",
+  "notes": "2026-12-24: scan triage 2026-12-23: same drawer panel, a varying number of pixels in the same job (7 to 76)",
   "owner": "scan-triage",
   "status": "triaged"
  },
