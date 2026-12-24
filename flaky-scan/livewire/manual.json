@@ -447,6 +447,13 @@
   "notes": "2026-12-10: triage 2026-12-10: Legacy Loading test: waitFor(@targeting) then assertVisible(@targeting-both) races a short loading request; 1 job; same sha 707b58ff also fails island loader tests (same race). Other jobs green.",
   "status": "triaged"
  },
+ "LegacyTests\\Browser\\Loading\\Test::test#f0ba5cdf": {
+  "cause": "livewire-legacy-loading-visible-race",
+  "classification_override": "flaky",
+  "notes": "full analysis 2026-12-24: flaky: waitFor(\"@show-w-delay\") looks for a loader that is visible only between the 200 ms delay and the end of a short request; a slow browser step misses it, then waits 5 s (Test.php:51, job 154122892212). The PR does not touch it.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#16da6097": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -747,6 +754,12 @@
   ],
   "notes": "2026-12-10: triage 2026-12-10: Loading delay test checks loaders 1 ms after thresholds (timing flake, different dusk selector each time). Stabilized by #10725 (main/4.x) and #10765 (3.x); last 4.x/main failure 2026-09-17.",
   "status": "fixed"
+ },
+ "Livewire\\Concerns\\Tests\\ResetPropertiesUnitTest::test_reset_except_handles_nested_and_top_level_exclusions_together#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10973) adds the test and the resetExcept() change; it fails in 2 unit jobs of the commit (job 157405773433).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Livewire\\Drawer\\UnitTest::test_on_subsequent_renders_root_element_has_id_but_not_component_id#a20ec249": {
   "cause": "livewire-drawer-random-foo",
@@ -1232,6 +1245,13 @@
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
   "status": "fix-proposed"
  },
+ "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_wire_loading_delay_is_removed_after_being_triggered_once#d753cfdc": {
+  "cause": "livewire-wire-loading-delay-second",
+  "classification_override": "flaky",
+  "notes": "full analysis 2026-12-24: flaky: after the second type(), pause(500) then assertDontSee(\"Loading...\"): a second request slower than the 200 ms delay shows the loader legitimately (BrowserTest.php:369, job 157428670561). Not one of the pauses the lw-02 fix changes. Likely, read in the code.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Livewire\\Features\\SupportWireRef\\BrowserTest::test_can_dispatch_an_event_to_a_ref#125bf9fd": {
   "cause": "livewire-wire-ref-fixed-pause",
   "classification_override": "flaky",
@@ -1334,6 +1354,87 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Test loads @alpinejs/ui from unpkg CDN at runtime then clicks listbox button at once: not interactable if the CDN script is late (network). 1 of 32 jobs on ebf5e50f; diff touches only unrelated PHP; rerun-less.",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 0. Build Assets#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 18 job(s), read in the job logs still available: 9x log expired (HTTP 410) (job 101730207682, livewire:codex/alpine-3-17-2-main); 6x npm version not published yet (job 104030956422, livewire:codex/alpine-3-17-3-4x); 2x npm cannot resolve the Alpine build dependencies (job 104060758448, 3.x); 1x package-lock.json not in sync with package.json (job 121071611125, livewire:dependabot/npm_and_yarn/multi-e). The unread jobs are inferred from the read ones: same job, same Alpine 3.17.x release weeks.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED 3. Browser 1 - L11.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 1 - L11.* - PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 1 - L12.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 1 - L12.* - PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 1 - L13.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 1 - L13.* - PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 2 - L11.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 2 - L11.* - PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 2 - L12.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 2 - L12.* - PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 2 - L13.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 2 - L13.* - PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: logs expired (HTTP 410), nothing left to read. All 12 browser jobs of run 34113793518 failed on a branch named \"reproduce-lazy-island-reactive-child-regression\", which likely adds a failing test on purpose; for L12/8.5 also run 34294090550, where 30 jobs failed (PR breakage). Inferred from the branch name and the job counts.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 3. Browser 3 - L13.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x ChromeDriver version download failed (job 104111180082, 4.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED 4. Legacy - L12.* - PHP 8.5#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: log expired (HTTP 410), the failing test is unknown; 2 jobs of the run failed. Missing: any later failure of this job with a readable log.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED 4. Legacy - L13.* - PHP 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch: log expired (HTTP 410), the failing test is unknown; 2 jobs of the run failed. Missing: any later failure of this job with a readable log.",
+  "owner": "scan-triage",
   "status": "triaged"
  }
 }

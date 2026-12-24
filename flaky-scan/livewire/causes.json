@@ -265,6 +265,21 @@
   "mechanism": "assertSee('Loading...') right after visit races the lazy-load request that replaces the placeholder.",
   "title": "SupportVirtualProperties lazy load: assertSee('Loading...') with no wait"
  },
+ "livewire-wire-loading-delay-second": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 50993237141 job 157428670561 (2026-12-22, PR #10973 that does not touch it): Saw unexpected text [Loading...], BrowserTest.php:369",
+   "the lw-02 fix branch does not change this test"
+  ],
+  "fix_idea": "Wait for the loader to be gone (waitUntilMissingText) after the second request ends, keeping the check that it never stays.",
+  "mechanism": "test_wire_loading_delay_is_removed_after_being_triggered_once types again, pauses 500 ms and asserts the wire:loading.delay loader is not shown; a second request slower than the 200 ms delay shows it legitimately at that moment. Likely, read in the code, not reproduced.",
+  "ticket": "",
+  "title": "SupportWireLoading delay test: pause(500) then assertDontSee on a loader that may be shown"
+ },
  "livewire-wire-loading-fixed-pause": {
   "board": "lw-02",
   "evidence": [

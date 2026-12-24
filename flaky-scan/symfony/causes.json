@@ -213,10 +213,12 @@
   "board": "fix-58",
   "evidence": [
    "jobs 157562469648, 157620148349, 157631974064, 158411332220: chain ends with 'TransportExceptionInterface expected' at vendor/symfony/http-client-contracts/Test/HttpClientTestCase.php:883",
-   "jobs 157629616914 (testTimeoutIsNotAFatalError) and 158242829581 (testTimeoutOnDestruct): same package, 7.4, 2026-12-22 and 12-23"
+   "job 158242829581 (testTimeoutOnDestruct): same, line 916, 7.4, 2026-12-23",
+   "repro/released-contracts-timeouts: injected stall, 20 runs per value: 100 ms fails 3 and 1 times, 200 ms and more always",
+   "not this cause: job 157629616914 (testTimeoutIsNotAFatalError, /timeout-body), a margin #68514 does not change"
   ],
-  "fix_idea": "A contracts release with #68514, then a higher minimum in HttpClient's composer.json. No test change possible in the released package.",
-  "mechanism": "low-deps installs http-client-contracts v3.4.4, whose tests expect a 0.25 s timeout before /timeout-header answers after 0.3 s; #68514 (2 s endpoint) is in no contracts release up to v3.8.1. The 'request was not processed' and 'connection refused' messages come from the destructors of the other responses, after the test stopped its servers.",
+  "fix_idea": "Skip both tests in the component's HttpClientTestCase when the installed contracts have no /timeout-header-slow, as #67860 did for another route (fix-58, user's choice 2026-12-24).",
+  "mechanism": "low-deps installs http-client-contracts v3.4.4, whose tests expect a 0.25 s timeout before /timeout-header answers after 0.3 s; a stall around the timeout lets the answer in first (reproduced by injection, fix-58; the stall is not visible in the CI logs). #68514 (2 s endpoint) is in no contracts release up to v3.8.1. The other messages come from the destructors of the remaining responses, after the servers stopped.",
   "ticket": "",
   "title": "Amp timeout tests of the low-deps job run from the released contracts"
  },
@@ -331,14 +333,19 @@
   "title": "FlockStoreRemoveOnReleaseTest waiter child gets no lock on Windows"
  },
  "lock-keynormalizer-lifetime-delta": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-59",
   "evidence": [
    "job 105686719769 sha 67591014c (8.1): 0.9964170 vs expected 0.9988489",
    "job 137961001607 (PR run 11-23): 0.997 vs 0.999 in testDenormalizeXml",
    "src/Symfony/Component/Lock/Tests/Serializer/LockKeyNormalizerTest.php l.33 and l.50: assertEqualsWithDelta(..., 0.001)"
   ],
-  "fix_idea": "In LockKeyNormalizerTest freeze the clock (time-sensitive group / ClockMock for Key) or widen the delta to ~0.5 s: the test only checks the lifetime survives the round trip.",
-  "mechanism": "testNormalizeAndDenormalize/testDenormalizeXml assert key and copy getRemainingLifetime() with delta 0.001, but each read uses the real clock; on the Windows runner they were 2.4 ms apart",
+  "fix_idea": "Done upstream: symfony/symfony#70059 widens the delta to 0.1 s",
+  "mechanism": "The tests compare getRemainingLifetime() of the key and of its copy within 0.001 s, but each call reads the real clock: a runner pause of a few ms between the two reads (1.9-3.0 ms in the 5 failures, Linux and Windows) fails them",
+  "ticket": "",
   "title": "LockKeyNormalizerTest compares two real-clock lifetimes within 1 ms"
  },
  "lock-locktest-short-ttl-provider": {

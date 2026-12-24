@@ -6,14 +6,15 @@
   "actionable_why": "",
   "board": "",
   "evidence": [
-   "run 42612147511 job 129142987854 (2026-11-09, push 4.8, attempt 2 green): an extra warning, \"make:foo\" is defined as both legacy and modern (App\\Commands\\Bar)",
-   "run 49637613395 job 152875672235 (2026-12-15, PR to 4.8, not re-run): answer 4 ran ClearLogs, then \"No input data\"",
-   "the test is unchanged on 4.8 on 2026-12-22 and does not exist on develop"
+   "run 42612147511 job 129142987854 (2026-11-09, push 4.8, attempt 2 green): ConsoleTest, extra warning, make:foo as both legacy and modern (App\\Commands\\Bar)",
+   "run 47765531339 job 146449845445 (2026-12-07, PR #10685 to 4.8): CommandsTest::testRunOnAbstractLegacyCommandCannotBeRun, same warning",
+   "run 49637613395 job 152875672235 (2026-12-15, PR to 4.8, not re-run): ConsoleTest, answer 4 ran ClearLogs, then \"No input data\"",
+   "4.8 on 2026-12-24: tests/system/Commands/Generators/GeneratorsTest.php:112-114; the ConsoleTest test does not exist on develop"
   ],
-  "fix_idea": "Reset the discovered commands in setUp of ConsoleTest, or remove the generated command files and registrations in the tests that create them.",
-  "mechanism": "ConsoleTest::testUnknownCommandSelectingNoneExitsWithError (4.8 only) expects exactly three suggestions for \"clear\" and answers 4, \"none of these\". When a test run before it in the same process leaves another command registered, the list or its output changes: an extra warning, or answer 4 selects a real command. Likely order dependence, read in the logs; the test that leaks is not identified, not reproduced.",
+  "fix_idea": "Let GeneratorsTest write to a temporary namespace directory instead of app/Commands, or run the generator tests apart from CLI.",
+  "mechanism": "In the random-order workflow the components run in parallel in one checkout. GeneratorsTest::testSuffixingHasNoEffect (Commands component) runs make:foo bar --suffix, which writes app/Commands/Bar.php, then deletes it. A test of the CLI component that discovers commands at that moment prints an extra warning, make:foo defined as both legacy and modern (App\\Commands\\Bar), and its exact output assertion fails. Read in the logs and the code; not reproduced. The second ConsoleTest failure (answer 4 ran ClearLogs) shows no such warning and may have another cause.",
   "ticket": "",
-  "title": "ConsoleTest suggestion list depends on commands left registered by other tests"
+  "title": "CLI component tests see the command file GeneratorsTest writes in app/Commands"
  },
  "random-order-codeigniter-php-rewritten": {
   "actionable": "",

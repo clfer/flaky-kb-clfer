@@ -36,7 +36,11 @@
   "status": "not-flaky"
  },
  "Aws\\Test\\Credentials\\CredentialsUtilsTest::testCognitoProviderAddsTimeoutsAndKeepsCallerValues#011207f2": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3399, merged) adds the test and the timeouts; 2 jobs of the commit fail (job 134419854874), the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Aws\\Test\\FunctionsTest::testOnlyLoadsCompiledJsonOnce#9f59d95f": {
   "fixed_by": {
@@ -87,6 +91,15 @@
   "status": "triaged"
  },
  "Aws\\Test\\WrappedHttpHandlerTest::testCanRejectWithAndParseResponse@query#11fd2429": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3430, merged) adds PHP 8.6 to the matrix; there SimpleXMLElement refuses null bytes, on Linux and Windows (job 136393064814). Deterministic on 8.6.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.1#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not install PHP or its extensions (job 116024256672, master).",
+  "owner": "scan-triage",
+  "status": "wontfix"
  }
 }

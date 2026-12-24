@@ -582,9 +582,14 @@
   "status": "not-flaky"
  },
  "PHPStan\\Analyser\\AnalyserIntegrationTest::testPartialFunctionApplicationPositions#d63e172c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (BinaryOpHandler.php, MutatingScope.php); PR #7233 closed; 1 job(s) on 1 commit(s), one branch (run 46068271680 job 140738763212). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\Bug16049Test::testFileAsserts#9e19b322": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2025-01-04",
@@ -635,9 +640,13 @@
     "title": "Refactor the data provider for NodeScopeResolverTest"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7477 merged 2026-12-20; 1 job(s) on 1 commit(s), one branch (run 50275166792 job 155067117163). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\Bug16049Test::testFileAsserts#a0e6d53c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2025-01-04",
@@ -688,13 +697,24 @@
     "title": "Refactor the data provider for NodeScopeResolverTest"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7477 merged 2026-12-20; 1 job(s) on 1 commit(s), one branch (run 50275166792 job 155067117363). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\DynamicReturnTypeExtensionTypeInferenceTest::testAsserts#9f00663e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #1442 open; 2 job(s) on 1 commit(s), one branch (run 41306436157 job 124847675769). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\DynamicReturnTypeExtensionTypeInferenceTest::testAsserts#a93eb752": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #1442 open; 1 job(s) on 1 commit(s), one branch (run 41306436157 job 124847675833). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\ExpressionResultTest::testIsAlwaysTerminating#6ddb4220": {
   "classification_override": "flaky",
@@ -887,6 +907,7 @@
   "status": "fixed"
  },
  "PHPStan\\Analyser\\LooseConstComparisonPhp8Test::testFileAsserts#5c3853d6": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2025-01-04",
@@ -937,10 +958,17 @@
     "title": "Refactor the data provider for NodeScopeResolverTest"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (InitializerExprTypeResolver.php, loose-string-comparison.php); PR #6985 merged 2026-11-07; 2 job(s) on 1 commit(s), one branch (run 42284660713 job 128122249777). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\NoBleedingEdgeTypeInferenceTest::testAsserts#a3636329": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (AssignHandler.php, MutatingScope.php); PR #7245 merged 2026-11-29; 4 job(s) on 3 commit(s), one branch (run 46132268602 job 140939821256). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\ResultCache\\ResultCacheManagerCollectedDataTest::testFileChangedAndChangedBackDuringTheAnalysisIsAnalysedAgain#263da791": {
   "fixed_by": {
@@ -1019,7 +1047,10 @@
   "status": "fixed"
  },
  "PHPStan\\Analyser\\ResultCache\\ResultCacheManagerCollectedDataTest::testRecomputedRuleErrorsAreComparedByValue#20d145ba": {
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: watch: rename() of the result cache refused once on Windows, \"Access is denied\" (job 151013807878), in a PR (#7431, open) that adds the test. Another process holding the file is likely. Missing: a second failure, or one outside this PR.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "PHPStan\\Analyser\\ResultCache\\ResultCacheManagerCollectedDataTest::testSpooledFullSaveEqualsFreshSave#9388e36c": {
   "fixed_by": {
@@ -1056,6 +1087,7 @@
   "status": "fixed"
  },
  "PHPStan\\Analyser\\ScopePhpVersionRangeReturnTypeExtensionsTest::testFileAsserts#6585080b": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2025-01-04",
@@ -1106,21 +1138,41 @@
     "title": "Refactor the data provider for NodeScopeResolverTest"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (FilterFunctionReturnTypeHelper.php, FilterFunctionsThrowTypeExtension.php); PR #6779 merged 2026-10-24; 5 job(s) on 5 commit(s), one branch (run 39843977325 job 120052227729). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\StmtHandler\\ForeachHandlerTest::testConstantArrayConditionalHoldersReachScopeOverride#1e82f725": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6558 closed; 2 job(s) on 1 commit(s), one branch (run 35844263152 job 107126487772). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\StmtHandler\\ForeachHandlerTest::testConstantArrayConditionalHoldersReachScopeOverride#bafb87cd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6558 closed; 2 job(s) on 1 commit(s), one branch (run 35844263152 job 107126487509). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\TypeSpecifyingExtensionIdenticalFunctionCallTest::testAsserts#4ecc0884": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7056 open; 1 job(s) on 1 commit(s), one branch (run 43414161952 job 131847751189). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Analyser\\TypeSpecifyingExtensionIdenticalFunctionCallTest::testAsserts#7337e3b7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7056 open; 1 job(s) on 1 commit(s), one branch (run 43414161952 job 131847750927). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Build\\MissingNativeTypeRuleTest::testFix#7b2d68f1": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-01",
@@ -1147,9 +1199,13 @@
     "title": "Remember method/static call expression as truthy/falsey alongside `@phpstan-assert-if-true` argument narrowing"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7009 open; 2 job(s) on 1 commit(s), one branch (run 42578603032 job 129031819630). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Build\\MissingNativeTypeRuleTest::testRule#7b2d68f1": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-03",
@@ -1200,9 +1256,13 @@
     "title": "Fix PHPUnit \"incomplete version requirement\" warning"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7009 open; 2 job(s) on 1 commit(s), one branch (run 42578603032 job 129031819630). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Build\\RequiredPhpVersionCommentTest::testFixtureHasRequiredLintComment#944df507": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-07",
@@ -1253,13 +1313,24 @@
     "title": "RequiredPhpVersionVisitor: report native union types as requiring PHP 8.0"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (); PR #7434 merged 2026-12-13; 1 job(s) on 1 commit(s), one branch (run 49097387899 job 151027512978). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Build\\ScoperClassNameStringsTest::testClassNameStringsAreNotPrefixedInPhar#88b9e1e6": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (config.level0.neon, config.level1.neon); PR #6914 merged 2026-11-02; 1 job(s) on 1 commit(s), one branch (run 41491079341 job 125433911486). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Build\\ScoperClassNameStringsTest::testClassNameStringsAreNotPrefixedInPhar#9734db2d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (config.level0.neon, config.level1.neon); PR #6914 merged 2026-11-02; 1 job(s) on 1 commit(s), one branch (run 41491079341 job 125433911707). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Command\\AnalyseCommandTest::testConfigurationAutoDiscovery#06de605d": {
   "fixed_by": {
@@ -1292,7 +1363,11 @@
   "status": "fixed"
  },
  "PHPStan\\Command\\AnalyseCommandTest::testTmpFileAlreadyInAnalysedFiles#8279bf10": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7403 open; 1 job(s) on 1 commit(s), one branch (run 48896763941 job 150377180623). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Command\\AnalyseCommandTest::testValidAutoloadFile#06de605d": {
   "fixed_by": {
@@ -1329,7 +1404,11 @@
   "status": "fixed"
  },
  "PHPStan\\Command\\CommandHelperTest::testBegin#b8221338": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (baseline-7.4.neon, ReflectionEnumGetCaseDynamicReturnTypeExtension.php); PR #7109 merged 2026-11-20; 2 job(s) on 1 commit(s), one branch (run 44733404831 job 136278620336). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Command\\CommandHelperTest::testResolveParameters#06de605d": {
   "fixed_by": {
@@ -1406,7 +1485,11 @@
   "status": "fixed"
  },
  "PHPStan\\Command\\Neon2Attributes\\Neon2AttributesMigratorTest::testSymlinkedDirectory#be21c1e0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6920 merged 2026-11-03; 4 job(s) on 2 commit(s), one branch (run 41537158642 job 125591807048). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Command\\ResultCacheInfoCommandTest::testWarmAnalysisDoesNotRewriteUnchangedResultCache#b2576ddf": {
   "fixed_by": {
@@ -1499,16 +1582,39 @@
   "status": "not-flaky"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesIntegrationTest::testErrors#39205774": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6917 closed; 1 job(s) on 1 commit(s), one branch (run 41209845043 job 124562331794). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesIntegrationTest::testErrors#502685a5": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6917 closed; 1 job(s) on 1 commit(s), one branch (run 41209845043 job 124562331824). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\DependencyInjection\\AttributeServices\\AttributeServicesIntegrationTest::testErrors#7699cb91": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6918 merged 2026-11-02; 2 job(s) on 1 commit(s), one branch (run 41509752124 job 125498221218). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\File\\FileMonitorTest::testNewFile#26db1734": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "2.3.x": "712fb7936"
+   },
+   "merged_at": "2026-11-26T11:45:48Z",
+   "pr": 7189
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #7189 (712fb7936, 2026-11-26): the kernel stamps files a few ms behind time(), so a change right after a second starts keeps a matching stat signature and the hashing monitor never sees it (job 130634193420). Inferred for this test: the commit describes the clock problem in FileStatSignatures and names DirectoryWalkerTest.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "PHPStan\\Generics\\GenericsIntegrationTest::testLevels#3c697107": {
   "classification_override": "real",
@@ -1601,9 +1707,20 @@
   "status": "fixed"
  },
  "PHPStan\\Rules\\Arrays\\NonexistentOffsetInArrayDimFetchRuleTest::testArrayDimFetchAfterArrayKeyFirstOrLast#a020bd8c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantResolver.php, BisectCommand.php); PR #7104 closed; 2 job(s) on 1 commit(s), one branch (run 44342010108 job 134934257700). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Rules\\Comparison\\BooleanAndConstantConditionRuleTest::testAssert#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7498 merged 2026-12-21; 2 job(s) on 1 commit(s), one branch (run 50763338990 job 156647881228). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Exceptions\\CatchWithUnthrownExceptionRuleTest::testRangeThrowTypeBeforePhp8#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-22",
@@ -1614,7 +1731,10 @@
     "title": "Add range() throw type extension"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6539 merged 2026-11-16; 2 job(s) on 1 commit(s), one branch (run 43491805164 job 132114630217). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\CallToFunctionParametersRuleTest::testArrayWalkCallback#9388e36c": {
   "classification_override": "real",
@@ -1645,6 +1765,7 @@
   "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\CsvEscapeParameterRuleTest::testFix#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-01",
@@ -1671,9 +1792,13 @@
     "title": "Remember method/static call expression as truthy/falsey alongside `@phpstan-assert-if-true` argument narrowing"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6913 open; 2 job(s) on 1 commit(s), one branch (run 41445731969 job 125278216555). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\CsvEscapeParameterRuleTest::testRule#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-03",
@@ -1724,7 +1849,10 @@
     "title": "Fix PHPUnit \"incomplete version requirement\" warning"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6913 open; 2 job(s) on 1 commit(s), one branch (run 41445731969 job 125278216555). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Functions\\FunctionCallableRuleTest::testBug15976#9388e36c": {
   "classification_override": "real",
@@ -1744,13 +1872,25 @@
   "status": "not-flaky"
  },
  "PHPStan\\Rules\\Generics\\ClassAncestorsRuleTest::testBug11552#a020bd8c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantResolver.php, BisectCommand.php); PR #7104 closed; 2 job(s) on 1 commit(s), one branch (run 44342010108 job 134934257700). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Methods\\CallMethodsRuleParameterClosureTypeTest::testBug12585#6557f705": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6897 merged 2026-11-01; 2 job(s) on 1 commit(s), one branch (run 41298526275 job 124824435183). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Methods\\CallMethodsRuleTest::testLiteralString#a020bd8c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantResolver.php, BisectCommand.php); PR #7104 closed; 2 job(s) on 1 commit(s), one branch (run 44342010108 job 134934257700). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Methods\\OverridingMethodRuleTest::testBug3403#0d2ac0b0": {
   "classification_override": "real",
@@ -1791,12 +1931,21 @@
   "status": "not-flaky"
  },
  "PHPStan\\Rules\\Operators\\InvalidBinaryOperationRuleTest::testBug10349#a020bd8c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantResolver.php, BisectCommand.php); PR #7104 closed; 2 job(s) on 1 commit(s), one branch (run 44342010108 job 134934257700). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Properties\\PropertiesInInterfaceRuleTest::testConditionallyDeclaredInterface#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6496 merged 2026-09-22; 4 job(s) on 2 commit(s), one branch (run 35633731362 job 106445911842). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Properties\\PropertyInClassRuleTest::testConditionallyDeclaredClass#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-15",
@@ -1815,10 +1964,17 @@
     "title": "Allow __debugInfo() in enums on PHP 8.6+"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6496 merged 2026-09-22; 4 job(s) on 2 commit(s), one branch (run 35633731362 job 106445911842). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Pure\\PureFunctionRuleTest::testPureUnlessParameterPassedBuiltin#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7120 merged 2026-11-25; 2 job(s) on 1 commit(s), one branch (run 45005315881 job 137155581135). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\IntersectionTypeTest::testIsAcceptedBy#019a52a7": {
   "classification_override": "flaky",
@@ -2013,6 +2169,7 @@
   "status": "fixed"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnion#2cdd833e": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2063,9 +2220,13 @@
     "title": "Fix `class-string<*>` being supertype of any string literal"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 1 job(s) on 1 commit(s), one branch (run 41207746565 job 124556193585). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnion#8d164efb": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2116,9 +2277,13 @@
     "title": "Fix `class-string<*>` being supertype of any string literal"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 2 job(s) on 2 commit(s), one branch (run 41207746565 job 124556193683). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnion#d6ec3ab9": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2169,9 +2334,13 @@
     "title": "Fix `class-string<*>` being supertype of any string literal"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 1 job(s) on 1 commit(s), one branch (run 41223940165 job 124604053017). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnion#d8f7d62f": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2222,9 +2391,13 @@
     "title": "Fix `class-string<*>` being supertype of any string literal"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 1 job(s) on 1 commit(s), one branch (run 41223940165 job 124604053166). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnion#e363c0d5": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2275,9 +2448,13 @@
     "title": "Fix `class-string<*>` being supertype of any string literal"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 2 job(s) on 2 commit(s), one branch (run 41207746565 job 124556193606). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnion#eafc29a8": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2328,9 +2505,13 @@
     "title": "Fix `class-string<*>` being supertype of any string literal"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (TypeCombinator.php, bug-4192.php); PR #5610 open; 1 job(s) on 1 commit(s), one branch (run 41305356598 job 124844512938). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnionInversed#405ee3be": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2357,9 +2538,13 @@
     "title": "Handle BcMath\\Number operators for simple cases"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 1 job(s) on 1 commit(s), one branch (run 41223940165 job 124604053017). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnionInversed#4ca1c1f7": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2386,9 +2571,13 @@
     "title": "Handle BcMath\\Number operators for simple cases"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 4 job(s) on 2 commit(s), one branch (run 41207746565 job 124556193546). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnionInversed#679f2a77": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2415,9 +2604,13 @@
     "title": "Handle BcMath\\Number operators for simple cases"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (TypeCombinator.php, bug-4192.php); PR #5610 open; 1 job(s) on 1 commit(s), one branch (run 41305356598 job 124844512938). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnionInversed#8c565996": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2444,9 +2637,13 @@
     "title": "Handle BcMath\\Number operators for simple cases"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 2 job(s) on 2 commit(s), one branch (run 41207746565 job 124556193585). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnionInversed#961af5ef": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2473,9 +2670,13 @@
     "title": "Handle BcMath\\Number operators for simple cases"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 1 job(s) on 1 commit(s), one branch (run 41223940165 job 124604053273). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnionInversed#aaf8de1a": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2502,9 +2703,13 @@
     "title": "Handle BcMath\\Number operators for simple cases"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 2 job(s) on 2 commit(s), one branch (run 41207746565 job 124556193551). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\TypeCombinatorTest::testUnionInversed#eadc821a": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-22",
@@ -2531,9 +2736,136 @@
     "title": "Handle BcMath\\Number operators for simple cases"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes the code or data the test covers (ConstantArrayType.php, TypeCombinator.php); PR #5506 closed; 2 job(s) on 1 commit(s), one branch (run 41207746565 job 124556193606). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Type\\ValueOfTypeTest::testResolve#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #7367 open; 2 job(s) on 1 commit(s), one branch (run 48153295729 job 147785838940). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Integration tests (ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 4 job(s), read in the job logs: 3x data provider of the PR invalid (job 106297994434, zonuexe:10022/range-php83); 1x invalid PHPStan config in the PR (job 134989126125, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Integration tests (windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 7 job(s), read in the job logs: 3x data provider of the PR invalid (job 106297994383, zonuexe:10022/range-php83); 2x setup-php could not install PHP or its extensions (job 106697266203, 2.3.x); 1x phpstan/tally 1.0 requires ext-posix, absent on Windows (job 132611410224, phpstan:update-tally-1.0); 1x invalid PHPStan config in the PR (job 134989119760, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Mutation Testing (8.3, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 403 job(s), read in the job logs: 269x mutation gate: escaped mutants in the code the PR changes (MSI under 100 %) (job 115895938524, nicolas-grekas:arguments-by-name); 130x mutation job stopped: PHPStan reports errors on the PR code (job 117234977271, alfredbez:fix/unused-private-method-gath); 3x the runner was shut down during the job (job 119923664672, phpstan:turbo-codegen-slim); 1x GitHub artifact upload failed (job 130779725436, staabm:nameds).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Mutation Testing (8.4, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 408 job(s), read in the job logs: 274x mutation gate: escaped mutants in the code the PR changes (MSI under 100 %) (job 115895937930, nicolas-grekas:arguments-by-name); 129x mutation job stopped: PHPStan reports errors on the PR code (job 117234977190, alfredbez:fix/unused-private-method-gath); 2x the runner was shut down during the job (job 119963019480, phpstan:turbo-codegen-slim); 1x a download of the CI tooling (coveralls, cs2pr) failed (HTTP 504 or expired link) (job 128680140068, staabm:strpbrk); 1x GitHub artifact upload failed (job 130779725629, staabm:nameds); 1x the infection phar download returned an XML error page (job 142752978660, phpstan:fix-existing-offset-write-consta).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 11.x (8.2, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 1x data provider of the PR invalid (job 106297994438, zonuexe:10022/range-php83); 1x invalid PHPStan config in the PR (job 134989119222, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 11.x (8.2, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 3 job(s), read in the job logs: 1x data provider of the PR invalid (job 106297994226, zonuexe:10022/range-php83); 1x phpstan/tally 1.0 requires ext-posix, absent on Windows (job 132611410133, phpstan:update-tally-1.0); 1x invalid PHPStan config in the PR (job 134989119476, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.3, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x invalid PHPStan config in the PR (job 134989119288, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.3, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x invalid PHPStan config in the PR (job 134989119961, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.4, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 4 job(s), read in the job logs: 1x composer package download failed (job 115906790926, drewmt:fix/recursive-closure-capture); 1x packagist metadata download failed (HTTP 502 / curl timeout) (job 126581282331, phpstan-bot:create-pull-request/patch-ev); 1x invalid PHPStan config in the PR (job 134989119449, samsonasik:use-structarmed-on-qa); 1x composer download from codeload.github.com answered HTTP 429 (job 158601505915, rela589n:fix/mixed-in-generic-arguments).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.4, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 4 job(s), read in the job logs: 1x composer could not write a downloaded zip on the runner (job 132228668545, phpstan:fix-15725-loose-equal-mixed-not-); 1x invalid PHPStan config in the PR (job 134989119160, samsonasik:use-structarmed-on-qa); 1x composer package download failed (job 139945780588, phpstan:fix/failing-tests-2.3.x); 1x composer download from codeload.github.com answered HTTP 429 (job 140521501946, 2.3.x).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.5, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 2 job(s), read in the job logs: 1x composer download from codeload.github.com answered HTTP 429 (job 129174426847, SanderMuller:fix-path-copy); 1x invalid PHPStan config in the PR (job 134989119201, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.5, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x invalid PHPStan config in the PR (job 134989119770, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.6, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 2 job(s), read in the job logs: 1x composer package download failed (job 115906715732, drewmt:fix/array-method-callable); 1x invalid PHPStan config in the PR (job 134989119215, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests PHPUnit 12.x (8.6, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 7 job(s), read in the job logs: 5x setup-php could not install PHP or its extensions (job 106390375801, phpstan-bot:create-pull-request/patch-sa); 1x packagist metadata download failed (HTTP 502 / curl timeout) (job 126581282688, phpstan-bot:create-pull-request/patch-ev); 1x invalid PHPStan config in the PR (job 134989119668, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests with old PHPUnit (7.4, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 26 job(s), read in the job logs: 25x PHP parse or fatal error in the code of the branch (job 106403481688, phpstan-bot:create-pull-request/patch-sa); 1x composer.lock not in sync with composer.json (job 107940671386, phpstan:renovate/major-compiler).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests with old PHPUnit (7.4, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 24 job(s), read in the job logs: 20x PHP parse or fatal error in the code of the branch (job 106403481437, phpstan-bot:create-pull-request/patch-sa); 1x composer.lock not in sync with composer.json (job 107940671209, phpstan:renovate/major-compiler); 1x composer package download failed (job 115906716227, drewmt:fix/array-method-callable); 1x composer download from codeload.github.com answered HTTP 429 (job 127549008430, phpstan:benevolent-union-single-descript); 1x phpstan/tally 1.0 requires ext-posix, absent on Windows (job 132611410252, phpstan:update-tally-1.0).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests with old PHPUnit (8.0, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 7 job(s), read in the job logs: 5x PHP parse or fatal error in the code of the branch (job 106403481596, phpstan-bot:create-pull-request/patch-sa); 1x composer.lock not in sync with composer.json (job 107940671148, phpstan:renovate/major-compiler); 1x invalid PHPStan config in the PR (job 134989119551, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests with old PHPUnit (8.0, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 9 job(s), read in the job logs: 4x PHP parse or fatal error in the code of the branch (job 106403481689, phpstan-bot:create-pull-request/patch-sa); 1x composer.lock not in sync with composer.json (job 107940671217, phpstan:renovate/major-compiler); 1x composer download from codeload.github.com answered HTTP 429 (job 127549008222, phpstan:benevolent-union-single-descript); 1x composer package download failed (job 131279587861, 2.3.x); 1x phpstan/tally 1.0 requires ext-posix, absent on Windows (job 132611410479, phpstan:update-tally-1.0); 1x invalid PHPStan config in the PR (job 134989119767, samsonasik:use-structarmed-on-qa).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests with old PHPUnit (8.1, ubuntu-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: mixed job entry, nothing left to fix: 4 of 11 failures are a flake fixed upstream by #6991 (f7361c400, 2026-11-07): a ParaTest worker that ran OverridingMethodRuleConfigPhpTest first had already autoloaded OverridingMethodRuleTest, which PHPUnit 9 then \"could not find\" in its own file (jobs 128125986483, 128145402737, 128147235242, green on re-run, 128193834684). The other jobs: PHP fatal errors of PR code and a package download answered 429. Read in the logs. Status not-flaky, not fixed: the job name collects unrelated failures, some later than the fix.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests with old PHPUnit (8.1, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: mixed job entry, nothing left to fix: 1 of 10 failures is a flake fixed upstream by #6991 (f7361c400, 2026-11-07): OverridingMethodRuleTest autoloaded by another test, then not found by PHPUnit 9 (job 128335751520). The other jobs: PHP fatal errors of PR code, dependency resolution and package downloads. Read in the logs. Status not-flaky, not fixed: the job name collects unrelated failures, some later than the fix.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  }
 }

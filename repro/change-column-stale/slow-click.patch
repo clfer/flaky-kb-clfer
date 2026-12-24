@@ -1,0 +1,10 @@
+--- a/vendor/php-webdriver/webdriver/lib/Remote/RemoteWebElement.php
++++ b/vendor/php-webdriver/webdriver/lib/Remote/RemoteWebElement.php
+@@ -74,6 +74,7 @@
+      */
+     public function click()
+     {
++        usleep(1500000);
+         try {
+             $this->executor->execute(
+                 DriverCommand::CLICK_ELEMENT,

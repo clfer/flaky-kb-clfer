@@ -3722,6 +3722,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
+  "board": "fix-58",
   "cause": "httpclient-released-contracts-margin",
   "classification_override": "flaky",
   "links": [
@@ -3775,9 +3776,9 @@
    }
   ],
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: scan triage 2026-12-23: low-deps job 158242829581, already counted in the evidence of the cause",
+  "notes": "2026-12-23: scan triage 2026-12-23: low-deps job 158242829581, already counted in the evidence of the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long\n2026-12-24: fix-58: skipped when the installed contracts have no /timeout-header-slow (branch fix-released-contracts-timeouts)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "fixed_by": {
@@ -3846,6 +3847,7 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#4d1d6988": {
+  "board": "fix-58",
   "cause": "httpclient-released-contracts-margin",
   "classification_override": "flaky",
   "links": [
@@ -3875,9 +3877,9 @@
    }
   ],
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: not a restart race; 0.25 s against 0.3 s in the released contracts v3.4.4, see the cause",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: not a restart race; 0.25 s against 0.3 s in the released contracts v3.4.4, see the cause\n2026-12-24: fix-58: mechanism confirmed by injected stall (repro/released-contracts-timeouts); fix waits for the user's choice between a skip with old contracts and a copy on /timeout-long\n2026-12-24: fix-58: skipped when the installed contracts have no /timeout-header-slow (branch fix-released-contracts-timeouts)",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "cause": "httpclient-amp-windows-loop-stalls",
@@ -5459,19 +5461,41 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testDenormalizeXml#9f59d95f": {
+  "board": "fix-59",
   "cause": "lock-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "08c4a54c222",
+    "8.1": "5fbccac7190",
+    "8.2": "3bf51bf31dc",
+    "8.3": "ce2b73d9696"
+   },
+   "merged_at": "2026-12-23T18:35:41Z",
+   "pr": 70059
+  },
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: 0.9979 vs 0.9999 with a 0.001 delta, as testNormalizeAndDenormalize (job of 8.3, 12-22)",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: 0.9979 vs 0.9999 with a 0.001 delta, as testNormalizeAndDenormalize (job of 8.3, 12-22)\n2026-12-24: fix-59 step 0: already fixed upstream by #70059 (test-only, delta 0.001 -> 0.1, merged 2026-12-23 18:35Z). All 5 failing jobs (09-18..12-23) ran commits without it. Injected 3 ms stall between the two reads: CI message before the fix, passes after (also at 50 ms, fails at 120 ms).",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
+  "board": "fix-59",
   "cause": "lock-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "08c4a54c222",
+    "8.1": "5fbccac7190",
+    "8.2": "3bf51bf31dc",
+    "8.3": "ce2b73d9696"
+   },
+   "merged_at": "2026-12-23T18:35:41Z",
+   "pr": 70059
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner. Same sig on testDenormalizeXml in PR runs (11-23)\n2026-12-10: triage 2026-12-10: Compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner (6759101). Same sig on testDenormalizeXml in PR runs (11-23); no upstream fix.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner. Same sig on testDenormalizeXml in PR runs (11-23)\n2026-12-10: triage 2026-12-10: Compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner (6759101). Same sig on testDenormalizeXml in PR runs (11-23); no upstream fix.\n2026-12-24: fix-59 step 0: already fixed upstream by #70059 (test-only, delta 0.001 -> 0.1, merged 2026-12-23 18:35Z). All 5 failing jobs (09-18..12-23) ran commits without it. Injected 3 ms stall between the two reads: CI message before the fix, passes after (also at 50 ms, fails at 120 ms).",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
@@ -8908,6 +8932,11 @@
   "owner": "scan",
   "status": "wontfix"
  },
+ "UNATTRIBUTED unit (8.3)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x packagist metadata download failed (HTTP 502 / curl timeout) (job 154659012831, 7.4).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "UNATTRIBUTED unit (8.4)#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
@@ -8931,6 +8960,11 @@
  "UNATTRIBUTED unit (8.6)#40b9188f": {
   "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.\n2026-12-22: re-scan triage 2026-12-22: 12-17: composer HTTP 502 from repo.packagist.org (infra). Record of #67194 (d4ad88ac33f, the failures of 10-19) removed: this entry mixes unrelated causes",
   "owner": "symfony-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED unit (8.7)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 6 job(s), read in the job logs: 4x composer cooldown policy withheld a just-released dependency, requirements not resolvable (job 145255465715, 7.4); 2x packagist metadata download failed (HTTP 502 / curl timeout) (job 154658601211, 7.4).",
+  "owner": "scan-triage",
   "status": "wontfix"
  },
  "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {

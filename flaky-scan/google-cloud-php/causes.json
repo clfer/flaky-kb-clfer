@@ -1,4 +1,18 @@
 {
+ "auth-executable-handler-bash-start": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 42300030790 job 128175102880 (2026-11-06, PHP 8.3 windows-latest): TIMEOUT_EXCEEDED, ExecutableHandlerTest.php:39"
+  ],
+  "fix_idea": "A much larger timeout (30 s): the test only checks that a command shorter than the timeout passes.",
+  "mechanism": "The handler runs bash -c 'sleep \"0.1\"' with a 3000 ms process timeout; on a busy Windows runner starting bash takes longer than that. Likely, not reproduced.",
+  "ticket": "",
+  "title": "Auth ExecutableHandlerTest::testTimeoutMs: a 3 s timeout also covers the start of bash on Windows"
+ },
  "auth-http-client-live-books-api": {
   "actionable": "",
   "actionable_by": "",

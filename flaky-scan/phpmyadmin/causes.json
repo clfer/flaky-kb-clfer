@@ -1,4 +1,33 @@
 {
+ "httprequest-live-phpmyadmin-net": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 42170474826 job 127736855893 (2026-11-06): 7 data sets of the 3 tests in one job, PR #20611 unrelated",
+   "run 38366005435 job 115191178444 (2026-10-13): testFopen POST, Undefined offset: 0, PR #20303 unrelated"
+  ],
+  "fix_idea": "Serve /test/data from a local PHP server in the test, or skip when the site does not answer.",
+  "mechanism": "testCurl, testFopen and testCreate (group network) fetch https://www.phpmyadmin.net/test/data and /test/nothing; when the site or the network does not answer, the method returns null (or $http_response_header is empty) and the assertion fails.",
+  "ticket": "",
+  "title": "HttpRequestTest requests https://www.phpmyadmin.net for real"
+ },
+ "opendocument-minute-boundary": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 45928883870 job 140276625142 (2026-11-27): document 2026-11-27T02:32:59, expected 2026-11-27T02:33"
+  ],
+  "fix_idea": "Read the clock before and after create() and accept either minute, or parse the date and check it lies between the two.",
+  "mechanism": "OpenDocument::create() writes the creation date from new DateTime(); the test formats its own new DateTime() to the minute afterwards. Across a minute boundary the two differ.",
+  "ticket": "",
+  "title": "OpenDocumentTest::testCreateDocument reads the clock twice and compares to the minute"
+ },
  "selenium-change-column-stale": {
   "actionable": "",
   "actionable_by": "",
@@ -6,14 +35,29 @@
   "actionable_why": "",
   "board": "pma-02",
   "evidence": [
-   "counted by hand in the job logs: Change column 8 runs, 2026-10-03..12-15, all on QA_5_2 or its pull requests",
+   "9 job logs read on 2026-12-24, 2026-10-03..12-22, all at StructureTest.php:82: 7 StaleElementReferenceException, 2 NoSuchElementException (jobs 122555778341, 157575802847)",
    "run 40609029787 job 122555778341 (attempt 2 green), run 39044024731 job 117429091067 (push QA_5_2)",
-   "the scanner reads no test name in this log format (testdox), so the card holds the job entry: 10 failed jobs, 2 of them (2026-09-20, 11-03) failed before any test and one (run 44333807030, 11-18) with the whole Selenium suite"
+   "the scanner reads no test name in this log format (testdox), so the card holds the job entry: 3 more failed jobs are not this cause, 2 of them (2026-10-02, 11-03) failed before any test and one (run 44333807030, 11-18) with the whole Selenium suite"
   ],
-  "fix_idea": "Look the element up again after the Ajax reload (wait for the old one to go stale) before reading it.",
-  "mechanism": "StructureTest::testChangeColumn (test/selenium, QA_5_2) uses an element that the page replaced in the meantime: StaleElementReferenceException. The test clicks Structure and reads the table while the page reloads: likely the place, not reproduced.",
+  "fix_idea": "Wait for #tablestructure of the page that follows the save, click Structure, then wait for that table to go stale (repro/change-column-stale/).",
+  "mechanism": "Likely: 'Save' on the Change page is a plain POST that loads a new page; WebDriver's click() returns before the navigation starts, so the 'Structure' menu link is found in the old page and is gone when clicked (StructureTest.php:82).",
   "ticket": "",
   "title": "Selenium Table/Structure: stale element in Change column"
+ },
+ "selenium-modal-confirm-not-interactable": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 44297668479 job 134778897155 (2026-11-18, push master, next push green): #dropDatabaseModalDropButton, CreateDropDatabaseTest.php:73",
+   "run 44308077266 job 134814803346 (2026-11-18): #functionConfirmOkButton, TrackingTest.php:156"
+  ],
+  "fix_idea": "Wait until the button is clickable (elementToBeClickable) or the modal has finished opening, in a TestBase helper used by both.",
+  "mechanism": "CreateDropDatabaseTest and TrackingTest click the confirm button as soon as it is found; Bootstrap still fades the modal in, so the button is in the page but not interactable. Likely, read in the code, not reproduced.",
+  "ticket": "",
+  "title": "Selenium: the confirm button of a modal is clicked while the modal opens"
  },
  "selenium-procedures-not-interactable": {
   "actionable": "",
@@ -31,5 +75,51 @@
   "mechanism": "getSqlMode() (setUp and tearDown of ProceduresTest) clicks 'Extra options' while js/src/sql.js still collapses the query box above the results (slideToggle, 200 ms, 580 px): the click hits another element or is lost.",
   "ticket": "",
   "title": "Selenium Database/Procedures: element covered or not ready when clicked"
+ },
+ "selenium-sqlquery-inline-edit-click": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 37136039340 job 111240685675 (2026-10-03): click intercepted, Table sql query",
+   "run 49376694359 job 151964055860 (2026-12-14, push QA_5_2): click intercepted, SqlQueryTest.php:106",
+   "run 37134061392 job 111234995241 (2026-10-03): setValue of undefined, SqlQueryTest.php:108"
+  ],
+  "fix_idea": "The wait of pma-01 (#20727): no #sqlqueryform :animated before the click; then wait for the inline CodeMirror before typing.",
+  "mechanism": "assertInlineEdit() clicks a.inline_edit_sql right after the results appear, while sql.js still collapses the query box above them (slideToggle, as in pma-01): the click is intercepted by another element, or the inline editor does not exist yet when typeInTextArea() calls setValue. Likely, by analogy with pma-01; not reproduced.",
+  "ticket": "",
+  "title": "Selenium SqlQueryTest (QA_5_2): inline edit used while the query box still moves"
+ },
+ "selenium-triggers-alert-empty": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 45984542091 job 140456775869 (2026-11-27, push master, next push green): empty string instead of \"Trigger test_trigger has been modified\", TriggersTest.php:146"
+  ],
+  "fix_idea": "waitAjax() after the Save click, then wait for the expected text in .alert-success.",
+  "mechanism": "testEditTriggers takes the first .alert-success right after the Save click and reads its text at once; the element exists with no visible text yet. Likely, read in the code, not reproduced.",
+  "ticket": "",
+  "title": "Selenium TriggersTest: the success message is read empty"
+ },
+ "selenium-waitajax-script-timeout": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "ServerSettingsTest, 6 script timeouts 2026-10-04..11-18: jobs 111454283359, 113586145606 (master), 123579296485, 123581771471, 126077290092, 134944862951, stack TestBase.php:1070 < ServerSettingsTest.php:56",
+   "ServerSettingsTest, stale node: jobs 121756122514, 146163404561",
+   "ExportTest.php:166, 3 script timeouts: jobs 117703605568 (master), 140456776099 (master), 146370356249"
+  ],
+  "fix_idea": "Make waitAjax() a WebDriverWait on return !window.AJAX.active from PHP, which survives a page load, instead of one async script.",
+  "mechanism": "TestBase::waitAjax() runs an async script that polls window.AJAX.active with setTimeout. Likely: after a click that replaces or reloads the page (Apply in the settings, Go in Export) the polling script dies with the old document, its callback never runs and WebDriver reports a script timeout; the variant \"Node with given id does not belong to the document\" is a click on an element of the replaced page. Not reproduced.",
+  "ticket": "",
+  "title": "Selenium waitAjax(): script timeout after a click that reloads the page"
  }
 }

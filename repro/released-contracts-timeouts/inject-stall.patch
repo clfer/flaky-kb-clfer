@@ -1,0 +1,19 @@
+diff --git a/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php b/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php
+index f9ba036e198..92582ea53e7 100644
+--- a/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php
++++ b/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php
+@@ -333,7 +333,13 @@ trait TransportResponseTrait
+                 continue;
+             }
+ 
+-            if (-1 === self::select($multi, min($timeoutMin, max(0, $timeoutMax - $idleTimeMax), max(0, $maxDurationExpiry - hrtime(true) / 1E9)))) {
++            static $stalled = false;
++            if (!$stalled && ($ms = (int) getenv('STALL_MS')) && $elapsedTimeout >= 0.2) {
++                $stalled = true;
++                \usleep($ms * 1000);
++            }
++
++            if (-1 === self::select($multi, min($timeoutMin, max(0, (getenv('STALL_MS') && !$stalled ? min(0.2, $timeoutMax) : $timeoutMax) - $idleTimeMax), max(0, $maxDurationExpiry - hrtime(true) / 1E9)))) {
+                 usleep((int) min(500, 1E6 * $timeoutMin));
+             }
+ 

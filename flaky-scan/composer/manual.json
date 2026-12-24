@@ -1,5 +1,6 @@
 {
  "Composer\\Test\\Advisory\\AuditorTest::testAuditOutputsPartialAdvisories#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-16",
@@ -10,7 +11,10 @@
     "title": "Explain security-blocked versions with partial advisories instead of failing"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#13075, merged), fails on Windows on 2 commits; the last one passes (run 39677570401 job 119491300007).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\AllFunctionalTest::testIntegration@installed-versions2.test#6465c934": {
   "classification_override": "real",
@@ -68,6 +72,54 @@
   "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: branches of one author (installed-versions and zstd work)",
   "status": "not-flaky"
  },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@a closure is registered#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@a non-authoritative loader registers loadClass#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@a registered loader can be serialized#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@class map changes after registration are picked up, keeping the first position#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@class map changes after registration are picked up, keeping the last position#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@disabling the authoritative class map goes back to loadClass#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@included files have no $this and only see copies of the variables#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Autoload\\ClassLoaderTest::testAuthoritativeClassMapRegistration@unregistering removes the closure#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Composer\\Test\\Command\\AuditCommandTest::testAbandonedReplacementIsPrintedLiterally#7f7bb582": {
   "fixed_by": {
    "commits": {
@@ -91,7 +143,11 @@
   "status": "fixed"
  },
  "Composer\\Test\\Command\\AuditCommandTest::testAuditPackageWithNoDevOptionPassed#41554fc3": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13121, merged) changes the audit message the test expects (run 38707664354 job 116330992108).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\AuditCommandTest::testAuditPackageWithNoSecurityVulnerabilities#7f7bb582": {
   "fixed_by": {
@@ -126,7 +182,28 @@
     "title": "[Tests] Suggestion: make command related tests CLI independent"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: watch: diagnose returned an error once in a PR that changes only Tar (job 126818007221). The test runs its live checks (packagist, github.com, versions), so the network is likely, but the log does not print the output. Missing: which check failed.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Composer\\Test\\Command\\RunScriptCommandTest::testCliScriptInheritsEnvironment#9388e36c": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13433, open) calls spl_object_hash(), deprecated in PHP 8.6: the notice ends up in the compared output, in the 8.6 job only (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Command\\RunScriptCommandTest::testDetectAndPassDevModeToEventAndToDispatching@2#932a00d6": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13437, open) replaces the mock expectations with stricter counts, which these tests exceed (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Command\\RunScriptCommandTest::testDetectAndPassDevModeToEventAndToDispatching@3#932a00d6": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13437, open) replaces the mock expectations with stricter counts, which these tests exceed (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\RunScriptCommandTest::testExecutionOfSimpleSymfonyCommand#9388e36c": {
   "classification_override": "real",
@@ -135,6 +212,7 @@
   "status": "not-flaky"
  },
  "Composer\\Test\\Command\\SbomCommandTest::testAliasPackagesAreSkipped#738df798": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-03",
@@ -145,9 +223,13 @@
     "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new tests of the PR (#13229, open), 4 of them with an empty cwd; the next commits pass (run 41716908304 job 126199184909).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\SbomCommandTest::testProvidedNamesResolveToTheProvidingPackage#738df798": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-03",
@@ -158,9 +240,13 @@
     "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new tests of the PR (#13229, open), 4 of them with an empty cwd; the next commits pass (run 41716908304 job 126199184909).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\SbomCommandTest::testPurlEncodesSpecialCharactersInVersion#738df798": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-03",
@@ -171,9 +257,13 @@
     "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new tests of the PR (#13229, open), 4 of them with an empty cwd; the next commits pass (run 41716908304 job 126199184909).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\SbomCommandTest::testSpdxIdsAreUniqueWhenNamesCollide#738df798": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-03",
@@ -184,7 +274,10 @@
     "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new tests of the PR (#13229, open), 4 of them with an empty cwd; the next commits pass (run 41716908304 job 126199184909).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\ShowCommandTest::testNotExistingPackage@package with --all option#99946f7d": {
   "fixed_by": {
@@ -209,6 +302,8 @@
   "status": "fixed"
  },
  "Composer\\Test\\Command\\StatusCommandTest::testLocallyModifiedPackages@locally modified package from source#08fc7dd6": {
+  "cause": "tests-live-packagist-github",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-12-03",
@@ -227,12 +322,20 @@
     "title": "Refactor proxy handling to require https_proxy"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky: git clone of github.com/composer/class-map-generator answered 403 (job 138019148090); the PR does not touch git.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Composer\\Test\\Command\\UpdateCommandTest::testUpdateAuditReportsPinnedDevVersion#854c004f": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#13397, open); the next commit passes (run 49881207039 job 153716999601).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\ValidateCommandTest::testValidate@passing but with warnings#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2023-08-28",
@@ -243,9 +346,13 @@
     "title": "[Tests] Suggestion: make command related tests CLI independent"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13126, closed) makes validate fail without a lock file, which these tests expect to pass (run 38941247479 job 117109143903).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\ValidateCommandTest::testValidate@passing without publish-check#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2023-08-28",
@@ -256,9 +363,13 @@
     "title": "[Tests] Suggestion: make command related tests CLI independent"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13126, closed) makes validate fail without a lock file, which these tests expect to pass (run 38941247479 job 117109143903).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\ValidateCommandTest::testValidate@validation passing#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2023-08-28",
@@ -269,15 +380,28 @@
     "title": "[Tests] Suggestion: make command related tests CLI independent"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13126, closed) makes validate fail without a lock file, which these tests expect to pass (run 38941247479 job 117109143903).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\CompletionFunctionalTest::testComplete@0#0be580fb": {
-  "links_searched": "2026-12-19"
+  "cause": "tests-live-packagist-github",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky: packagist.org answered 504 for list.json (job 110464779225).",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Composer\\Test\\Console\\ApplicationTest::testNestedApplicationsDoNotOverwriteParentStatus#1bf6336f": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#13117, merged), fails on Windows; the next commit passes (run 39412848268 job 118594607722).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Downloader\\GitDownloaderTest::testDownloadThrowsRuntimeExceptionIfGitCommandFails#62e0223f": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2021-08-12",
@@ -296,7 +420,10 @@
     "title": "PHP 8.1 compatibility"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13179, closed) changes the git clone command and this test; 2 jobs (run 40926059786 job 123631749506).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Downloader\\HgDownloaderTest::testDownloadToRelativePath#5d96eda2": {
   "classification_override": "real",
@@ -304,7 +431,20 @@
   "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: 12-08 only: a breakage",
   "status": "not-flaky"
  },
+ "Composer\\Test\\InstallerTest::testIntegrationWithPoolOptimizer@conflict-on-root-with-alias-prevents-update-if-not-required.test#208314a1": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\InstallerTest::testIntegrationWithPoolOptimizer@update-ignore-platform-package-requirement-list-upper-bounds.test#208314a1": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Composer\\Test\\InstallerTest::testIntegrationWithPoolOptimizer@update-mirrors-keeps-reference-of-dist-only-packages.test#ccf814b8": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-06-11",
@@ -315,9 +455,25 @@
     "title": "Removed blank line in missing extensions hint when having no php.ini loaded file"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13176, closed) is a single new test file that shows a bug (run 40856990995 job 123390321461).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\InstallerTest::testIntegrationWithRawPool@conflict-on-root-with-alias-prevents-update-if-not-required.test#208314a1": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\InstallerTest::testIntegrationWithRawPool@update-ignore-platform-package-requirement-list-upper-bounds.test#208314a1": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\InstallerTest::testIntegrationWithRawPool@update-mirrors-keeps-reference-of-dist-only-packages.test#ccf814b8": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-06-11",
@@ -328,7 +484,10 @@
     "title": "Removed blank line in missing extensions hint when having no php.ini loaded file"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13176, closed) is a single new test file that shows a bug (run 40856990995 job 123390321461).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Archiver\\PharArchiverTest::testTarArchive#7af6aca0": {
   "classification_override": "real",
@@ -372,53 +531,147 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Composer\\Test\\Package\\Loader\\RootPackageLoaderTest::testFeatureBranchPrettyVersion#972074b4": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Package\\Loader\\RootPackageLoaderTest::testNoVersionIsVisibleInPrettyVersion#972074b4": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Package\\Loader\\RootPackageLoaderTest::testNonFeatureBranchPrettyVersion#972074b4": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Package\\Loader\\RootPackageLoaderTest::testPrettyVersionForRootPackageInVersionBranch#972074b4": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the root version is guessed from the branch name, and this one starts with \"2-2-\": 8 tests get 1.0.0 instead of 1.0.0+no-version-set (job 156179373464), in a PR (#13426, open) that changes only create-project. Branch name as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Package\\Loader\\ValidatingArrayLoaderTest::testValidatePackageSkipsPlatformRepositoryPackages#ba63f80f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13437, open) replaces the mock expectations with stricter counts, which these tests exceed (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a bigger-or-eq above the installed version untouched#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a bigger-or-eq below the installed version in another range untouched#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a single-digit bigger-or-eq above the installed version untouched#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a single-digit bigger-or-eq below the installed version in another range untouched#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq in a single-pipe or-constraint#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq on a dev version if aliased#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq to latest with v#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq to latest#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a calendar version#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major and a comma upper bound#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major and a stability flag#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major and an upper bound#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major in an or-constraint#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade caret and leave a bigger-or-eq above the installed version untouched#d27275ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13133, merged) passes null to substr(), a TypeError on PHP 7.4, in 15 data sets; the next commit passes (run 39221239156 job 117956777203).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Repository\\FilesystemRepositoryTest::testPrimeInstalledVersionsForVendorDir@file with code is not included#0e77695b": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13329, merged) adds the test, which fails on Windows; the next commit passes (run 47125631178 job 144321107331).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Repository\\FilesystemRepositoryTest::testSafelyLoadInstalledVersions#f6a62562": {
   "classification_override": "real",
@@ -427,10 +680,22 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Composer\\Test\\Repository\\PlatformRepositoryTest::testComposerPlatformVersion#ba63f80f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13437, open) replaces the mock expectations with stricter counts, which these tests exceed (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Composer\\Test\\Repository\\Vcs\\GitHubDriverTest::testPrivateRepositoryNoInteraction#5d96eda2": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#13224, merged) runs one more git command than the mock expects, in 2 jobs; the next commits pass (run 41623284570 job 125874156753).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Repository\\Vcs\\PerforceDriverTest::testInitializeCapturesVariablesFromRepoConfig#b67c9aeb": {
+  "cause": "perforce-p4-missing-broken-pipe",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2021-08-05",
@@ -441,7 +706,10 @@
     "title": "PHP 8.1 compatibility"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky: Perforce::connectClient() writes to a \"p4 client -i\" that has already exited, as p4 is not installed: broken pipe when the shell ends first (Perforce.php:381, job 137892239201). The PR does not touch it.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Composer\\Test\\Util\\AuthHelperTest::testPromptAuthIfNeededGitLabNoAuthChange#d0832b2e": {
   "classification_override": "real",
@@ -458,7 +726,11 @@
   "status": "not-flaky"
  },
  "Composer\\Test\\Util\\Http\\CurlDownloaderTest::testInitDownloadFailureAfterFopenClosesBothHandlesAndUnlinksPartialFile#3b2c3df9": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#13322, open) with its own curl stub, fails on Windows; the next commits pass (run 46722623573 job 142911868310).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Util\\Http\\CurlDownloaderTest::testServerWhichNeverAnswersIsGivenUpOnBeforeTheTransferTimeout#1cb48e10": {
   "classification_override": "real",
@@ -509,9 +781,72 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "UNATTRIBUTED CI (7.2, highest, ubuntu-latest, false)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x a composer dist archive arrived corrupt (job 110106634160, main).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED CI (7.2, lowest, ubuntu-latest, false)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x the PR calls a class-map-generator method not released yet (job 108135123107, Seldaek:ambiguous-folder-detection).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED CI (7.4, locked, ubuntu-latest, false)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x composer.lock not in sync with composer.json (job 118838578104, Seldaek:tls-chain-denylist-2.2).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "UNATTRIBUTED CI (7.4, macos-latest, locked, false)#40b9188f": {
   "cause": "execute-async-cancel-kills-phpunit",
   "classification_override": "flaky",
   "status": "triaged"
+ },
+ "UNATTRIBUTED CI (7.4, windows-latest, locked, false)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer could not write a downloaded zip on the runner (job 141774200155, 2.2).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED CI (8.2, locked, ubuntu-latest, false)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x the PR deletes composer.json (job 148101930767, vasammadhu:patch-1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED CI (8.4, locked, ubuntu-latest, false)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x the PR calls a class-map-generator method not released yet (job 108131596272, Seldaek:ambiguous-folder-detection).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED CI (8.5, locked, ubuntu-latest, false)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 1x the PR calls a class-map-generator method not released yet (job 108131596259, Seldaek:ambiguous-folder-detection); 1x composer.lock not in sync with composer.json (job 118836787000, Seldaek:tls-chain-denylist).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED CI (8.5, windows-latest, locked, false)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x the PHPUnit output stops with no summary on Windows; the PR adds console process tests that write to the console itself (inferred) (job 128294031790, b84330808:windows-script-console).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED CI (8.6, lowest-ignore, ubuntu-latest, true)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x the PR calls a class-map-generator method not released yet (job 108135122937, Seldaek:ambiguous-folder-detection).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED CI#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 8 job(s), read in the job logs: 8x git fetch failed in the 32-bit container (getaddrinfo thread failed to start) (job 129217492058, main).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Composer validation#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 3 job(s), read in the job logs: 2x composer.lock not in sync with composer.json (job 118836786369, Seldaek:tls-chain-denylist); 1x the PR deletes composer.json (job 148101929919, vasammadhu:patch-1).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  }
 }

@@ -1,0 +1,18 @@
+--- a/js/dist/functions.js
++++ b/js/dist/functions.js
+@@ -4409,4 +4409,13 @@
+   }
+   return dataPost;
+ };
+-jQuery.fn.getPostData = Functions.getPostData;
+\ Pas de fin de ligne à la fin du fichier
++jQuery.fn.getPostData = Functions.getPostData;
++// pma-02 repro: the navigation of "Save" starts 300 ms after the click
++document.addEventListener('submit', function (e) {
++  var f = e.target;
++  if (!f.classList.contains('append_fields_form') || f.dataset.late) { return; }
++  e.preventDefault(); e.stopImmediatePropagation();
++  f.dataset.late = '1';
++  var b = f.querySelector("input[name='do_save_data']");
++  setTimeout(function () { f.requestSubmit(b); }, 300);
++}, true);

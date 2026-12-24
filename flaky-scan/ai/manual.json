@@ -29,9 +29,21 @@
   ],
   "notes": "2026-12-10: triage 2026-12-10: Branch own change: JSON schema change altered the recorded request body (cassette signature mismatch, brave.php); sf-json-schema-prototype aa605e736e failed, next commits green; param-description-docblock-parser ff00dbc6a4 same, e469853c5a green."
  },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#136ea3a7": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3172) changes the OpenResponses requests, so the cassettes no longer match on 4 commits (job 153387502976); the last commit passes.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#33f2c0e9": {
   "classification_override": "real",
   "notes": "2026-12-16: re-scan triage 2026-12-15: only on PR branch vikashmaddi-sarvam:fix/models-dev-versioned-base-url (2026-12-14); the failing example is models-dev/multiple.php, the provider whose base URL the PR changes, so the recorded replay no longer matches",
+  "status": "not-flaky"
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#3ef82ffa": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3168) changes the ElevenLabs request, so the recorded cassette no longer matches (body differs, job 153257001040).",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#4eed93af": {
@@ -61,6 +73,12 @@
    }
   ],
   "notes": "2026-12-09: triage 2026-12-09: PR branch store-text-split-no-trailing-repeat changes the indexer requests; cassette index-documents.json body no longer matches (job 131524052831), deterministic."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#8f6589fe": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3208) changes the Mapbox tool definition, so the cassette no longer matches (job 155836468031).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#b8baa852": {
   "classification_override": "real",
@@ -103,6 +121,12 @@
    }
   ],
   "notes": "2026-12-09: triage 2026-12-09: PR branch options-abstraction changes the outgoing request body; cassette azure/chat-llama.json signature mismatch (job 132945777550), deterministic."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#d209f890": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3185) prints 0 where the recorded output has n/a (job 154788779520).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#d97f2abc": {
   "classification_override": "real",
@@ -163,6 +187,18 @@
   ],
   "notes": "2026-12-09: triage 2026-12-09: PR branch fix/combined-store-result-ranks changes the RRF rank score (0.028446 -> 0.032018) in query-expansion output; fixture not re-recorded (job 147632235302)."
  },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#f490060f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3053) changes the JSON schema sent, so the cassette no longer matches (job 156200910368); the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\AI\\Mate\\Tests\\Command\\ClearCacheCommandTest::testExecuteRemovesSymlinksButNotTheirTargets#d3d82d47": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#3222) adds the test and the symlink code; SplFileInfo::getSize() fails on its dangling link in 2 jobs of the commit (run 50757488738 job 156628619174).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\AI\\Platform\\Tests\\Contract\\JsonSchema\\Describer\\MethodDescriberTest::testDescribeProperty#263da791": {
   "classification_override": "real",
   "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: PR param-description-docblock-parser: on lowest deps (property-info 7.3.9 / type-info 7.3.8) the wrapped description is duplicated ('...second line to wrap onto a second line'); deterministic dependency-version behaviour of the PR's new code (job 135182669909); both tests fail together."
@@ -216,5 +252,25 @@
  "UNATTRIBUTED Tests / Integration / Demo#40b9188f": {
   "classification_override": "real",
   "notes": "2026-12-09: triage 2026-12-09: same as PHPStan / Demo: ArrayNode::getPrototype() undefined in cache:clear, 2 commits of PR Gumbraise:cursor-platform fail identically (jobs 147085558597, 148398068279)."
+ },
+ "UNATTRIBUTED Tests / Integration / Examples / PHP 8.2 / Symfony 7.4.*#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 151445705357, wachterjohannes:mate-1994-delete-plugin).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Tests / Integration / Examples / PHP 8.6#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 156341084931, main).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Tests / Integration / Store / Doctrine#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 156340772609, main).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Tests / Integration / Store / Redis#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 156340772766, main).",
+  "owner": "scan-triage",
+  "status": "wontfix"
  }
 }

@@ -1359,6 +1359,12 @@
   "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: product race in Filesystem::remove(): before #67778 it renamed a dir to .!<3 chars> (2 random bytes, 65536 names) and first deleted any existing dir of that name, i.e. another process's in-flight removal in the shared %TEMP%; that process's FilesystemIterator then hit a vanished path. Already fixed upstream by #67778 (0519801c2: mkdir-reserved tmp dir, never deletes an existing one; 8.1 via bc79e1c34, 8.2 via e6396e820, 11-02). All 3 failing runs (09-08..10-16) predate it.",
   "status": "fixed"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Command\\TranslationExtractCommandTest::testWriteMessagesWithSameTextAsIntlIcuMessages#d5f9af7e": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#69967, merged) adds the test; it needs its own Translation change, absent in low-deps (run 51217571232 job 158199267140); the next commit passes. Low-deps cause inferred from the job.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
   "board": "fix-18",
   "links_searched": "2026-12-09",
@@ -5473,6 +5479,12 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR's own new tests (X-Coder264 cache-input-freshness): Windows temp path RUNNER~1 vs runneradmin, and 9 tests in the job; 3 consecutive commits 4c8064b, 3444ad1, 31c5444 red, green at 86bb581."
  },
+ "Symfony\\Component\\Console\\Tests\\ApplicationCommandTreeTest::testInvalidOptionsOfACommandWithSubCommandsDispatchTheConsoleEvents#b018038b": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#70022, merged) adds the test, which compared \"\\n\" with Windows line ends (run 51285519630 job 158423370734); the next commit passes.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Console\\Tests\\ApplicationTest::testNestedApplicationLeavesTheExitToTheOuterApplication#9388e36c": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
@@ -5630,6 +5642,12 @@
  },
  "Symfony\\Component\\CssSelector\\Tests\\XPath\\TranslatorTest::testTranslateLongChain#2a89d83a": {
   "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\DependencyInjection\\Tests\\AbstractKernelTest::testBundlesKeepTheirConstructorArgumentsOnWarmBoot#b7ce7a67": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the test the PR adds calls array_first() inside its namespace, undefined on PHP 8.4 (run 51346134588 job 158629558747); the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#99d93a60": {
   "board": "fix-18",
@@ -8371,6 +8389,12 @@
  "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryWithDnsIssue#9388e36c": {
   "links_searched": "2026-12-09"
  },
+ "Symfony\\Component\\HttpFoundation\\Tests\\BinaryFileResponseTest::testDeleteFileAfterSendIsIgnoredWithXSendfile#6ddb4220": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#69986, merged) adds the test; it fails on Windows only (run 51231856960 job 158246927603) and the next commit passes.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpFoundation\\Tests\\BinaryFileResponseTest::testXSendfileUrlEncodesPathSegments#2c73a0a2": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: xsendfile-url-escape PR own new tests: Windows minimal-exts lacks fileinfo (Unable to guess the MIME type) on ea96deb/9e8f949, then assertion error on 17b9f22; 72cc769 green"
@@ -9371,11 +9395,22 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testDenormalizeXml#9f59d95f": {
+  "board": "fix-59",
   "cause": "lock-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "08c4a54c222",
+    "8.1": "5fbccac7190",
+    "8.2": "3bf51bf31dc",
+    "8.3": "ce2b73d9696"
+   },
+   "merged_at": "2026-12-23T18:35:41Z",
+   "pr": 70059
+  },
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 delta (0.997 vs 0.999); same decision as symfony/ LockKeyNormalizerTest sig 9f59d95f; job 137961001607",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 delta (0.997 vs 0.999); same decision as symfony/ LockKeyNormalizerTest sig 9f59d95f; job 137961001607\n2026-12-24: fix-59 step 0: already fixed upstream by #70059 (test-only, delta 0.001 -> 0.1, merged 2026-12-23 18:35Z). All 5 failing jobs (09-18..12-23) ran commits without it. Injected 3 ms stall between the two reads: CI message before the fix, passes after (also at 50 ms, fails at 120 ms).",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testCreatesTableInTransaction#fcda587b": {
   "fixed_by": {
@@ -12129,6 +12164,18 @@
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 4 consecutive runs)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Serializer\\Tests\\Normalizer\\AbstractObjectNormalizerTest::testDenormalizeEmptyCollectionDecodedFromXml#71539239": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#69965, merged) adds the test; its first version fails in low-deps, with an older PropertyInfo (run 51214802871 job 158190056888); the next commits pass. Low-deps cause inferred from the job.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Serializer\\Tests\\Normalizer\\AbstractObjectNormalizerTest::testDenormalizeEmptyCollectionDecodedFromXmlWithLegacyTypes#71539239": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#69965, merged) adds the test; its first version fails in low-deps, with an older PropertyInfo (run 51214802871 job 158190056888); the next commits pass. Low-deps cause inferred from the job.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Serializer\\Tests\\Normalizer\\ObjectNormalizerTest::testNormalizeWithAccessorsOnGettersWithUppercaseLetters#263da791": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR's own fix (nicolas-grekas serializer uppercase getters): low-deps job installs older PropertyAccess without the fix ('uRL' key, job 117627894770); next commit 82d9d8 green."
@@ -12992,6 +13039,12 @@
   "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Yaml\\Tests\\InlineTest::testParseScalarWithInvalidUnicodeEscapeShouldThrowException#fbf6cb9e": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#70061, merged 2026-12-23) adds the test and changes Unescaper; on 32-bit PHP its first version gave a TypeError (windows x86, run 51387058841 job 158771551302), the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "TIMEOUT src/Symfony/Component/Cache#56d3c949": {
   "board": "fix-22",
   "fixed_by": {
@@ -13317,6 +13370,12 @@
  "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/weak_vendors_on_vendor.phpt#208314a1": {
   "classification_override": "infra",
   "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/Command/TranslationExtractCommandTest.php:319#5f5b72ab": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#69967, merged) adds the test; it needs its own Translation change, absent in low-deps (run 51217571232 job 158199267140); the next commit passes. Low-deps cause inferred from the job.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:108#352f2f4d": {

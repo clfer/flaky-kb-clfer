@@ -303,5 +303,214 @@
   ],
   "notes": "2026-12-09: triage 2026-12-09: real wall-clock Sleep::for(1.5) asserted within 0.03s; got 2.4 s on a Windows runner (0.9 s stall); timing sensitive.\n2026-12-10: triage 2026-12-10: Real-clock Sleep::for(1.5) asserted within 0.03s; got 2.4s on a Windows runner stall (job 111838853349).",
   "status": "triaged"
+ },
+ "UNATTRIBUTED Beanstalkd Driver (pda/pheanstalk:^7)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 1x download of the beanstalkd source failed (job 104023431573, 13.x); 1x composer download from codeload.github.com answered HTTP 429 (job 116481186283, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Beanstalkd Driver (pda/pheanstalk:^8)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116480927299, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Database Driver#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116482125627, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Facade DocBlocks#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 8 job(s), read in the job logs: 7x bot commit push rejected (the branch moved meanwhile) (job 108081208057, 13.x); 1x composer download from codeload.github.com answered HTTP 429 (job 116481189274, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED MariaDB 11.8#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116481184926, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED MySQL 5.7#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116482125159, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED MySQL 8.4#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116481185401, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED MySQL 9.7#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116480743826, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.3 - PHPUnit 11.5.50 - prefer-lowest#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x service container failed to start (job 104876550330, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.3 - PHPUnit 11.5.50 - prefer-stable - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: watch. 1 job(s), no log left: 1x log expired (HTTP 410) (job 102290019685, 13.x).",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED PHP 8.3 - PHPUnit 11.5.50 - prefer-stable#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116481188122, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.3 - PHPUnit 12.5.8 - prefer-lowest - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not install PHP or its extensions (job 154393942017, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.3 - PHPUnit 12.5.8 - prefer-lowest#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs still available: 1x log expired (HTTP 410) (job 102858600557, 13.x); 1x service container failed to start (job 143581732104, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.3 - PHPUnit 12.5.8 - prefer-stable - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116480927027, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.3 - PHPUnit 12.5.8 - prefer-stable#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116480927018, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 11.5.50 - prefer-lowest - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not install PHP or its extensions (job 154385334634, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 11.5.50 - prefer-lowest#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 2x PHP parse or fatal error in the code of the branch (job 107794496791, master).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 11.5.50 - prefer-stable - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 3 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116480745272, 13.x); 1x setup-php could not install PHP or its extensions (job 154393941924, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 11.5.50 - prefer-stable#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116480745352, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 12.5.8 - prefer-lowest#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116484614098, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 13.0.3 - prefer-lowest - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not install PHP or its extensions (job 154383036865, master).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 13.0.3 - prefer-lowest#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116483554788, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.4 - PHPUnit 13.0.3 - prefer-stable - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116482125264, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.5 - PHPUnit 11.5.50 - prefer-lowest#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x PHP parse or fatal error in the code of the branch (job 128453367680, master).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.5 - PHPUnit 11.5.50 - prefer-stable - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116484613143, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.5 - PHPUnit 11.5.50 - prefer-stable#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x service container failed to start (job 140541621138, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.6 - PHPUnit 13.3 - prefer-stable - Windows#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not install PHP or its extensions (job 154393942145, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PostgreSQL 14#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116481185583, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PostgreSQL 18#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116481185318, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Redis Cluster (phpredis) Driver#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 6 job(s), read in the job logs: 6x apt install failed on the runner image (job 130577918171, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Redis Cluster (predis) Driver#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 7 job(s), read in the job logs: 4x apt install failed on the runner image (job 130582276397, master); 2x composer download from codeload.github.com answered HTTP 429 (job 116481187422, 13.x); 1x Redis Cluster not formed before use (CI setup step) (job 133404944764, split-via-actions-12.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Redis:7.0 (predis) Driver#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116484613017, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Redis:7.0 unit testing#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116480744691, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Redis:8.0 (phpredis) Driver#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116480926129, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Redis:8.0 (predis) Driver#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116481187101, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Redis:8.0 unit testing#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116484612762, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED SQL Server 2019#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer download from codeload.github.com answered HTTP 429 (job 116481185400, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED SQL Server 2022#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 1x composer download from codeload.github.com answered HTTP 429 (job 116481185336, 13.x); 1x docker image pull failed (job 146749008601, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Source Code#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 8 job(s), read in the job logs: 8x PHPStan findings (job 103754947041, master).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Sync Driver#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x composer download from codeload.github.com answered HTTP 429 (job 116482126040, 13.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Types#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 8 job(s), read in the job logs: 8x PHPStan findings (job 107207513979, 13.x).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  }
 }

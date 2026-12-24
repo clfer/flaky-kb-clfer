@@ -943,6 +943,11 @@
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): download/network 1, test web server did not start 2; 2 of 3 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
   "status": "not-flaky"
  },
+ "UNATTRIBUTED changes#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x network to github.com failed (job 155420706419, 3.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "UNATTRIBUTED encore / js-packages#40b9188f": {
   "classification_override": "real",
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): composer script of the test app 5; 5 of 5 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
@@ -958,10 +963,40 @@
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): download/network 1; 1 of 1 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
   "status": "not-flaky"
  },
+ "UNATTRIBUTED php (8.2, 7.4.*)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 8 job(s), read in the job logs: 7x Autocomplete, StimulusBundle and LiveComponent suites fail on new deprecation notices, no test fails (job 151050289250, nowshad7:fix/autocomplete-negative-integ); 1x composer package download failed (job 149108347743, nicolas-grekas:live-map-path-priority). For the deprecation jobs: 2.x failed on every push from 2026-12-10 to 12-13 and is green since adf45840e (2026-12-13).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED php (8.2, 7.4.*, windows-latest)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 3 job(s), read in the job logs: 3x Autocomplete, StimulusBundle and LiveComponent suites fail on new deprecation notices, no test fails (job 151069078137, nowshad7:fix/2x-ci-baseline-2ed5). For the deprecation jobs: 2.x failed on every push from 2026-12-10 to 12-13 and is green since adf45840e (2026-12-13).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED php (8.2, stable)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 7 job(s), read in the job logs: 7x Autocomplete, StimulusBundle and LiveComponent suites fail on new deprecation notices, no test fails (job 151050289104, nowshad7:fix/autocomplete-negative-integ). For the deprecation jobs: 2.x failed on every push from 2026-12-10 to 12-13 and is green since adf45840e (2026-12-13).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED php (8.3, stable)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 6 job(s), read in the job logs: 6x Autocomplete, StimulusBundle and LiveComponent suites fail on new deprecation notices, no test fails (job 151058336452, nowshad7:fix/autocomplete-negative-integ). For the deprecation jobs: 2.x failed on every push from 2026-12-10 to 12-13 and is green since adf45840e (2026-12-13).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "UNATTRIBUTED php (8.4, 7.4.*, windows-latest)#40b9188f": {
   "classification_override": "infra",
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): download/network 3; 3 of 3 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
   "status": "wontfix"
+ },
+ "UNATTRIBUTED php (8.4, 8.1.*)#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 6 job(s), read in the job logs: 6x Autocomplete, StimulusBundle and LiveComponent suites fail on new deprecation notices, no test fails (job 151050289167, nowshad7:fix/autocomplete-negative-integ). For the deprecation jobs: 2.x failed on every push from 2026-12-10 to 12-13 and is green since adf45840e (2026-12-13).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "UNATTRIBUTED php (8.4, lowest)#40b9188f": {
   "classification_override": "real",
@@ -1008,6 +1043,11 @@
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): other 1, test web server did not start 1; 2 of 2 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
   "status": "not-flaky"
  },
+ "UNATTRIBUTED test (7.4)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x npm registry answered 502 (job 149141737541, 2.x).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "UNATTRIBUTED test (7.4, chrome-latest)#40b9188f": {
   "classification_override": "real",
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): browser test run 1, composer script of the test app 3, download/network 1; 5 of 5 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
@@ -1041,6 +1081,12 @@
  "UNATTRIBUTED test (8.1, firefox-latest)#40b9188f": {
   "classification_override": "real",
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): browser test run 1, composer script of the test app 3, other 1; 4 of 5 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED test#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 2 job(s), read in the job logs: 1x benchmark check: live/dashboard renders differently on two requests (job 153557136893, nicolas-grekas:ux-784-props-lifetime); 1x network to github.com failed (job 155420706844, 3.x).",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "UNATTRIBUTED vite / js-packages#40b9188f": {
@@ -1255,6 +1301,402 @@
   "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
   "status": "fix-proposed"
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/accordion/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/accordion/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/alert/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/alert/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/avatar/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/avatar/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/badge/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/badge/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/button/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/button/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/card/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/card/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/checkbox/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/checkbox/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/collapse/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/collapse/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/diff/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/diff/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/drawer/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/drawer/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/dropdown/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/dropdown/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/fab/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/fab/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/fieldset/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/fieldset/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/file-input/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/file-input/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/filter/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/filter/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/footer/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/footer/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/hero/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/hero/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/indicator/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/indicator/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/join/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/join/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/list/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/list/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/menu/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/menu/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/modal/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/modal/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/navbar/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/navbar/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/otp/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/otp/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/radio/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/radio/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/rating/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/rating/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/stack/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/stack/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/stat/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/stat/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/table/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/table/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/table/table-with-pinned-rows-and-pinned-cols dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/table/table-with-pinned-rows-and-pinned-cols light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/textarea/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/textarea/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/toggle/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/toggle/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/tooltip/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/tooltip/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input dark#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
@@ -1293,6 +1735,54 @@
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/wysiwyg-editor light#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/chat-bubble/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/chat-bubble/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/device-mockup/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/device-mockup/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/jumbotron/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/jumbotron/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/timeline/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-5/timeline/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/accordion/card dark#a4325c4d": {
@@ -1423,6 +1913,126 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/diff dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/diff light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/floating-actions dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/floating-actions light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/header dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/header light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/height dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/height light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/highlighted-lines dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/highlighted-lines light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/max-height dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/max-height light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/show-more dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/show-more light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/tabs dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/tabs light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/wrap dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/code-block/wrap light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/basic dark#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
@@ -1438,6 +2048,18 @@
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/file-tree light#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/settings-panel dark#a4325c4d": {
   "classification_override": "real",
@@ -1508,6 +2130,42 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/message-scroller/keeping-context-visible dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/message-scroller/keeping-context-visible light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/message-scroller/opening-saved-threads dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/message-scroller/opening-saved-threads light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/message-scroller/reading-scroll-state dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/message-scroller/reading-scroll-state light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/default dark#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
@@ -1563,6 +2221,18 @@
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/questionnaire/card light#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/resizable/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/resizable/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/sidebar-07/default dark#a4325c4d": {
   "classification_override": "real",
@@ -1706,6 +2376,66 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-strength › fills the meter with the score (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-strength › fills the meter with the score (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-strength › rates the password as you type (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-strength › rates the password as you type (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-strength › shows the custom labels (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-strength › shows the custom labels (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-visibility › shows the password (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-visibility › shows the password (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-visibility › swaps the text labels (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › common/password-visibility › swaps the text labels (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens from the navbar (dark)#a4325c4d": {
   "cause": "ux-toolkit-screenshot-render-flake",
   "classification_override": "flaky",
@@ -1735,6 +2465,60 @@
   "owner": "clfer",
   "status": "fix-proposed"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/fab › opens the RTL example on click (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/fab › opens the RTL example on click (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/modal › opens a right-to-left modal (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/modal › opens a right-to-left modal (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › flowbite-5/file-input › shows the focus ring on the focused file input (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4548, merged) syncs the Flowbite kits and replaces the focus styles and reference images; 1708 pixels differ on both tries (job 157081770153), the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › flowbite-5/file-input › shows the focus ring on the focused file input (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4548, merged) syncs the Flowbite kits and replaces the focus styles and reference images; 1708 pixels differ on both tries (job 157081770153), the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › flowbite-5/floating-label › marks the focused standard input (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4548, merged) syncs the Flowbite kits and replaces the focus styles and reference images; 1708 pixels differ on both tries (job 157081770153), the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › flowbite-5/toggle › shows the focus ring on the focused toggle (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4548, merged) syncs the Flowbite kits and replaces the focus styles and reference images; 1708 pixels differ on both tries (job 157081770153), the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › flowbite-5/toggle › shows the focus ring on the focused toggle (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4548, merged) syncs the Flowbite kits and replaces the focus styles and reference images; 1708 pixels differ on both tries (job 157081770153), the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/carousel › moves to the next slide on a click on the next button (dark)#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
@@ -1750,6 +2534,42 @@
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/carousel › scrolls a vertical carousel with its buttons (light)#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/code-block › shows a check once the command is copied (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/code-block › shows a check once the command is copied (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/code-block › shows the whole file (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/code-block › shows the whole file (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/code-block › unwraps long lines (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/code-block › unwraps long lines (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/collapsible › expands nested folders (dark)#a4325c4d": {
   "classification_override": "real",
@@ -1898,6 +2718,42 @@
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/menubar › selects a radio item (light)#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/message-scroller › jumps to a message from the menu (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/message-scroller › jumps to a message from the menu (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/message-scroller › reports that the reader can scroll both ways (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/message-scroller › reports that the reader can scroll both ways (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/message-scroller › shows the button once the reader scrolls up (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/message-scroller › shows the button once the reader scrolls up (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)#a4325c4d": {
   "fixed_by": {
