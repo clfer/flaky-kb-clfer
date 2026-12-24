@@ -73,7 +73,10 @@
   "status": "fixed"
  },
  "CodeIgniter\\AutoReview\\RunRandomTestsTest::testRunsEveryComponentOnEachRepetition@two jobs#7dc15709": {
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: watch: the sqlcmd binary crashed once (\"malloc_consolidate(): unaligned fastbin chunk\", core dumped) when the script under test created a database (job 154965370635); the PR does not touch it. Missing: a second crash.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\Autoloader\\AutoloaderTest::testAddNamespaceWorks#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -617,7 +620,11 @@
   "status": "triaged"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptsStopAskingWhenTheInputEnds@prompt#f6eb35bf": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10658, merged), first version (run 40193773686 job 121170145161); the next commits pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CLI\\CLITest::testPromptsStopAskingWhenTheInputEnds@promptByKey#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -1034,7 +1041,12 @@
   "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnAbstractLegacyCommandCannotBeRun#9388e36c": {
-  "links_searched": "2026-12-19"
+  "cause": "console-suggestions-leaked-command",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky: the output has an extra warning about make:foo from App\\Commands\\Bar, the file GeneratorsTest::testSuffixingHasNoEffect writes in app/Commands for a moment, in the Commands component running in parallel (job 146449845445).",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "CodeIgniter\\CLI\\CommandsTest::testRunOnKnownCommand#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -1322,6 +1334,7 @@
   "status": "triaged"
  },
  "CodeIgniter\\Cache\\Handlers\\RedisHandlerTest::testDeleteMatching@prefix#ff17c858": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-07-04",
@@ -1332,34 +1345,73 @@
     "title": "fix: resolve race conditions in Redis TTL and prevent cache test state leakage"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky on the maintained branches: seen only in the PR (#10870, open) that adds Session to the random-order workflow; its tests and Cache share one Redis and one Memcached server and see or flush each other's keys. Mechanism inferred from the messages; the Session tests need their own prefix or server before the component is enabled.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeCacheIntegration#86f78158": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeCustomCacheKeyIntegration#1fe6d89d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeFilterIntegration#e28af50f": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeFilterWithParamsIntegration#e35a5c33": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeMultipleAttributesIntegration#0c55ddda": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeNoAttributesIntegration#6f376546": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeRestrictIntegration#d1f8ee43": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributeRestrictThrowsException#4e91acee": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CodeIgniterTest::testRouteAttributesDisabledInConfig#e28af50f": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Cache\\ClearCacheTest::testClearCacheDiscardsSharedLocatorCache#e348db04": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -1411,7 +1463,11 @@
   "status": "triaged"
  },
  "CodeIgniter\\Commands\\CreateDatabaseTest::testSqlitePromptsForInvalidExtension#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10669, merged) changes when the blank line after a prompt is printed, which is the difference (job 122303893236, 2 jobs); the next commit passes.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\CreateDatabaseTest::testSqliteRejectsInvalidExtensionWhenNonInteractive#49f6e319": {
   "board": "cig-01",
@@ -1943,6 +1999,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#1ce28b28": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-11-15",
@@ -1953,9 +2010,13 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#491deb92": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-11-15",
@@ -1966,7 +2027,10 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#5af04d7f": {
   "fixed_by": {
@@ -2033,6 +2097,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#b0744fec": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-11-15",
@@ -2043,9 +2108,13 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#c3816b1d": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-11-15",
@@ -2056,9 +2125,13 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#cdcf86af": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-11-15",
@@ -2069,9 +2142,13 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#d90fe7d0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-11-15",
@@ -2082,7 +2159,10 @@
     "title": "Fix ShowTableInfoTest when migration records are numerous"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTable#df083d0e": {
   "classification_override": "real",
@@ -2102,6 +2182,7 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#1ce28b28": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2112,9 +2193,13 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#491deb92": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2125,7 +2210,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -2169,6 +2257,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#b0744fec": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2179,9 +2268,13 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#c3816b1d": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2192,9 +2285,13 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#cdcf86af": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2205,9 +2302,13 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#d90fe7d0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2218,7 +2319,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableAllOptions#df083d0e": {
   "classification_override": "real",
@@ -2287,10 +2391,18 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#1ce28b28": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#491deb92": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -2314,13 +2426,25 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#b0744fec": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#c3816b1d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#cdcf86af": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#ce8f03f9": {
   "fixed_by": {
@@ -2336,10 +2460,26 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#d636a3db": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. The table list was read while another component migrated (job 150936903777, same run as the deadlocks). Inferred from that run.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#d90fe7d0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableDesc#df083d0e": {
   "classification_override": "real",
@@ -2398,6 +2538,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#1ce28b28": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-17",
@@ -2408,9 +2549,13 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#491deb92": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-17",
@@ -2421,7 +2566,10 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -2465,6 +2613,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#b0744fec": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-17",
@@ -2475,9 +2624,13 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#c3816b1d": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-17",
@@ -2488,9 +2641,13 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#cdcf86af": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-17",
@@ -2501,9 +2658,13 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#d90fe7d0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-17",
@@ -2514,7 +2675,10 @@
     "title": "fix: order OCI8 column metadata by column position"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitFieldValueLength#df083d0e": {
   "classification_override": "real",
@@ -2534,6 +2698,7 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#1ce28b28": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2544,7 +2709,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#2702d698": {
   "fixed_by": {
@@ -2570,6 +2738,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#491deb92": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2580,7 +2749,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -2601,6 +2773,7 @@
   "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#b0744fec": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2611,9 +2784,13 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#c3816b1d": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2624,9 +2801,13 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#cdcf86af": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2637,9 +2818,13 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#d90fe7d0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-09",
@@ -2650,7 +2835,10 @@
     "title": "feat: `db:table` command"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableLimitRows#df083d0e": {
   "classification_override": "real",
@@ -2670,10 +2858,18 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#1ce28b28": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#491deb92": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -2710,16 +2906,32 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#b0744fec": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#c3816b1d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#cdcf86af": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#d90fe7d0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableMetadata#df083d0e": {
   "classification_override": "real",
@@ -2742,10 +2954,18 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#1ce28b28": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#491deb92": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -2756,7 +2976,11 @@
   "status": "triaged"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#b0744fec": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#c22defac": {
   "fixed_by": {
@@ -2772,13 +2996,25 @@
   "status": "fixed"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#c3816b1d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#cdcf86af": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#d90fe7d0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10870, open) gives components their own database names in its own version of the runner, which widens the Database column the test hardcodes; the 7 tests fail in 4 jobs of the commit, and develop passes. Name width read in the log, its origin inferred from the diff.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Commands\\Database\\ShowTableInfoTest::testDbTableShow#dc7eebd4": {
   "fixed_by": {
@@ -2980,7 +3216,19 @@
   "status": "triaged"
  },
  "CodeIgniter\\Commands\\MigrationIntegrationTest::testMigrationWithRollbackHasSameNameFormat#0afafef4": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17): SQL Server deadlock with another component on the shared database (job 152867477067).",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Commands\\MigrationIntegrationTest::testMigrationWithRollbackHasSameNameFormat#a5174bbd": {
   "classification_override": "flaky",
@@ -3289,39 +3537,84 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testBatchWritesAndDeletes#a21e538e": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedParameterCanChangeBetweenBinaryAndText#cb9d3dbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@ASCII#9b53cf82": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@NUL#cb9d3dbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@SQL syntax#cb9d3dbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@UTF-8#cb9d3dbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@all bytes#cb9d3dbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@empty#cb9d3dbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@large#e9ad9316": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\BinaryValueTest::testPreparedQueriesPreserveBytes@numeric ASCII#cb9d3dbd": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: new test of the PR (#10890, open), 10 cases fail in both OCI8 jobs of the commit (run 49154819078); the next runs pass.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\DbUtilsTest::testUtilsDatabaseExist#ba0b4865": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: SQL Server killed the session in a PR (#10581, closed) that adds the Database component to the parallel random-order workflow; the component is not enabled on develop (job 119488354034). Inferred: another component dropped or altered the database.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\DbUtilsTest::testUtilsOptimizeTableFalseOptimizeDatabaseDebugTrue#8a7ac0da": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2021-01-28",
@@ -3332,9 +3625,13 @@
     "title": "Bug 4069 - query returns Result even when query result is FALSE"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: SQL Server killed the session in a PR (#10581, closed) that adds the Database component to the parallel random-order workflow; the component is not enabled on develop (job 119488354034). Inferred: another component dropped or altered the database.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\ExecuteLogMessageFormatTest::testLogMessageWhenExecuteFailsShowFullStructuredBacktrace#24201640": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2025-01-02",
@@ -3345,9 +3642,13 @@
     "title": "feat: uniform rendering of stack trace from failed DB operations"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10829, merged) rewrites the exception report and these expectations; fails in every matching job of the commit, fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\ExecuteLogMessageFormatTest::testLogMessageWhenExecuteFailsShowFullStructuredBacktrace#5392a62f": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2025-01-02",
@@ -3358,7 +3659,10 @@
     "title": "feat: uniform rendering of stack trace from failed DB operations"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10829, merged) rewrites the exception report and these expectations; fails in every matching job of the commit, fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Database\\Live\\OCI8\\ConnectionTest::testIsValidDSN@Host/ServiceName#a496dc76": {
   "classification_override": "real",
@@ -3424,10 +3728,18 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Debug\\Inspection\\FramesTest::testFromExceptionUsesTheCapturedTraceByDefault#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10829, merged) rewrites the exception report and these expectations; fails in every matching job of the commit, fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\EnvironmentDetectorTest::testResolvesAsSharedService#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: \"development\" instead of \"testing\" once, in a PR (#10935, merged) that changes CodeIgniterTest and ToolbarTest (job 154314798680); the next commit passes. A state left by the changed tests is inferred, not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Helpers\\FilesystemHelperTest::testGetFilenamesWithSymlinks#263da791": {
   "fixed_by": {
@@ -3552,6 +3864,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\HomeTest::testPageLoadsSuccessfully#22dcc3fe": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2025-12-20",
@@ -3562,7 +3875,10 @@
     "title": "feat: prevent `Maximum call stack size exceeded` on client-managed requests"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10847, merged) changes these tests and the namespaces; the 10 tests fail on 3 commits in a row (run 47528999900), fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Router\\DefinedRouteCollectorTest::testCollect#263da791": {
   "classification_override": "real",
@@ -3589,6 +3905,15 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testGC#8fa0e77d": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3599,9 +3924,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testOpen#a81b96f4": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3612,9 +3949,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testOpen#d248e2ee": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3625,9 +3974,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testReadFailure#739cdc12": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3638,9 +3999,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testReadSuccess#a8b8d8f7": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-12-22",
@@ -3659,15 +4032,51 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testValidateIdAcceptsExistingRow#ee09950c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testValidateIdRejectsUnknownId#31869914": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testWriteInsert#b2763f14": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-12-22",
@@ -3686,9 +4095,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\MySQLiHandlerTest::testWriteUpdate#91507209": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-12-22",
@@ -3707,9 +4128,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testGC#2702d698": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3720,9 +4153,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testGC#4b4c013d": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3733,9 +4178,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testOpen#31869914": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3746,9 +4203,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testReadFailure#3ea7e831": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-08-29",
@@ -3759,9 +4228,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testReadSuccess#ee09950c": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-12-22",
@@ -3780,15 +4261,51 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testValidateIdAcceptsExistingRow#8fa0e77d": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testValidateIdRejectsUnknownId#614b6536": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testWriteInsert#91507209": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-12-22",
@@ -3807,9 +4324,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testWriteUpdate#739cdc12": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-12-22",
@@ -3828,9 +4357,21 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\PostgreHandlerTest::testWriteUpdate#d248e2ee": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
   "links": [
    {
     "date": "2022-12-22",
@@ -3849,10 +4390,17 @@
     "title": "[4.3] Fix tests. Changed StreamFilterTrait and CITestStreamFilter."
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Tables \"already exist\" or vanish under the test (run 47887815975). Seen only in the PR (#10870, open) that adds Session to that workflow.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testLockMaxRetries#966544e2": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky on the maintained branches: seen only in the PR (#10870, open) that adds Session to the random-order workflow; its tests and Cache share one Redis and one Memcached server and see or flush each other's keys. Mechanism inferred from the messages; the Session tests need their own prefix or server before the component is enabled.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testReadSuccess#c4492242": {
   "classification_override": "real",
@@ -3880,7 +4428,11 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testSecondaryReadAfterClose#9388e36c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky on the maintained branches: seen only in the PR (#10870, open) that adds Session to the random-order workflow; its tests and Cache share one Redis and one Memcached server and see or flush each other's keys. Mechanism inferred from the messages; the Session tests need their own prefix or server before the component is enabled.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testSecondaryReadAfterClose#c4492242": {
   "classification_override": "real",
@@ -3890,6 +4442,7 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testWrite#6a3b58e7": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2020-04-19",
@@ -3900,7 +4453,10 @@
     "title": "Bug: Automatic no CLI colors for Windows terminals"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky on the maintained branches: seen only in the PR (#10870, open) that adds Session to the random-order workflow; its tests and Cache share one Redis and one Memcached server and see or flush each other's keys. Mechanism inferred from the messages; the Session tests need their own prefix or server before the component is enabled.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\FileHandlerTest::testUpdateTimestampTouchesExistingSession#7a2ef224": {
   "classification_override": "flaky",
@@ -3927,6 +4483,7 @@
   "status": "fixed"
  },
  "CodeIgniter\\Session\\Handlers\\MemcachedHandlerTest::testReadDifferentSessionIdsWithoutCloseReleasesPreviousLock#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-11",
@@ -3937,9 +4494,13 @@
     "title": "fix(Session): release lock state on close and check session ID in MemcachedHandler"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky on the maintained branches: seen only in the PR (#10870, open) that adds Session to the random-order workflow; its tests and Cache share one Redis and one Memcached server and see or flush each other's keys. Mechanism inferred from the messages; the Session tests need their own prefix or server before the component is enabled.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\Handlers\\MemcachedHandlerTest::testRegenerateSessionIdWriteWithoutClose#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-11",
@@ -3950,7 +4511,10 @@
     "title": "fix(Session): release lock state on close and check session ID in MemcachedHandler"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky on the maintained branches: seen only in the PR (#10870, open) that adds Session to the random-order workflow; its tests and Cache share one Redis and one Memcached server and see or flush each other's keys. Mechanism inferred from the messages; the Session tests need their own prefix or server before the component is enabled.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Session\\SessionTest::testStartScopesInvalidSessionCookieRemovalToSessionCookie#fe6fb561": {
   "classification_override": "real",
@@ -3978,6 +4542,7 @@
   "status": "not-flaky"
  },
  "CodeIgniter\\SuperglobalsTest::testGetRequestDataMergesCookie#f308c7f0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-25",
@@ -3988,12 +4553,20 @@
     "title": "fix: make `getVar()` read merged superglobals instead of stale `$_REQUEST`"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10587, closed) changes Superglobals and these tests; fails on its successive commits (runs 36129968811, 36242860632, 36559363024).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\SuperglobalsTest::testGetRequestDataMergesGetPostCookie#f308c7f0": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10587, closed) changes Superglobals and these tests; fails on its successive commits (runs 36129968811, 36242860632, 36559363024).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\SuperglobalsTest::testGetRequestDataRespectsOrder#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-25",
@@ -4004,10 +4577,17 @@
     "title": "fix: make `getVar()` read merged superglobals instead of stale `$_REQUEST`"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10587, closed) changes Superglobals and these tests; fails on its successive commits (runs 36129968811, 36242860632, 36559363024).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\SuperglobalsTest::testSyncRequestRebuildsRequestFromGetPostCookie#054fde23": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#10587, closed) changes Superglobals and these tests; fails on its successive commits (runs 36129968811, 36242860632, 36559363024).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\Test\\Orchestrator\\AbstractOrchestratorTest::testBootDefinesThePathsAndLoadsTheSkeletonInAFreshProcess#1a70fb86": {
   "fixed_by": {
@@ -4187,7 +4767,19 @@
   "status": "fixed"
  },
  "CodeIgniter\\Validation\\DatabaseRelatedRulesTest::testIsNotUniqueIgnoresParamsPlaceholders#6a3b58e7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Rows removed by another component; in one of the two runs the component also has 18 errors, the first a deadlock (jobs 146194802748, 150936903777). Inferred for the assertion itself.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Validation\\DatabaseRelatedRulesTest::testIsNotUniqueIgnoresParamsPlaceholders#739cdc12": {
   "fixed_by": {
@@ -5226,7 +5818,19 @@
   "status": "fixed"
  },
  "CodeIgniter\\Validation\\StrictRules\\DatabaseRelatedRulesTest::testIsUniqueWithIgnoreValuePlaceholder#6a3b58e7": {
-  "links_searched": "2026-12-19"
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "4.8": "a89c2d33b98",
+    "develop": "a89c2d33b98"
+   },
+   "merged_at": "2026-12-17T09:45:27Z",
+   "pr": 10923
+  },
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: flaky, fixed upstream by #10923 (a89c2d33b, 2026-12-17: one database per component): the components of the random-order workflow ran in parallel on one database. Rows removed by another component; in one of the two runs the component also has 18 errors, the first a deadlock (jobs 146194802748, 150936903777). Inferred for the assertion itself.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "CodeIgniter\\Validation\\StrictRules\\DatabaseRelatedRulesTest::testIsUniqueWithIgnoreValuePlaceholder#8ac00704": {
   "fixed_by": {
@@ -5433,5 +6037,72 @@
   "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable from the runner: outside the repository",
   "owner": "scan-triage",
   "status": "wontfix"
+ },
+ "UNATTRIBUTED DatabaseLive (8.3, SQLSRV, 8.0) / tests#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 3 job(s), read in the job logs: 2x download of the Microsoft apt key failed (job 134788200725, ddevsr:action-php86); 1x apt install failed on the runner image (job 135579546261, paulbalandan:dothas-empty-wildcard).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED DatabaseLive (8.4, SQLSRV, 8.0) / tests#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 124996293644, gr8man:perf/autoloader-composer-namespac).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED DatabaseLive (8.5, SQLSRV, 8.0) / tests#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x download of the Microsoft apt key failed (job 132044533904, develop).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Others (8.2) / Sanity Tests#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x apt install failed on the runner image (job 130638833275, ddevsr:action-php86).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Others (8.3) / Sanity Tests#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 3 job(s), read in the job logs: 2x nexusphp/tachycardia deprecates the time-limit annotations of CLITest: PHPUnit warnings fail the job, every test passes (job 144980997387, paulbalandan:phpstan-errors); 1x apt install failed on the runner image (job 141282348725, ddevsr:action-php86).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Others (8.4) / Sanity Tests#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 1 job(s), read in the job log: 1x nexusphp/tachycardia deprecates the time-limit annotations of CLITest: PHPUnit warnings fail the job, every test passes (job 144953408388, banghamid:fix/form-open-escape-action).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Others (8.5) / Sanity Tests#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 130636001556, ddevsr:laminas-escaper).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED PHP 8.5 - MySQLi#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 4 job(s), read in the job logs: 3x nexusphp/tachycardia deprecates the time-limit annotations of CLITest: PHPUnit warnings fail the CLI component, every test passes (job 144953349287, banghamid:fix/form-open-escape-action); 1x Commands component timed out after 300 s in DatabaseCommandsTest::testMigrate, green on re-run: likely a lock on the database all components shared until #10923 (inferred from the test and the date) (job 124043911475, 4.8).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.5 - Oracle#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 3 job(s), read in the job logs: 3x nexusphp/tachycardia deprecates the time-limit annotations of CLITest: PHPUnit warnings fail the CLI component, every test passes (job 144953349238, banghamid:fix/form-open-escape-action).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.5 - Postgre#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 4 job(s), read in the job logs: 3x nexusphp/tachycardia deprecates the time-limit annotations of CLITest: PHPUnit warnings fail the CLI component, every test passes (job 144953349172, banghamid:fix/form-open-escape-action); 1x AutoReview component failed in run 3 of 10, green on re-run; its output is only in an artifact, so the test is unknown (job 108241658690, wakqasahmed:feature/issue-7987-test-file).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.5 - SQLSRV#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test; mixed jobs. 9 job(s), read in the job logs: 3x apt install failed on the runner image (job 130622672302, ddevsr:action-php86); 3x download of the Microsoft apt key failed (job 140665160288, develop); 3x nexusphp/tachycardia deprecates the time-limit annotations of CLITest: PHPUnit warnings fail the CLI component, every test passes (job 144953349215, banghamid:fix/form-open-escape-action).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED PHP 8.5 - SQLite3#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not a flaky test. 3 job(s), read in the job logs: 3x nexusphp/tachycardia deprecates the time-limit annotations of CLITest: PHPUnit warnings fail the CLI component, every test passes (job 144953348682, banghamid:fix/form-open-escape-action).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  }
 }
