@@ -5385,10 +5385,17 @@
  "Symfony\\Component\\Clock\\Tests\\DatePointTest::testNativeClockGivesSameResultAsReferenceDate#9f59d95f": {
   "cause": "clock-datepoint-two-clock-reads",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "5ad6f05ecc3"
+   },
+   "merged_at": "2026-12-17T16:33:57Z",
+   "pr": 69566
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Wall-clock. 11-01 all 6 jobs of e05d362 at 06:34 UTC: data set ('now','America/New_York'), exactly 3600 s off = US DST fold (NY 01:34 EST, ambiguous hour), next commit green. 10-27: 'now Asia/Tokyo' 4 s apart (>1 s delta), runner stall. Test reads two real clocks.\n2026-12-15: fix-47: 6 of 7 are a DatePoint product bug (reference in the second occurrence of the fall-back hour west of UTC, fixed on 7.4), 1 is a 4 s stall between two clock reads (test fix on 8.2, fix-47-82); repro/clock-datepoint-fold-first-occurrence",
   "owner": "local fixer-fix-47",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Clock\\Tests\\DatePointTest::testNativeClockGivesSameResultAsReferenceDate#c0e3d45f": {
   "cause": "clock-datepoint-two-clock-reads",
