@@ -81,7 +81,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "pma-03",
   "evidence": [
    "run 37136039340 job 111240685675 (2026-10-03): click intercepted, Table sql query",
    "run 49376694359 job 151964055860 (2026-12-14, push QA_5_2): click intercepted, SqlQueryTest.php:106",
