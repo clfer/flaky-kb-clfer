@@ -6155,6 +6155,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a": {
   "board": "fix-36",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-12-08",
@@ -6175,7 +6182,7 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed fix-36; Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lo",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#854d9dfa": {
   "links": [
@@ -6308,6 +6315,13 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed#2a89d83a": {
   "board": "fix-36",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -6320,7 +6334,7 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed fix-36; Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lo",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testGetRequest#854d9dfa": {
   "fixed_by": {

@@ -3066,6 +3066,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a": {
   "board": "fix-36",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-12-08",
@@ -3086,7 +3093,7 @@
   ],
   "notes": "Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lookup blocks the loop (1-8.7 s, 2 s idle timeout never fires). Injected 0.6/3 s sync stall in resolve(localhost) fails with the CI message; resolve option on the test client keeps it out (branch fix-amp-not-delayed-tests-dns, 7.4). Recurred after #68211 (7.4 PR runs 11-27/28).",
   "owner": "fix-36 fixer",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#854d9dfa": {
   "links": [
@@ -3137,6 +3144,13 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed#2a89d83a": {
   "board": "fix-36",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -3149,7 +3163,7 @@
   ],
   "notes": "Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lookup blocks the loop (1-8.7 s, 2 s idle timeout never fires). Injected 0.6/3 s sync stall in resolve(localhost) fails with the CI message; resolve option on the test client keeps it out (branch fix-amp-not-delayed-tests-dns, 7.4). Recurred after #68211 (7.4 PR runs 11-27/28).",
   "owner": "fix-36 fixer",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testGetRequest#854d9dfa": {
   "fixed_by": {
