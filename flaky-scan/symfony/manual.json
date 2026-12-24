@@ -8932,6 +8932,11 @@
   "owner": "scan",
   "status": "wontfix"
  },
+ "UNATTRIBUTED unit (8.3)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x packagist metadata download failed (HTTP 502 / curl timeout) (job 154659012831, 7.4).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "UNATTRIBUTED unit (8.4)#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
@@ -8955,6 +8960,11 @@
  "UNATTRIBUTED unit (8.6)#40b9188f": {
   "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.\n2026-12-22: re-scan triage 2026-12-22: 12-17: composer HTTP 502 from repo.packagist.org (infra). Record of #67194 (d4ad88ac33f, the failures of 10-19) removed: this entry mixes unrelated causes",
   "owner": "symfony-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED unit (8.7)#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 6 job(s), read in the job logs: 4x composer cooldown policy withheld a just-released dependency, requirements not resolvable (job 145255465715, 7.4); 2x packagist metadata download failed (HTTP 502 / curl timeout) (job 154658601211, 7.4).",
+  "owner": "scan-triage",
   "status": "wontfix"
  },
  "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {
