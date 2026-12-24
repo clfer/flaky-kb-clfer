@@ -484,10 +484,18 @@
   "status": "fixed"
  },
  "Predis\\Command\\Redis\\Search\\FTCREATE_Test::testSq8CompressedHnswVectorIsSearchable#7659000c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1737, merged) adds the test; it fails in all 3 Search jobs (job 112713739507), the next commit passes. The #7659000c copy is PHP 8.0 dying while it prints the same failure, see #1744.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\Search\\FTCREATE_Test::testSq8CompressedHnswVectorIsSearchable#801a8f13": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1737, merged) adds the test; it fails in all 3 Search jobs (job 112713739507), the next commit passes. The #7659000c copy is PHP 8.0 dying while it prints the same failure, see #1744.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\Search\\FTHYBRID_Test::testHybridSearchQueryWithCombineScoreAliases#5d26f188": {
   "board": "pd-01",
@@ -516,7 +524,11 @@
   "status": "fix-proposed"
  },
  "Predis\\Command\\Redis\\Search\\FTHYBRID_Test::testHybridSearchQueryWithCursor#9d6296ae": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: server answers \"WITHCURSOR: Unknown argument\" on Redis 8.12, in a PR (#1749, merged) that changes the image in tests.yml (job 125993525590); the other 8.12 jobs stop earlier on another failure. Image as the cause is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\Search\\FTSEARCH_Test::testSearchQueryWithTimeoutFailPolicyThrowsException#80ddb298": {
   "classification_override": "flaky",
@@ -533,7 +545,11 @@
   "status": "fixed"
  },
  "Predis\\Command\\Redis\\Search\\FTSEARCH_Test::testSearchQueryWithTimeoutFailPolicyThrowsException#c3e3741c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1729, merged) moves the CI to a newer Redis 8.12 image; the same 3 tests fail on every Redis 8.12 job of 2 commits (job 107633074453) and on no other version. Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\Search\\FTSEARCH_Test::testSearchWithEnhancedMatchingCapabilities#263da791": {
   "cause": "ftsearch-before-index-ready",
@@ -552,10 +568,18 @@
   "status": "triaged"
  },
  "Predis\\Command\\Redis\\TimeSeries\\TSINFO_Test::testReturnsInformationAboutGivenTimeSeries#ccf814b8": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1729, merged) moves the CI to a newer Redis 8.12 image; the same 3 tests fail on every Redis 8.12 job of 2 commits (job 107633074453) and on no other version. Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\TimeSeries\\TSINFO_Test::testReturnsInformationAboutGivenTimeSeriesResp3#ccf814b8": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1729, merged) moves the CI to a newer Redis 8.12 image; the same 3 tests fail on every Redis 8.12 job of 2 commits (job 107633074453) and on no other version. Fixed inside the PR.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\ZMOVEMEMBER_Test::testMovesMembersBetweenSortedSets@NX skips members present in destination#263da791": {
   "classification_override": "real",
@@ -621,10 +645,18 @@
   "status": "not-flaky"
  },
  "Predis\\Connection\\Cluster\\RedisClusterTest::testCreatesRelayConnectionsCluster#08eacbc2": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1742, merged) changes RedisCluster and this test; every Relay job of the commit fails, the next commit passes. The #7659000c copy is PHP 8.0 dying while it prints the same failure (vendor/webmozart/assert needs a newer PHP), see #1744.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Connection\\Cluster\\RedisClusterTest::testCreatesRelayConnectionsCluster#7659000c": {
-  "links_searched": "2026-12-19"
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1742, merged) changes RedisCluster and this test; every Relay job of the commit fails, the next commit passes. The #7659000c copy is PHP 8.0 dying while it prints the same failure (vendor/webmozart/assert needs a newer PHP), see #1744.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Connection\\RelayConnectionTest::testTransactionLosingItsConnectionLeavesTheClientUsable#a3cbb53e": {
   "classification_override": "real",
@@ -812,6 +844,7 @@
   "status": "fixed"
  },
  "Predis\\Pipeline\\PipelineTest::testIntegrationWithServerExceptionInCallableBlock#38415f6f": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2016-07-25",
@@ -822,9 +855,13 @@
     "title": "predis with phpiredis both PhpiredisStreamConnection and PhpiredisSocketConnection test error"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1741, merged) changes the pipeline cleanup; \"Not connected\" in every Relay job of its first commit (job 113460865704), the next commit passes. The #7659000c copy is PHP 8.0 dying while it prints the same failure, see #1744.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Pipeline\\PipelineTest::testIntegrationWithServerExceptionInCallableBlock#7659000c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2016-07-25",
@@ -835,7 +872,10 @@
     "title": "predis with phpiredis both PhpiredisStreamConnection and PhpiredisSocketConnection test error"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "full analysis 2026-12-24: not flaky: the PR (#1741, merged) changes the pipeline cleanup; \"Not connected\" in every Relay job of its first commit (job 113460865704), the next commit passes. The #7659000c copy is PHP 8.0 dying while it prints the same failure, see #1744.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Predis\\Transaction\\MultiExecTest::testClusterFailedDiscardClosesThePhysicalSocket@0#7f79c1b5": {
   "classification_override": "flaky",
@@ -920,5 +960,10 @@
   "notes": "2026-12-23: scan triage 2026-12-23: fixed by #1744: CLUSTER_Test gave the slots of another shard to the node it ran on, which left the cluster in CLUSTERDOWN / MOVED for the tests after it; last failure 2026-10-10",
   "owner": "scan-triage",
   "status": "fixed"
+ },
+ "UNATTRIBUTED Finish Coverall#40b9188f": {
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 5 job(s), read in the job logs: 5x a download of the CI tooling (coveralls, cs2pr) failed (HTTP 504 or expired link) (job 129038007784, skybleak333:fluent-transaction-discard).",
+  "owner": "scan-triage",
+  "status": "wontfix"
  }
 }
