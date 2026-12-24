@@ -5855,6 +5855,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testExpiration#2fa47e92": {
+  "cause": "lock-expiring-trait-2s-ttl-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-28",
@@ -5898,7 +5900,6 @@
    }
   ],
   "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c",
-  "owner": "fix-24",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#6a3b58e7": {
@@ -5921,6 +5922,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
+  "cause": "lock-expiring-trait-2s-ttl-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2018-09-05",
@@ -5932,7 +5935,6 @@
    }
   ],
   "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c",
-  "owner": "fix-24",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration#bcce262e": {
@@ -6009,6 +6011,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testExpiration#2fa47e92": {
+  "cause": "lock-expiring-trait-2s-ttl-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-28",

@@ -324,6 +324,22 @@
   "mechanism": "testReadFrameRejectsAResponseCompletedAfterTheExchangeDeadline uses deadline now+0.01 against a 20 ms usleep per chunk; Windows timer granularity makes the outcome depend on scheduling",
   "title": "Kmip StreamTransportTest 10 ms deadline vs 20 ms chunk delay is a wall-clock race"
  },
+ "lock-expiring-trait-2s-ttl-stall": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "Same trace in jobs 140533461058 (Linux, 8.2, 11-27), 108108708017 (Linux, 8.2, 09-25) and 151909458581 (Windows, 8.1, 12-14): ExpiringStoreTrait.php:27, from putOffExpiration in ExpiringStoreTestTrait. The stall itself is inferred, not measured",
+   "Failures of 2026-11-27, 12-14 and 12-23 (job 158497460493) are on commits that hold b78cc10dc, which capped the Windows parallelism on 2026-11-16: the cap is not enough",
+   "Earlier attempt fix-24, released 2026-12-24: no branch, no fix tried on these two tests. testSetExpiration of the same trait was fixed upstream by 6a86df90c (TTL 1 s to 10 s)"
+  ],
+  "fix_idea": "Not a plain copy of 6a86df90c: both tests then sleep 3 * getClockDelay() until the lock expires, so a longer TTL slows every store that uses the trait. Look for a way to give putOffExpiration more room without a longer sleep. Sibling cause with its own 1.9 s constant: lock-dbal-fractional-ttl-windows-stall",
+  "mechanism": "Both tests call putOffExpiration($key, 2 * getClockDelay()), 2 s in PdoStoreTest and DoctrineDbalStoreTest. The key's lifetime starts before the UPDATE and checkNotExpired() reads it after, so a stall of 2 s or more in the UPDATE throws LockExpiredException \"Failed to store\". Mostly the Windows x86 lowest-php job, twice a Linux unit job",
+  "ticket": "",
+  "title": "ExpiringStoreTestTrait testExpiration and testRefreshLock: a 2 s lock must survive putOffExpiration (Pdo, DoctrineDbal)"
+ },
  "lock-flock-waiter-removed-file": {
   "board": "fix-45",
   "evidence": [

@@ -9676,6 +9676,8 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
+  "cause": "lock-expiring-trait-2s-ttl-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2018-09-05",
@@ -9881,6 +9883,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testRefreshLock#5872e695": {
+  "cause": "lock-expiring-trait-2s-ttl-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2018-09-05",
