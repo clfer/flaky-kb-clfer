@@ -111,7 +111,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "pma-04",
   "evidence": [
    "ServerSettingsTest, 6 script timeouts 2026-10-04..11-18: jobs 111454283359, 113586145606 (master), 123579296485, 123581771471, 126077290092, 134944862951, stack TestBase.php:1070 < ServerSettingsTest.php:56",
    "ServerSettingsTest, stale node: jobs 121756122514, 146163404561",
