@@ -54,8 +54,8 @@
    "run 44297668479 job 134778897155 (2026-11-18, push master, next push green): #dropDatabaseModalDropButton, CreateDropDatabaseTest.php:73",
    "run 44308077266 job 134814803346 (2026-11-18): #functionConfirmOkButton, TrackingTest.php:156"
   ],
-  "fix_idea": "Wait until the button is clickable (elementToBeClickable) or the modal has finished opening, in a TestBase helper used by both.",
-  "mechanism": "CreateDropDatabaseTest and TrackingTest click the confirm button as soon as it is found; Bootstrap still fades the modal in, so the button is in the page but not interactable. Likely, read in the code, not reproduced.",
+  "fix_idea": "Wait for the button to be visible with the existing waitUntilElementIsVisible().",
+  "mechanism": "Bootstrap shows the modal from a short timer (5 ms, no CSS transition in the theme); the tests find the confirm button by presence and click at once, so a stalled page gets the click while the modal is still display:none. Reproduced with that timer delayed.",
   "ticket": "",
   "title": "Selenium: the confirm button of a modal is clicked while the modal opens"
  },

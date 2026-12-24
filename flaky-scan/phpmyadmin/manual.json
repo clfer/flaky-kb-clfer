@@ -2954,11 +2954,12 @@
   "status": "not-flaky"
  },
  "UNATTRIBUTED Selenium (CreateDropDatabase)#40b9188f": {
+  "board": "pma-05",
   "cause": "selenium-modal-confirm-not-interactable",
   "classification_override": "flaky",
-  "notes": "full analysis 2026-12-24: flaky, 1 failure of the entry: the confirm button of a modal is clicked while the modal opens, \"element not interactable\" (CreateDropDatabaseTest.php:73 job 134778897155, TrackingTest.php:156 job 134814803346). 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. ",
+  "notes": "full analysis 2026-12-24: flaky, 1 failure of the entry: the confirm button of a modal is clicked while the modal opens, \"element not interactable\" (CreateDropDatabaseTest.php:73 job 134778897155, TrackingTest.php:156 job 134814803346). 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. \n2026-12-24: pma-05: cause reproduced (Bootstrap shows the modal from a timer; not a fade, transitions are off), fix on branch fix-modal-confirm-click (base master), repro/modal-confirm-click.",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (CreateRemoveUser)#40b9188f": {
   "classification_override": "real",
@@ -3092,11 +3093,12 @@
   "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (Tracking)#40b9188f": {
+  "board": "pma-05",
   "cause": "selenium-modal-confirm-not-interactable",
   "classification_override": "flaky",
-  "notes": "full analysis 2026-12-24: flaky, 1 failure of the entry: the confirm button of a modal is clicked while the modal opens, \"element not interactable\" (CreateDropDatabaseTest.php:73 job 134778897155, TrackingTest.php:156 job 134814803346). 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. ",
+  "notes": "full analysis 2026-12-24: flaky, 1 failure of the entry: the confirm button of a modal is clicked while the modal opens, \"element not interactable\" (CreateDropDatabaseTest.php:73 job 134778897155, TrackingTest.php:156 job 134814803346). 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. \n2026-12-24: pma-05: cause reproduced (Bootstrap shows the modal from a timer; not a fade, transitions are off), fix on branch fix-modal-confirm-click (base master), repro/modal-confirm-click.",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (Triggers)#40b9188f": {
   "cause": "selenium-triggers-alert-empty",

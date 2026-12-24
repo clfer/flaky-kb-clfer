@@ -14,3 +14,4 @@ Ids and scan directory: `KNOWLEDGE.md` "This analysis". Upstream PR rules: `CHEC
 - An `UNATTRIBUTED Selenium (...)` entry groups every failure of that job name, whatever its cause: count the jobs by exception and line before trusting its total (pma-03: 3 jobs of the cause among an entry's 23 failures; most others were a regression of `master`).
 - Check the path in the stack before choosing the base: `tests/end-to-end` is the code of `master`, `test/selenium` that of `QA_5_2`, whatever the branch of the job (pma-04).
 - A "timeout" error is not always a wait that ran out: compare it with the length of the browser session in the job log (pma-04: "script timeout" in sessions of a few seconds).
+- The default theme has CSS transitions off (`$enable-transitions: false`): look for Bootstrap's timers, not for a fade or a slide; jQuery animations (`slideToggle`) do run (pma-05). An injected CSS transition gives the CI message too, but the real page has none.
