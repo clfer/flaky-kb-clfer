@@ -739,9 +739,16 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: covered by fix-18",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Controller\\RedirectControllerTest::testParamsSelectingALocalizedRoute#3b856582": {
   "cause": "deps-job-sibling-split-lag",
@@ -7634,9 +7641,16 @@
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "board": "fix-34",
+  "fixed_by": {
+   "commits": {
+    "6.4": "31ddb8e3090"
+   },
+   "merged_at": "2026-11-16T12:46:39Z",
+   "pr": 68211
+  },
   "links_searched": "2026-12-09",
   "notes": "ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-34",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#6b41b967": {
   "cause": "mime-pgp-gpg-corrupted-protection",

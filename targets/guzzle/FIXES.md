@@ -4,4 +4,4 @@ One line per fix in a final state (merged, closed, rejected, dropped, already fi
 
 | Id | Test | Branch | Outcome | Notes |
 |---|---|---|---|---|
-| gz-01 | `StreamHandlerTest::testTimeoutRejects(Streamed)ResponseWhenHeadersExceedDeadline` | 8.6 | rejected: [guzzle/guzzle#4109](https://github.com/guzzle/guzzle/pull/4109) closed unmerged 2026-12-05 | The server ends its headers at the test's own 0.8 s deadline (`PATTERNS.md`) |
+| gz-01 | `StreamHandlerTest::testTimeoutRejects(Streamed)ResponseWhenHeadersExceedDeadline` | 8.6 | rejected: [guzzle/guzzle#4109](https://github.com/guzzle/guzzle/pull/4109) closed unmerged 2026-12-05, replaced by the maintainer's [guzzle/guzzle#4110](https://github.com/guzzle/guzzle/pull/4110), merged the same day | The server ends its headers at the test's own 0.8 s deadline (`PATTERNS.md`) |
