@@ -1,44 +1,115 @@
 {
+ "/home/runner/work/cakephp/cakephp/src/Core/functions.php:312#bcd8d0a7": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: a warning FunctionsGlobalTest::testTriggerWarningLevelDisabled raises on purpose, listed by PHPUnit in failing jobs; the other records of the job say why it failed.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "/home/runner/work/cakephp/cakephp/src/Core/functions.php:313#bcd8d0a7": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: a warning FunctionsGlobalTest::testTriggerWarningLevelDisabled raises on purpose, listed by PHPUnit in failing jobs; the other records of the job say why it failed.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "/home/runner/work/cakephp/cakephp/src/Core/functions.php:314#bcd8d0a7": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: a warning FunctionsGlobalTest::testTriggerWarningLevelDisabled raises on purpose, listed by PHPUnit in failing jobs; the other records of the job say why it failed.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllDeduplicatesSymlinkRoots#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllDeduplicatesSymlinkRoots#b779733e": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllIdentifiesNestedPlugin#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@backslash separators#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@broad glob#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@custom plugin directory#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@direct source file#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@excluded file#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@excluded path regex#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@excluded source subdirectory#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@recursive source glob#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllPreservesPatterns@source and config#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\AttributeResolver\\ScannerTest::testScanAllRequiresPluginDirectoryBoundary#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\MemcachedEngineTest::testClear#414f762b": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-02-16",
@@ -73,9 +144,13 @@
     "title": "Fixed failing smtp tests when testing on host other then hardcoded 'localhost'."
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClear#3d6aa0c8": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-02-16",
@@ -110,60 +185,189 @@
     "title": "Fixed failing smtp tests when testing on host other then hardcoded 'localhost'."
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClearBlocking#53f42345": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClearBlockingWithFlush#53f42345": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testClearWithFlush#3d6aa0c8": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testGetEventsAreFired#99f2b875": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testReadAndWriteCache#d6c1e146": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Cache\\Engine\\RedisEngineTest::testSetWithTtl#d6c1e146": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Command\\I18nExtractCommandTest::testLegacyExtractOverrideReadsTranslations#263da791": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Console\\ConsoleInputArgumentTest::testValidateChoiceSeparatorSuccess@2#ecb13f82": {
-  "links_searched": "2026-12-24"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: watch: expectNotToPerformAssertions() but 19 assertions counted, one job of one 6.x run (50349535835, 2026-12-18); cause not known.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\Container\\ContainerTest::testNonExistentClassCausesException#f18fe5bf": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Container\\Inflector\\InflectorAggregateTest::testNoInflectionIsAttemptedOnNonObjects#c6029025": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Container\\Inflector\\InflectorAggregateTest::testNoInflectionIsAttemptedOnNonObjects#ff17c858": {
-  "links_searched": "2026-12-24"
+  "cause": "time-read-twice",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsNoPluginsConfig#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsSimple#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsUnknownPlugin#c83f1da9": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testGetInstalledPluginsWithOptions#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testInvalidComposerJson#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testNoPluginConfig#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testOnlyOnePlugin#263da791": {
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
   "links": [
    {
     "date": "2026-11-26",
@@ -174,51 +378,143 @@
     "title": "Isolate plugin configuration tests from cached state"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testSimpleConfiWithVersions#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testSimpleConfig#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testSpecificEnvironmentsAndHooks#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Core\\PluginConfigTest::testUnknownPlugin#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "plugin-config-static-cache",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "607f1fa2f2d"
+   },
+   "merged_at": "2026-11-26T12:18:45Z",
+   "pr": 19838
+  },
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause plugin-config-static-cache, fixed upstream by #19838.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpression#151d0129": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpression#717dc981": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpressionsInUpdateQuery#151d0129": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpressionsWithTheSamePrefix#151d0129": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpressionsWithTheSamePrefix#405c3bb1": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testNamedWindowsWithTheSamePrefix#047fdac9": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTests\\CommonTableExpressionQueryTest::testWithInDeleteQuery#ed55efc2": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTests\\CommonTableExpressionQueryTest::testWithInUpdateQuery#ed55efc2": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTests\\FunctionsQueryTest::testJsonValue@null#2892a313": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTests\\FunctionsQueryTest::testJsonValue@string#9388e36c": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testAddConstraintSql#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2021-05-26",
@@ -229,12 +525,20 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnDefinitionSqlUnmappedTypeUnsigned#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@0#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -253,9 +557,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@1#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -274,9 +582,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@10#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -295,9 +607,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@11#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -316,9 +632,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@12#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -337,9 +657,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@13#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -358,9 +682,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@14#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -379,9 +707,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@15#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -400,9 +732,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@16#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -421,9 +757,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@17#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -442,9 +782,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@18#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -463,9 +807,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@19#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -484,9 +832,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@2#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -505,9 +857,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@20#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -526,9 +882,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@21#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -547,9 +907,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@22#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -568,9 +932,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@23#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -589,9 +957,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@24#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -610,9 +982,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@25#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -631,9 +1007,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@26#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -652,9 +1032,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@27#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -673,9 +1057,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@28#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -694,9 +1082,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@29#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -715,9 +1107,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@3#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -736,9 +1132,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@30#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -757,9 +1157,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@31#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -778,9 +1182,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@32#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -799,9 +1207,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@33#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -820,9 +1232,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@34#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -841,9 +1257,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@35#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -862,9 +1282,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@36#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -883,9 +1307,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@37#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -904,9 +1332,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@38#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -925,9 +1357,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@39#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -946,9 +1382,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@4#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -967,9 +1407,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@40#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -988,9 +1432,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@41#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1009,9 +1457,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@42#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1030,9 +1482,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@43#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1051,9 +1507,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@44#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1072,9 +1532,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@45#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1093,9 +1557,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@46#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1114,9 +1582,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@47#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1135,9 +1607,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@48#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1156,9 +1632,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@49#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1177,9 +1657,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@5#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1198,9 +1682,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@50#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1219,9 +1707,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@51#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1240,9 +1732,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@52#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1261,9 +1757,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@53#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1282,9 +1782,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@54#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1303,9 +1807,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@55#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1324,9 +1832,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@56#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1345,9 +1857,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@57#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1366,9 +1882,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@58#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1387,9 +1907,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@59#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1408,9 +1932,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@6#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1429,9 +1957,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@60#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1450,9 +1982,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@61#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1471,9 +2007,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@62#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1492,9 +2032,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@63#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1513,9 +2057,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@64#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1534,9 +2082,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@65#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1555,9 +2107,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@66#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1576,9 +2132,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@67#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1597,9 +2157,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@68#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1618,9 +2182,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@69#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1639,9 +2207,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@7#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1660,9 +2232,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@70#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1681,9 +2257,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@71#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1702,9 +2282,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@72#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1723,9 +2307,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@73#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1744,9 +2332,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@74#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1765,9 +2357,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@75#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1786,9 +2382,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@76#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1807,9 +2407,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@77#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1828,9 +2432,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@78#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1849,9 +2457,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@79#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1870,9 +2482,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@8#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1891,9 +2507,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@80#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1912,9 +2532,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@81#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1933,9 +2557,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@82#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1954,9 +2582,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@83#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1975,9 +2607,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@84#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -1996,9 +2632,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@85#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -2017,9 +2657,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@86#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -2038,9 +2682,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@87#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -2059,9 +2707,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@88#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -2080,9 +2732,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@89#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -2101,9 +2757,13 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSql@9#7d78e4df": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-18",
@@ -2122,69 +2782,153 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testColumnSqlPrimaryKey#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@0#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@1#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@2#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@3#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@4#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@5#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@6#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@7#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testConstraintSql@8#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateSql#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateSqlCompositeIntegerKey#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateSqlJson#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testCreateTemporary#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testDropConstraintSql#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testDropSql#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testIndexSql@0#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testIndexSql@1#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MariadbSchemaDialectTest::testTruncateSql#7d78e4df": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: 6.x broken from 2026-11-02 to 11-08 (5 push runs in a row, MariaDB job), green from 0acb783008 \"Fix failing test\".",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeJson#490de1e2": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeTable#d376f1a0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-07-29",
@@ -2203,15 +2947,27 @@
     "title": "Added TableSchema::TYPE_CHAR to replace fixed-length strings"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeTableGeometry#ed55efc2": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaDialectTest::testDescribeTableIndexes#1ca6dc3b": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaTest::testDescribeTable#d22e39be": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-07-29",
@@ -2230,21 +2986,50 @@
     "title": "Added TableSchema::TYPE_CHAR to replace fixed-length strings"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the 4.x MariaDB job fails on every run since 2026-12-09, the default collation is now utf8mb4 where the test expects utf8mb3; inferred: a newer MariaDB image.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Error\\ErrorLoggerTest::testLogExceptionContextWithQueryException#62ecff95": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Error\\ErrorLoggerTest::testLogExceptionContextWithRegularException#62ecff95": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Error\\Renderer\\WebExceptionRendererTest::testRenderMissingOptionalTemplateNotLogged#62ecff95": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Http\\Client\\Adapter\\CurlTest::testNetworkException#6c4628e7": {
-  "links_searched": "2026-12-24"
+  "cause": "curl-dummy-host-connect-timeout",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause curl-dummy-host-connect-timeout, not fixed upstream on 2026-12-24.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\Http\\Client\\Adapter\\CurlTest::testSendLiveResponseCheck#af36eac7": {
+  "cause": "curl-live-api-5xx",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "5.x": "07b5c46dfe6"
+   },
+   "merged_at": "2026-11-15T19:45:05Z",
+   "pr": 19658
+  },
   "links": [
    {
     "date": "2026-11-02",
@@ -2271,22 +3056,27 @@
     "title": "Fix return type issues reported by psalm."
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause curl-live-api-5xx, fixed upstream by #19658.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Http\\RateLimit\\Lock\\LockTest::testFileLockRetriesWhenFileWasUnlinked#e0f275b0": {
+  "classification_override": "real",
   "links_searched": "2026-12-24",
-  "suggested": {
-   "evidence": "tests/TestCase/Http/RateLimit/Lock/LockTest.php changed by every failing commit since its merge-base: 7173c947ba (merge-base 8ba029950e with 5.x)",
-   "rule": "T",
-   "verified": [
-    "7173c947ba"
-   ]
-  }
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Http\\SessionTest::testRenew#566d6fe0": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: one 6.x commit of 2026-12-10 where SessionTest fails in every testsuite job; the others show the dynamic property deprecation of TestWebSession.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Http\\SessionTest::testTimeoutUsesTestClock#011207f2": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-07",
@@ -2297,32 +3087,34 @@
     "title": "Refactor usage of time() in DatabaseSession and Session"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: one 6.x commit of 2026-12-10 where SessionTest fails in every testsuite job; the others show the dynamic property deprecation of TestWebSession.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\I18n\\NumberTest::testToReadableSize#9388e36c": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Lock\\Engine\\DatabaseLockEngineTest::testInitUnsupportedDriver#c4f091fd": {
+  "classification_override": "real",
   "links_searched": "2026-12-24",
-  "suggested": {
-   "evidence": "tests/TestCase/Lock/Engine/DatabaseLockEngineTest.php changed by every failing commit since its merge-base: d1e9f333ba (merge-base 810d77eee7 with 5.next)",
-   "rule": "T",
-   "verified": [
-    "d1e9f333ba"
-   ]
-  }
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Lock\\Engine\\DatabaseLockEngineTest::testLockReleasedOnDisconnect#c070a267": {
+  "classification_override": "real",
   "links_searched": "2026-12-24",
-  "suggested": {
-   "evidence": "tests/TestCase/Lock/Engine/DatabaseLockEngineTest.php changed by every failing commit since its merge-base: d1e9f333ba (merge-base 810d77eee7 with 5.next)",
-   "rule": "T",
-   "verified": [
-    "d1e9f333ba"
-   ]
-  }
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Log\\Engine\\FileLogTest::testRotation#a2f5ec6f": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-06",
@@ -2333,9 +3125,13 @@
     "title": "Fix order-dependent tests"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Mailer\\Transport\\SmtpTransportTest::testSendHeadersStripCrlf#3de3c680": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-06",
@@ -2346,9 +3142,13 @@
     "title": "Restore frozen test time and save points after the tests that change them"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Mailer\\Transport\\SmtpTransportTest::testSerializeCleanupSocket#acd4fc11": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-06",
@@ -2367,12 +3167,20 @@
     "title": "Remove unneeded null type from properties."
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveAppendSaveStrategy#ff17c858": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveReplaceSaveStrategyNotAdding#b779733e": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-06",
@@ -2383,12 +3191,29 @@
     "title": "Stop SelectQueryTest leaking identifier quoting into later tests"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testFindSingleLocaleAssociatedEnv#263da791": {
-  "links_searched": "2026-12-24"
+  "cause": "pgsql-rows-without-order-by",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testTranslationsHasMany#ccf814b8": {
+  "cause": "translates-fixture-leftover",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "5.x": "3dfb5efe74e"
+   },
+   "merged_at": "2026-12-13T08:32:30Z",
+   "pr": 19949
+  },
   "links": [
    {
     "date": "2026-12-13",
@@ -2415,9 +3240,21 @@
     "title": "Skip TranslateBehaviorTest::testTranslationsHasMany on mysql8"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause translates-fixture-leftover, fixed upstream by #19949.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testTranslationsHasManyWithOverride#ccf814b8": {
+  "cause": "translates-fixture-leftover",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "5.x": "3dfb5efe74e"
+   },
+   "merged_at": "2026-12-13T08:32:30Z",
+   "pr": 19949
+  },
   "links": [
    {
     "date": "2026-12-13",
@@ -2428,15 +3265,28 @@
     "title": "Fix translation tests failing in random order"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause translates-fixture-leftover, fixed upstream by #19949.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testNestedMatchingConditionsStayOnTheirOwnJoin#01dcbe31": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testSubqueryStrategyDeduplicatesPaginatedResults#2e7fbc86": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testFormatResultsBelongsToMany#ccf814b8": {
+  "cause": "pgsql-rows-without-order-by",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2016-10-28",
@@ -2447,12 +3297,28 @@
     "title": "Proposed fix for #9634"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testSelectRandomIsNotConstant#7a2ef224": {
-  "links_searched": "2026-12-24"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: watch: test added by the pull request sqlite-rand, one failure on SQL Server (50501947279); a constant random value per query is likely, not checked.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testDebugInfo#ccf814b8": {
+  "cause": "orm-lowercase-table-alias",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "5.x": "ca44cebcb10"
+   },
+   "merged_at": "2026-12-10T00:36:23Z",
+   "pr": 19891
+  },
   "links": [
    {
     "date": "2016-07-08",
@@ -2463,9 +3329,13 @@
     "title": "The check \"$result instanceof ResultSet\" in Cake\\ORM\\Query::_decorateResults always fails"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause orm-lowercase-table-alias, fixed upstream by #19891.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testDeleteDependent#d0422cc2": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-06",
@@ -2476,9 +3346,21 @@
     "title": "Fix order-dependent tests"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testDeleteNoDependentNoCascade#ab844eef": {
+  "cause": "orm-lowercase-table-alias",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "5.x": "d0abc8fd99e"
+   },
+   "merged_at": "2026-12-14T14:06:10Z",
+   "pr": 19959
+  },
   "links": [
    {
     "date": "2026-12-14",
@@ -2489,12 +3371,29 @@
     "title": "Fix order-dependent ORM table tests"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause orm-lowercase-table-alias, fixed upstream by #19959.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testLoadIntoMany#ccf814b8": {
-  "links_searched": "2026-12-24"
+  "cause": "pgsql-rows-without-order-by",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testSaveHasMany#c070a267": {
+  "cause": "orm-lowercase-table-alias",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "5.x": "d0abc8fd99e"
+   },
+   "merged_at": "2026-12-14T14:06:10Z",
+   "pr": 19959
+  },
   "links": [
    {
     "date": "2026-12-14",
@@ -2505,9 +3404,21 @@
     "title": "Fix order-dependent ORM table tests"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause orm-lowercase-table-alias, fixed upstream by #19959.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testSaveHasManyOverwrite#ab844eef": {
+  "cause": "orm-lowercase-table-alias",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "5.x": "d0abc8fd99e"
+   },
+   "merged_at": "2026-12-14T14:06:10Z",
+   "pr": 19959
+  },
   "links": [
    {
     "date": "2026-12-14",
@@ -2518,9 +3429,14 @@
     "title": "Fix order-dependent ORM table tests"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause orm-lowercase-table-alias, fixed upstream by #19959.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Routing\\Middleware\\AssetMiddlewareTest::testPluginAssetHeaders#9388e36c": {
+  "cause": "time-read-twice",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-27",
@@ -2531,15 +3447,96 @@
     "title": "Use the test clock in AssetMiddleware and DateTime::listTimezones()"
    }
   ],
-  "links_searched": "2026-12-24"
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\View\\Helper\\HtmlHelperTest::testPluginScriptTimestamping#4cd155e4": {
-  "links_searched": "2026-12-24"
+  "cause": "time-read-twice",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "FATAL Cannot use bool as default value for parameter $expected of type string on line #77c6587d": {
+  "notes": "full analysis 2026-12-24: not flaky: the code of the branch does not load or parse, the same fatal error in every job of the commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Declaration of Cake\\TestSuite\\Fixture\\TestFixture@anonymous::truncate(Cake\\Datas#2b69fe33": {
+  "notes": "full analysis 2026-12-24: not flaky: the code of the branch does not load or parse, the same fatal error in every job of the commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL During inheritance of Cake\\ORM\\Locator\\LocatorInterface, while autoloading Cake\\#5f963904": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the code of the branch does not load or parse, the same fatal error in every job of the commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL During inheritance of Cake\\ORM\\Locator\\LocatorInterface, while autoloading Cake\\#e7813f9e": {
-  "links_searched": "2026-12-24"
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-24: not flaky: the code of the branch does not load or parse, the same fatal error in every job of the commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Cake\\Test\\TestCase\\TestSuite\\Fixture\\F#d77208c6": {
+  "notes": "full analysis 2026-12-24: not flaky: the code of the branch does not load or parse, the same fatal error in every job of the commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process while the test suite was loaded.#e3512f12": {
+  "notes": "full analysis 2026-12-24: not flaky: the code of the branch does not load or parse, the same fatal error in every job of the commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught ParseError: syntax error, unexpected ':', expecting ')'#4b31da92": {
+  "notes": "full analysis 2026-12-24: not flaky: the code of the branch does not load or parse, the same fatal error in every job of the commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "INFRA MySQL: service not ready at bootstrap#5e03a58d": {
+  "cause": "mysql-service-not-ready",
+  "notes": "full analysis 2026-12-24: CI environment, cause mysql-service-not-ready.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA SQL Server: LocalDB not ready (Windows job)#5e03a58d": {
+  "cause": "sqlserver-localdb-start",
+  "notes": "full analysis 2026-12-24: CI environment, cause sqlserver-localdb-start.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA phive: tool download failed#5e03a58d": {
+  "cause": "phive-tool-download-403",
+  "notes": "full analysis 2026-12-24: CI environment, cause phive-tool-download-403.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA setup-php: pcov not installed#5e03a58d": {
+  "cause": "setup-php-pcov-missing",
+  "notes": "full analysis 2026-12-24: CI environment, cause setup-php-pcov-missing.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED Coding Standard & Static Analysis#40b9188f": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-24: not flaky: a static analysis tool found an error or an outdated baseline (Psalm, Rector) in the change; read in 9 logs, inferred for the rest.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED testsuite (7.4, mariadb)#40b9188f": {
+  "notes": "full analysis 2026-12-24: the job ended while its service containers started, one job (139435456825); CI, nothing to fix in the tests.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED testsuite (8.6, pgsql, highest)#40b9188f": {
+  "notes": "full analysis 2026-12-24: segmentation fault of PHP 8.6 (development version) on the php-8.6 branch, one job (108349331284); not a test.",
+  "owner": "scan-triage",
+  "status": "wontfix"
  }
 }

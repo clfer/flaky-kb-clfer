@@ -1,0 +1,172 @@
+{
+ "curl-dummy-host-connect-timeout": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "6 runs, 6 jobs on 6 branches, 2026-10-26..2026-12-15",
+   "first run 40349040518 job 121663735469, last run 49485608675 job 152339442084",
+   "green after a re-run: 41952686497, 49485608675"
+  ],
+  "fix_idea": "Accept `Connection timed out|Connection timeout` too, or use a host under .invalid",
+  "mechanism": "The test expects `Could not resolve` or `Resolving timed out`. On the Windows runners the name `dummy` sometimes resolves (inferred), and curl reports `Connection timeout after 2000 ms` instead.",
+  "ticket": "",
+  "title": "CurlTest::testNetworkException accepts only a DNS error for http://dummy/"
+ },
+ "curl-live-api-5xx": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "21 runs, 30 jobs on 18 branches, 2026-10-03..2026-12-23",
+   "first run 37134018496 job 111234723989, last run 51244256798 job 158287861368",
+   "green after a re-run: 41493954057"
+  ],
+  "fix_idea": "Skip on a 5xx answer (done on 5.x, missing on 4.x), or drop the live request",
+  "mechanism": "The test requests https://api.cakephp.org/3.0/ and expects HTML; when the site answers 502 the body is `error code: 502`.",
+  "ticket": "",
+  "title": "CurlTest::testSendLiveResponseCheck reads the live api.cakephp.org"
+ },
+ "mysql-service-not-ready": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "2 runs, 2 jobs on 2 branches, 2026-10-21..2026-12-08",
+   "first run 39530500438 job 118995042394, last run 48048732894 job 147416617120"
+  ],
+  "fix_idea": "Health check on the service, or a wait step",
+  "mechanism": "The bootstrap connects while MySQL is still starting: `Error while reading greeting packet`, `MySQL server has gone away`.",
+  "ticket": "",
+  "title": "The MySQL service is not ready when PHPUnit starts"
+ },
+ "orm-lowercase-table-alias": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "39 runs, 42 jobs on 25 branches, 2026-11-27..2026-12-13",
+   "first run 46037373401 job 140636086592, last run 49158177629 job 151220640269",
+   "green after a re-run: 45953351335, 46192887076, 46148894457, 46462988732, 46994881932, 47776755079"
+  ],
+  "fix_idea": "Use the `Authors` / `Articles` alias (done)",
+  "mechanism": "The tests asked the table locator for `authors` or `articles`. The class name derived from a lowercase alias resolves only once another test has loaded AuthorsTable or ArticlesTable, because PHP's lookup of loaded classes ignores case and the autoloader does not. In random order the test sometimes ran first and got a plain Table without associations (commit message of the fix).",
+  "ticket": "",
+  "title": "ORM table tests need a class another test has loaded (lowercase alias in the table locator)"
+ },
+ "pgsql-rows-without-order-by": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "3 runs, 4 jobs on 2 branches, 2026-10-13..2026-12-21",
+   "first run 38336244018 job 115096856692, last run 50851630183 job 156949909181"
+  ],
+  "fix_idea": "Add an order to the query or its contain (sort), or sort before comparing",
+  "mechanism": "The query has no ORDER BY and the test compares the rows, or the contained rows, by position. PostgreSQL gave them in another order. Every failure is in a pgsql job. Read in the logs and the code, not reproduced.",
+  "ticket": "",
+  "title": "Tests compare rows in a fixed order that PostgreSQL does not guarantee"
+ },
+ "phive-tool-download-403": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "12 runs, 12 jobs on 5 branches, 2026-11-22..2026-12-11",
+   "first run 45065980354 job 137342095197, last run 48849551249 job 150211001811"
+  ],
+  "fix_idea": "Pass GITHUB_AUTH_TOKEN (2e55342 on 5.x) on every branch",
+  "mechanism": "The static analysis job installs phpstan and psalm with phive, which asks the GitHub API and gets HTTP 403 (the unauthenticated rate limit, inferred); in 2 jobs the phive download itself returned XML.",
+  "ticket": "",
+  "title": "phive cannot download the analysis tools (GitHub API 403)"
+ },
+ "plugin-config-static-cache": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "7 runs, 43 jobs on 4 branches, 2026-11-09..2026-11-26",
+   "first run 42626914202 job 129192928063, last run 45748985241 job 139671914789"
+  ],
+  "fix_idea": "Clear the cache in setUp (done)",
+  "mechanism": "PluginConfig caches the plugin list in a static property that PluginConfigTest did not clear, so a test run after another reader of the cache got an empty list. Read from the fix, which adds PluginConfig::clearCache() to setUp.",
+  "ticket": "",
+  "title": "PluginConfig static cache kept between tests"
+ },
+ "setup-php-pcov-missing": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "2 runs, 2 jobs on 2 branches, 2026-10-20..2026-10-21",
+   "first run 39497526187 job 118886315384, last run 39541652185 job 119030530388"
+  ],
+  "fix_idea": "fail-fast in setup-php, or no coverage on that job",
+  "mechanism": "The step asks for coverage with pcov, setup-php could not install it, PHPUnit warns that no coverage driver is available and exits 1 although every test passed.",
+  "ticket": "",
+  "title": "setup-php could not install pcov on Windows"
+ },
+ "sqlserver-localdb-start": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "43 runs, 43 jobs on 29 branches, 2026-09-26..2026-12-23",
+   "first run 36252670723 job 108433507766, last run 51269284900 job 158369919558",
+   "green after a re-run: 38046482522, 38266650421, 43837220474, 48072747138, 50636041621"
+  ],
+  "fix_idea": "Delete and re-create the instance between attempts",
+  "mechanism": "`SqlLocalDB start MSSQLLocalDB` times out or its process fails to start, and the job ends before PHPUnit. #20002 (merged 2026-12-21) retries 3 times; one job failed since with its 3 attempts used, all 3 on `SQL Server process failed to start`, so a retry on the same instance does not cover that case.",
+  "ticket": "",
+  "title": "SQL Server LocalDB does not start on the Windows jobs"
+ },
+ "time-read-twice": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "3 runs, 3 jobs on 3 branches, 2026-10-22..2026-12-05",
+   "first run 39720152576 job 119631507726, last run 47567931837 job 145823858542"
+  ],
+  "fix_idea": "Freeze the clock or accept a range",
+  "mechanism": "testPluginAssetHeaders and the container test compare two readings of time(); testPluginScriptTimestamping keeps the first 8 digits of the time and breaks when the file's time and the reading fall in two different hundreds of seconds. One failure each.",
+  "ticket": "",
+  "title": "Tests read the clock twice and break when the second changes"
+ },
+ "translates-fixture-leftover": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "39 runs, 45 jobs on 24 branches, 2026-11-26..2026-12-13",
+   "first run 45814233021 job 139891472519, last run 49088107902 job 150998199009",
+   "green after a re-run: 46222251065, 46560467360, 47569949140, 48779460608, 48794762157"
+  ],
+  "fix_idea": "Declare the fixture (done)",
+  "mechanism": "TranslateBehaviorShadowTableTest did not declare the core.Translates fixture. Inferred from the fix, which only adds that fixture: rows it wrote stayed in the table and TranslateBehaviorEavTest read them when it ran later (an extra `body` translation).",
+  "ticket": "",
+  "title": "`translates` table rows left by TranslateBehaviorShadowTableTest"
+ }
+}

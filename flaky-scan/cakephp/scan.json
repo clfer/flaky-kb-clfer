@@ -42,6 +42,14 @@
    [
     "phive: line \\d+: syntax error near unexpected token|Failed to download load https://api\\.github\\.com/\\S+: HTTP Code \\d+",
     "INFRA phive: tool download failed"
+   ],
+   [
+    "Connection to Mysql could not be established: SQLSTATE\\[HY000\\] \\[2006\\] MySQL server has gone away",
+    "INFRA MySQL: service not ready at bootstrap"
+   ],
+   [
+    "Could not install pcov on PHP",
+    "INFRA setup-php: pcov not installed"
    ]
   ],
   "failed_step": {
