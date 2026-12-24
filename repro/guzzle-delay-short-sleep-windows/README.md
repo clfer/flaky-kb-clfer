@@ -49,7 +49,7 @@ Branch `fix-guzzle-delay-lower-bound` (8.1), test-only: delay 50 → 200 ms, bou
 - No assertion removed.
 - Mutations, each failing the old and the fixed test: `delay` ignored; `delay` read as microseconds.
 - HttpClient suite on 8.1, PHP 8.4 (IPv6 and `testUnixSocket` left out): 1876 tests, 3 failures, all `testMaxConnectDuration` (Async, Curl, Native). They come and go on this laptop, whose network sometimes refuses `10.255.255.1` at once; the Async and Curl ones also failed on the unmodified base.
-- Independent review: pending.
+- Independent review: GREEN on db30214ba96 (2026-12-24). Its own runs: base 8/8 fail and fix 8/8 pass with the sleep 13 or 15.6 ms short. It also halved the delay: the fixed test fails, the old one passed when run alone.
 
 ## Links
 - `targets/symfony/PATTERNS.md`, row `… is equal to 40 or is greater than 40.`

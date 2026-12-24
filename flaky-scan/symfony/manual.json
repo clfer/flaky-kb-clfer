@@ -5066,7 +5066,7 @@
   "board": "fix-65",
   "cause": "httpclient-guzzle-delay-lower-bound",
   "links_searched": "2026-12-09",
-  "notes": "Guzzle delay measured 38.7 ms vs >= 40 ms for 50 ms delay; fix: tolerance or hrtime; gate: pass\n2026-12-24: fix-65: MockResponse has no pause handler, so the handler calls usleep(50 ms); on Windows it can end up to one clock tick (15.6 ms) early. Fix: 200 ms, bound 160 ms, hrtime(); base 8.1, branch fix-guzzle-delay-lower-bound, review pending. repro/guzzle-delay-short-sleep-windows",
+  "notes": "Guzzle delay measured 38.7 ms vs >= 40 ms for 50 ms delay; fix: tolerance or hrtime; gate: pass\n2026-12-24: fix-65: MockResponse has no pause handler, so the handler calls usleep(50 ms); on Windows it can end up to one clock tick (15.6 ms) early. Fix: 200 ms, bound 160 ms, hrtime(); base 8.1, branch fix-guzzle-delay-lower-bound, review pending. repro/guzzle-delay-short-sleep-windows\n2026-12-24: fix-65: review GREEN on db30214ba96, branch pushed to the fork",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#854d9dfa": {
@@ -7837,6 +7837,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12": {
+  "board": "fix-64",
   "cause": "process-idle-timeout-startup-stall",
   "classification_override": "flaky",
   "links": [
@@ -7889,10 +7890,11 @@
     "title": "Fix volatile tests"
    }
   ],
-  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: Idle timeout 0.5 s fired before the 1 s general one ('A general timeout is expected'); attempt 2 green on the same sha; test still sets setTimeout(1) before start().",
-  "status": "triaged"
+  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: Idle timeout 0.5 s fired before the 1 s general one ('A general timeout is expected'); attempt 2 green on the same sha; test still sets setTimeout(1) before start().\n2026-12-24: fix-64: both timeouts set after the first output, general just after idle; branch fix-process-idle-timeout-output (repro/process-idle-timeout-output)",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#ee3ddfce": {
+  "board": "fix-64",
   "cause": "process-idle-timeout-startup-stall",
   "classification_override": "flaky",
   "links": [
@@ -7945,8 +7947,8 @@
     "title": "Fix volatile tests"
    }
   ],
-  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: General timeout 1 s exceeded in the polling loop before the first output (php start-up on Windows); attempt 3 green on the same sha; same test code today.",
-  "status": "triaged"
+  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: General timeout 1 s exceeded in the polling loop before the first output (php start-up on Windows); attempt 3 green on the same sha; same test code today.\n2026-12-24: fix-64: both timeouts set after the first output, general just after idle; branch fix-process-idle-timeout-output (repro/process-idle-timeout-output)",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c": {
   "board": "fix-23",
