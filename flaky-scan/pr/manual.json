@@ -5387,7 +5387,8 @@
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {
-    "7.4": "5ad6f05ecc3"
+    "7.4": "5ad6f05ecc3",
+    "8.2": "e8074ce860b"
    },
    "merged_at": "2026-12-17T16:33:57Z",
    "pr": 69566
@@ -5400,10 +5401,17 @@
  "Symfony\\Component\\Clock\\Tests\\DatePointTest::testNativeClockGivesSameResultAsReferenceDate#c0e3d45f": {
   "cause": "clock-datepoint-two-clock-reads",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "e8074ce860b"
+   },
+   "merged_at": "2026-12-17T16:34:33Z",
+   "pr": 69567
+  },
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: DatePointTest::testNativeClockGives... compares two wall-clock reads (reference vs DatePoint, microsecond check) data set 'now Asia/Tokyo'; only unit low-deps of 4b4b2d2 failed, Windows and other jobs of the same sha green (job 145627323283)\n2026-12-15: fix-47-82: one of the two clock reads fell on microsecond 0 (1 in 10^6); test fix on 8.2; repro/clock-datepoint-fold-first-occurrence",
   "owner": "local fixer-fix-47",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Clock\\Tests\\MockClockTest::testSleep#331d70a5": {
   "classification_override": "real",
