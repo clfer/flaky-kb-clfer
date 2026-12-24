@@ -210,7 +210,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-58",
   "evidence": [
    "jobs 157562469648, 157620148349, 157631974064, 158411332220: chain ends with 'TransportExceptionInterface expected' at vendor/symfony/http-client-contracts/Test/HttpClientTestCase.php:883",
    "jobs 157629616914 (testTimeoutIsNotAFatalError) and 158242829581 (testTimeoutOnDestruct): same package, 7.4, 2026-12-22 and 12-23"
