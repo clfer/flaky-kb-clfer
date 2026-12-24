@@ -1,7 +1,7 @@
 {
  "read_on": "2026-12-24",
  "states": {
-  "cig-01": "wip",
+  "cig-01": "open",
   "cmp-01": "closed",
   "cmp-02": "merged",
   "dbg-01": "merged",
@@ -68,10 +68,10 @@
   "fix-55-82": "merged",
   "fix-56": "already-fixed",
   "fix-57": "already-fixed",
-  "fix-58": "wip",
+  "fix-58": "open",
   "fix-59": "already-fixed",
   "fix-60": "already-fixed",
-  "fix-61": "wip",
+  "fix-61": "open",
   "fix-62": "already-fixed",
   "gcp-01": "open",
   "gz-01": "closed",
@@ -82,10 +82,10 @@
   "mb-01": "merged",
   "mb-02": "hold",
   "pd-01": "merged",
-  "pd-02": "wip",
+  "pd-02": "merged",
   "pma-01": "merged",
-  "pma-02": "wip",
-  "pma-03": "wip",
+  "pma-02": "open",
+  "pma-03": "open",
   "pma-04": "wip",
   "ux-01": "merged",
   "ux-02": "merged",
@@ -95,8 +95,8 @@
   "ux-06": "already-fixed",
   "ux-07": "hold",
   "ux-08": "merged",
-  "ux-09": "wip",
-  "ux-10": "wip",
-  "ux-11": "wip"
+  "ux-09": "open",
+  "ux-10": "open",
+  "ux-11": "open"
  }
 }
