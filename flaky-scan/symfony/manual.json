@@ -4016,12 +4016,13 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testWithOptionsKeepsTheQueryOfPreviousCalls#854d9dfa": {
+  "board": "fix-61",
   "cause": "httpclient-amp-windows-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: idle timeout on localhost:8057, Windows x86, 7.4 (12-16) and one PR run (12-20); not tagged by #69339",
-  "owner": "symfony-triage",
-  "status": "triaged"
+  "notes": "2026-12-22: re-scan triage 2026-12-22: idle timeout on localhost:8057, Windows x86, 7.4 (12-16) and one PR run (12-20); not tagged by #69339\n2026-12-24: fix-61: the test overrides the 30 s client timeout with 5 s; raised to 30 s (repro/amp-with-options-timeout)",
+  "owner": "fix-61",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError#b1dc896a": {
   "board": "fix-51",
