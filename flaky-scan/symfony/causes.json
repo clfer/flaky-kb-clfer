@@ -124,7 +124,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-60",
   "evidence": [
    "testWithOptionsKeepsTheQueryOfPreviousCalls: job 153271051976 (7.4, 12-16) and job 156207543243 (PR run, 12-20)"
   ],
