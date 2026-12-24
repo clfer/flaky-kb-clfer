@@ -61,7 +61,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 
 - Every record carries `repo`, and `fork_repo` (`clfer/<fork>`) once it has a fix branch: the board has no default for either.
 - `pr/` and `ai/` belong to the symfony coordinator (user decision 2026-12-03). The Repos tab's document of symfony/symfony covers `symfony` and `pr` (`pipe` sums them, each date is the older one); symfony/ai has its own, with the stack `symfony` (user decision 2026-12-24). `flaky-scan/symfony/cache/` holds the old root cache.
-- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoffs not yet taken: `cakephp`, `owncloud`.
+- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoff not yet taken: `cakephp`, a stack with a full-log scan. `owncloud` is closed (user decision 2026-12-24): its logs expire before they can be read.
 - The symfony fork was named `clfer/symfony` until 2026-11-27: "clfer/symfony" in older text means it.
 - Each checklist is written and verified by its stack's coordinator (the cmp fixer for composer), every rule with a source.
 
