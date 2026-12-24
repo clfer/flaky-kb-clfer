@@ -4,7 +4,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "pd-02",
   "evidence": [
    "8 runs on 7 branches, 2026-10-01..12-18: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
    "HPEXPIREAT flags: run 36921777475 job 110569327969, run 43194749332 job 131102696882, run 49653598248 job 152932776834, run 50366528964 job 155382027069; HEXPIREAT flags: run 46888845104 job 143487322272",
