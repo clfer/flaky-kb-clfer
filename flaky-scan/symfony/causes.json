@@ -57,14 +57,19 @@
   "title": "StreamOutputTest: 10 s bounds on a php child also cover its start-up on a busy Windows x86 runner"
  },
  "console-symfonystyle-memory-exact": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-62",
   "evidence": [
    "job 120072397230 sha c86d83ec3 (PR console-string-input-quotes, high-deps)",
    "job 121110530784 sha 7484699e5 (PR mime-escape-quoted-parameters, 4 jobs)",
    "src/Symfony/Component/Console/Tests/Style/SymfonyStyleTest.php l.452-465"
   ],
-  "fix_idea": "Call gc_collect_cycles() before measuring and allow a small tolerance (e.g. assertLessThan(1024, delta)) while still catching per-call growth.",
-  "mechanism": "assertSame(0, memory_get_usage() - $start) after 100 writeln; allocator/GC state drifts by 8 bytes",
+  "fix_idea": "Already fixed upstream by symfony/symfony#67482 (5.4) and #67274 (6.4 and up): one more warm-up write before measuring.",
+  "mechanism": "the third write is the first to trim the buffer, which costs 8 bytes on recent PHP releases; the 5.4 test measured after two writes, so it failed every time (also in the high-deps job of 6.4 PRs, which runs the 5.4 tests)",
+  "ticket": "",
   "title": "SymfonyStyleTest::testMemoryConsumption asserts an exact zero memory delta"
  },
  "console-symfonystyle-progress-throttle": {
@@ -124,7 +129,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-61",
   "evidence": [
    "testWithOptionsKeepsTheQueryOfPreviousCalls: job 153271051976 (7.4, 12-16) and job 156207543243 (PR run, 12-20)"
   ],
@@ -372,13 +377,19 @@
   "title": "MysqlStoreTest/DoctrineDbalMysqlStoreTest reuse the literal key \"foo\" whose GET_LOCK outlives the test"
  },
  "messenger-ampsql-listing-leftover-rows": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-60",
   "evidence": [
-   "job 121491588289 sha de8d94944 (8.2, Windows minimal-exts): both tests, one hit 10-26",
-   "src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportTest.php l.336-381 (createTransport busy timeout 1000)"
+   "jobs 121491588289 (push, 8.2 de8d94944), 121473694814 and 121529095465 (PR runs), all Windows x86 on 2026-10-26, all on commits without #67518",
+   "fix-60: clock truncated to 16 ms in SqliteBackend::getNowExpression() gives both CI diffs at 5507c4cf2ef^ (149 => '151'; 150 => '1', 151 => '2', ...); both tests pass at 5507c4cf2ef",
+   "src/Symfony/Component/Messenger/Bridge/AmpSql/Transport/Connection.php findAllInBatches()"
   ],
-  "fix_idea": "Reproduce on Windows (fork run) with the diff of the listing printed; likely tag transient-on-windows like #68320 if no deterministic cause is found.",
-  "mechanism": "testListingReadsTheMessagesBatchByBatch and testListingEndsWhenEachListedMessageIsSentAgain fail \"arrays identical\" in the same Windows job; cause unconfirmed (150 messages sent in a batch, listing order/availability with a slow SQLite child)",
+  "fix_idea": "Done upstream: symfony/symfony#67518 also bounds the listing by the MAX(id) read when it starts",
+  "mechanism": "Product bug: a listing skipped the messages sent while it runs only by available_at <= its start time, in ms. On a coarse clock (Windows, about 16 ms) a message sent during the listing has the same available_at as the start, so the next batch (id > last, same available_at) lists it",
+  "ticket": "",
   "title": "AmpSqlTransportTest listing tests see unexpected rows on Windows"
  },
  "messenger-amqp-duration-delta": {
