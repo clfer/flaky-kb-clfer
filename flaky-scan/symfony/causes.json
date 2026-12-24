@@ -329,7 +329,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-63",
   "evidence": [
    "Same trace in jobs 140533461058 (Linux, 8.2, 11-27), 108108708017 (Linux, 8.2, 09-25) and 151909458581 (Windows, 8.1, 12-14): ExpiringStoreTrait.php:27, from putOffExpiration in ExpiringStoreTestTrait. The stall itself is inferred, not measured",
    "Failures of 2026-11-27, 12-14 and 12-23 (job 158497460493) are on commits that hold b78cc10dc, which capped the Windows parallelism on 2026-11-16: the cap is not enough",
