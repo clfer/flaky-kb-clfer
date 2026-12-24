@@ -87,8 +87,8 @@
    "run 49376694359 job 151964055860 (2026-12-14, push QA_5_2): click intercepted, SqlQueryTest.php:106",
    "run 37134061392 job 111234995241 (2026-10-03): setValue of undefined, SqlQueryTest.php:108"
   ],
-  "fix_idea": "The wait of pma-01 (#20727): no #sqlqueryform :animated before the click; then wait for the inline CodeMirror before typing.",
-  "mechanism": "assertInlineEdit() clicks a.inline_edit_sql right after the results appear, while sql.js still collapses the query box above them (slideToggle, as in pma-01): the click is intercepted by another element, or the inline editor does not exist yet when typeInTextArea() calls setValue. Likely, by analogy with pma-01; not reproduced.",
+  "fix_idea": "Wait until no #sqlqueryform :animated before the click (branch fix-sqlquery-inline-edit).",
+  "mechanism": "As pma-01: assertInlineEdit() clicks a.inline_edit_sql while sql.js slides up the query box above it (slideToggle). The click is intercepted, or lost: the inline editor, created by the click handler, is then missing when typeInTextArea() calls setValue. Reproduced with both CI messages. 3 jobs of the entry; the others have other causes (repro/sqlquery-inline-edit).",
   "ticket": "",
   "title": "Selenium SqlQueryTest (QA_5_2): inline edit used while the query box still moves"
  },
