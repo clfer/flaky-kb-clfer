@@ -6127,7 +6127,15 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingEndsWhenEachListedMessageIsSentAgain#263da791": {
+  "board": "fix-60",
   "cause": "messenger-ampsql-listing-leftover-rows",
+  "fixed_by": {
+   "commits": {
+    "8.2": "622c3d00d90"
+   },
+   "merged_at": "2026-10-26T11:22:50Z",
+   "pr": 67518
+  },
   "links": [
    {
     "date": "2026-10-26",
@@ -6138,14 +6146,22 @@
     "title": "[Messenger] Stop Doctrine and AMPHP SQL listings at the last message present when they start"
    }
   ],
-  "notes": "single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail",
-  "status": "triaged"
+  "notes": "single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail\n2026-12-24: fix-60 step 0: already fixed upstream by #67518 (product fix, 8.2, merged 2026-10-26 11:22Z). All 3 failing jobs (2026-10-26 08:36-10:51Z) ran commits without it, none since. Mechanism: a message sent during the listing gets the listing's start time as available_at on a coarse Windows clock. A 16 ms clock tick injected gives the CI diffs before the fix, passes after.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingReadsTheMessagesBatchByBatch#263da791": {
+  "board": "fix-60",
   "cause": "messenger-ampsql-listing-leftover-rows",
+  "fixed_by": {
+   "commits": {
+    "8.2": "622c3d00d90"
+   },
+   "merged_at": "2026-10-26T11:22:50Z",
+   "pr": 67518
+  },
   "links_searched": "2026-12-09",
-  "notes": "single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail",
-  "status": "triaged"
+  "notes": "single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail\n2026-12-24: fix-60 step 0: already fixed upstream by #67518 (product fix, 8.2, merged 2026-10-26 11:22Z). All 3 failing jobs (2026-10-26 08:36-10:51Z) ran commits without it, none since. Mechanism: a message sent during the listing gets the listing's start time as available_at on a coarse Windows clock. A 16 ms clock tick injected gives the CI diffs before the fix, passes after.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent#ed00ea84": {
   "board": "fix-02",
