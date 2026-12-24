@@ -4,167 +4,18 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 
 | job | branch | job name | run | source | log host | fetch | extracted lines |
 |---|---|---|---|---|---|---|---|
-| 103935879588 | danog:fix-unused-external-interface-and-closure-docblocks | Code Style Analysis | [34831572257](https://github.com/vimeo/psalm/actions/runs/34831572257) | **full log** | - | gh api ok |  |
-| 103936120714 | danog:fix-unused-external-interface-and-closure-docblocks | Code Style Analysis | [34831646631](https://github.com/vimeo/psalm/actions/runs/34831646631) | **full log** | - | gh api ok |  |
-| 103937049559 | danog:fix-unused-external-interface-and-closure-docblocks | Code Style Analysis | [34831943130](https://github.com/vimeo/psalm/actions/runs/34831943130) | **full log** | - | gh api ok |  |
-| 104001861760 | danog:fix-custom-taint-cache-determinism | Code Style Analysis | [34851959247](https://github.com/vimeo/psalm/actions/runs/34851959247) | **full log** | - | gh api ok |  |
-| 104028210645 | danog:fix-custom-taint-cache-determinism | Code Style Analysis | [34859661119](https://github.com/vimeo/psalm/actions/runs/34859661119) | **full log** | - | gh api ok |  |
-| 104028579955 | master | Code Style Analysis | [34859766520](https://github.com/vimeo/psalm/actions/runs/34859766520) | **full log** | - | gh api ok |  |
-| 104031882651 | danog:add-nosql-taint-type-master | Code Style Analysis | [34860716913](https://github.com/vimeo/psalm/actions/runs/34860716913) | **full log** | - | gh api ok |  |
-| 104031927417 | danog:taint-php-input-and-closures | Code Style Analysis | [34860729949](https://github.com/vimeo/psalm/actions/runs/34860729949) | **full log** | - | gh api ok |  |
-| 104040736838 | danog:add-nosql-taint-type-master | Code Style Analysis | [34863300499](https://github.com/vimeo/psalm/actions/runs/34863300499) | **full log** | - | gh api ok |  |
-| 104051811578 | danog:taint-resolution-fixpoint | Code Style Analysis | [34866580384](https://github.com/vimeo/psalm/actions/runs/34866580384) | **full log** | - | gh api ok |  |
-| 104080157346 | danog:fix-multiprocess-taint-node-location-determinism | Code Style Analysis | [34875079962](https://github.com/vimeo/psalm/actions/runs/34875079962) | **full log** | - | gh api ok |  |
-| 104087673494 | danog:fix-multiprocess-taint-node-location-determinism | Code Style Analysis | [34877334948](https://github.com/vimeo/psalm/actions/runs/34877334948) | **full log** | - | gh api ok |  |
-| 104095762823 | danog:fix-multiprocess-taint-node-location-determinism | Code Style Analysis | [34879741542](https://github.com/vimeo/psalm/actions/runs/34879741542) | **full log** | - | gh api ok |  |
-| 104109794689 | danog:fix-multiprocess-taint-node-location-determinism | Code Style Analysis | [34883947288](https://github.com/vimeo/psalm/actions/runs/34883947288) | **full log** | - | gh api ok |  |
-| 104195605287 | alies-dev:fix/11949-fcc-taint-getargs | Code Style Analysis | [34910145447](https://github.com/vimeo/psalm/actions/runs/34910145447) | **full log** | - | gh api ok |  |
-| 104198337447 | alies-dev:fix/11949-fcc-taint-getargs | Code Style Analysis | [34911038053](https://github.com/vimeo/psalm/actions/runs/34911038053) | **full log** | - | gh api ok |  |
-| 104353613151 | danog:add-nosql-taint-type-master | Code Style Analysis | [34960787991](https://github.com/vimeo/psalm/actions/runs/34960787991) | **full log** | - | gh api ok |  |
-| 104353646772 | master | Code Style Analysis | [34960797787](https://github.com/vimeo/psalm/actions/runs/34960797787) | **full log** | - | gh api ok |  |
-| 104364890169 | danog:taint/fixed-point-resolution | Code Style Analysis | [34964264785](https://github.com/vimeo/psalm/actions/runs/34964264785) | **full log** | - | gh api ok |  |
-| 104364962352 | danog:taint/derive-locations-from-storage | Code Style Analysis | [34964286621](https://github.com/vimeo/psalm/actions/runs/34964286621) | **full log** | - | gh api ok |  |
-| 104365015898 | danog:taint/deterministic-by-construction | Code Style Analysis | [34964302050](https://github.com/vimeo/psalm/actions/runs/34964302050) | **full log** | - | gh api ok |  |
-| 104365070483 | danog:taint/argument-node-keying | Code Style Analysis | [34964318302](https://github.com/vimeo/psalm/actions/runs/34964318302) | **full log** | - | gh api ok |  |
-| 104367799449 | danog:unused-functions-dead-code | Code Style Analysis | [34965170293](https://github.com/vimeo/psalm/actions/runs/34965170293) | **full log** | - | gh api ok |  |
-| 104369493587 | master | Code Style Analysis | [34965698653](https://github.com/vimeo/psalm/actions/runs/34965698653) | **full log** | - | gh api ok |  |
-| 104371388233 | danog:taint/resolution-perf | Code Style Analysis | [34966280784](https://github.com/vimeo/psalm/actions/runs/34966280784) | **full log** | - | gh api ok |  |
-| 104371498789 | danog:unused-functions-dead-code | Code Style Analysis | [34966313157](https://github.com/vimeo/psalm/actions/runs/34966313157) | **full log** | - | gh api ok |  |
-| 104372766229 | danog:unused-functions-dead-code | Code Style Analysis | [34966704110](https://github.com/vimeo/psalm/actions/runs/34966704110) | **full log** | - | gh api ok |  |
-| 104372982447 | danog:taint/resolution-perf | Code Style Analysis | [34966770341](https://github.com/vimeo/psalm/actions/runs/34966770341) | **full log** | - | gh api ok |  |
-| 104375519525 | master | Code Style Analysis | [34967548181](https://github.com/vimeo/psalm/actions/runs/34967548181) | **full log** | - | gh api ok |  |
-| 104376011416 | danog:taint/resolution-perf | Code Style Analysis | [34967697225](https://github.com/vimeo/psalm/actions/runs/34967697225) | **full log** | - | gh api ok |  |
-| 104376331508 | master | Code Style Analysis | [34967794396](https://github.com/vimeo/psalm/actions/runs/34967794396) | **full log** | - | gh api ok |  |
-| 104378458146 | danog:unused-functions-dead-code | Code Style Analysis | [34968435350](https://github.com/vimeo/psalm/actions/runs/34968435350) | **full log** | - | gh api ok |  |
-| 104381634777 | danog:unused-functions-dead-code | Code Style Analysis | [34969385943](https://github.com/vimeo/psalm/actions/runs/34969385943) | **full log** | - | gh api ok |  |
-| 104383736211 | danog:unused-functions-dead-code | Code Style Analysis | [34970018376](https://github.com/vimeo/psalm/actions/runs/34970018376) | **full log** | - | gh api ok |  |
-| 104386103204 | danog:unused-functions-dead-code | Code Style Analysis | [34970733067](https://github.com/vimeo/psalm/actions/runs/34970733067) | **full log** | - | gh api ok |  |
-| 104395530703 | danog:unused-functions-dead-code | Code Style Analysis | [34973564303](https://github.com/vimeo/psalm/actions/runs/34973564303) | **full log** | - | gh api ok |  |
-| 104834033256 | danog:fix/type-variable-read-sites | unit - PHP 8.1 1/8 | [35107952526](https://github.com/vimeo/psalm/actions/runs/35107952526) | **full log** | - | gh api ok |  |
-| 104834033263 | danog:fix/type-variable-read-sites | unit - PHP 8.2 1/8 | [35107952526](https://github.com/vimeo/psalm/actions/runs/35107952526) | **full log** | - | gh api ok |  |
-| 104834033275 | danog:fix/type-variable-read-sites | unit - PHP 8.3 1/8 | [35107952526](https://github.com/vimeo/psalm/actions/runs/35107952526) | **full log** | - | gh api ok |  |
-| 104834033361 | danog:fix/type-variable-read-sites | unit - PHP 8.4 1/8 | [35107952526](https://github.com/vimeo/psalm/actions/runs/35107952526) | **full log** | - | gh api ok |  |
-| 104834033539 | danog:fix/type-variable-read-sites | unit - PHP 8.5 1/8 | [35107952526](https://github.com/vimeo/psalm/actions/runs/35107952526) | **full log** | - | gh api ok |  |
-| 104840487810 | danog:fix/type-variable-read-sites | unit - PHP 8.1 1/8 | [35109862461](https://github.com/vimeo/psalm/actions/runs/35109862461) | **full log** | - | gh api ok |  |
-| 104840487979 | danog:fix/type-variable-read-sites | unit - PHP 8.3 1/8 | [35109862461](https://github.com/vimeo/psalm/actions/runs/35109862461) | **full log** | - | gh api ok |  |
-| 104840488103 | danog:fix/type-variable-read-sites | unit - PHP 8.4 1/8 | [35109862461](https://github.com/vimeo/psalm/actions/runs/35109862461) | **full log** | - | gh api ok |  |
-| 104840488254 | danog:fix/type-variable-read-sites | unit - PHP 8.5 1/8 | [35109862461](https://github.com/vimeo/psalm/actions/runs/35109862461) | **full log** | - | gh api ok |  |
-| 105193561414 | master | Code Style Analysis | [35218790547](https://github.com/vimeo/psalm/actions/runs/35218790547) | **full log** | - | gh api ok |  |
-| 105195139663 | danog:fix/type-variable-read-sites | Code Style Analysis | [35219277828](https://github.com/vimeo/psalm/actions/runs/35219277828) | **full log** | - | gh api ok |  |
-| 105227580132 | danog:native-symbol-availability | Code Style Analysis | [35228923561](https://github.com/vimeo/psalm/actions/runs/35228923561) | **full log** | - | gh api ok |  |
-| 105558573348 | master | Code Style Analysis | [35332113596](https://github.com/vimeo/psalm/actions/runs/35332113596) | **full log** | - | gh api ok |  |
-| 105560016538 | master | Code Style Analysis | [35332574831](https://github.com/vimeo/psalm/actions/runs/35332574831) | **full log** | - | gh api ok |  |
-| 105599992859 | 6.x | Code Style Analysis | [35345189193](https://github.com/vimeo/psalm/actions/runs/35345189193) | **full log** | - | gh api ok |  |
-| 105600820755 | master | Code Style Analysis | [35345448480](https://github.com/vimeo/psalm/actions/runs/35345448480) | **full log** | - | gh api ok |  |
-| 105613428762 | 6.x | Code Style Analysis | [35349337955](https://github.com/vimeo/psalm/actions/runs/35349337955) | **full log** | - | gh api ok |  |
-| 105614207437 | master | Code Style Analysis | [35349575100](https://github.com/vimeo/psalm/actions/runs/35349575100) | **full log** | - | gh api ok |  |
-| 105615413754 | 6.x | Code Style Analysis | [35349945080](https://github.com/vimeo/psalm/actions/runs/35349945080) | **full log** | - | gh api ok |  |
-| 105617101304 | 6.x | Code Style Analysis | [35350462649](https://github.com/vimeo/psalm/actions/runs/35350462649) | **full log** | - | gh api ok |  |
-| 105633694455 | master | Code Style Analysis | [35355485994](https://github.com/vimeo/psalm/actions/runs/35355485994) | **full log** | - | gh api ok |  |
-| 105669601101 | danog:fix/type-variable-property-fetch | Code Style Analysis | [35366335035](https://github.com/vimeo/psalm/actions/runs/35366335035) | **full log** | - | gh api ok |  |
-| 105679373528 | danog:fix/type-variable-nested-resolution | Code Style Analysis | [35369352182](https://github.com/vimeo/psalm/actions/runs/35369352182) | **full log** | - | gh api ok |  |
-| 105679418065 | danog:fix/type-variable-cast | Code Style Analysis | [35369366260](https://github.com/vimeo/psalm/actions/runs/35369366260) | **full log** | - | gh api ok |  |
-| 105680016939 | master | Code Style Analysis | [35369555437](https://github.com/vimeo/psalm/actions/runs/35369555437) | **full log** | - | gh api ok |  |
-| 105680634961 | danog:fix/type-variable-nested-resolution | Code Style Analysis | [35369746278](https://github.com/vimeo/psalm/actions/runs/35369746278) | **full log** | - | gh api ok |  |
-| 105680684650 | master | Code Style Analysis | [35369760239](https://github.com/vimeo/psalm/actions/runs/35369760239) | **full log** | - | gh api ok |  |
-| 105687538528 | danog:fix/type-variable-cast | Code Style Analysis | [35371884674](https://github.com/vimeo/psalm/actions/runs/35371884674) | **full log** | - | gh api ok |  |
-| 105702712350 | danog:fix/type-variable-cast | Code Style Analysis | [35376629768](https://github.com/vimeo/psalm/actions/runs/35376629768) | **full log** | - | gh api ok |  |
-| 105702985567 | danog:fix/type-variable-union-return-equality | Code Style Analysis | [35376714457](https://github.com/vimeo/psalm/actions/runs/35376714457) | **full log** | - | gh api ok |  |
-| 105703555777 | master | Code Style Analysis | [35376890509](https://github.com/vimeo/psalm/actions/runs/35376890509) | **full log** | - | gh api ok |  |
-| 105706321925 | danog:fix/type-variable-union-return-equality | Code Style Analysis | [35377732984](https://github.com/vimeo/psalm/actions/runs/35377732984) | **full log** | - | gh api ok |  |
-| 106288472526 | fix/type-variable-union-return-equality | Code Style Analysis | [35585719773](https://github.com/vimeo/psalm/actions/runs/35585719773) | **full log** | - | gh api ok |  |
-| 106289844366 | vimeo:fix/type-variable-union-return-equality | Code Style Analysis | [35586150076](https://github.com/vimeo/psalm/actions/runs/35586150076) | **full log** | - | gh api ok |  |
-| 106295531762 | master | Code Style Analysis | [35587939307](https://github.com/vimeo/psalm/actions/runs/35587939307) | **full log** | - | gh api ok |  |
-| 106309913450 | master | Code Style Analysis | [35592543965](https://github.com/vimeo/psalm/actions/runs/35592543965) | **full log** | - | gh api ok |  |
-| 106744941687 | danog:purity-from | Code Style Analysis | [35727592344](https://github.com/vimeo/psalm/actions/runs/35727592344) | **full log** | - | gh api ok |  |
-| 107628125253 | danog:purity-from | Code Style Analysis | [35998205628](https://github.com/vimeo/psalm/actions/runs/35998205628) | **full log** | - | gh api ok |  |
-| 108058331928 | danog:purity-from | Code Style Analysis | [36131111757](https://github.com/vimeo/psalm/actions/runs/36131111757) | **full log** | - | gh api ok |  |
-| 108067612598 | danog:purity-from | Code Style Analysis | [36134008329](https://github.com/vimeo/psalm/actions/runs/36134008329) | **full log** | - | gh api ok |  |
-| 108655849796 | alies-dev:feature/11795-compact-taint-chain | Code Style Analysis | [36332089320](https://github.com/vimeo/psalm/actions/runs/36332089320) | **full log** | - | gh api ok |  |
-| 109003611156 | danog:alter-purity-wildcards | Code Style Analysis | [36444631727](https://github.com/vimeo/psalm/actions/runs/36444631727) | **full log** | - | gh api ok |  |
-| 109385378311 | master | Code Style Analysis | [36562168452](https://github.com/vimeo/psalm/actions/runs/36562168452) | **full log** | - | gh api ok |  |
-| 110960923767 | danog:taint-locationless-predecessor | Code Style Analysis | [37044046240](https://github.com/vimeo/psalm/actions/runs/37044046240) | **full log** | - | gh api ok |  |
-| 111465567849 | danog:taint-builtin-flows | Code Style Analysis | [37212225293](https://github.com/vimeo/psalm/actions/runs/37212225293) | **full log** | - | gh api ok |  |
-| 111467222491 | danog:taint-builtin-flows | Code Style Analysis | [37212805807](https://github.com/vimeo/psalm/actions/runs/37212805807) | **full log** | - | gh api ok |  |
-| 111505875735 | danog:taint-destructuring-keys | Code Style Analysis | [37226076032](https://github.com/vimeo/psalm/actions/runs/37226076032) | **full log** | - | gh api ok |  |
-| 111751003473 | danog:purity-template-trait-methods | Code Style Analysis | [37306397882](https://github.com/vimeo/psalm/actions/runs/37306397882) | **full log** | - | gh api ok |  |
-| 111751558948 | danog:taint-destructuring-keys | Code Style Analysis | [37306565731](https://github.com/vimeo/psalm/actions/runs/37306565731) | **full log** | - | gh api ok |  |
 | 111783687804 | danog:unsuppressible-issues | unit - 2 | [37316257422](https://github.com/vimeo/psalm/actions/runs/37316257422) | **full log** | - | gh api ok |  |
 | 111783702617 | danog:unsuppressible-issues | unit - PHP 8.1 1/8 | [37316257748](https://github.com/vimeo/psalm/actions/runs/37316257748) | **full log** | - | gh api ok |  |
 | 111783702862 | danog:unsuppressible-issues | unit - PHP 8.2 1/8 | [37316257748](https://github.com/vimeo/psalm/actions/runs/37316257748) | **full log** | - | gh api ok |  |
 | 111783703046 | danog:unsuppressible-issues | unit - PHP 8.3 1/8 | [37316257748](https://github.com/vimeo/psalm/actions/runs/37316257748) | **full log** | - | gh api ok |  |
 | 111783703067 | danog:unsuppressible-issues | unit - PHP 8.5 1/8 | [37316257748](https://github.com/vimeo/psalm/actions/runs/37316257748) | **full log** | - | gh api ok |  |
 | 111783703326 | danog:unsuppressible-issues | unit - PHP 8.4 1/8 | [37316257748](https://github.com/vimeo/psalm/actions/runs/37316257748) | **full log** | - | gh api ok |  |
-| 111812149556 | danog:array-replace-recursive-type | Code Style Analysis | [37324647723](https://github.com/vimeo/psalm/actions/runs/37324647723) | **full log** | - | gh api ok |  |
-| 111819624653 | danog:array-replace-recursive-type | Code Style Analysis | [37326832603](https://github.com/vimeo/psalm/actions/runs/37326832603) | **full log** | - | gh api ok |  |
-| 112214941673 | danog:taint-ssrf-fixed-origin | Code Style Analysis | [37447246828](https://github.com/vimeo/psalm/actions/runs/37447246828) | **full log** | - | gh api ok |  |
-| 112802869920 | danog:capabilities-int-mask | Code Style Analysis | [37624551477](https://github.com/vimeo/psalm/actions/runs/37624551477) | **full log** | - | gh api ok |  |
-| 112810701864 | danog:capabilities-int-mask | Code Style Analysis | [37626846364](https://github.com/vimeo/psalm/actions/runs/37626846364) | **full log** | - | gh api ok |  |
-| 112873604996 | danog:taint-array-column | Code Style Analysis | [37645067728](https://github.com/vimeo/psalm/actions/runs/37645067728) | **full log** | - | gh api ok |  |
-| 113006621784 | danog:taint-recursive-element-slots | Code Style Analysis | [37683893853](https://github.com/vimeo/psalm/actions/runs/37683893853) | **full log** | - | gh api ok |  |
-| 113322116886 | danog:taint-overwritten-array-key | Code Style Analysis | [37780508560](https://github.com/vimeo/psalm/actions/runs/37780508560) | **full log** | - | gh api ok |  |
-| 113350094598 | master | Code Style Analysis | [37788719460](https://github.com/vimeo/psalm/actions/runs/37788719460) | **full log** | - | gh api ok |  |
-| 113350318527 | master | Code Style Analysis | [37788783321](https://github.com/vimeo/psalm/actions/runs/37788783321) | **full log** | - | gh api ok |  |
-| 113350675549 | master | Code Style Analysis | [37788889062](https://github.com/vimeo/psalm/actions/runs/37788889062) | **full log** | - | gh api ok |  |
-| 113468008022 | alies-dev:alies-dev/false-invalidreturnstatement-for-parent-and-self | Code Style Analysis | [37822839278](https://github.com/vimeo/psalm/actions/runs/37822839278) | **full log** | - | gh api ok |  |
-| 113477408067 | alies-dev:alies-dev/false-invalidreturnstatement-for-parent-and-self | Code Style Analysis | [37825566231](https://github.com/vimeo/psalm/actions/runs/37825566231) | **full log** | - | gh api ok |  |
-| 113530833956 | alies-dev:fix-json-encode-header-taint | Code Style Analysis | [37841238719](https://github.com/vimeo/psalm/actions/runs/37841238719) | **full log** | - | gh api ok |  |
-| 113532202747 | alies-dev:fix/fcc-static-provider-storage | Code Style Analysis | [37841643559](https://github.com/vimeo/psalm/actions/runs/37841643559) | **full log** | - | gh api ok |  |
-| 113546224555 | alies-dev:feat/php85-deprecated-functions | Code Style Analysis | [37845796759](https://github.com/vimeo/psalm/actions/runs/37845796759) | **full log** | - | gh api ok |  |
-| 113558009948 | alies-dev:alies-dev/false-invalidreturnstatement-for-parent-and-self | Code Style Analysis | [37849319936](https://github.com/vimeo/psalm/actions/runs/37849319936) | **full log** | - | gh api ok |  |
-| 113558182301 | alies-dev:alies-dev/bogus-unusedpsalmsuppress-on-class-docblocks-whe | Code Style Analysis | [37849372546](https://github.com/vimeo/psalm/actions/runs/37849372546) | **full log** | - | gh api ok |  |
-| 113558200021 | alies-dev:alies-dev/destructure-arrayaccess-crash | Code Style Analysis | [37849377693](https://github.com/vimeo/psalm/actions/runs/37849377693) | **full log** | - | gh api ok |  |
-| 113815624031 | alies-dev:alies-dev/boolean-variable-narrowing-is-lost-after-an-unre | Code Style Analysis | [37929250338](https://github.com/vimeo/psalm/actions/runs/37929250338) | **full log** | - | gh api ok |  |
-| 113829338920 | alies-dev:alies-dev/unusedfunctioncall-on-new-relic-functions-missin | Code Style Analysis | [37933382937](https://github.com/vimeo/psalm/actions/runs/37933382937) | **full log** | - | gh api ok |  |
-| 113833516018 | alies-dev:alies-dev/unusedfunctioncall-on-new-relic-functions-missin | Code Style Analysis | [37934639107](https://github.com/vimeo/psalm/actions/runs/37934639107) | **full log** | - | gh api ok |  |
-| 113836480776 | alies-dev:alies-dev/boolean-variable-narrowing-is-lost-after-an-unre | Code Style Analysis | [37935526146](https://github.com/vimeo/psalm/actions/runs/37935526146) | **full log** | - | gh api ok |  |
-| 113864156006 | danog:fix-master-ci | Code Style Analysis | [37943651914](https://github.com/vimeo/psalm/actions/runs/37943651914) | **full log** | - | gh api ok |  |
-| 113950161062 | danog:dynamic-call-purity | Code Style Analysis | [37968896912](https://github.com/vimeo/psalm/actions/runs/37968896912) | **full log** | - | gh api ok |  |
-| 114734171521 | master | Code Style Analysis | [38226192051](https://github.com/vimeo/psalm/actions/runs/38226192051) | **full log** | - | gh api ok |  |
-| 114734484035 | danog:config-taints | Code Style Analysis | [38226288064](https://github.com/vimeo/psalm/actions/runs/38226288064) | **full log** | - | gh api ok |  |
-| 114739665180 | danog:assert-expanded-union-types | Code Style Analysis | [38227849069](https://github.com/vimeo/psalm/actions/runs/38227849069) | **full log** | - | gh api ok |  |
-| 114740797380 | danog:mongodb-purity | Code Style Analysis | [38228189030](https://github.com/vimeo/psalm/actions/runs/38228189030) | **full log** | - | gh api ok |  |
-| 114741283048 | master | Code Style Analysis | [38228335073](https://github.com/vimeo/psalm/actions/runs/38228335073) | **full log** | - | gh api ok |  |
-| 114741943745 | danog:config-taints | Code Style Analysis | [38228528258](https://github.com/vimeo/psalm/actions/runs/38228528258) | **full log** | - | gh api ok |  |
-| 114744593550 | danog:purity-closure-captures-not-fresh | Code Style Analysis | [38229320413](https://github.com/vimeo/psalm/actions/runs/38229320413) | **full log** | - | gh api ok |  |
-| 114745697474 | master | Code Style Analysis | [38229649464](https://github.com/vimeo/psalm/actions/runs/38229649464) | **full log** | - | gh api ok |  |
-| 114745949094 | danog:report-invalid-taint-docblocks | Code Style Analysis | [38229723018](https://github.com/vimeo/psalm/actions/runs/38229723018) | **full log** | - | gh api ok |  |
-| 114747796730 | danog:purity-closure-captures-not-fresh | Code Style Analysis | [38230282103](https://github.com/vimeo/psalm/actions/runs/38230282103) | **full log** | - | gh api ok |  |
-| 114748566223 | danog:taint-template-bindings | Code Style Analysis | [38230519671](https://github.com/vimeo/psalm/actions/runs/38230519671) | **full log** | - | gh api ok |  |
-| 114750349852 | master | Code Style Analysis | [38231056227](https://github.com/vimeo/psalm/actions/runs/38231056227) | **full log** | - | gh api ok |  |
-| 114753926573 | master | Code Style Analysis | [38232139421](https://github.com/vimeo/psalm/actions/runs/38232139421) | **full log** | - | gh api ok |  |
-| 114753928037 | master | Code Style Analysis | [38232139885](https://github.com/vimeo/psalm/actions/runs/38232139885) | **full log** | - | gh api ok |  |
-| 114759985223 | danog:report-stub-docblock-issues | Code Style Analysis | [38233972163](https://github.com/vimeo/psalm/actions/runs/38233972163) | **full log** | - | gh api ok |  |
-| 114762716866 | danog:taint-keyed-stores-shared-state | Code Style Analysis | [38234798178](https://github.com/vimeo/psalm/actions/runs/38234798178) | **full log** | - | gh api ok |  |
-| 114763449971 | danog:report-stub-docblock-issues | Code Style Analysis | [38235020188](https://github.com/vimeo/psalm/actions/runs/38235020188) | **full log** | - | gh api ok |  |
-| 114764018380 | danog:mixin-call-purity | Code Style Analysis | [38235193445](https://github.com/vimeo/psalm/actions/runs/38235193445) | **full log** | - | gh api ok |  |
-| 114766927567 | master | Code Style Analysis | [38236066736](https://github.com/vimeo/psalm/actions/runs/38236066736) | **full log** | - | gh api ok |  |
-| 114767948788 | danog:type-string-taint-specialize | Code Style Analysis | [38236372796](https://github.com/vimeo/psalm/actions/runs/38236372796) | **full log** | - | gh api ok |  |
-| 114770421464 | danog:taint-decoded-array-only | Code Style Analysis | [38237120454](https://github.com/vimeo/psalm/actions/runs/38237120454) | **full log** | - | gh api ok |  |
 | 114784016999 | danog:taint-filter-key-sets | unit - PHP 8.2 4/8 | [38240938304](https://github.com/vimeo/psalm/actions/runs/38240938304) | **full log** | - | gh api ok |  |
 | 114784017127 | danog:taint-filter-key-sets | unit - PHP 8.4 4/8 | [38240938304](https://github.com/vimeo/psalm/actions/runs/38240938304) | **full log** | - | gh api ok |  |
 | 114784017130 | danog:taint-filter-key-sets | unit - PHP 8.4 6/8 | [38240938304](https://github.com/vimeo/psalm/actions/runs/38240938304) | **full log** | - | gh api ok |  |
 | 114784017256 | danog:taint-filter-key-sets | unit - PHP 8.5 7/8 | [38240938304](https://github.com/vimeo/psalm/actions/runs/38240938304) | **full log** | - | gh api ok |  |
 | 114784017313 | danog:taint-filter-key-sets | unit - PHP 8.6 1/8 | [38240938304](https://github.com/vimeo/psalm/actions/runs/38240938304) | **full log** | - | gh api ok |  |
 | 114784017404 | danog:taint-filter-key-sets | unit - PHP 8.5 8/8 | [38240938304](https://github.com/vimeo/psalm/actions/runs/38240938304) | **full log** | - | gh api ok |  |
-| 114785232604 | danog:taint-recursive-element-slots | Code Style Analysis | [38241583345](https://github.com/vimeo/psalm/actions/runs/38241583345) | **full log** | - | gh api ok |  |
-| 114929865928 | danog:fix-master-ci-2026-10-12c | Code Style Analysis | [38284606751](https://github.com/vimeo/psalm/actions/runs/38284606751) | **full log** | - | gh api ok |  |
-| 115498714769 | danog:taint-key-copies-and-transforms | Code Style Analysis | [38455987451](https://github.com/vimeo/psalm/actions/runs/38455987451) | **full log** | - | gh api ok |  |
-| 115773017850 | master | Code Style Analysis | [38540274084](https://github.com/vimeo/psalm/actions/runs/38540274084) | **full log** | - | gh api ok |  |
-| 115776678528 | master | Code Style Analysis | [38541372660](https://github.com/vimeo/psalm/actions/runs/38541372660) | **full log** | - | gh api ok |  |
-| 115783878795 | danog:taint-resolver-filters | Code Style Analysis | [38543538347](https://github.com/vimeo/psalm/actions/runs/38543538347) | **full log** | - | gh api ok |  |
-| 115788117270 | danog:taint-array-keys | Code Style Analysis | [38544808275](https://github.com/vimeo/psalm/actions/runs/38544808275) | **full log** | - | gh api ok |  |
-| 115788367543 | danog:taint-coverage | Code Style Analysis | [38544885376](https://github.com/vimeo/psalm/actions/runs/38544885376) | **full log** | - | gh api ok |  |
-| 115788638956 | danog:taint-keys-stack | Code Style Analysis | [38544966551](https://github.com/vimeo/psalm/actions/runs/38544966551) | **full log** | - | gh api ok |  |
-| 115789570933 | danog:type-checking-fixes | Code Style Analysis | [38545246297](https://github.com/vimeo/psalm/actions/runs/38545246297) | **full log** | - | gh api ok |  |
-| 115794055678 | danog:purity-fixes | Code Style Analysis | [38546597420](https://github.com/vimeo/psalm/actions/runs/38546597420) | **full log** | - | gh api ok |  |
-| 115809026857 | danog:purity-fixes | Code Style Analysis | [38551116088](https://github.com/vimeo/psalm/actions/runs/38551116088) | **full log** | - | gh api ok |  |
-| 116912641936 | danog:capabilities-int-mask | Code Style Analysis | [38882595324](https://github.com/vimeo/psalm/actions/runs/38882595324) | **full log** | - | gh api ok |  |
-| 116912692400 | master | Code Style Analysis | [38882611735](https://github.com/vimeo/psalm/actions/runs/38882611735) | **full log** | - | gh api ok |  |
-| 116922547498 | danog:taint-array-keys | Code Style Analysis | [38885626700](https://github.com/vimeo/psalm/actions/runs/38885626700) | **full log** | - | gh api ok |  |
-| 116924693861 | danog:taint-keys-stack | Code Style Analysis | [38886281436](https://github.com/vimeo/psalm/actions/runs/38886281436) | **full log** | - | gh api ok |  |
-| 116925314813 | danog:taint-resolver-filters | Code Style Analysis | [38886468513](https://github.com/vimeo/psalm/actions/runs/38886468513) | **full log** | - | gh api ok |  |
-| 116963127889 | danog:purity-fixes | Code Style Analysis | [38898030840](https://github.com/vimeo/psalm/actions/runs/38898030840) | **full log** | - | gh api ok |  |
 | 118088385798 | danog:ci-balance-test-split | unit - 5 | [39261012474](https://github.com/vimeo/psalm/actions/runs/39261012474) | **full log** | - | gh api ok |  |
 | 118088385818 | danog:ci-balance-test-split | unit - 6 | [39261012474](https://github.com/vimeo/psalm/actions/runs/39261012474) | **full log** | - | gh api ok |  |
 | 118088385856 | danog:ci-balance-test-split | unit - 2 | [39261012474](https://github.com/vimeo/psalm/actions/runs/39261012474) | **full log** | - | gh api ok |  |
@@ -256,12 +107,10 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 118089765737 | danog:ci-balance-test-split | unit - PHP 8.5 8/8 | [39261396192](https://github.com/vimeo/psalm/actions/runs/39261396192) | **full log** | - | gh api ok |  |
 | 118089765770 | danog:ci-balance-test-split | unit - PHP 8.5 7/8 | [39261396192](https://github.com/vimeo/psalm/actions/runs/39261396192) | **full log** | - | gh api ok |  |
 | 118089765878 | danog:ci-balance-test-split | unit - PHP 8.5 1/8 | [39261396192](https://github.com/vimeo/psalm/actions/runs/39261396192) | **full log** | - | gh api ok |  |
-| 118092537624 | danog:merge-6x-2026-10-19 | Code Style Analysis | [39262218796](https://github.com/vimeo/psalm/actions/runs/39262218796) | **full log** | - | gh api ok |  |
 | 118098971485 | danog:ci-balance-test-split | unit - PHP 8.2 3/8 | [39264058248](https://github.com/vimeo/psalm/actions/runs/39264058248) | **full log** | - | gh api ok |  |
 | 118098971638 | danog:ci-balance-test-split | unit - PHP 8.1 4/8 | [39264058248](https://github.com/vimeo/psalm/actions/runs/39264058248) | **full log** | - | gh api ok |  |
 | 118098971702 | danog:ci-balance-test-split | unit - PHP 8.1 3/8 | [39264058248](https://github.com/vimeo/psalm/actions/runs/39264058248) | **full log** | - | gh api ok |  |
 | 118098971711 | danog:ci-balance-test-split | unit - PHP 8.2 4/8 | [39264058248](https://github.com/vimeo/psalm/actions/runs/39264058248) | **full log** | - | gh api ok |  |
-| 118101497667 | danog:merge-6x-2026-10-19 | Code Style Analysis | [39264806503](https://github.com/vimeo/psalm/actions/runs/39264806503) | **full log** | - | gh api ok |  |
 | 118101798395 | danog:ci-balance-test-split | unit - PHP 8.1 4/8 | [39264876954](https://github.com/vimeo/psalm/actions/runs/39264876954) | **full log** | - | gh api ok |  |
 | 118101798523 | danog:ci-balance-test-split | unit - PHP 8.1 3/8 | [39264876954](https://github.com/vimeo/psalm/actions/runs/39264876954) | **full log** | - | gh api ok |  |
 | 118101798720 | danog:ci-balance-test-split | unit - PHP 8.2 3/8 | [39264876954](https://github.com/vimeo/psalm/actions/runs/39264876954) | **full log** | - | gh api ok |  |
@@ -270,100 +119,25 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 118107714109 | danog:ci-balance-test-split | unit - PHP 8.1 3/8 | [39266592841](https://github.com/vimeo/psalm/actions/runs/39266592841) | **full log** | - | gh api ok |  |
 | 118107714281 | danog:ci-balance-test-split | unit - PHP 8.2 3/8 | [39266592841](https://github.com/vimeo/psalm/actions/runs/39266592841) | **full log** | - | gh api ok |  |
 | 118107714354 | danog:ci-balance-test-split | unit - PHP 8.2 4/8 | [39266592841](https://github.com/vimeo/psalm/actions/runs/39266592841) | **full log** | - | gh api ok |  |
-| 118596818588 | danog:conditional-type-syntax | Code Style Analysis | [39413508327](https://github.com/vimeo/psalm/actions/runs/39413508327) | **full log** | - | gh api ok |  |
-| 118599990122 | danog:decimal-int-string | Code Style Analysis | [39414468452](https://github.com/vimeo/psalm/actions/runs/39414468452) | **full log** | - | gh api ok |  |
-| 119854508835 | danog:taint-graph-plugin-api | Code Style Analysis | [39787526735](https://github.com/vimeo/psalm/actions/runs/39787526735) | **full log** | - | gh api ok |  |
-| 119862153283 | danog:library-stubs | Code Style Analysis | [39789708707](https://github.com/vimeo/psalm/actions/runs/39789708707) | **full log** | - | gh api ok |  |
-| 120520023244 | danog:taint-flow-named-receiver-property | Code Style Analysis | [39984490143](https://github.com/vimeo/psalm/actions/runs/39984490143) | **full log** | - | gh api ok |  |
-| 120522179194 | danog:taint-property-bag | Code Style Analysis | [39985123262](https://github.com/vimeo/psalm/actions/runs/39985123262) | **full log** | - | gh api ok |  |
-| 120525954222 | danog:taint-receiver-property-copy-loop | Code Style Analysis | [39986218351](https://github.com/vimeo/psalm/actions/runs/39986218351) | **full log** | - | gh api ok |  |
-| 120542664615 | danog:nosql-field-eq-operand | Code Style Analysis | [39991073607](https://github.com/vimeo/psalm/actions/runs/39991073607) | **full log** | - | gh api ok |  |
-| 121761960764 | master | Code Style Analysis | [40376802335](https://github.com/vimeo/psalm/actions/runs/40376802335) | **full log** | - | gh api ok |  |
-| 121763712528 | master | Code Style Analysis | [40377291640](https://github.com/vimeo/psalm/actions/runs/40377291640) | **full log** | - | gh api ok |  |
-| 121765451991 | danog:mongodb-library-stub | Code Style Analysis | [40377784096](https://github.com/vimeo/psalm/actions/runs/40377784096) | **full log** | - | gh api ok |  |
-| 121766403227 | master | Code Style Analysis | [40378045675](https://github.com/vimeo/psalm/actions/runs/40378045675) | **full log** | - | gh api ok |  |
-| 121766511372 | master | Code Style Analysis | [40378074083](https://github.com/vimeo/psalm/actions/runs/40378074083) | **full log** | - | gh api ok |  |
-| 121767518009 | danog:taint-receiver-property-copy-loop | Code Style Analysis | [40378357880](https://github.com/vimeo/psalm/actions/runs/40378357880) | **full log** | - | gh api ok |  |
-| 121768200637 | danog:taint-receiver-property-copy-loop | Code Style Analysis | [40378551741](https://github.com/vimeo/psalm/actions/runs/40378551741) | **full log** | - | gh api ok |  |
-| 121770733737 | danog:fix-receiver-property-taints-capabilities | Code Style Analysis | [40379261930](https://github.com/vimeo/psalm/actions/runs/40379261930) | **full log** | - | gh api ok |  |
-| 121774178039 | danog:nosql-field-eq-operand | Code Style Analysis | [40380236161](https://github.com/vimeo/psalm/actions/runs/40380236161) | **full log** | - | gh api ok |  |
-| 122140867705 | master | Code Style Analysis | [40489886852](https://github.com/vimeo/psalm/actions/runs/40489886852) | **full log** | - | gh api ok |  |
-| 122141544613 | master | Code Style Analysis | [40490086276](https://github.com/vimeo/psalm/actions/runs/40490086276) | **full log** | - | gh api ok |  |
-| 122159454631 | master | Code Style Analysis | [40495401307](https://github.com/vimeo/psalm/actions/runs/40495401307) | **full log** | - | gh api ok |  |
-| 122163171822 | master | Code Style Analysis | [40496499736](https://github.com/vimeo/psalm/actions/runs/40496499736) | **full log** | - | gh api ok |  |
-| 122168196908 | master | Code Style Analysis | [40497984050](https://github.com/vimeo/psalm/actions/runs/40497984050) | **full log** | - | gh api ok |  |
-| 122174082547 | danog:announce-release | Code Style Analysis | [40499726307](https://github.com/vimeo/psalm/actions/runs/40499726307) | **full log** | - | gh api ok |  |
-| 122221327136 | alies-dev:taint-generator-send-widen | Code Style Analysis | [40513542204](https://github.com/vimeo/psalm/actions/runs/40513542204) | **full log** | - | gh api ok |  |
-| 122231109537 | danog:apply-queued-changes | Code Style Analysis | [40516340875](https://github.com/vimeo/psalm/actions/runs/40516340875) | **full log** | - | gh api ok |  |
-| 122231124223 | danog:stubs-pie | Code Style Analysis | [40516344900](https://github.com/vimeo/psalm/actions/runs/40516344900) | **full log** | - | gh api ok |  |
-| 122232849577 | danog:stubs-pie | Code Style Analysis | [40516870512](https://github.com/vimeo/psalm/actions/runs/40516870512) | **full log** | - | gh api ok |  |
-| 122237518979 | danog:apply-queued-changes | Code Style Analysis | [40518229535](https://github.com/vimeo/psalm/actions/runs/40518229535) | **full log** | - | gh api ok |  |
-| 122238177636 | alies-dev:alies-dev/value-on-a-union-of-many-enum-cases-is-o-n-and-v | Code Style Analysis | [40518396476](https://github.com/vimeo/psalm/actions/runs/40518396476) | **full log** | - | gh api ok |  |
-| 122243470265 | alies-dev:taint-generator-send-widen | Code Style Analysis | [40519799332](https://github.com/vimeo/psalm/actions/runs/40519799332) | **full log** | - | gh api ok |  |
-| 122247031303 | alies-dev:alies-dev/value-on-a-union-of-many-enum-cases-is-o-n-and-v | Code Style Analysis | [40520800284](https://github.com/vimeo/psalm/actions/runs/40520800284) | **full log** | - | gh api ok |  |
-| 122247601433 | master | Code Style Analysis | [40520960171](https://github.com/vimeo/psalm/actions/runs/40520960171) | **full log** | - | gh api ok |  |
-| 122258281008 | danog:stubs-pie | Code Style Analysis | [40523956858](https://github.com/vimeo/psalm/actions/runs/40523956858) | **full log** | - | gh api ok |  |
-| 122266265029 | danog:claude-md-symlink | Code Style Analysis | [40526175100](https://github.com/vimeo/psalm/actions/runs/40526175100) | **full log** | - | gh api ok |  |
-| 122270948360 | danog:claude-md-symlink | Code Style Analysis | [40527502674](https://github.com/vimeo/psalm/actions/runs/40527502674) | **full log** | - | gh api ok |  |
-| 122282212338 | danog:stubs-pie | Code Style Analysis | [40530656356](https://github.com/vimeo/psalm/actions/runs/40530656356) | **full log** | - | gh api ok |  |
-| 122282893729 | danog:stubs-pie | Code Style Analysis | [40530849758](https://github.com/vimeo/psalm/actions/runs/40530849758) | **full log** | - | gh api ok |  |
-| 122294106668 | kamil-tekiela:array-filter-first-class-callable | Code Style Analysis | [40533982817](https://github.com/vimeo/psalm/actions/runs/40533982817) | **full log** | - | gh api ok |  |
-| 122302523615 | master | Code Style Analysis | [40536343234](https://github.com/vimeo/psalm/actions/runs/40536343234) | **full log** | - | gh api ok |  |
-| 122303126520 | kamil-tekiela:array-filter-first-class-callable | Code Style Analysis | [40536511443](https://github.com/vimeo/psalm/actions/runs/40536511443) | **full log** | - | gh api ok |  |
-| 122307443107 | master | Code Style Analysis | [40537736223](https://github.com/vimeo/psalm/actions/runs/40537736223) | **full log** | - | gh api ok |  |
-| 122310480822 | danog:pie-version-check | Code Style Analysis | [40538590322](https://github.com/vimeo/psalm/actions/runs/40538590322) | **full log** | - | gh api ok |  |
-| 122330491549 | master | Code Style Analysis | [40544257638](https://github.com/vimeo/psalm/actions/runs/40544257638) | **full log** | - | gh api ok |  |
-| 122332281875 | danog:announce-release | Code Style Analysis | [40544765082](https://github.com/vimeo/psalm/actions/runs/40544765082) | **full log** | - | gh api ok |  |
-| 122345393407 | danog:announce-release | Code Style Analysis | [40548463752](https://github.com/vimeo/psalm/actions/runs/40548463752) | **full log** | - | gh api ok |  |
-| 122346005905 | danog:fix-negated-empty-string-narrowing | Code Style Analysis | [40548634364](https://github.com/vimeo/psalm/actions/runs/40548634364) | **full log** | - | gh api ok |  |
-| 122347718461 | danog:announce-release | Code Style Analysis | [40549121691](https://github.com/vimeo/psalm/actions/runs/40549121691) | **full log** | - | gh api ok |  |
-| 122390817441 | danog:auto-release-skip-undispatchable | Code Style Analysis | [40561323910](https://github.com/vimeo/psalm/actions/runs/40561323910) | **full log** | - | gh api ok |  |
-| 122596330272 | alies-dev:alies-dev/det-mutation-info-merge | Code Style Analysis | [40621487825](https://github.com/vimeo/psalm/actions/runs/40621487825) | **full log** | - | gh api ok |  |
-| 122633004329 | alies-dev:alies-dev/perf-algebra-keys | Code Style Analysis | [40632849573](https://github.com/vimeo/psalm/actions/runs/40632849573) | **full log** | - | gh api ok |  |
-| 122633028866 | alies-dev:alies-dev/perf-scan-parallel | Code Style Analysis | [40632857479](https://github.com/vimeo/psalm/actions/runs/40632857479) | **full log** | - | gh api ok |  |
-| 122633044493 | alies-dev:alies-dev/perf-ref-cache-once | Code Style Analysis | [40632862477](https://github.com/vimeo/psalm/actions/runs/40632862477) | **full log** | - | gh api ok |  |
-| 122642432183 | alies-dev:alies-dev/perf-early-shutdown | Code Style Analysis | [40635823831](https://github.com/vimeo/psalm/actions/runs/40635823831) | **full log** | - | gh api ok |  |
-| 123004981911 | danog:infection | Code Style Analysis | [40741780313](https://github.com/vimeo/psalm/actions/runs/40741780313) | **full log** | - | gh api ok |  |
-| 123023353608 | danog:infection | Code Style Analysis | [40747005799](https://github.com/vimeo/psalm/actions/runs/40747005799) | **full log** | - | gh api ok |  |
-| 123040174051 | danog:infection | Code Style Analysis | [40751803241](https://github.com/vimeo/psalm/actions/runs/40751803241) | **full log** | - | gh api ok |  |
-| 123040416126 | danog:infection | Code Style Analysis | [40751873918](https://github.com/vimeo/psalm/actions/runs/40751873918) | **full log** | - | gh api ok |  |
-| 123086740165 | danog:infection | Code Style Analysis | [40765026712](https://github.com/vimeo/psalm/actions/runs/40765026712) | **full log** | - | gh api ok |  |
 | 123378143596 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.2 3/8 | [40853359237](https://github.com/vimeo/psalm/actions/runs/40853359237) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123378143815 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.3 3/8 | [40853359237](https://github.com/vimeo/psalm/actions/runs/40853359237) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123378143938 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.5 3/8 | [40853359237](https://github.com/vimeo/psalm/actions/runs/40853359237) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123378143987 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.4 3/8 | [40853359237](https://github.com/vimeo/psalm/actions/runs/40853359237) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123378144004 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.6 3/8 | [40853359237](https://github.com/vimeo/psalm/actions/runs/40853359237) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123378151785 | alies-dev:alies-dev/6.x-to-master | unit - 3 | [40853359169](https://github.com/vimeo/psalm/actions/runs/40853359169) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in D:\a\psalm\psalm\tests\ExtRedisStubTest.php on line  |
-| 123405353161 | danog:infection | Code Style Analysis | [40861429199](https://github.com/vimeo/psalm/actions/runs/40861429199) | **full log** | - | gh api ok |  |
-| 123728357084 | jirkace:feat/7101-isset-definite-array-offset | Code Style Analysis | [40953748366](https://github.com/vimeo/psalm/actions/runs/40953748366) | **full log** | - | gh api ok |  |
 | 123810058648 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.3 3/8 | [40977792206](https://github.com/vimeo/psalm/actions/runs/40977792206) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123810058652 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.2 3/8 | [40977792206](https://github.com/vimeo/psalm/actions/runs/40977792206) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123810058673 | alies-dev:alies-dev/6.x-to-master | unit - 3 | [40977792132](https://github.com/vimeo/psalm/actions/runs/40977792132) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in D:\a\psalm\psalm\tests\ExtRedisStubTest.php on line  |
 | 123810058819 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.4 3/8 | [40977792206](https://github.com/vimeo/psalm/actions/runs/40977792206) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123810058888 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.6 3/8 | [40977792206](https://github.com/vimeo/psalm/actions/runs/40977792206) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
 | 123810058968 | alies-dev:alies-dev/6.x-to-master | unit - PHP 8.5 3/8 | [40977792206](https://github.com/vimeo/psalm/actions/runs/40977792206) | **full log** | - | gh api ok | PHP Fatal error:  Cannot make static method Psalm\Tests\Traits\ValidCodeAnalysisTestTrait::providerValidCodeParse() non static in class Psalm\Tests\ExtRedisStubTest in /home/runner/work/psalm/psalm/tests/ExtRedisStubTest |
-| 123999517537 | jirkace:fix/10735-keyed-array-identical-int-range | Code Style Analysis | [41036801016](https://github.com/vimeo/psalm/actions/runs/41036801016) | **full log** | - | gh api ok |  |
-| 124522813656 | jirkace:fix-11639 | Code Style Analysis | [41196220439](https://github.com/vimeo/psalm/actions/runs/41196220439) | **full log** | - | gh api ok |  |
-| 124539816196 | jirkace:fix/8421-assert-conditional-type-union | Code Style Analysis | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
-| 124539816220 | jirkace:fix/8421-assert-conditional-type-union | Check PHP syntax | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
 | 124539843048 | jirkace:fix/8421-assert-conditional-type-union | unit - 6 | [41202117113](https://github.com/vimeo/psalm/actions/runs/41202117113) | **full log** | - | gh api ok |  |
 | 124539843071 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.3 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
 | 124539843150 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.4 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
 | 124539843151 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.2 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
 | 124539843208 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.5 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
 | 124539843233 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.6 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
-| 124574195022 | jirkace:fix-12319 | Code Style Analysis | [41213853036](https://github.com/vimeo/psalm/actions/runs/41213853036) | **full log** | - | gh api ok |  |
-| 124640802197 | jirkace:fix/5364-duplicate-use-statement | Code Style Analysis | [41236336737](https://github.com/vimeo/psalm/actions/runs/41236336737) | **full log** | - | gh api ok |  |
-| 125336683739 | danog:announce-discord | Code Style Analysis | [41463037267](https://github.com/vimeo/psalm/actions/runs/41463037267) | **full log** | - | gh api ok |  |
-| 125360069230 | alies-dev:alies-dev/detect-duplicate-use-statements-that-trigger-a-p | Code Style Analysis | [41469800285](https://github.com/vimeo/psalm/actions/runs/41469800285) | **full log** | - | gh api ok |  |
-| 125666083570 | jirkace:fix/8090-break-before-definition | Code Style Analysis | [41559401725](https://github.com/vimeo/psalm/actions/runs/41559401725) | **full log** | - | gh api ok |  |
-| 125676251041 | jirkace:fix/6329-internal-property-non-class-caller | Code Style Analysis | [41562537120](https://github.com/vimeo/psalm/actions/runs/41562537120) | **full log** | - | gh api ok |  |
 | 125949427518 | alies-dev:cache-save-item-race | unit - 8 | [41645419499](https://github.com/vimeo/psalm/actions/runs/41645419499) | **full log** | - | gh api ok |  |
-| 126455987379 | orklah:feature/callmap-signature-return-types | Code Style Analysis | [41794718347](https://github.com/vimeo/psalm/actions/runs/41794718347) | **full log** | - | gh api ok |  |
-| 126732559002 | alies-dev:php85/array-pop-shift-exact | Code Style Analysis | [41875184499](https://github.com/vimeo/psalm/actions/runs/41875184499) | **full log** | - | gh api ok |  |
-| 126741392331 | alies-dev:php85/array-pop-shift-exact | Code Style Analysis | [41877645731](https://github.com/vimeo/psalm/actions/runs/41877645731) | **full log** | - | gh api ok |  |
-| 126821840457 | alies-dev:perf/cache-single-file-entries | Code Style Analysis | [41900654135](https://github.com/vimeo/psalm/actions/runs/41900654135) | **full log** | - | gh api ok |  |
-| 126828016125 | alies-dev:perf/scan-pool-uncached-only | Code Style Analysis | [41902403957](https://github.com/vimeo/psalm/actions/runs/41902403957) | **full log** | - | gh api ok |  |
 | 127047791247 | jirkace:fix/5800-int-mask-global-constant | unit - 2 | [41967487526](https://github.com/vimeo/psalm/actions/runs/41967487526) | **full log** | - | gh api ok |  |
 | 127047791261 | jirkace:fix/5800-int-mask-global-constant | unit - 4 | [41967487526](https://github.com/vimeo/psalm/actions/runs/41967487526) | **full log** | - | gh api ok |  |
 | 127047791285 | jirkace:fix/5800-int-mask-global-constant | unit - 1 | [41967487526](https://github.com/vimeo/psalm/actions/runs/41967487526) | **full log** | - | gh api ok |  |
@@ -436,12 +210,7 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 127051091841 | jirkace:fix/10252-isset-on-property-nothing-initializes | unit - 7 | [41968521116](https://github.com/vimeo/psalm/actions/runs/41968521116) | **full log** | - | gh api ok |  |
 | 127051091852 | jirkace:fix/10252-isset-on-property-nothing-initializes | unit - 6 | [41968521116](https://github.com/vimeo/psalm/actions/runs/41968521116) | **full log** | - | gh api ok |  |
 | 127051091873 | jirkace:fix/10252-isset-on-property-nothing-initializes | unit - 4 | [41968521116](https://github.com/vimeo/psalm/actions/runs/41968521116) | **full log** | - | gh api ok |  |
-| 127166595854 | alies-dev:fix/11967-deep-ast-serialize | Code Style Analysis | [42004161560](https://github.com/vimeo/psalm/actions/runs/42004161560) | **full log** | - | gh api ok |  |
 | 127265452905 | jirkace:fix/10076-destructure-nullable-shape | unit - PHP 8.3 1/8 | [42033446385](https://github.com/vimeo/psalm/actions/runs/42033446385) | **full log** | - | gh api ok |  |
-| 128025042404 | alies-dev:alies-dev/false-positive-on-duplicate-array-key-when-destr | Code Style Analysis | [42256516643](https://github.com/vimeo/psalm/actions/runs/42256516643) | **full log** | - | gh api ok |  |
-| 128418837533 | jirkace:fix/3648-trait-alias-which-trait | Code Style Analysis | [42377786044](https://github.com/vimeo/psalm/actions/runs/42377786044) | **full log** | - | gh api ok |  |
-| 128448275187 | danog:fix/stub-build-retry-transient | Code Style Analysis | [42387627051](https://github.com/vimeo/psalm/actions/runs/42387627051) | **full log** | - | gh api ok |  |
-| 128534335167 | jirkace:fix/8300-callable-byref | Check PHP syntax | [42416070271](https://github.com/vimeo/psalm/actions/runs/42416070271) | **full log** | - | gh api ok |  |
 | 128534408318 | jirkace:fix/8300-callable-byref | unit - 3 | [42416070296](https://github.com/vimeo/psalm/actions/runs/42416070296) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare Psalm\Tests\TypeParseTest::testCallableWithNamedOptionalParam() in D:\a\psalm\psalm\tests\TypeParseTest.php on line 1306 |
 | 128534464557 | jirkace:fix/8300-callable-byref | unit - PHP 8.2 7/8 | [42416070271](https://github.com/vimeo/psalm/actions/runs/42416070271) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare Psalm\Tests\TypeParseTest::testCallableWithNamedOptionalParam() in /home/runner/work/psalm/psalm/tests/TypeParseTest.php on line 1306 |
 | 128534464605 | jirkace:fix/8300-callable-byref | unit - PHP 8.3 7/8 | [42416070271](https://github.com/vimeo/psalm/actions/runs/42416070271) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare Psalm\Tests\TypeParseTest::testCallableWithNamedOptionalParam() in /home/runner/work/psalm/psalm/tests/TypeParseTest.php on line 1306 |
@@ -481,7 +250,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 129673503262 | master | unit - 6 | [42769428224](https://github.com/vimeo/psalm/actions/runs/42769428224) | **full log** | - | gh api ok |  |
 | 129673503273 | master | unit - 2 | [42769428224](https://github.com/vimeo/psalm/actions/runs/42769428224) | **full log** | - | gh api ok |  |
 | 129673503303 | master | unit - 3 | [42769428224](https://github.com/vimeo/psalm/actions/runs/42769428224) | **full log** | - | gh api ok |  |
-| 130635960764 | jirkace:fix-11158-coalesce-assign-condition | Code Style Analysis | [43053297299](https://github.com/vimeo/psalm/actions/runs/43053297299) | **full log** | - | gh api ok |  |
 | 130779526051 | jirkace:fix/6659-catch-vars-after-returning-try | unit - PHP 8.3 5/8 | [43094423229](https://github.com/vimeo/psalm/actions/runs/43094423229) | **full log** | - | gh api ok |  |
 | 130781201343 | jirkace:fix/9763-method-class-string-bound | unit - PHP 8.3 1/8 | [43094923965](https://github.com/vimeo/psalm/actions/runs/43094923965) | **full log** | - | gh api ok |  |
 | 130781201359 | jirkace:fix/9763-method-class-string-bound | unit - PHP 8.3 7/8 | [43094923965](https://github.com/vimeo/psalm/actions/runs/43094923965) | **full log** | - | gh api ok |  |
@@ -491,8 +259,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 130781201472 | jirkace:fix/9763-method-class-string-bound | unit - PHP 8.3 2/8 | [43094923965](https://github.com/vimeo/psalm/actions/runs/43094923965) | **full log** | - | gh api ok |  |
 | 130781201531 | jirkace:fix/9763-method-class-string-bound | unit - PHP 8.3 3/8 | [43094923965](https://github.com/vimeo/psalm/actions/runs/43094923965) | **full log** | - | gh api ok |  |
 | 130781201574 | jirkace:fix/9763-method-class-string-bound | unit - PHP 8.3 4/8 | [43094923965](https://github.com/vimeo/psalm/actions/runs/43094923965) | **full log** | - | gh api ok |  |
-| 130865563280 | jirkace:fix/9262-assignment-in-right-operand-of-and | Code Style Analysis | [43122314095](https://github.com/vimeo/psalm/actions/runs/43122314095) | **full log** | - | gh api ok |  |
-| 130868441198 | jirkace:fix/9333-negated-class-exists | Code Style Analysis | [43123115758](https://github.com/vimeo/psalm/actions/runs/43123115758) | **full log** | - | gh api ok |  |
 | 130870827547 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - 1 | [43123837643](https://github.com/vimeo/psalm/actions/runs/43123837643) | **full log** | - | gh api ok |  |
 | 130870827590 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - 5 | [43123837643](https://github.com/vimeo/psalm/actions/runs/43123837643) | **full log** | - | gh api ok |  |
 | 130870827616 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - 10 | [43123837643](https://github.com/vimeo/psalm/actions/runs/43123837643) | **full log** | - | gh api ok |  |
@@ -513,98 +279,12 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 130870833564 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - PHP 8.6 5/8 | [43123837553](https://github.com/vimeo/psalm/actions/runs/43123837553) | **full log** | - | gh api ok |  |
 | 130870833615 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - PHP 8.6 6/8 | [43123837553](https://github.com/vimeo/psalm/actions/runs/43123837553) | **full log** | - | gh api ok |  |
 | 130870833623 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - PHP 8.6 8/8 | [43123837553](https://github.com/vimeo/psalm/actions/runs/43123837553) | **full log** | - | gh api ok |  |
-| 131458075356 | yvo-niedrich:fix-method-docblock-return-type-crash | Code Style Analysis | [43236205985](https://github.com/vimeo/psalm/actions/runs/43236205985) | **full log** | - | gh api ok |  |
-| 131532903621 | alies-dev:fix/13604-call-result-taint-event | Code Style Analysis | [43318549713](https://github.com/vimeo/psalm/actions/runs/43318549713) | **full log** | - | gh api ok |  |
-| 131537526312 | master | Code Style Analysis | [43319899825](https://github.com/vimeo/psalm/actions/runs/43319899825) | **full log** | - | gh api ok |  |
-| 131554151522 | orklah:break2 | Code Style Analysis | [43324711662](https://github.com/vimeo/psalm/actions/runs/43324711662) | **full log** | - | gh api ok |  |
-| 131555728338 | alies-dev:perf/scan-pool-uncached-only | Code Style Analysis | [43325179711](https://github.com/vimeo/psalm/actions/runs/43325179711) | **full log** | - | gh api ok |  |
-| 131562183970 | orklah:break2 | Code Style Analysis | [43327091179](https://github.com/vimeo/psalm/actions/runs/43327091179) | **full log** | - | gh api ok |  |
-| 131573736238 | jirkace:fix/10013-or-right-assignment | Code Style Analysis | [43330512176](https://github.com/vimeo/psalm/actions/runs/43330512176) | **full log** | - | gh api ok |  |
-| 131573847568 | orklah:cs-checks | Code Style Analysis | [43330545871](https://github.com/vimeo/psalm/actions/runs/43330545871) | **full log** | - | gh api ok |  |
-| 131576148249 | orklah:experiment | Code Style Analysis | [43331228109](https://github.com/vimeo/psalm/actions/runs/43331228109) | **full log** | - | gh api ok |  |
-| 131739942508 | orklah:break2 | Code Style Analysis | [43381461868](https://github.com/vimeo/psalm/actions/runs/43381461868) | **full log** | - | gh api ok |  |
-| 132086674511 | orklah:memoization-invalidation | Code Style Analysis | [43483758493](https://github.com/vimeo/psalm/actions/runs/43483758493) | **full log** | - | gh api ok |  |
-| 132124461438 | alies-dev:alies-dev/cli-color-helper | Code Style Analysis | [43494650527](https://github.com/vimeo/psalm/actions/runs/43494650527) | **full log** | - | gh api ok |  |
-| 132129826096 | orklah:memoization2 | Code Style Analysis | [43496199244](https://github.com/vimeo/psalm/actions/runs/43496199244) | **full log** | - | gh api ok |  |
-| 132163091072 | orklah:13613 | Code Style Analysis | [43505820413](https://github.com/vimeo/psalm/actions/runs/43505820413) | **full log** | - | gh api ok |  |
-| 132171002944 | orklah:13613 | Code Style Analysis | [43508123444](https://github.com/vimeo/psalm/actions/runs/43508123444) | **full log** | - | gh api ok |  |
-| 132247390494 | jirkace:fix/13637-not-iterable-traversable | Code Style Analysis | [43530711778](https://github.com/vimeo/psalm/actions/runs/43530711778) | **full log** | - | gh api ok |  |
-| 132247442910 | master | Code Style Analysis | [43530725662](https://github.com/vimeo/psalm/actions/runs/43530725662) | **full log** | - | gh api ok |  |
-| 132248850093 | jirkace:fix/13640-impure-call-write-refs | Code Style Analysis | [43531134670](https://github.com/vimeo/psalm/actions/runs/43531134670) | **full log** | - | gh api ok |  |
-| 132249300010 | alies-dev:alies-dev/cli-stdin-paths | Code Style Analysis | [43531274184](https://github.com/vimeo/psalm/actions/runs/43531274184) | **full log** | - | gh api ok |  |
-| 132250448741 | alies-dev:alies-dev/a-classs-own-mixin-replaces-the-mixins-inherited | Code Style Analysis | [43531581389](https://github.com/vimeo/psalm/actions/runs/43531581389) | **full log** | - | gh api ok |  |
-| 132253486184 | jirkace:fix/13645-paradoxical-or-operand | Code Style Analysis | [43532525067](https://github.com/vimeo/psalm/actions/runs/43532525067) | **full log** | - | gh api ok |  |
-| 132257545597 | jirkace:fix/13616-array-key-exists-numeric-string-keys | Code Style Analysis | [43533740864](https://github.com/vimeo/psalm/actions/runs/43533740864) | **full log** | - | gh api ok |  |
-| 132259553170 | jirkace:fix/13646-isset-keys-by-reference-foreach | Code Style Analysis | [43534338244](https://github.com/vimeo/psalm/actions/runs/43534338244) | **full log** | - | gh api ok |  |
-| 132261018155 | jirkace:fix/13649-isset-implies-not-null | Code Style Analysis | [43534782835](https://github.com/vimeo/psalm/actions/runs/43534782835) | **full log** | - | gh api ok |  |
-| 132262695355 | jirkace:fix/13647-remembered-offset-of-nullable-array | Code Style Analysis | [43535292886](https://github.com/vimeo/psalm/actions/runs/43535292886) | **full log** | - | gh api ok |  |
-| 132262841261 | alies-dev:alies-dev/mixin-lookup-order | Code Style Analysis | [43535338381](https://github.com/vimeo/psalm/actions/runs/43535338381) | **full log** | - | gh api ok |  |
-| 132383098298 | orklah:class-string-literal | Code Style Analysis | [43573638977](https://github.com/vimeo/psalm/actions/runs/43573638977) | **full log** | - | gh api ok |  |
-| 132532112108 | orklah:possibly-undefined-branch-types | Code Style Analysis | [43622815181](https://github.com/vimeo/psalm/actions/runs/43622815181) | **full log** | - | gh api ok |  |
-| 132566951036 | orklah:fix-13736-contradiction | Check PHP syntax | [43634087764](https://github.com/vimeo/psalm/actions/runs/43634087764) | **full log** | - | gh api ok |  |
-| 132835210566 | jirkace:fix-7306-do-while-naive-pass-issues | Code Style Analysis | [43721801358](https://github.com/vimeo/psalm/actions/runs/43721801358) | **full log** | - | gh api ok |  |
-| 133303279168 | danog:all-public-api | Code Style Analysis | [43868543181](https://github.com/vimeo/psalm/actions/runs/43868543181) | **full log** | - | gh api ok |  |
-| 133332272147 | danog:all-public-api | Code Style Analysis | [43876922746](https://github.com/vimeo/psalm/actions/runs/43876922746) | **full log** | - | gh api ok |  |
-| 133339701928 | danog:all-public-api | Code Style Analysis | [43879050974](https://github.com/vimeo/psalm/actions/runs/43879050974) | **full log** | - | gh api ok |  |
-| 133519402420 | orklah:property-references | Code Style Analysis | [43929959394](https://github.com/vimeo/psalm/actions/runs/43929959394) | **full log** | - | gh api ok |  |
-| 133974188399 | danog:taint-builtin-callable-flows | Code Style Analysis | [44064394641](https://github.com/vimeo/psalm/actions/runs/44064394641) | **full log** | - | gh api ok |  |
-| 134667646388 | orklah:assertion-finder-polarity | Code Style Analysis | [44265127734](https://github.com/vimeo/psalm/actions/runs/44265127734) | **full log** | - | gh api ok |  |
-| 134681977274 | orklah:assertion-finder-polarity | Code Style Analysis | [44269417316](https://github.com/vimeo/psalm/actions/runs/44269417316) | **full log** | - | gh api ok |  |
-| 134720606985 | danog:issue-cwe-ids | Code Style Analysis | [44280790639](https://github.com/vimeo/psalm/actions/runs/44280790639) | **full log** | - | gh api ok |  |
-| 134922031212 | danog:more-taint-sources | Code Style Analysis | [44338607110](https://github.com/vimeo/psalm/actions/runs/44338607110) | **full log** | - | gh api ok |  |
-| 134937821958 | danog:url-host-allowlist | Code Style Analysis | [44343016264](https://github.com/vimeo/psalm/actions/runs/44343016264) | **full log** | - | gh api ok |  |
-| 134938198265 | danog:more-taint-sources | Code Style Analysis | [44343124770](https://github.com/vimeo/psalm/actions/runs/44343124770) | **full log** | - | gh api ok |  |
-| 135049800521 | Aaqib-OSS:fix/13697-psalm-refactor-memory-limit | Code Style Analysis | [44226230172](https://github.com/vimeo/psalm/actions/runs/44226230172) | **full log** | - | gh api ok |  |
-| 135060343494 | master | Code Style Analysis | [44377466734](https://github.com/vimeo/psalm/actions/runs/44377466734) | **full log** | - | gh api ok |  |
-| 135061970533 | master | Code Style Analysis | [44377931003](https://github.com/vimeo/psalm/actions/runs/44377931003) | **full log** | - | gh api ok |  |
-| 135062019571 | master | Code Style Analysis | [44377945086](https://github.com/vimeo/psalm/actions/runs/44377945086) | **full log** | - | gh api ok |  |
-| 135062563939 | master | Code Style Analysis | [44378097802](https://github.com/vimeo/psalm/actions/runs/44378097802) | **full log** | - | gh api ok |  |
-| 135063902061 | master | Code Style Analysis | [44378474018](https://github.com/vimeo/psalm/actions/runs/44378474018) | **full log** | - | gh api ok |  |
-| 135064323579 | orklah:callmap-switch-providers | Code Style Analysis | [44378596368](https://github.com/vimeo/psalm/actions/runs/44378596368) | **full log** | - | gh api ok |  |
-| 135064981919 | master | Code Style Analysis | [44378779437](https://github.com/vimeo/psalm/actions/runs/44378779437) | **full log** | - | gh api ok |  |
-| 135072557542 | jirkace:fix/4845-notidentical-var-stack | Code Style Analysis | [44380908886](https://github.com/vimeo/psalm/actions/runs/44380908886) | **full log** | - | gh api ok |  |
-| 135074561668 | master | Code Style Analysis | [44381478906](https://github.com/vimeo/psalm/actions/runs/44381478906) | **full log** | - | gh api ok |  |
-| 135485857650 | b2pweb:fix-class-string-array | Code Style Analysis | [44502575647](https://github.com/vimeo/psalm/actions/runs/44502575647) | **full log** | - | gh api ok |  |
-| 135716028612 | danog:missing-extension-requirement | Code Style Analysis | [44568298059](https://github.com/vimeo/psalm/actions/runs/44568298059) | **full log** | - | gh api ok |  |
 | 135978109752 | alies-dev:alies-dev/branch-pushes-commit-extension-version-drift-to | Check PHP syntax | [44642881030](https://github.com/vimeo/psalm/actions/runs/44642881030) | **full log** | - | gh api ok |  |
-| 136458631060 | danog:database-taint-rows | Code Style Analysis | [44785352484](https://github.com/vimeo/psalm/actions/runs/44785352484) | **full log** | - | gh api ok |  |
-| 136460025685 | danog:phpclickhouse-database-annotations | Code Style Analysis | [44785749885](https://github.com/vimeo/psalm/actions/runs/44785749885) | **full log** | - | gh api ok |  |
-| 136469425115 | danog:database-taint-rows | Code Style Analysis | [44788391897](https://github.com/vimeo/psalm/actions/runs/44788391897) | **full log** | - | gh api ok |  |
-| 136469659799 | danog:phpclickhouse-database-annotations | Code Style Analysis | [44788398791](https://github.com/vimeo/psalm/actions/runs/44788398791) | **full log** | - | gh api ok |  |
-| 136478637472 | danog:database-taint-rows | Code Style Analysis | [44791097210](https://github.com/vimeo/psalm/actions/runs/44791097210) | **full log** | - | gh api ok |  |
-| 136478806937 | danog:phpclickhouse-database-annotations | Code Style Analysis | [44791145162](https://github.com/vimeo/psalm/actions/runs/44791145162) | **full log** | - | gh api ok |  |
-| 136496330923 | danog:database-taint-rows | Code Style Analysis | [44796181825](https://github.com/vimeo/psalm/actions/runs/44796181825) | **full log** | - | gh api ok |  |
-| 136496355061 | danog:phpclickhouse-database-annotations | Code Style Analysis | [44796187155](https://github.com/vimeo/psalm/actions/runs/44796187155) | **full log** | - | gh api ok |  |
-| 136506904970 | danog:database-taint-rows | Code Style Analysis | [44799289006](https://github.com/vimeo/psalm/actions/runs/44799289006) | **full log** | - | gh api ok |  |
-| 136507049537 | danog:phpclickhouse-database-annotations | Code Style Analysis | [44799329597](https://github.com/vimeo/psalm/actions/runs/44799329597) | **full log** | - | gh api ok |  |
-| 136510569322 | danog:database-taint-rows | Code Style Analysis | [44800350683](https://github.com/vimeo/psalm/actions/runs/44800350683) | **full log** | - | gh api ok |  |
-| 136510656982 | danog:phpclickhouse-database-annotations | Code Style Analysis | [44800375940](https://github.com/vimeo/psalm/actions/runs/44800375940) | **full log** | - | gh api ok |  |
-| 136522872980 | danog:database-taint-rows | Code Style Analysis | [44803939913](https://github.com/vimeo/psalm/actions/runs/44803939913) | **full log** | - | gh api ok |  |
-| 136522966244 | danog:phpclickhouse-database-annotations | Code Style Analysis | [44803965522](https://github.com/vimeo/psalm/actions/runs/44803965522) | **full log** | - | gh api ok |  |
-| 136847056793 | danog:lazy-ghost-initializer-constructor | Code Style Analysis | [44904494148](https://github.com/vimeo/psalm/actions/runs/44904494148) | **full log** | - | gh api ok |  |
-| 136852255681 | danog:native-constant-versions | Code Style Analysis | [44906218473](https://github.com/vimeo/psalm/actions/runs/44906218473) | **full log** | - | gh api ok |  |
-| 136904570368 | alies-dev:alies-dev/11931-star-projection | Code Style Analysis | [44923551253](https://github.com/vimeo/psalm/actions/runs/44923551253) | **full log** | - | gh api ok |  |
 | 137188577844 | master | unit - PHP 8.3 4/8 | [45016077315](https://github.com/vimeo/psalm/actions/runs/45016077315) | **full log** | - | gh api ok |  |
 | 137191455812 | alies-dev:alies-dev/array-map-invokable | unit - PHP 8.6 4/8 | [45017027413](https://github.com/vimeo/psalm/actions/runs/45017027413) | **full log** | - | gh api ok |  |
 | 137238031702 | jirkace:fix/11524-nullsafe-call-assertions | unit - PHP 8.3 4/8 | [45032193727](https://github.com/vimeo/psalm/actions/runs/45032193727) | **full log** | - | gh api ok |  |
-| 137263305393 | jirkace:fix/14074-internal-trait-self | Check PHP syntax | [45040393184](https://github.com/vimeo/psalm/actions/runs/45040393184) | **full log** | - | gh api ok |  |
-| 137263305540 | jirkace:fix/14074-internal-trait-self | Code Style Analysis | [45040393184](https://github.com/vimeo/psalm/actions/runs/45040393184) | **full log** | - | gh api ok |  |
 | 137403115578 | jirkace:fix/11504-template-of-scalar-type-checks | unit - PHP 8.3 4/8 | [45084913575](https://github.com/vimeo/psalm/actions/runs/45084913575) | **full log** | - | gh api ok |  |
 | 137589079717 | jirkace:fix/10737-array-column-property-references | unit - PHP 8.2 4/8 | [45144109514](https://github.com/vimeo/psalm/actions/runs/45144109514) | **full log** | - | gh api ok |  |
-| 137637376812 | danog:missing-extension-requirement | Code Style Analysis | [45158463997](https://github.com/vimeo/psalm/actions/runs/45158463997) | **full log** | - | gh api ok |  |
-| 137642439232 | master | Code Style Analysis | [45159939069](https://github.com/vimeo/psalm/actions/runs/45159939069) | **full log** | - | gh api ok |  |
-| 137645110077 | danog:extension-of-every-allowed-version | Code Style Analysis | [45160712580](https://github.com/vimeo/psalm/actions/runs/45160712580) | **full log** | - | gh api ok |  |
-| 137646622015 | danog:stubs-bundled-extensions | Code Style Analysis | [45161147352](https://github.com/vimeo/psalm/actions/runs/45161147352) | **full log** | - | gh api ok |  |
-| 137647309579 | master | Code Style Analysis | [45161359143](https://github.com/vimeo/psalm/actions/runs/45161359143) | **full log** | - | gh api ok |  |
-| 137659692267 | jirkace:fix/10740-isset-numeric-string-offset | Code Style Analysis | [45165048787](https://github.com/vimeo/psalm/actions/runs/45165048787) | **full log** | - | gh api ok |  |
-| 137659913598 | jirkace:fix/11263-extract-sealed-array | Code Style Analysis | [45165113113](https://github.com/vimeo/psalm/actions/runs/45165113113) | **full log** | - | gh api ok |  |
-| 137660209159 | jirkace:fix/14250-nested-assignment-non-empty | Code Style Analysis | [45165198324](https://github.com/vimeo/psalm/actions/runs/45165198324) | **full log** | - | gh api ok |  |
-| 137660239778 | jirkace:fix/14239-arrayaccess-destructure | Code Style Analysis | [45165206902](https://github.com/vimeo/psalm/actions/runs/45165206902) | **full log** | - | gh api ok |  |
-| 137665980598 | danog:pdo-sql-sinks | Code Style Analysis | [45166875041](https://github.com/vimeo/psalm/actions/runs/45166875041) | **full log** | - | gh api ok |  |
-| 137667027118 | jirkace:fix/10139-unknown-key-write-keeps-shape | Code Style Analysis | [45167173494](https://github.com/vimeo/psalm/actions/runs/45167173494) | **full log** | - | gh api ok |  |
-| 137667482676 | jirkace:feat/psalm-overload-methods | Code Style Analysis | [45167260027](https://github.com/vimeo/psalm/actions/runs/45167260027) | **full log** | - | gh api ok |  |
-| 137674637931 | danog:stubs-bundled-extensions | Code Style Analysis | [45169388208](https://github.com/vimeo/psalm/actions/runs/45169388208) | **full log** | - | gh api ok |  |
-| 137684615357 | danog:foreach-value-reset-shape | Code Style Analysis | [45172294194](https://github.com/vimeo/psalm/actions/runs/45172294194) | **full log** | - | gh api ok |  |
 | 137864414339 | orklah:ci-job-timeouts | unit - PHP 8.2 2/8 | [45223160781](https://github.com/vimeo/psalm/actions/runs/45223160781) | **full log** | - | gh api ok |  |
 | 137864414391 | orklah:ci-job-timeouts | unit - PHP 8.2 5/8 | [45223160781](https://github.com/vimeo/psalm/actions/runs/45223160781) | **full log** | - | gh api ok |  |
 | 137864414415 | orklah:ci-job-timeouts | unit - PHP 8.2 7/8 | [45223160781](https://github.com/vimeo/psalm/actions/runs/45223160781) | **full log** | - | gh api ok |  |
@@ -629,66 +309,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 137868276795 | orklah:type-mismatch-reporter | unit - PHP 8.2 5/8 | [45224685252](https://github.com/vimeo/psalm/actions/runs/45224685252) | **full log** | - | gh api ok |  |
 | 137868276835 | orklah:type-mismatch-reporter | unit - PHP 8.2 8/8 | [45224685252](https://github.com/vimeo/psalm/actions/runs/45224685252) | **full log** | - | gh api ok |  |
 | 137868276899 | orklah:type-mismatch-reporter | unit - PHP 8.2 7/8 | [45224685252](https://github.com/vimeo/psalm/actions/runs/45224685252) | **full log** | - | gh api ok |  |
-| 137926555532 | orklah:factor-method-static-call | Code Style Analysis | [45241307281](https://github.com/vimeo/psalm/actions/runs/45241307281) | **full log** | - | gh api ok |  |
-| 137931017880 | alies-dev:feat/debug-performance | Code Style Analysis | [45242629703](https://github.com/vimeo/psalm/actions/runs/45242629703) | **full log** | - | gh api ok |  |
-| 137936148898 | alies-dev:feat/debug-performance | Code Style Analysis | [45244080003](https://github.com/vimeo/psalm/actions/runs/45244080003) | **full log** | - | gh api ok |  |
-| 137942899544 | alies-dev:feat/debug-performance | Code Style Analysis | [45246031541](https://github.com/vimeo/psalm/actions/runs/45246031541) | **full log** | - | gh api ok |  |
-| 138315714510 | leonardsimonse:patch-1 | Code Style Analysis | [45353347919](https://github.com/vimeo/psalm/actions/runs/45353347919) | **full log** | - | gh api ok |  |
-| 138392013608 | alies-dev:ini-get-core-settings-return-type | Code Style Analysis | [45378778330](https://github.com/vimeo/psalm/actions/runs/45378778330) | **full log** | - | gh api ok |  |
-| 138401722478 | master | Code Style Analysis | [45381593662](https://github.com/vimeo/psalm/actions/runs/45381593662) | **full log** | - | gh api ok |  |
-| 138401773336 | jirkace:fix/14261-override-method-template | Code Style Analysis | [45381608478](https://github.com/vimeo/psalm/actions/runs/45381608478) | **full log** | - | gh api ok |  |
-| 138403494071 | jirkace:fix/11187-dom-collection-offsets | Code Style Analysis | [45382109167](https://github.com/vimeo/psalm/actions/runs/45382109167) | **full log** | - | gh api ok |  |
-| 138404311521 | master | Code Style Analysis | [45382340664](https://github.com/vimeo/psalm/actions/runs/45382340664) | **full log** | - | gh api ok |  |
-| 138404569528 | alies-dev:feat/perf-hot-files | Code Style Analysis | [45382417608](https://github.com/vimeo/psalm/actions/runs/45382417608) | **full log** | - | gh api ok |  |
-| 138404888460 | jirkace:fix/14049-template-key-value-of-identical | Code Style Analysis | [45382512970](https://github.com/vimeo/psalm/actions/runs/45382512970) | **full log** | - | gh api ok |  |
-| 138405919890 | master | Code Style Analysis | [45382810285](https://github.com/vimeo/psalm/actions/runs/45382810285) | **full log** | - | gh api ok |  |
-| 138406064703 | jirkace:fix/13462-static-in-extended-template | Code Style Analysis | [45382851617](https://github.com/vimeo/psalm/actions/runs/45382851617) | **full log** | - | gh api ok |  |
-| 138406091534 | jirkace:fix/12988-implemented-conditional-return | Code Style Analysis | [45382860171](https://github.com/vimeo/psalm/actions/runs/45382860171) | **full log** | - | gh api ok |  |
-| 138406462411 | master | Code Style Analysis | [45382965592](https://github.com/vimeo/psalm/actions/runs/45382965592) | **full log** | - | gh api ok |  |
-| 138406637215 | master | Code Style Analysis | [45383016723](https://github.com/vimeo/psalm/actions/runs/45383016723) | **full log** | - | gh api ok |  |
-| 138406992206 | master | Code Style Analysis | [45383118601](https://github.com/vimeo/psalm/actions/runs/45383118601) | **full log** | - | gh api ok |  |
-| 138409166241 | master | Code Style Analysis | [45383736754](https://github.com/vimeo/psalm/actions/runs/45383736754) | **full log** | - | gh api ok |  |
-| 138409266316 | alies-dev:alies-dev/support-template-contravariant-declaration-site | Code Style Analysis | [45383766078](https://github.com/vimeo/psalm/actions/runs/45383766078) | **full log** | - | gh api ok |  |
-| 138410097808 | jirkace:fix/12989-inline-var-conditional-param | Code Style Analysis | [45384010289](https://github.com/vimeo/psalm/actions/runs/45384010289) | **full log** | - | gh api ok |  |
-| 138411999351 | jirkace:fix/13489-pseudo-method-static-params | Code Style Analysis | [45384553464](https://github.com/vimeo/psalm/actions/runs/45384553464) | **full log** | - | gh api ok |  |
-| 138413210108 | jirkace:fix/11718-value-of-backed-enum-template | Code Style Analysis | [45384910650](https://github.com/vimeo/psalm/actions/runs/45384910650) | **full log** | - | gh api ok |  |
-| 138415879206 | jirkace:feat/7101-isset-definite-array-offset | Code Style Analysis | [45385692933](https://github.com/vimeo/psalm/actions/runs/45385692933) | **full log** | - | gh api ok |  |
-| 138490955037 | danog:db-taint-sprintf | Code Style Analysis | [45407189312](https://github.com/vimeo/psalm/actions/runs/45407189312) | **full log** | - | gh api ok |  |
-| 139486327905 | danog:mcp-server | Code Style Analysis | [45693900639](https://github.com/vimeo/psalm/actions/runs/45693900639) | **full log** | - | gh api ok |  |
-| 139967633456 | tlq5l:fix/config-path-not-a-file-14812 | Code Style Analysis | [45788893677](https://github.com/vimeo/psalm/actions/runs/45788893677) | **full log** | - | gh api ok |  |
-| 139981948379 | danog:array-map-callback-instanceof | Code Style Analysis | [45840900944](https://github.com/vimeo/psalm/actions/runs/45840900944) | **full log** | - | gh api ok |  |
-| 140468037819 | orklah:strict-is-single | Code Style Analysis | [45987888563](https://github.com/vimeo/psalm/actions/runs/45987888563) | **full log** | - | gh api ok |  |
-| 140687085715 | alies-dev:alies-dev/callable-param-name-then-operator | Code Style Analysis | [46052523384](https://github.com/vimeo/psalm/actions/runs/46052523384) | **full log** | - | gh api ok |  |
-| 140921353307 | orklah:perf-report-links | Code Style Analysis | [46126240727](https://github.com/vimeo/psalm/actions/runs/46126240727) | **full log** | - | gh api ok |  |
-| 141059220933 | jirkace:fix/15169-array-walk-named-args | Code Style Analysis | [46171017631](https://github.com/vimeo/psalm/actions/runs/46171017631) | **full log** | - | gh api ok |  |
-| 141877062259 | danog:scan-class-storage | Code Style Analysis | [46427182748](https://github.com/vimeo/psalm/actions/runs/46427182748) | **full log** | - | gh api ok |  |
-| 141890039758 | master | Code Style Analysis | [46430838390](https://github.com/vimeo/psalm/actions/runs/46430838390) | **full log** | - | gh api ok |  |
-| 141895750753 | danog:array-map-callback-instanceof | Code Style Analysis | [46432526585](https://github.com/vimeo/psalm/actions/runs/46432526585) | **full log** | - | gh api ok |  |
-| 141901359422 | danog:url-position-taint-restore | Code Style Analysis | [46434102695](https://github.com/vimeo/psalm/actions/runs/46434102695) | **full log** | - | gh api ok |  |
-| 141913929999 | danog:timing-unsafe-comparison | Code Style Analysis | [46437673217](https://github.com/vimeo/psalm/actions/runs/46437673217) | **full log** | - | gh api ok |  |
-| 141942418777 | danog:concat-query-redirect | Code Style Analysis | [46445703634](https://github.com/vimeo/psalm/actions/runs/46445703634) | **full log** | - | gh api ok |  |
-| 141942516444 | danog:url-start-cut-by-builtins | Code Style Analysis | [46445730459](https://github.com/vimeo/psalm/actions/runs/46445730459) | **full log** | - | gh api ok |  |
-| 142156823493 | orklah:taint-specialize-receiver-fixes | Code Style Analysis | [46506153778](https://github.com/vimeo/psalm/actions/runs/46506153778) | **full log** | - | gh api ok |  |
-| 142343921679 | tm1000:lsp-document-symbol | unit - 9 | [46559767286](https://github.com/vimeo/psalm/actions/runs/46559767286) | **full log** | - | gh api ok |  |
-| 142343921896 | tm1000:lsp-document-symbol | unit - PHP 8.6 1/8 | [46559767112](https://github.com/vimeo/psalm/actions/runs/46559767112) | **full log** | - | gh api ok |  |
-| 142535550650 | danog:mcp-server | Code Style Analysis | [46616646603](https://github.com/vimeo/psalm/actions/runs/46616646603) | **full log** | - | gh api ok |  |
-| 142582760353 | danog:class-constant-override-expanded | Code Style Analysis | [46630303006](https://github.com/vimeo/psalm/actions/runs/46630303006) | **full log** | - | gh api ok |  |
-| 142594451466 | danog:extension-sinks-without-extension | Code Style Analysis | [46633664043](https://github.com/vimeo/psalm/actions/runs/46633664043) | **full log** | - | gh api ok |  |
-| 142603711665 | danog:extension-sinks-without-extension | Code Style Analysis | [46636341922](https://github.com/vimeo/psalm/actions/runs/46636341922) | **full log** | - | gh api ok |  |
-| 142682285786 | danog:extension-sinks-without-extension | Code Style Analysis | [46658766597](https://github.com/vimeo/psalm/actions/runs/46658766597) | **full log** | - | gh api ok |  |
-| 143046329683 | danog:encoded-round-trips | Code Style Analysis | [46760159908](https://github.com/vimeo/psalm/actions/runs/46760159908) | **full log** | - | gh api ok |  |
-| 143278426303 | orklah:taint-resolution-memory | Code Style Analysis | [46828157025](https://github.com/vimeo/psalm/actions/runs/46828157025) | **full log** | - | gh api ok |  |
-| 143295467468 | orklah:taint-resolution-memory | Code Style Analysis | [46833227264](https://github.com/vimeo/psalm/actions/runs/46833227264) | **full log** | - | gh api ok |  |
-| 143366500912 | danog:number-taints | Code Style Analysis | [46854236679](https://github.com/vimeo/psalm/actions/runs/46854236679) | **full log** | - | gh api ok |  |
-| 143462082520 | danog:mixin-host-return-type-provider | Code Style Analysis | [46881669666](https://github.com/vimeo/psalm/actions/runs/46881669666) | **full log** | - | gh api ok |  |
-| 143470184389 | danog:phar-php86-symbols | Code Style Analysis | [46883992965](https://github.com/vimeo/psalm/actions/runs/46883992965) | **full log** | - | gh api ok |  |
-| 143470184664 | danog:phar-php86-symbols | Build and test the phar | [46883992965](https://github.com/vimeo/psalm/actions/runs/46883992965) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught Error: Undefined constant "STDERR" in Standard input code:2 |
-| 143471133479 | master | Code Style Analysis | [46884212855](https://github.com/vimeo/psalm/actions/runs/46884212855) | **full log** | - | gh api ok |  |
-| 143471133586 | master | Build and test the phar | [46884212855](https://github.com/vimeo/psalm/actions/runs/46884212855) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught Error: Undefined constant "STDERR" in Standard input code:2 |
-| 143478548201 | danog:fix-plugintest-use-order | Build and test the phar | [46886380403](https://github.com/vimeo/psalm/actions/runs/46886380403) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught Error: Undefined constant "STDERR" in Standard input code:2 |
-| 143482937600 | danog:phar-test-mcp-file | Code Style Analysis | [46887649538](https://github.com/vimeo/psalm/actions/runs/46887649538) | **full log** | - | gh api ok |  |
-| 143562349603 | danog:taint-bag-instances | Code Style Analysis | [46909951261](https://github.com/vimeo/psalm/actions/runs/46909951261) | **full log** | - | gh api ok |  |
-| 143717670960 | orklah:memory-breakdown-probe | Code Style Analysis | [46952548574](https://github.com/vimeo/psalm/actions/runs/46952548574) | **full log** | - | gh api ok |  |
 | 144005763660 | shu-chen-dot-ca:fix-13927-yield-in-echo | unit - 5 | [47034068421](https://github.com/vimeo/psalm/actions/runs/47034068421) | **full log** | - | gh api ok |  |
 | 144005763934 | shu-chen-dot-ca:fix-13927-yield-in-echo | unit - 8 | [47034068421](https://github.com/vimeo/psalm/actions/runs/47034068421) | **full log** | - | gh api ok |  |
 | 144005763942 | shu-chen-dot-ca:fix-13927-yield-in-echo | unit - 9 | [47034068421](https://github.com/vimeo/psalm/actions/runs/47034068421) | **full log** | - | gh api ok |  |
@@ -713,8 +333,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 144012046590 | shu-chen-dot-ca:fix-13938-deferred-const-new | unit - 3 | [47035946984](https://github.com/vimeo/psalm/actions/runs/47035946984) | **full log** | - | gh api ok |  |
 | 144012046602 | shu-chen-dot-ca:fix-13938-deferred-const-new | unit - 2 | [47035946984](https://github.com/vimeo/psalm/actions/runs/47035946984) | **full log** | - | gh api ok |  |
 | 144012046606 | shu-chen-dot-ca:fix-13938-deferred-const-new | unit - 9 | [47035946984](https://github.com/vimeo/psalm/actions/runs/47035946984) | **full log** | - | gh api ok |  |
-| 144255104458 | danog:url-scheme-after-literal-start | Code Style Analysis | [47106876795](https://github.com/vimeo/psalm/actions/runs/47106876795) | **full log** | - | gh api ok |  |
-| 144551615420 | arsalankhan786777:fix-15434-nullsafe-offset-narrowing | Code Style Analysis | [47189746749](https://github.com/vimeo/psalm/actions/runs/47189746749) | **full log** | - | gh api ok |  |
 | 144825773742 | ARAYN7011:fix/15570-get-debug-type-pseudo-names | unit - 1 | [47268729213](https://github.com/vimeo/psalm/actions/runs/47268729213) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function PHPUnit\Runner\ExecutionOrder\ReorderPipeline::fromConfiguration(), 3 passed in D:\a\psalm\psalm\vendor\brianium\paratest\src\WrapperRunner\Sui |
 | 144825773933 | ARAYN7011:fix/15570-get-debug-type-pseudo-names | unit - 4 | [47268729213](https://github.com/vimeo/psalm/actions/runs/47268729213) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function PHPUnit\Runner\ExecutionOrder\ReorderPipeline::fromConfiguration(), 3 passed in D:\a\psalm\psalm\vendor\brianium\paratest\src\WrapperRunner\Sui |
 | 144825773969 | ARAYN7011:fix/15570-get-debug-type-pseudo-names | unit - 8 | [47268729213](https://github.com/vimeo/psalm/actions/runs/47268729213) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function PHPUnit\Runner\ExecutionOrder\ReorderPipeline::fromConfiguration(), 3 passed in D:\a\psalm\psalm\vendor\brianium\paratest\src\WrapperRunner\Sui |
@@ -1087,8 +705,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 144876780498 | jirkace:fix/master-static-template-case2 | unit - PHP 8.6 1/8 | [47284187010](https://github.com/vimeo/psalm/actions/runs/47284187010) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function PHPUnit\Runner\ExecutionOrder\ReorderPipeline::fromConfiguration(), 3 passed in /home/runner/work/psalm/psalm/vendor/brianium/paratest/src/Wrap |
 | 144876780501 | jirkace:fix/master-static-template-case2 | unit - PHP 8.5 4/8 | [47284187010](https://github.com/vimeo/psalm/actions/runs/47284187010) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function PHPUnit\Runner\ExecutionOrder\ReorderPipeline::fromConfiguration(), 3 passed in /home/runner/work/psalm/psalm/vendor/brianium/paratest/src/Wrap |
 | 144876780569 | jirkace:fix/master-static-template-case2 | unit - PHP 8.6 3/8 | [47284187010](https://github.com/vimeo/psalm/actions/runs/47284187010) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function PHPUnit\Runner\ExecutionOrder\ReorderPipeline::fromConfiguration(), 3 passed in /home/runner/work/psalm/psalm/vendor/brianium/paratest/src/Wrap |
-| 145162439372 | danog:cli-only-overrides | Code Style Analysis | [47367854880](https://github.com/vimeo/psalm/actions/runs/47367854880) | **full log** | - | gh api ok |  |
-| 145381548532 | jirkace:fix/14874-spaced-byref-variadic-params | Code Style Analysis | [47430312960](https://github.com/vimeo/psalm/actions/runs/47430312960) | **full log** | - | gh api ok |  |
 | 145393388984 | xtrime-ru:taint-improvements | unit - 3 | [47433385957](https://github.com/vimeo/psalm/actions/runs/47433385957) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Psalm\Tests\Internal\Provider\FakeParserCacheProvider::hasChanged(string $file_path, string $file_contents): bool must be compatible with Psalm\Internal\Provider\ParserCacheProvider::hasC |
 | 145393436647 | xtrime-ru:taint-improvements | unit - PHP 8.3 1/8 | [47433387074](https://github.com/vimeo/psalm/actions/runs/47433387074) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Psalm\Tests\Internal\Provider\FakeParserCacheProvider::hasChanged(string $file_path, string $file_contents): bool must be compatible with Psalm\Internal\Provider\ParserCacheProvider::hasC |
 | 145393436747 | xtrime-ru:taint-improvements | unit - PHP 8.4 1/8 | [47433387074](https://github.com/vimeo/psalm/actions/runs/47433387074) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Psalm\Tests\Internal\Provider\FakeParserCacheProvider::hasChanged(string $file_path, string $file_contents): bool must be compatible with Psalm\Internal\Provider\ParserCacheProvider::hasC |
@@ -1101,23 +717,7 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 145406068531 | xtrime-ru:taint-improvements | unit - PHP 8.4 1/8 | [47436806561](https://github.com/vimeo/psalm/actions/runs/47436806561) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Psalm\Tests\Internal\Provider\FakeParserCacheProvider::hasChanged(string $file_path, string $file_contents): bool must be compatible with Psalm\Internal\Provider\ParserCacheProvider::hasC |
 | 145406068583 | xtrime-ru:taint-improvements | unit - PHP 8.5 1/8 | [47436806561](https://github.com/vimeo/psalm/actions/runs/47436806561) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Psalm\Tests\Internal\Provider\FakeParserCacheProvider::hasChanged(string $file_path, string $file_contents): bool must be compatible with Psalm\Internal\Provider\ParserCacheProvider::hasC |
 | 145406068725 | xtrime-ru:taint-improvements | unit - PHP 8.6 1/8 | [47436806561](https://github.com/vimeo/psalm/actions/runs/47436806561) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Psalm\Tests\Internal\Provider\FakeParserCacheProvider::hasChanged(string $file_path, string $file_contents): bool must be compatible with Psalm\Internal\Provider\ParserCacheProvider::hasC |
-| 145741980758 | orklah:library-stub-symbols | Code Style Analysis | [47541957429](https://github.com/vimeo/psalm/actions/runs/47541957429) | **full log** | - | gh api ok |  |
-| 146065850224 | orklah:loose-neq-redundant | Code Style Analysis | [47644391238](https://github.com/vimeo/psalm/actions/runs/47644391238) | **full log** | - | gh api ok |  |
-| 146256636243 | alies-dev:alies-dev/pfa-compile-errors-at-parse | Code Style Analysis | [47704759543](https://github.com/vimeo/psalm/actions/runs/47704759543) | **full log** | - | gh api ok |  |
-| 146258059755 | alies-dev:alies-dev/pfa-bound-argument-checks | Code Style Analysis | [47705203079](https://github.com/vimeo/psalm/actions/runs/47705203079) | **full log** | - | gh api ok |  |
-| 146258456114 | alies-dev:alies-dev/narrowed-property-survives-a-method-call-that-wr | Code Style Analysis | [47705326897](https://github.com/vimeo/psalm/actions/runs/47705326897) | **full log** | - | gh api ok |  |
-| 146260081701 | alies-dev:alies-dev/psalm-doesnt-consider-that-an-argument-could-be | Code Style Analysis | [47705845241](https://github.com/vimeo/psalm/actions/runs/47705845241) | **full log** | - | gh api ok |  |
-| 146260557991 | alies-dev:template-object-shape-key | Code Style Analysis | [47705995231](https://github.com/vimeo/psalm/actions/runs/47705995231) | **full log** | - | gh api ok |  |
-| 146277413336 | alies-dev:alies-dev/narrowed-property-survives-a-method-call-that-wr | Code Style Analysis | [47711318538](https://github.com/vimeo/psalm/actions/runs/47711318538) | **full log** | - | gh api ok |  |
-| 146277474241 | alies-dev:template-object-shape-key | Code Style Analysis | [47711336384](https://github.com/vimeo/psalm/actions/runs/47711336384) | **full log** | - | gh api ok |  |
 | 146289933107 | alies-dev:alies-dev/branch-pushes-commit-extension-version-drift-to | Check PHP syntax | [47715264185](https://github.com/vimeo/psalm/actions/runs/47715264185) | **full log** | - | gh api ok |  |
-| 146293327172 | alies-dev:alies-dev/property-becomes-mixed-after-a-call-to-a-method | Code Style Analysis | [47716327076](https://github.com/vimeo/psalm/actions/runs/47716327076) | **full log** | - | gh api ok |  |
-| 146296869132 | alies-dev:alies-dev/cant-use-generic-type-in-magic-property-in-trait | Code Style Analysis | [47717420596](https://github.com/vimeo/psalm/actions/runs/47717420596) | **full log** | - | gh api ok |  |
-| 146740858313 | xtrime-ru:diff-improvements | Code Style Analysis | [47851430137](https://github.com/vimeo/psalm/actions/runs/47851430137) | **full log** | - | gh api ok |  |
-| 146740870103 | xtrime-ru:taint-diff-improvements | Code Style Analysis | [47851432563](https://github.com/vimeo/psalm/actions/runs/47851432563) | **full log** | - | gh api ok |  |
-| 147482114412 | danog:loop-break-property-unknown | Code Style Analysis | [48067743019](https://github.com/vimeo/psalm/actions/runs/48067743019) | **full log** | - | gh api ok |  |
-| 147790614257 | Robotcell:fix-16362-wrapper-iterator-default | Code Style Analysis | [48154647703](https://github.com/vimeo/psalm/actions/runs/48154647703) | **full log** | - | gh api ok |  |
-| 147919038396 | Asimmirzac:nullable-list-identity-narrowing | Code Style Analysis | [48191164742](https://github.com/vimeo/psalm/actions/runs/48191164742) | **full log** | - | gh api ok |  |
 | 148919331120 | jirkace:fix/13922-repeated-case-label-in-fall-through | unit - 2 | [48478336126](https://github.com/vimeo/psalm/actions/runs/48478336126) | **full log** | - | gh api ok |  |
 | 148919331405 | jirkace:fix/13922-repeated-case-label-in-fall-through | unit - 11 | [48478336126](https://github.com/vimeo/psalm/actions/runs/48478336126) | **full log** | - | gh api ok |  |
 | 148919331444 | jirkace:fix/13922-repeated-case-label-in-fall-through | unit - 7 | [48478336126](https://github.com/vimeo/psalm/actions/runs/48478336126) | **full log** | - | gh api ok |  |
@@ -1250,11 +850,1583 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 148941967720 | jirkace:fix/10553-nullsafe-result-not-null-where-receiver-is | unit - 2 | [48485116299](https://github.com/vimeo/psalm/actions/runs/48485116299) | **full log** | - | gh api ok |  |
 | 148941967929 | jirkace:fix/10553-nullsafe-result-not-null-where-receiver-is | unit - 8 | [48485116299](https://github.com/vimeo/psalm/actions/runs/48485116299) | **full log** | - | gh api ok |  |
 | 148941967974 | jirkace:fix/10553-nullsafe-result-not-null-where-receiver-is | unit - 6 | [48485116299](https://github.com/vimeo/psalm/actions/runs/48485116299) | **full log** | - | gh api ok |  |
-| 149022165599 | pcbeingused33:fix/16358-nested-class-templates | Code Style Analysis | [48509016457](https://github.com/vimeo/psalm/actions/runs/48509016457) | **full log** | - | gh api ok |  |
-| 149188392948 | danog:nullable-tostring-escape | Code Style Analysis | [48556873019](https://github.com/vimeo/psalm/actions/runs/48556873019) | **full log** | - | gh api ok |  |
-| 149206340711 | danog:taint-property-type | Code Style Analysis | [48561939646](https://github.com/vimeo/psalm/actions/runs/48561939646) | **full log** | - | gh api ok |  |
-| 149422496820 | danog:flow-return-properties | Code Style Analysis | [48622001942](https://github.com/vimeo/psalm/actions/runs/48622001942) | **full log** | - | gh api ok |  |
-| 150142267213 | jirkace:fix/11436-preloaded-stub-override | Code Style Analysis | [48830216250](https://github.com/vimeo/psalm/actions/runs/48830216250) | **full log** | - | gh api ok |  |
 | 150276721853 | jirkace:fix/10511-indexed-access-template-return | Hack conformance | [48868070263](https://github.com/vimeo/psalm/actions/runs/48868070263) | **full log** | - | gh api ok |  |
-| 150636208990 | Asimmirzac:nullable-list-identity-narrowing | Code Style Analysis | [48975598787](https://github.com/vimeo/psalm/actions/runs/48975598787) | **full log** | - | gh api ok |  |
-| 150636808227 | pawell67:fix/16542-mixin-same-class | Code Style Analysis | [48975785647](https://github.com/vimeo/psalm/actions/runs/48975785647) | **full log** | - | gh api ok |  |
+| 153790197270 | alies-dev:taint-source-properties-params | Hack conformance | [49899809225](https://github.com/vimeo/psalm/actions/runs/49899809225) | **full log** | - | gh api ok |  |
+| 154389091263 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 3 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389091753 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 9 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389091853 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 1 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389091855 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 11 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389091930 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 6 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389092041 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 5 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389092056 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 12 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389092089 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 2 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389092106 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 7 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389092110 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 10 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389092149 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 8 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154389092333 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 4 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390279790 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 4 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280206 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 12 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280234 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 6 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280338 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 11 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280396 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 3 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280417 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 10 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280442 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 5 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280456 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 7 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280491 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 2 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280533 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 9 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280608 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 8 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154390280646 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 1 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394554842 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 4 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555247 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 11 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555268 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 8 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555444 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 5 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555504 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 6 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555545 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 12 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555592 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 3 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555593 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 9 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555602 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 1 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555608 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 2 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555616 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 10 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 154394555699 | alies-dev:alies-dev/addtaintsinterface-is-not-dispatched-for-a-prope | unit - 7 | [50077527930](https://github.com/vimeo/psalm/actions/runs/50077527930) | **full log** | - | gh api ok |  |
+| 155260995880 | GromNaN:PHPC-2839 | unit - 3 | [50331767022](https://github.com/vimeo/psalm/actions/runs/50331767022) | **full log** | - | gh api ok | PHP Fatal error:  Uncaught Error: Class "ParaTest\WrapperRunner\WorkerCrashedException" not found in D:\a\psalm\psalm\vendor\brianium\paratest\src\WrapperRunner\WrapperWorker.php:184 |
+| 155420788906 | sanketpatel32:devin/1797561345-constant-diff-methods | unit - PHP 8.3 2/8 | [50377616400](https://github.com/vimeo/psalm/actions/runs/50377616400) | **full log** | - | gh api ok |  |
+| 155420789160 | sanketpatel32:devin/1797561345-constant-diff-methods | unit - PHP 8.2 6/8 | [50377616400](https://github.com/vimeo/psalm/actions/runs/50377616400) | **full log** | - | gh api ok |  |
+| 155420789262 | sanketpatel32:devin/1797561345-constant-diff-methods | unit - PHP 8.2 5/8 | [50377616400](https://github.com/vimeo/psalm/actions/runs/50377616400) | **full log** | - | gh api ok |  |
+| 155420789905 | sanketpatel32:devin/1797561345-constant-diff-methods | unit - 6 | [50377616557](https://github.com/vimeo/psalm/actions/runs/50377616557) | **full log** | - | gh api ok |  |
+| 155423839507 | master | Code Style Analysis | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423839862 | master | Build and test the phar | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423839905 | master | Check PHP syntax | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423839936 | master | Hack conformance | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423839992 | master | unit - PHP 8.3 4/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840017 | master | unit - PHP 8.2 3/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840054 | master | unit - PHP 8.3 3/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840078 | master | unit - PHP 8.2 8/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840099 | master | unit - PHP 8.6 2/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840124 | master | unit - PHP 8.6 4/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840142 | master | unit - PHP 8.6 3/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840144 | master | unit - PHP 8.4 4/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840149 | master | unit - PHP 8.5 7/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840155 | master | unit - PHP 8.3 6/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840179 | master | unit - PHP 8.3 5/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840187 | master | unit - PHP 8.2 1/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840194 | master | unit - PHP 8.2 2/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840195 | master | unit - PHP 8.2 7/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840211 | master | unit - PHP 8.3 7/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840222 | master | unit - PHP 8.4 3/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840224 | master | unit - PHP 8.4 1/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840229 | master | unit - PHP 8.2 6/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840234 | master | unit - PHP 8.3 1/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840243 | master | unit - PHP 8.6 8/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840268 | master | unit - PHP 8.3 8/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840317 | master | unit - PHP 8.4 2/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840347 | master | unit - PHP 8.5 2/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840377 | master | unit - PHP 8.5 1/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840400 | master | unit - PHP 8.5 6/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840405 | master | unit - PHP 8.4 7/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840451 | master | unit - PHP 8.4 5/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840462 | master | unit - PHP 8.5 3/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840464 | master | unit - PHP 8.5 5/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155423840674 | master | unit - PHP 8.4 8/8 | [50378386907](https://github.com/vimeo/psalm/actions/runs/50378386907) | **full log** | - | gh api ok |  |
+| 155424036855 | master | unit - 8 | [50378386846](https://github.com/vimeo/psalm/actions/runs/50378386846) | **full log** | - | gh api ok |  |
+| 155424036907 | master | unit - 10 | [50378386846](https://github.com/vimeo/psalm/actions/runs/50378386846) | **full log** | - | gh api ok |  |
+| 155424037051 | master | unit - 9 | [50378386846](https://github.com/vimeo/psalm/actions/runs/50378386846) | **full log** | - | gh api ok |  |
+| 155424037052 | master | unit - 2 | [50378386846](https://github.com/vimeo/psalm/actions/runs/50378386846) | **full log** | - | gh api ok |  |
+| 155424037058 | master | unit - 5 | [50378386846](https://github.com/vimeo/psalm/actions/runs/50378386846) | **full log** | - | gh api ok |  |
+| 155424037221 | master | unit - 11 | [50378386846](https://github.com/vimeo/psalm/actions/runs/50378386846) | **full log** | - | gh api ok |  |
+| 157197957826 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 7 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958197 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 11 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958236 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 2 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958311 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 8 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958317 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 4 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958368 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 12 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958376 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 10 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958406 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 6 | [50923548323](https://github.com/vimeo/psalm/actions/runs/50923548323) | **full log** | - | gh api ok |  |
+| 157197958416 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.6 2/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197958465 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 5/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197958470 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 7/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197958492 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 2/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197958588 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.6 6/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197958750 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.2 5/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197959216 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.4 5/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197959343 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 5/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197959393 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 3/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197959409 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 2/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197959497 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.4 3/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197959533 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 4/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157197959573 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.2 3/8 | [50923548447](https://github.com/vimeo/psalm/actions/runs/50923548447) | **full log** | - | gh api ok |  |
+| 157198141134 | orklah:strict-non-literal-offsets | unit - 11 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141430 | orklah:strict-non-literal-offsets | unit - 6 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141451 | orklah:strict-non-literal-offsets | unit - 7 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141535 | orklah:strict-non-literal-offsets | unit - 10 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141578 | orklah:strict-non-literal-offsets | unit - 4 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141613 | orklah:strict-non-literal-offsets | unit - 2 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141664 | orklah:strict-non-literal-offsets | unit - 12 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141687 | orklah:strict-non-literal-offsets | unit - 5 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198141695 | orklah:strict-non-literal-offsets | unit - 8 | [50923603501](https://github.com/vimeo/psalm/actions/runs/50923603501) | **full log** | - | gh api ok |  |
+| 157198143678 | orklah:strict-non-literal-offsets | unit - PHP 8.4 7/8 | [50923603452](https://github.com/vimeo/psalm/actions/runs/50923603452) | **full log** | - | gh api ok |  |
+| 157198143695 | orklah:strict-non-literal-offsets | unit - PHP 8.5 3/8 | [50923603452](https://github.com/vimeo/psalm/actions/runs/50923603452) | **full log** | - | gh api ok |  |
+| 157198143770 | orklah:strict-non-literal-offsets | unit - PHP 8.4 3/8 | [50923603452](https://github.com/vimeo/psalm/actions/runs/50923603452) | **full log** | - | gh api ok |  |
+| 157198143804 | orklah:strict-non-literal-offsets | unit - PHP 8.4 8/8 | [50923603452](https://github.com/vimeo/psalm/actions/runs/50923603452) | **full log** | - | gh api ok |  |
+| 157198143828 | orklah:strict-non-literal-offsets | unit - PHP 8.4 5/8 | [50923603452](https://github.com/vimeo/psalm/actions/runs/50923603452) | **full log** | - | gh api ok |  |
+| 157198143917 | orklah:strict-non-literal-offsets | unit - PHP 8.6 5/8 | [50923603452](https://github.com/vimeo/psalm/actions/runs/50923603452) | **full log** | - | gh api ok |  |
+| 157198144112 | orklah:strict-non-literal-offsets | unit - PHP 8.3 4/8 | [50923603452](https://github.com/vimeo/psalm/actions/runs/50923603452) | **full log** | - | gh api ok |  |
+| 157200516151 | jirkace:fix/17165-template-offset-coalesce | unit - 6 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516555 | jirkace:fix/17165-template-offset-coalesce | unit - 5 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516580 | jirkace:fix/17165-template-offset-coalesce | unit - 10 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516600 | jirkace:fix/17165-template-offset-coalesce | unit - 11 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516634 | jirkace:fix/17165-template-offset-coalesce | unit - 4 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516671 | jirkace:fix/17165-template-offset-coalesce | unit - 2 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516672 | jirkace:fix/17165-template-offset-coalesce | unit - 8 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516771 | jirkace:fix/17165-template-offset-coalesce | unit - 7 | [50924307687](https://github.com/vimeo/psalm/actions/runs/50924307687) | **full log** | - | gh api ok |  |
+| 157200516812 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.2 6/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200516874 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.6 5/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200516963 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.2 2/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517002 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.2 5/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517018 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.3 2/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517038 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.5 3/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517126 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.5 4/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517151 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.5 6/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517154 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.6 2/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517160 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.5 7/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517188 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.4 7/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517194 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.3 3/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517223 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.3 6/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200517316 | jirkace:fix/17165-template-offset-coalesce | unit - PHP 8.5 2/8 | [50924307653](https://github.com/vimeo/psalm/actions/runs/50924307653) | **full log** | - | gh api ok |  |
+| 157200544715 | orklah:codebase-symbol-lookup | unit - PHP 8.2 8/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544717 | orklah:codebase-symbol-lookup | unit - PHP 8.2 2/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544753 | orklah:codebase-symbol-lookup | unit - PHP 8.6 2/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544778 | orklah:codebase-symbol-lookup | unit - PHP 8.3 2/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544780 | orklah:codebase-symbol-lookup | unit - PHP 8.2 5/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544794 | orklah:codebase-symbol-lookup | unit - PHP 8.2 6/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544795 | orklah:codebase-symbol-lookup | unit - PHP 8.2 3/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544835 | orklah:codebase-symbol-lookup | unit - PHP 8.4 5/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544836 | orklah:codebase-symbol-lookup | unit - PHP 8.3 5/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544837 | orklah:codebase-symbol-lookup | unit - PHP 8.4 6/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544845 | orklah:codebase-symbol-lookup | unit - PHP 8.5 6/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544870 | orklah:codebase-symbol-lookup | unit - PHP 8.5 5/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544927 | orklah:codebase-symbol-lookup | unit - PHP 8.5 3/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544953 | orklah:codebase-symbol-lookup | unit - PHP 8.4 4/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200544981 | orklah:codebase-symbol-lookup | unit - PHP 8.5 8/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200545017 | orklah:codebase-symbol-lookup | unit - PHP 8.6 3/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200545067 | orklah:codebase-symbol-lookup | unit - PHP 8.6 5/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200545211 | orklah:codebase-symbol-lookup | unit - PHP 8.6 4/8 | [50924315878](https://github.com/vimeo/psalm/actions/runs/50924315878) | **full log** | - | gh api ok |  |
+| 157200617935 | orklah:codebase-symbol-lookup | unit - 12 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200617973 | orklah:codebase-symbol-lookup | unit - 5 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200617979 | orklah:codebase-symbol-lookup | unit - 7 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200618041 | orklah:codebase-symbol-lookup | unit - 11 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200618099 | orklah:codebase-symbol-lookup | unit - 4 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200618158 | orklah:codebase-symbol-lookup | unit - 8 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200618204 | orklah:codebase-symbol-lookup | unit - 6 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200618278 | orklah:codebase-symbol-lookup | unit - 10 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157200618311 | orklah:codebase-symbol-lookup | unit - 2 | [50924315870](https://github.com/vimeo/psalm/actions/runs/50924315870) | **full log** | - | gh api ok |  |
+| 157201545738 | master | unit - PHP 8.4 6/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201545805 | master | unit - PHP 8.2 3/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201545829 | master | unit - PHP 8.3 2/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201545945 | master | unit - PHP 8.3 8/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546033 | master | unit - PHP 8.3 6/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546046 | master | unit - PHP 8.5 2/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546053 | master | unit - PHP 8.3 3/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546077 | master | unit - PHP 8.5 3/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546107 | master | unit - PHP 8.5 5/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546131 | master | unit - PHP 8.6 3/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546158 | master | unit - PHP 8.2 5/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546221 | master | unit - PHP 8.5 6/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157201546253 | master | unit - PHP 8.6 6/8 | [50924519099](https://github.com/vimeo/psalm/actions/runs/50924519099) | **full log** | - | gh api ok |  |
+| 157202808558 | orklah:simplify-function-call-analyzer | unit - 5 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202808945 | orklah:simplify-function-call-analyzer | unit - 7 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202808977 | orklah:simplify-function-call-analyzer | unit - 10 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202808985 | orklah:simplify-function-call-analyzer | unit - 6 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202809074 | orklah:simplify-function-call-analyzer | unit - 11 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202809086 | orklah:simplify-function-call-analyzer | unit - 12 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202809116 | orklah:simplify-function-call-analyzer | unit - 4 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202809171 | orklah:simplify-function-call-analyzer | unit - 8 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202809190 | orklah:simplify-function-call-analyzer | unit - 2 | [50924994900](https://github.com/vimeo/psalm/actions/runs/50924994900) | **full log** | - | gh api ok |  |
+| 157202954337 | orklah:invariant-template-argument | unit - 5 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954717 | orklah:invariant-template-argument | unit - 11 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954768 | orklah:invariant-template-argument | unit - 8 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954778 | orklah:invariant-template-argument | unit - 2 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954804 | orklah:invariant-template-argument | unit - 10 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954827 | orklah:invariant-template-argument | unit - 7 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954840 | orklah:invariant-template-argument | unit - 4 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954847 | orklah:invariant-template-argument | unit - 12 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954941 | orklah:invariant-template-argument | unit - 6 | [50925037577](https://github.com/vimeo/psalm/actions/runs/50925037577) | **full log** | - | gh api ok |  |
+| 157202954974 | orklah:invariant-template-argument | unit - PHP 8.4 2/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202954985 | orklah:invariant-template-argument | unit - PHP 8.4 5/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955033 | orklah:invariant-template-argument | unit - PHP 8.4 7/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955056 | orklah:invariant-template-argument | unit - PHP 8.3 7/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955091 | orklah:invariant-template-argument | unit - PHP 8.5 2/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955169 | orklah:invariant-template-argument | unit - PHP 8.5 8/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955210 | orklah:invariant-template-argument | unit - PHP 8.6 5/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955296 | orklah:invariant-template-argument | unit - PHP 8.6 3/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955467 | orklah:invariant-template-argument | unit - PHP 8.2 2/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955511 | orklah:invariant-template-argument | unit - PHP 8.3 4/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955543 | orklah:invariant-template-argument | unit - PHP 8.2 6/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955544 | orklah:invariant-template-argument | unit - PHP 8.3 6/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955570 | orklah:invariant-template-argument | unit - PHP 8.2 5/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202955585 | orklah:invariant-template-argument | unit - PHP 8.4 6/8 | [50925037593](https://github.com/vimeo/psalm/actions/runs/50925037593) | **full log** | - | gh api ok |  |
+| 157202960901 | master | unit - 6 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961259 | master | unit - 12 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961273 | master | unit - 11 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961300 | master | unit - 7 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961395 | master | unit - 2 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961410 | master | unit - 4 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961541 | master | unit - 5 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961574 | master | unit - 8 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157202961733 | master | unit - 10 | [50924519072](https://github.com/vimeo/psalm/actions/runs/50924519072) | **full log** | - | gh api ok |  |
+| 157203284919 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.2 4/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203284969 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.6 2/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203284991 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.2 2/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285000 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.3 8/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285006 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.4 5/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285035 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.4 4/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285039 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.4 7/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285041 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.3 5/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285048 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.2 6/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285071 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.4 3/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285087 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.4 6/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285089 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.3 6/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285122 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.4 8/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285205 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.5 4/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285342 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.6 6/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285428 | jirkace:fix/class-string-of-a-union-bound | unit - PHP 8.5 6/8 | [50925134593](https://github.com/vimeo/psalm/actions/runs/50925134593) | **full log** | - | gh api ok |  |
+| 157203285522 | jirkace:fix/class-string-of-a-union-bound | unit - 12 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285537 | jirkace:fix/class-string-of-a-union-bound | unit - 5 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285569 | jirkace:fix/class-string-of-a-union-bound | unit - 2 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285615 | jirkace:fix/class-string-of-a-union-bound | unit - 11 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285637 | jirkace:fix/class-string-of-a-union-bound | unit - 7 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285651 | jirkace:fix/class-string-of-a-union-bound | unit - 8 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285733 | jirkace:fix/class-string-of-a-union-bound | unit - 6 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285838 | jirkace:fix/class-string-of-a-union-bound | unit - 10 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203285863 | jirkace:fix/class-string-of-a-union-bound | unit - 4 | [50925134786](https://github.com/vimeo/psalm/actions/runs/50925134786) | **full log** | - | gh api ok |  |
+| 157203485532 | orklah:closure-in-property-taint | unit - 5 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203485859 | orklah:closure-in-property-taint | unit - 11 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203485908 | orklah:closure-in-property-taint | unit - 12 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203485952 | orklah:closure-in-property-taint | unit - 8 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203485958 | orklah:closure-in-property-taint | unit - 7 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203485988 | orklah:closure-in-property-taint | unit - 6 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203486083 | orklah:closure-in-property-taint | unit - 4 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203486161 | orklah:closure-in-property-taint | unit - 10 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203486190 | orklah:closure-in-property-taint | unit - 2 | [50925193071](https://github.com/vimeo/psalm/actions/runs/50925193071) | **full log** | - | gh api ok |  |
+| 157203486973 | orklah:closure-in-property-taint | unit - PHP 8.4 5/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487030 | orklah:closure-in-property-taint | unit - PHP 8.2 3/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487065 | orklah:closure-in-property-taint | unit - PHP 8.6 3/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487067 | orklah:closure-in-property-taint | unit - PHP 8.4 6/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487101 | orklah:closure-in-property-taint | unit - PHP 8.2 6/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487115 | orklah:closure-in-property-taint | unit - PHP 8.2 7/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487124 | orklah:closure-in-property-taint | unit - PHP 8.3 5/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487160 | orklah:closure-in-property-taint | unit - PHP 8.2 2/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487220 | orklah:closure-in-property-taint | unit - PHP 8.3 7/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487227 | orklah:closure-in-property-taint | unit - PHP 8.6 2/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487265 | orklah:closure-in-property-taint | unit - PHP 8.5 3/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487337 | orklah:closure-in-property-taint | unit - PHP 8.5 2/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487395 | orklah:closure-in-property-taint | unit - PHP 8.4 2/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157203487399 | orklah:closure-in-property-taint | unit - PHP 8.4 4/8 | [50925193239](https://github.com/vimeo/psalm/actions/runs/50925193239) | **full log** | - | gh api ok |  |
+| 157204238673 | orklah:nested-write-taints | unit - 7 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204238678 | orklah:nested-write-taints | unit - 12 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204238700 | orklah:nested-write-taints | unit - 11 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204238733 | orklah:nested-write-taints | unit - 2 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204238744 | orklah:nested-write-taints | unit - 8 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204238920 | orklah:nested-write-taints | unit - 5 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204238925 | orklah:nested-write-taints | unit - 10 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204239052 | orklah:nested-write-taints | unit - 6 | [50925407695](https://github.com/vimeo/psalm/actions/runs/50925407695) | **full log** | - | gh api ok |  |
+| 157204240578 | orklah:nested-write-taints | unit - PHP 8.5 3/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240580 | orklah:nested-write-taints | unit - PHP 8.2 2/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240593 | orklah:nested-write-taints | unit - PHP 8.2 7/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240635 | orklah:nested-write-taints | unit - PHP 8.4 2/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240673 | orklah:nested-write-taints | unit - PHP 8.3 7/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240681 | orklah:nested-write-taints | unit - PHP 8.6 5/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240685 | orklah:nested-write-taints | unit - PHP 8.5 8/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240694 | orklah:nested-write-taints | unit - PHP 8.2 5/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240729 | orklah:nested-write-taints | unit - PHP 8.3 2/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240816 | orklah:nested-write-taints | unit - PHP 8.2 4/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240841 | orklah:nested-write-taints | unit - PHP 8.4 5/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240979 | orklah:nested-write-taints | unit - PHP 8.4 8/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204240990 | orklah:nested-write-taints | unit - PHP 8.5 5/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157204241059 | orklah:nested-write-taints | unit - PHP 8.4 7/8 | [50925407742](https://github.com/vimeo/psalm/actions/runs/50925407742) | **full log** | - | gh api ok |  |
+| 157205021480 | jirkace:feat/13298-base-check | unit - 6 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205021889 | jirkace:feat/13298-base-check | unit - 4 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205021907 | jirkace:feat/13298-base-check | unit - 12 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205021957 | jirkace:feat/13298-base-check | unit - 10 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205021968 | jirkace:feat/13298-base-check | unit - 2 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205021973 | jirkace:feat/13298-base-check | unit - 11 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205021984 | jirkace:feat/13298-base-check | unit - 7 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205022101 | jirkace:feat/13298-base-check | unit - 5 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205022169 | jirkace:feat/13298-base-check | unit - 8 | [50925643536](https://github.com/vimeo/psalm/actions/runs/50925643536) | **full log** | - | gh api ok |  |
+| 157205029126 | jirkace:feat/13298-base-check | unit - PHP 8.3 3/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029129 | jirkace:feat/13298-base-check | unit - PHP 8.2 5/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029141 | jirkace:feat/13298-base-check | unit - PHP 8.2 3/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029145 | jirkace:feat/13298-base-check | unit - PHP 8.2 7/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029216 | jirkace:feat/13298-base-check | unit - PHP 8.5 7/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029245 | jirkace:feat/13298-base-check | unit - PHP 8.5 6/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029392 | jirkace:feat/13298-base-check | unit - PHP 8.6 7/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029396 | jirkace:feat/13298-base-check | unit - PHP 8.4 3/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029466 | jirkace:feat/13298-base-check | unit - PHP 8.6 6/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029507 | jirkace:feat/13298-base-check | unit - PHP 8.6 5/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205029540 | jirkace:feat/13298-base-check | unit - PHP 8.3 7/8 | [50925643551](https://github.com/vimeo/psalm/actions/runs/50925643551) | **full log** | - | gh api ok |  |
+| 157205910459 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.2 2/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910494 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.3 3/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910513 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.3 7/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910520 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.2 3/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910534 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.3 5/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910588 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.5 4/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910592 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.2 6/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910606 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.6 2/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910623 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.4 3/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910629 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.4 2/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910648 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.5 6/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910676 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.5 7/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910694 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.5 5/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910731 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.6 3/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910736 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.6 6/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910744 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - PHP 8.6 7/8 | [50925917636](https://github.com/vimeo/psalm/actions/runs/50925917636) | **full log** | - | gh api ok |  |
+| 157205910924 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 11 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205910930 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 7 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205910977 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 12 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205910987 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 8 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205910992 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 2 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205911013 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 5 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205911107 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 4 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205911117 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 10 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157205911187 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 6 | [50925917664](https://github.com/vimeo/psalm/actions/runs/50925917664) | **full log** | - | gh api ok |  |
+| 157206023327 | orklah:claude/taint-flow-graph-file | unit - 2 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023667 | orklah:claude/taint-flow-graph-file | unit - 4 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023675 | orklah:claude/taint-flow-graph-file | unit - 7 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023725 | orklah:claude/taint-flow-graph-file | unit - 11 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023763 | orklah:claude/taint-flow-graph-file | unit - 5 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023858 | orklah:claude/taint-flow-graph-file | unit - 6 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023861 | orklah:claude/taint-flow-graph-file | unit - 8 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023867 | orklah:claude/taint-flow-graph-file | unit - 10 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206023958 | orklah:claude/taint-flow-graph-file | unit - 12 | [50925951129](https://github.com/vimeo/psalm/actions/runs/50925951129) | **full log** | - | gh api ok |  |
+| 157206025286 | orklah:claude/taint-flow-graph-file | unit - PHP 8.2 5/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025319 | orklah:claude/taint-flow-graph-file | unit - PHP 8.5 8/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025347 | orklah:claude/taint-flow-graph-file | unit - PHP 8.2 3/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025366 | orklah:claude/taint-flow-graph-file | unit - PHP 8.5 3/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025385 | orklah:claude/taint-flow-graph-file | unit - PHP 8.2 2/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025405 | orklah:claude/taint-flow-graph-file | unit - PHP 8.3 2/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025416 | orklah:claude/taint-flow-graph-file | unit - PHP 8.2 6/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025440 | orklah:claude/taint-flow-graph-file | unit - PHP 8.5 7/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025491 | orklah:claude/taint-flow-graph-file | unit - PHP 8.4 5/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025514 | orklah:claude/taint-flow-graph-file | unit - PHP 8.3 8/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025574 | orklah:claude/taint-flow-graph-file | unit - PHP 8.3 7/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025588 | orklah:claude/taint-flow-graph-file | unit - PHP 8.6 6/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025596 | orklah:claude/taint-flow-graph-file | unit - PHP 8.6 4/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025619 | orklah:claude/taint-flow-graph-file | unit - PHP 8.4 8/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025662 | orklah:claude/taint-flow-graph-file | unit - PHP 8.4 3/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157206025711 | orklah:claude/taint-flow-graph-file | unit - PHP 8.6 3/8 | [50925951349](https://github.com/vimeo/psalm/actions/runs/50925951349) | **full log** | - | gh api ok |  |
+| 157208553038 | orklah:simplify-function-call-analyzer | unit - 10 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553341 | orklah:simplify-function-call-analyzer | unit - 5 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553385 | orklah:simplify-function-call-analyzer | unit - 4 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553410 | orklah:simplify-function-call-analyzer | unit - 6 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553508 | orklah:simplify-function-call-analyzer | unit - 11 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553596 | orklah:simplify-function-call-analyzer | unit - 7 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553600 | orklah:simplify-function-call-analyzer | unit - 8 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553695 | orklah:simplify-function-call-analyzer | unit - 12 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157208553760 | orklah:simplify-function-call-analyzer | unit - 2 | [50926719427](https://github.com/vimeo/psalm/actions/runs/50926719427) | **full log** | - | gh api ok |  |
+| 157209657545 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 8 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209657592 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 5 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209657722 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 6 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209657766 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 4 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209657781 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 11 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209657787 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 2 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209657789 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 7 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209657794 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 10 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209658204 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 12 | [50927042899](https://github.com/vimeo/psalm/actions/runs/50927042899) | **full log** | - | gh api ok |  |
+| 157209658383 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.6 6/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658405 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.5 3/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658419 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.5 6/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658502 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.6 2/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658560 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.6 8/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658921 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.5 5/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658960 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.5 2/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658986 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.4 2/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209658998 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.4 6/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209659000 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.3 2/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209659088 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.4 3/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209659109 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.2 6/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209659136 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.2 3/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209659215 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.3 6/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209659257 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.3 5/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157209659388 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.2 2/8 | [50927043174](https://github.com/vimeo/psalm/actions/runs/50927043174) | **full log** | - | gh api ok |  |
+| 157210573559 | orklah:invariant-template-argument | unit - 12 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574524 | orklah:invariant-template-argument | unit - 8 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574529 | orklah:invariant-template-argument | unit - 11 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574546 | orklah:invariant-template-argument | unit - 4 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574551 | orklah:invariant-template-argument | unit - 5 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574562 | orklah:invariant-template-argument | unit - 10 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574564 | orklah:invariant-template-argument | unit - 6 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574597 | orklah:invariant-template-argument | unit - 2 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157210574607 | orklah:invariant-template-argument | unit - 7 | [50927055418](https://github.com/vimeo/psalm/actions/runs/50927055418) | **full log** | - | gh api ok |  |
+| 157211398115 | orklah:simplify-function-call-analyzer | unit - PHP 8.4 8/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398156 | orklah:simplify-function-call-analyzer | unit - PHP 8.2 2/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398209 | orklah:simplify-function-call-analyzer | unit - PHP 8.4 2/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398250 | orklah:simplify-function-call-analyzer | unit - PHP 8.2 3/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398257 | orklah:simplify-function-call-analyzer | unit - PHP 8.3 3/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398283 | orklah:simplify-function-call-analyzer | unit - PHP 8.2 8/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398285 | orklah:simplify-function-call-analyzer | unit - PHP 8.4 5/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398309 | orklah:simplify-function-call-analyzer | unit - PHP 8.6 5/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398313 | orklah:simplify-function-call-analyzer | unit - PHP 8.2 6/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398318 | orklah:simplify-function-call-analyzer | unit - PHP 8.4 3/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398340 | orklah:simplify-function-call-analyzer | unit - PHP 8.5 5/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398434 | orklah:simplify-function-call-analyzer | unit - PHP 8.6 8/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398458 | orklah:simplify-function-call-analyzer | unit - PHP 8.6 7/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398504 | orklah:simplify-function-call-analyzer | unit - PHP 8.3 8/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398520 | orklah:simplify-function-call-analyzer | unit - PHP 8.3 6/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398597 | orklah:simplify-function-call-analyzer | unit - PHP 8.5 2/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157211398672 | orklah:simplify-function-call-analyzer | unit - PHP 8.5 6/8 | [50926719110](https://github.com/vimeo/psalm/actions/runs/50926719110) | **full log** | - | gh api ok |  |
+| 157212503342 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 10 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503363 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 8 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503389 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 2 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503428 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 6 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503500 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 7 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503502 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 11 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503518 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 4 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503522 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 12 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503577 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 5 | [50927884987](https://github.com/vimeo/psalm/actions/runs/50927884987) | **full log** | - | gh api ok |  |
+| 157212503610 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.2 5/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503618 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.4 7/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503623 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.6 2/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503643 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.3 5/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503660 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.2 3/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503672 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.2 7/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503706 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.3 2/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503766 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.2 4/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503807 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.4 2/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503910 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.4 5/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212503961 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.4 3/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212504091 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - PHP 8.4 6/8 | [50927884930](https://github.com/vimeo/psalm/actions/runs/50927884930) | **full log** | - | gh api ok |  |
+| 157212549005 | orklah:invariant-template-argument | unit - PHP 8.2 2/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157212549014 | orklah:invariant-template-argument | unit - PHP 8.3 2/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157212549016 | orklah:invariant-template-argument | unit - PHP 8.2 6/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157212549028 | orklah:invariant-template-argument | unit - PHP 8.2 3/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157212549051 | orklah:invariant-template-argument | unit - PHP 8.5 8/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157212549069 | orklah:invariant-template-argument | unit - PHP 8.3 3/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157212549104 | orklah:invariant-template-argument | unit - PHP 8.5 5/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157212549155 | orklah:invariant-template-argument | unit - PHP 8.4 8/8 | [50927055440](https://github.com/vimeo/psalm/actions/runs/50927055440) | **full log** | - | gh api ok |  |
+| 157217287842 | alies-dev:overlay-3-cli | unit - 2 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288145 | alies-dev:overlay-3-cli | unit - 8 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288161 | alies-dev:overlay-3-cli | unit - 5 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288176 | alies-dev:overlay-3-cli | unit - 7 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288178 | alies-dev:overlay-3-cli | unit - 12 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288236 | alies-dev:overlay-3-cli | unit - 10 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288242 | alies-dev:overlay-3-cli | unit - 11 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288297 | alies-dev:overlay-3-cli | unit - 4 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217288333 | alies-dev:overlay-3-cli | unit - 6 | [50929298762](https://github.com/vimeo/psalm/actions/runs/50929298762) | **full log** | - | gh api ok |  |
+| 157217291198 | alies-dev:overlay-3-cli | unit - PHP 8.2 5/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291211 | alies-dev:overlay-3-cli | unit - PHP 8.3 2/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291221 | alies-dev:overlay-3-cli | unit - PHP 8.2 4/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291235 | alies-dev:overlay-3-cli | unit - PHP 8.3 6/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291236 | alies-dev:overlay-3-cli | unit - PHP 8.3 3/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291257 | alies-dev:overlay-3-cli | unit - PHP 8.3 7/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291292 | alies-dev:overlay-3-cli | unit - PHP 8.6 6/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291307 | alies-dev:overlay-3-cli | unit - PHP 8.2 6/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291320 | alies-dev:overlay-3-cli | unit - PHP 8.4 3/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291323 | alies-dev:overlay-3-cli | unit - PHP 8.4 7/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291340 | alies-dev:overlay-3-cli | unit - PHP 8.6 3/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291376 | alies-dev:overlay-3-cli | unit - PHP 8.2 2/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291385 | alies-dev:overlay-3-cli | unit - PHP 8.3 5/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291413 | alies-dev:overlay-3-cli | unit - PHP 8.4 5/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291519 | alies-dev:overlay-3-cli | unit - PHP 8.4 2/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291587 | alies-dev:overlay-3-cli | unit - PHP 8.6 5/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157217291597 | alies-dev:overlay-3-cli | unit - PHP 8.6 4/8 | [50929299339](https://github.com/vimeo/psalm/actions/runs/50929299339) | **full log** | - | gh api ok |  |
+| 157225873679 | jirkace:fix/17724-mcp-setup-issues | unit - 5 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225873843 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.3 3/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225873990 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.2 5/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225873991 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.4 8/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874009 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.4 2/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874010 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.2 3/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874040 | jirkace:fix/17724-mcp-setup-issues | unit - 12 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225874042 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.3 6/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874043 | jirkace:fix/17724-mcp-setup-issues | unit - 11 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225874050 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.4 3/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874056 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.4 6/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874058 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.3 5/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874060 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.2 7/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874076 | jirkace:fix/17724-mcp-setup-issues | unit - 10 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225874122 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.6 6/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874123 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.5 5/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874130 | jirkace:fix/17724-mcp-setup-issues | unit - 8 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225874143 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.5 3/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874159 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.5 2/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874165 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.6 5/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874185 | jirkace:fix/17724-mcp-setup-issues | unit - 6 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225874190 | jirkace:fix/17724-mcp-setup-issues | unit - PHP 8.6 2/8 | [50931834393](https://github.com/vimeo/psalm/actions/runs/50931834393) | **full log** | - | gh api ok |  |
+| 157225874201 | jirkace:fix/17724-mcp-setup-issues | unit - 7 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225874270 | jirkace:fix/17724-mcp-setup-issues | unit - 4 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157225874284 | jirkace:fix/17724-mcp-setup-issues | unit - 2 | [50931834481](https://github.com/vimeo/psalm/actions/runs/50931834481) | **full log** | - | gh api ok |  |
+| 157228621086 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.3 6/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621165 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.3 2/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621182 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.4 3/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621192 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.4 4/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621200 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.5 2/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621228 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.3 8/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621283 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.3 7/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621388 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.5 5/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621414 | jirkace:fix/key-of-template-class-constant-bound | unit - 5 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228621460 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.6 3/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621473 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.6 5/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621522 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.5 6/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621571 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.6 6/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621585 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.5 8/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621628 | jirkace:fix/key-of-template-class-constant-bound | unit - PHP 8.6 2/8 | [50932643706](https://github.com/vimeo/psalm/actions/runs/50932643706) | **full log** | - | gh api ok |  |
+| 157228621715 | jirkace:fix/key-of-template-class-constant-bound | unit - 11 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228621775 | jirkace:fix/key-of-template-class-constant-bound | unit - 10 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228621785 | jirkace:fix/key-of-template-class-constant-bound | unit - 4 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228621825 | jirkace:fix/key-of-template-class-constant-bound | unit - 12 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228621877 | jirkace:fix/key-of-template-class-constant-bound | unit - 6 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228621916 | jirkace:fix/key-of-template-class-constant-bound | unit - 7 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228622004 | jirkace:fix/key-of-template-class-constant-bound | unit - 8 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157228622008 | jirkace:fix/key-of-template-class-constant-bound | unit - 2 | [50932643959](https://github.com/vimeo/psalm/actions/runs/50932643959) | **full log** | - | gh api ok |  |
+| 157233826631 | jirkace:fix/ls-scan-issues-of-other-files | unit - 6 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233826919 | jirkace:fix/ls-scan-issues-of-other-files | unit - 12 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233826963 | jirkace:fix/ls-scan-issues-of-other-files | unit - 4 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233826969 | jirkace:fix/ls-scan-issues-of-other-files | unit - 5 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233826972 | jirkace:fix/ls-scan-issues-of-other-files | unit - 8 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233827000 | jirkace:fix/ls-scan-issues-of-other-files | unit - 7 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233827008 | jirkace:fix/ls-scan-issues-of-other-files | unit - 2 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233827034 | jirkace:fix/ls-scan-issues-of-other-files | unit - 11 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233827112 | jirkace:fix/ls-scan-issues-of-other-files | unit - 10 | [50934182633](https://github.com/vimeo/psalm/actions/runs/50934182633) | **full log** | - | gh api ok |  |
+| 157233827515 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 2/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827552 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 3/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827566 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.5 2/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827576 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.5 5/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827596 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.6 6/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827622 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.3 4/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827684 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.3 8/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827691 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.4 6/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827697 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 6/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827763 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.3 3/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827769 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.4 8/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827771 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.4 3/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827900 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.4 5/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157233827933 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.4 2/8 | [50934182625](https://github.com/vimeo/psalm/actions/runs/50934182625) | **full log** | - | gh api ok |  |
+| 157239598262 | alies-dev:overlay-3-cli | unit - 4 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239598272 | alies-dev:overlay-3-cli | unit - 6 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239598324 | alies-dev:overlay-3-cli | unit - 11 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239598341 | alies-dev:overlay-3-cli | unit - 5 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239598364 | alies-dev:overlay-3-cli | unit - 7 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239598394 | alies-dev:overlay-3-cli | unit - 8 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239598409 | alies-dev:overlay-3-cli | unit - 10 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239598701 | alies-dev:overlay-3-cli | unit - 12 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157239599241 | alies-dev:overlay-3-cli | unit - 2 | [50935902565](https://github.com/vimeo/psalm/actions/runs/50935902565) | **full log** | - | gh api ok |  |
+| 157251489373 | alies-dev:overlay-oracle-test | unit - 8 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251489506 | alies-dev:overlay-oracle-test | unit - PHP 8.3 4/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251489609 | alies-dev:overlay-oracle-test | unit - PHP 8.3 5/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251489627 | alies-dev:overlay-oracle-test | unit - PHP 8.3 6/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251489783 | alies-dev:overlay-oracle-test | unit - PHP 8.6 5/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251489784 | alies-dev:overlay-oracle-test | unit - PHP 8.6 7/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251489819 | alies-dev:overlay-oracle-test | unit - PHP 8.6 3/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251489832 | alies-dev:overlay-oracle-test | unit - PHP 8.2 2/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251489843 | alies-dev:overlay-oracle-test | unit - 7 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251489888 | alies-dev:overlay-oracle-test | unit - 6 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251489895 | alies-dev:overlay-oracle-test | unit - 10 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251489951 | alies-dev:overlay-oracle-test | unit - 12 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251489952 | alies-dev:overlay-oracle-test | unit - 5 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251489973 | alies-dev:overlay-oracle-test | unit - 2 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251489980 | alies-dev:overlay-oracle-test | unit - PHP 8.5 5/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251490026 | alies-dev:overlay-oracle-test | unit - PHP 8.4 5/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251490100 | alies-dev:overlay-oracle-test | unit - 11 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251490119 | alies-dev:overlay-oracle-test | unit - 4 | [50939418648](https://github.com/vimeo/psalm/actions/runs/50939418648) | **full log** | - | gh api ok |  |
+| 157251490328 | alies-dev:overlay-oracle-test | unit - PHP 8.2 6/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157251491329 | alies-dev:overlay-oracle-test | unit - PHP 8.5 6/8 | [50939418830](https://github.com/vimeo/psalm/actions/runs/50939418830) | **full log** | - | gh api ok |  |
+| 157253214160 | jirkace:fix/write-under-optional-key | unit - PHP 8.3 4/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214216 | jirkace:fix/write-under-optional-key | unit - PHP 8.2 8/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214238 | jirkace:fix/write-under-optional-key | unit - PHP 8.6 4/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214248 | jirkace:fix/write-under-optional-key | unit - PHP 8.3 5/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214287 | jirkace:fix/write-under-optional-key | unit - PHP 8.5 5/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214349 | jirkace:fix/write-under-optional-key | unit - PHP 8.5 4/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214362 | jirkace:fix/write-under-optional-key | unit - PHP 8.6 2/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214372 | jirkace:fix/write-under-optional-key | unit - PHP 8.4 2/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214382 | jirkace:fix/write-under-optional-key | unit - PHP 8.6 7/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214392 | jirkace:fix/write-under-optional-key | unit - PHP 8.6 6/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214399 | jirkace:fix/write-under-optional-key | unit - PHP 8.2 6/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214423 | jirkace:fix/write-under-optional-key | unit - PHP 8.5 8/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214492 | jirkace:fix/write-under-optional-key | unit - 7 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253214501 | jirkace:fix/write-under-optional-key | unit - 8 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253214517 | jirkace:fix/write-under-optional-key | unit - 5 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253214534 | jirkace:fix/write-under-optional-key | unit - 4 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253214540 | jirkace:fix/write-under-optional-key | unit - PHP 8.5 7/8 | [50939934254](https://github.com/vimeo/psalm/actions/runs/50939934254) | **full log** | - | gh api ok |  |
+| 157253214629 | jirkace:fix/write-under-optional-key | unit - 6 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253214646 | jirkace:fix/write-under-optional-key | unit - 2 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253214649 | jirkace:fix/write-under-optional-key | unit - 12 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253214787 | jirkace:fix/write-under-optional-key | unit - 10 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157253229421 | jirkace:fix/write-under-optional-key | unit - 11 | [50939934248](https://github.com/vimeo/psalm/actions/runs/50939934248) | **full log** | - | gh api ok |  |
+| 157254196206 | alies-dev:overlay-3-cli | unit - 6 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196217 | alies-dev:overlay-3-cli | unit - 8 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196283 | alies-dev:overlay-3-cli | unit - 2 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196351 | alies-dev:overlay-3-cli | unit - 10 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196411 | alies-dev:overlay-3-cli | unit - 5 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196429 | alies-dev:overlay-3-cli | unit - 7 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196450 | alies-dev:overlay-3-cli | unit - 11 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196465 | alies-dev:overlay-3-cli | unit - 12 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157254196557 | alies-dev:overlay-3-cli | unit - 4 | [50940222064](https://github.com/vimeo/psalm/actions/runs/50940222064) | **full log** | - | gh api ok |  |
+| 157255436775 | jirkace:fix/method-exists-undefined-class | unit - 8 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255436800 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.4 5/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255436803 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.4 2/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255436824 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.2 8/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255436884 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.4 6/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255436899 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.4 7/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255436902 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.6 8/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255436988 | jirkace:fix/method-exists-undefined-class | unit - 12 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255437006 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.6 4/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437050 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.5 3/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437058 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.2 3/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437064 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.6 2/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437072 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.2 5/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437078 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.3 7/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437103 | jirkace:fix/method-exists-undefined-class | unit - 7 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255437107 | jirkace:fix/method-exists-undefined-class | unit - 4 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255437112 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.6 6/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437131 | jirkace:fix/method-exists-undefined-class | unit - 11 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255437173 | jirkace:fix/method-exists-undefined-class | unit - 10 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255437190 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.3 6/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437214 | jirkace:fix/method-exists-undefined-class | unit - 6 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255437218 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.2 6/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437247 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.3 3/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437269 | jirkace:fix/method-exists-undefined-class | unit - PHP 8.5 2/8 | [50940601044](https://github.com/vimeo/psalm/actions/runs/50940601044) | **full log** | - | gh api ok |  |
+| 157255437299 | jirkace:fix/method-exists-undefined-class | unit - 5 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157255437352 | jirkace:fix/method-exists-undefined-class | unit - 2 | [50940601057](https://github.com/vimeo/psalm/actions/runs/50940601057) | **full log** | - | gh api ok |  |
+| 157264336875 | alies-dev:overlay-3-cli | unit - 4 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337230 | alies-dev:overlay-3-cli | unit - 10 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337269 | alies-dev:overlay-3-cli | unit - 2 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337304 | alies-dev:overlay-3-cli | unit - 6 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337350 | alies-dev:overlay-3-cli | unit - 5 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337363 | alies-dev:overlay-3-cli | unit - 7 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337525 | alies-dev:overlay-3-cli | unit - 12 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337644 | alies-dev:overlay-3-cli | unit - 8 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157264337800 | alies-dev:overlay-3-cli | unit - 11 | [50943253991](https://github.com/vimeo/psalm/actions/runs/50943253991) | **full log** | - | gh api ok |  |
+| 157272407747 | jirkace:fix/arrayaccess-null-write | unit - 4 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272407777 | jirkace:fix/arrayaccess-null-write | unit - 8 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272407830 | jirkace:fix/arrayaccess-null-write | unit - 5 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272407834 | jirkace:fix/arrayaccess-null-write | unit - 2 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272407901 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.2 4/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272407907 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.6 2/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272407933 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.6 6/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272407941 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.3 5/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272407943 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.4 6/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408002 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.2 8/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408043 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.3 3/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408086 | jirkace:fix/arrayaccess-null-write | unit - 10 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272408105 | jirkace:fix/arrayaccess-null-write | unit - 6 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272408124 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.5 5/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408151 | jirkace:fix/arrayaccess-null-write | unit - 12 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272408164 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.3 6/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408177 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.2 2/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408318 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.4 5/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408321 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.4 4/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408338 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.6 3/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408347 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.5 7/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408353 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.4 3/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408361 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.5 3/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408362 | jirkace:fix/arrayaccess-null-write | unit - 11 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272408418 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.4 2/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272408530 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.5 4/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272409173 | jirkace:fix/arrayaccess-null-write | unit - 7 | [50945680664](https://github.com/vimeo/psalm/actions/runs/50945680664) | **full log** | - | gh api ok |  |
+| 157272409222 | jirkace:fix/arrayaccess-null-write | unit - PHP 8.2 6/8 | [50945680793](https://github.com/vimeo/psalm/actions/runs/50945680793) | **full log** | - | gh api ok |  |
+| 157272993357 | alies-dev:overlay-3-cli | unit - 6 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272993745 | alies-dev:overlay-3-cli | unit - 5 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272993820 | alies-dev:overlay-3-cli | unit - 2 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272993847 | alies-dev:overlay-3-cli | unit - 10 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272993862 | alies-dev:overlay-3-cli | unit - 11 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272993868 | alies-dev:overlay-3-cli | unit - 4 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272993874 | alies-dev:overlay-3-cli | unit - 7 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272993927 | alies-dev:overlay-3-cli | unit - 8 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157272994053 | alies-dev:overlay-3-cli | unit - 12 | [50945856645](https://github.com/vimeo/psalm/actions/runs/50945856645) | **full log** | - | gh api ok |  |
+| 157274419886 | jirkace:fix/11762-plugin-sink-message | unit - 4 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420233 | jirkace:fix/11762-plugin-sink-message | unit - 5 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420294 | jirkace:fix/11762-plugin-sink-message | unit - 12 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420394 | jirkace:fix/11762-plugin-sink-message | unit - 6 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420451 | jirkace:fix/11762-plugin-sink-message | unit - 2 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420461 | jirkace:fix/11762-plugin-sink-message | unit - 10 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420484 | jirkace:fix/11762-plugin-sink-message | unit - 8 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420530 | jirkace:fix/11762-plugin-sink-message | unit - 11 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274420532 | jirkace:fix/11762-plugin-sink-message | unit - 7 | [50946283415](https://github.com/vimeo/psalm/actions/runs/50946283415) | **full log** | - | gh api ok |  |
+| 157274421260 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 8/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421263 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 2/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421306 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 6/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421332 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.5 3/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421372 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 3/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421382 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 6/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421420 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.5 7/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421426 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 8/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421490 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 3/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421492 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 3/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421524 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 6/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421587 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 7/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421588 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 5/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421596 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 6/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421733 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 2/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274421928 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 7/8 | [50946283490](https://github.com/vimeo/psalm/actions/runs/50946283490) | **full log** | - | gh api ok |  |
+| 157274787419 | alies-dev:plugin-inputs | unit - 10 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274787764 | alies-dev:plugin-inputs | unit - 6 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274787790 | alies-dev:plugin-inputs | unit - 5 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274787810 | alies-dev:plugin-inputs | unit - 4 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274787899 | alies-dev:plugin-inputs | unit - 11 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274787934 | alies-dev:plugin-inputs | unit - 8 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274787966 | alies-dev:plugin-inputs | unit - 7 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274788003 | alies-dev:plugin-inputs | unit - 2 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157274788034 | alies-dev:plugin-inputs | unit - 12 | [50946390786](https://github.com/vimeo/psalm/actions/runs/50946390786) | **full log** | - | gh api ok |  |
+| 157277886201 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.5 2/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886234 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.2 3/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886306 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.2 5/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886355 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.5 6/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886362 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.6 6/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886375 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.6 5/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886476 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.2 7/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886489 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 7/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886500 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 6/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886536 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.4 8/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886634 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.4 6/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886715 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 5/8 | [50947316601](https://github.com/vimeo/psalm/actions/runs/50947316601) | **full log** | - | gh api ok |  |
+| 157277886980 | jirkace:fix/13142-static-method-through-instance | unit - 11 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887160 | jirkace:fix/13142-static-method-through-instance | unit - 6 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887287 | jirkace:fix/13142-static-method-through-instance | unit - 4 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887290 | jirkace:fix/13142-static-method-through-instance | unit - 8 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887325 | jirkace:fix/13142-static-method-through-instance | unit - 12 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887379 | jirkace:fix/13142-static-method-through-instance | unit - 2 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887391 | jirkace:fix/13142-static-method-through-instance | unit - 10 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887393 | jirkace:fix/13142-static-method-through-instance | unit - 7 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157277887492 | jirkace:fix/13142-static-method-through-instance | unit - 5 | [50947316481](https://github.com/vimeo/psalm/actions/runs/50947316481) | **full log** | - | gh api ok |  |
+| 157278592994 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.3 2/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593080 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.2 2/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593099 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.2 5/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593138 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.4 2/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593157 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.6 5/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593169 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.6 6/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593265 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.2 8/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593295 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.6 8/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593304 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.2 6/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593317 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.4 5/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593327 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.5 5/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593344 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.5 3/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593346 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.5 7/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593359 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 4 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593364 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.6 2/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593372 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.4 7/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593388 | jirkace:fix/17862-array-find-class-string-map-crash | unit - PHP 8.5 2/8 | [50947524619](https://github.com/vimeo/psalm/actions/runs/50947524619) | **full log** | - | gh api ok |  |
+| 157278593628 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 10 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593717 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 6 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593721 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 11 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593768 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 12 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593821 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 7 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593825 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 5 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593941 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 2 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278593950 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 8 | [50947524615](https://github.com/vimeo/psalm/actions/runs/50947524615) | **full log** | - | gh api ok |  |
+| 157278945957 | jirkace:fix/17797-assert-shape-optional-key | unit - 4 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278946312 | jirkace:fix/17797-assert-shape-optional-key | unit - 6 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278946313 | jirkace:fix/17797-assert-shape-optional-key | unit - 11 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278946361 | jirkace:fix/17797-assert-shape-optional-key | unit - 8 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278946387 | jirkace:fix/17797-assert-shape-optional-key | unit - 12 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278946390 | jirkace:fix/17797-assert-shape-optional-key | unit - 5 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278946452 | jirkace:fix/17797-assert-shape-optional-key | unit - 7 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278946623 | jirkace:fix/17797-assert-shape-optional-key | unit - 10 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278947003 | jirkace:fix/17797-assert-shape-optional-key | unit - 2 | [50947632297](https://github.com/vimeo/psalm/actions/runs/50947632297) | **full log** | - | gh api ok |  |
+| 157278947139 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.2 5/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947168 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.3 4/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947179 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.2 2/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947206 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.3 8/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947233 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.4 3/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947235 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.2 4/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947255 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.4 5/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947294 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.2 3/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947325 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.5 6/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947332 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.6 5/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947433 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.3 6/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947440 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.4 2/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947444 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.5 7/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947514 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.4 6/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947554 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.6 8/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157278947810 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.5 3/8 | [50947632445](https://github.com/vimeo/psalm/actions/runs/50947632445) | **full log** | - | gh api ok |  |
+| 157279712541 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.2 2/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712551 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.2 5/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712560 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.2 3/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712580 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.3 3/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712582 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.4 2/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712588 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.3 6/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712589 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.4 3/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712616 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.5 6/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712622 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.3 7/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712638 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.4 5/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712664 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.6 6/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712674 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.3 8/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712732 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.2 8/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712768 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.4 6/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712839 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.6 7/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712877 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.5 3/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157279712889 | jirkace:fix/array-assignment-message-names-the-array | unit - PHP 8.5 5/8 | [50947795753](https://github.com/vimeo/psalm/actions/runs/50947795753) | **full log** | - | gh api ok |  |
+| 157280249810 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 5/8 | [50948026570](https://github.com/vimeo/psalm/actions/runs/50948026570) | **full log** | - | gh api ok |  |
+| 157280249888 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 3/8 | [50948026570](https://github.com/vimeo/psalm/actions/runs/50948026570) | **full log** | - | gh api ok |  |
+| 157280249935 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 2/8 | [50948026570](https://github.com/vimeo/psalm/actions/runs/50948026570) | **full log** | - | gh api ok |  |
+| 157280249999 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 2/8 | [50948026570](https://github.com/vimeo/psalm/actions/runs/50948026570) | **full log** | - | gh api ok |  |
+| 157280250076 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 8/8 | [50948026570](https://github.com/vimeo/psalm/actions/runs/50948026570) | **full log** | - | gh api ok |  |
+| 157280250077 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.6 2/8 | [50948026570](https://github.com/vimeo/psalm/actions/runs/50948026570) | **full log** | - | gh api ok |  |
+| 157280250094 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 8/8 | [50948026570](https://github.com/vimeo/psalm/actions/runs/50948026570) | **full log** | - | gh api ok |  |
+| 157280250349 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 5 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280250703 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 8 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280250740 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 10 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280250753 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 2 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280250779 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 11 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280250798 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 6 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280250840 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 12 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280251034 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 7 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157280251378 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 4 | [50948026693](https://github.com/vimeo/psalm/actions/runs/50948026693) | **full log** | - | gh api ok |  |
+| 157281812526 | jirkace:fix/17706-stub-trait-body | unit - 5 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281812709 | jirkace:fix/17706-stub-trait-body | unit - 10 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281812730 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.2 6/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812763 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.6 8/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812767 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.3 8/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812780 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.5 3/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812796 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.2 3/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812807 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.3 3/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812823 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.3 6/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812838 | jirkace:fix/17706-stub-trait-body | unit - 11 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281812865 | jirkace:fix/17706-stub-trait-body | unit - 7 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281812911 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.3 7/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281812942 | jirkace:fix/17706-stub-trait-body | unit - 4 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281812995 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.5 6/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281813014 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.6 5/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281813035 | jirkace:fix/17706-stub-trait-body | unit - 2 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281813107 | jirkace:fix/17706-stub-trait-body | unit - 12 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281813108 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.4 6/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281813141 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.3 2/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281813175 | jirkace:fix/17706-stub-trait-body | unit - 6 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281813448 | jirkace:fix/17706-stub-trait-body | unit - 8 | [50948503827](https://github.com/vimeo/psalm/actions/runs/50948503827) | **full log** | - | gh api ok |  |
+| 157281821976 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.2 2/8 | [50948503718](https://github.com/vimeo/psalm/actions/runs/50948503718) | **full log** | - | gh api ok |  |
+| 157281956772 | jirkace:fix/array-assignment-message-names-the-array | unit - 10 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957165 | jirkace:fix/array-assignment-message-names-the-array | unit - 7 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957297 | jirkace:fix/array-assignment-message-names-the-array | unit - 12 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957347 | jirkace:fix/array-assignment-message-names-the-array | unit - 8 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957395 | jirkace:fix/array-assignment-message-names-the-array | unit - 2 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957431 | jirkace:fix/array-assignment-message-names-the-array | unit - 11 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957462 | jirkace:fix/array-assignment-message-names-the-array | unit - 4 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957466 | jirkace:fix/array-assignment-message-names-the-array | unit - 5 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157281957566 | jirkace:fix/array-assignment-message-names-the-array | unit - 6 | [50947791824](https://github.com/vimeo/psalm/actions/runs/50947791824) | **full log** | - | gh api ok |  |
+| 157283179566 | alies-dev:overlay-3-cli | unit - 10 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180007 | alies-dev:overlay-3-cli | unit - 2 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180020 | alies-dev:overlay-3-cli | unit - 4 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180046 | alies-dev:overlay-3-cli | unit - 5 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180054 | alies-dev:overlay-3-cli | unit - 12 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180058 | alies-dev:overlay-3-cli | unit - 6 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180078 | alies-dev:overlay-3-cli | unit - 7 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180191 | alies-dev:overlay-3-cli | unit - 8 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157283180984 | alies-dev:overlay-3-cli | unit - 11 | [50948923129](https://github.com/vimeo/psalm/actions/runs/50948923129) | **full log** | - | gh api ok |  |
+| 157284917333 | alies-dev:cache-identity-inputs | unit - 6 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917343 | alies-dev:cache-identity-inputs | unit - 2 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917515 | alies-dev:cache-identity-inputs | unit - 4 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917550 | alies-dev:cache-identity-inputs | unit - 12 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917556 | alies-dev:cache-identity-inputs | unit - 7 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917576 | alies-dev:cache-identity-inputs | unit - 8 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917579 | alies-dev:cache-identity-inputs | unit - 10 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917617 | alies-dev:cache-identity-inputs | unit - 5 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917659 | alies-dev:cache-identity-inputs | unit - 11 | [50949439800](https://github.com/vimeo/psalm/actions/runs/50949439800) | **full log** | - | gh api ok |  |
+| 157284917912 | alies-dev:cache-identity-inputs | unit - PHP 8.5 6/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284917925 | alies-dev:cache-identity-inputs | unit - PHP 8.4 8/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284917931 | alies-dev:cache-identity-inputs | unit - PHP 8.4 6/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284917960 | alies-dev:cache-identity-inputs | unit - PHP 8.4 5/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918035 | alies-dev:cache-identity-inputs | unit - PHP 8.5 8/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918045 | alies-dev:cache-identity-inputs | unit - PHP 8.6 5/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918059 | alies-dev:cache-identity-inputs | unit - PHP 8.3 5/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918079 | alies-dev:cache-identity-inputs | unit - PHP 8.5 4/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918085 | alies-dev:cache-identity-inputs | unit - PHP 8.2 2/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918137 | alies-dev:cache-identity-inputs | unit - PHP 8.3 3/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918143 | alies-dev:cache-identity-inputs | unit - PHP 8.3 6/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918188 | alies-dev:cache-identity-inputs | unit - PHP 8.4 3/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918214 | alies-dev:cache-identity-inputs | unit - PHP 8.4 2/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918275 | alies-dev:cache-identity-inputs | unit - PHP 8.5 3/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284918532 | alies-dev:cache-identity-inputs | unit - PHP 8.5 2/8 | [50949439885](https://github.com/vimeo/psalm/actions/runs/50949439885) | **full log** | - | gh api ok |  |
+| 157284963718 | alies-dev:cache-identity-rest | unit - PHP 8.6 5/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284963737 | alies-dev:cache-identity-rest | unit - PHP 8.4 7/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284963745 | alies-dev:cache-identity-rest | unit - PHP 8.5 7/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284963753 | alies-dev:cache-identity-rest | unit - PHP 8.5 3/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284963881 | alies-dev:cache-identity-rest | unit - PHP 8.3 5/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284964189 | alies-dev:cache-identity-rest | unit - PHP 8.2 3/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284964228 | alies-dev:cache-identity-rest | unit - PHP 8.3 3/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284964239 | alies-dev:cache-identity-rest | unit - PHP 8.4 3/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284964248 | alies-dev:cache-identity-rest | unit - PHP 8.3 8/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284964269 | alies-dev:cache-identity-rest | unit - PHP 8.6 3/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284964292 | alies-dev:cache-identity-rest | unit - PHP 8.2 5/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284964331 | alies-dev:cache-identity-rest | unit - PHP 8.2 7/8 | [50949453805](https://github.com/vimeo/psalm/actions/runs/50949453805) | **full log** | - | gh api ok |  |
+| 157284965012 | alies-dev:cache-identity-rest | unit - 6 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965039 | alies-dev:cache-identity-rest | unit - 8 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965084 | alies-dev:cache-identity-rest | unit - 5 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965091 | alies-dev:cache-identity-rest | unit - 10 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965149 | alies-dev:cache-identity-rest | unit - 12 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965255 | alies-dev:cache-identity-rest | unit - 2 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965275 | alies-dev:cache-identity-rest | unit - 4 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965281 | alies-dev:cache-identity-rest | unit - 7 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157284965482 | alies-dev:cache-identity-rest | unit - 11 | [50949454077](https://github.com/vimeo/psalm/actions/runs/50949454077) | **full log** | - | gh api ok |  |
+| 157285012629 | alies-dev:read-only-cache | unit - 6 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013043 | alies-dev:read-only-cache | unit - 2 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013102 | alies-dev:read-only-cache | unit - 10 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013113 | alies-dev:read-only-cache | unit - 8 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013132 | alies-dev:read-only-cache | unit - 4 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013206 | alies-dev:read-only-cache | unit - 7 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013309 | alies-dev:read-only-cache | unit - 12 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013317 | alies-dev:read-only-cache | unit - 5 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013371 | alies-dev:read-only-cache | unit - 11 | [50949468567](https://github.com/vimeo/psalm/actions/runs/50949468567) | **full log** | - | gh api ok |  |
+| 157285013860 | alies-dev:read-only-cache | unit - PHP 8.3 4/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013873 | alies-dev:read-only-cache | unit - PHP 8.2 3/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013888 | alies-dev:read-only-cache | unit - PHP 8.4 5/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013909 | alies-dev:read-only-cache | unit - PHP 8.6 6/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013938 | alies-dev:read-only-cache | unit - PHP 8.3 6/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013946 | alies-dev:read-only-cache | unit - PHP 8.2 7/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013961 | alies-dev:read-only-cache | unit - PHP 8.2 5/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013964 | alies-dev:read-only-cache | unit - PHP 8.3 7/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285013994 | alies-dev:read-only-cache | unit - PHP 8.3 8/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285014014 | alies-dev:read-only-cache | unit - PHP 8.5 3/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285014046 | alies-dev:read-only-cache | unit - PHP 8.5 8/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285014050 | alies-dev:read-only-cache | unit - PHP 8.3 5/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285014076 | alies-dev:read-only-cache | unit - PHP 8.4 8/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285014106 | alies-dev:read-only-cache | unit - PHP 8.4 7/8 | [50949468714](https://github.com/vimeo/psalm/actions/runs/50949468714) | **full log** | - | gh api ok |  |
+| 157285165691 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 8 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166091 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 6 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166094 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.2 8/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166121 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 11 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166124 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 10 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166131 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.2 2/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166138 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 5 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166179 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.5 2/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166226 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.5 8/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166241 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.2 7/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166259 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.2 3/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166265 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.4 3/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166266 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.2 5/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166278 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 12 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166283 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.3 4/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166298 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.6 5/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166346 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.6 3/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166348 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.3 3/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166362 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.6 2/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166371 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 7 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166378 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 4 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285166381 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.4 8/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166385 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.4 5/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166403 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.3 5/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166765 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - PHP 8.3 2/8 | [50949514072](https://github.com/vimeo/psalm/actions/runs/50949514072) | **full log** | - | gh api ok |  |
+| 157285166781 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 2 | [50949514016](https://github.com/vimeo/psalm/actions/runs/50949514016) | **full log** | - | gh api ok |  |
+| 157285670254 | alies-dev:overlay-3-cli | unit - PHP 8.4 5/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670489 | alies-dev:overlay-3-cli | unit - PHP 8.6 2/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670546 | alies-dev:overlay-3-cli | unit - PHP 8.5 7/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670603 | alies-dev:overlay-3-cli | unit - PHP 8.6 6/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670606 | alies-dev:overlay-3-cli | unit - PHP 8.2 8/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670695 | alies-dev:overlay-3-cli | unit - PHP 8.6 8/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670705 | alies-dev:overlay-3-cli | unit - PHP 8.2 6/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670728 | alies-dev:overlay-3-cli | unit - PHP 8.4 3/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670802 | alies-dev:overlay-3-cli | unit - PHP 8.4 2/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670828 | alies-dev:overlay-3-cli | unit - PHP 8.5 2/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670830 | alies-dev:overlay-3-cli | unit - PHP 8.4 4/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670855 | alies-dev:overlay-3-cli | unit - PHP 8.3 6/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670865 | alies-dev:overlay-3-cli | unit - PHP 8.2 5/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285670925 | alies-dev:overlay-3-cli | unit - PHP 8.5 6/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285671003 | alies-dev:overlay-3-cli | unit - PHP 8.5 8/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285671022 | alies-dev:overlay-3-cli | unit - PHP 8.2 2/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285671103 | alies-dev:overlay-3-cli | unit - PHP 8.6 3/8 | [50948923299](https://github.com/vimeo/psalm/actions/runs/50948923299) | **full log** | - | gh api ok |  |
+| 157285975286 | jirkace:fix/12386- | unit - 4 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285975741 | jirkace:fix/12386- | unit - 12 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285975793 | jirkace:fix/12386- | unit - 7 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285975799 | jirkace:fix/12386- | unit - 5 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285975824 | jirkace:fix/12386- | unit - 11 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285975841 | jirkace:fix/12386- | unit - 10 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285975884 | jirkace:fix/12386- | unit - 6 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285975927 | jirkace:fix/12386- | unit - 2 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285976041 | jirkace:fix/12386- | unit - 8 | [50949757862](https://github.com/vimeo/psalm/actions/runs/50949757862) | **full log** | - | gh api ok |  |
+| 157285977670 | jirkace:fix/12386- | unit - PHP 8.2 2/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977680 | jirkace:fix/12386- | unit - PHP 8.2 4/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977713 | jirkace:fix/12386- | unit - PHP 8.5 5/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977757 | jirkace:fix/12386- | unit - PHP 8.3 3/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977767 | jirkace:fix/12386- | unit - PHP 8.6 2/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977777 | jirkace:fix/12386- | unit - PHP 8.4 3/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977779 | jirkace:fix/12386- | unit - PHP 8.5 8/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977819 | jirkace:fix/12386- | unit - PHP 8.3 5/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977845 | jirkace:fix/12386- | unit - PHP 8.4 6/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977859 | jirkace:fix/12386- | unit - PHP 8.4 4/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977860 | jirkace:fix/12386- | unit - PHP 8.2 7/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977892 | jirkace:fix/12386- | unit - PHP 8.4 8/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977913 | jirkace:fix/12386- | unit - PHP 8.5 3/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977930 | jirkace:fix/12386- | unit - PHP 8.6 6/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977976 | jirkace:fix/12386- | unit - PHP 8.5 6/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285977985 | jirkace:fix/12386- | unit - PHP 8.4 7/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157285978018 | jirkace:fix/12386- | unit - PHP 8.4 5/8 | [50949757786](https://github.com/vimeo/psalm/actions/runs/50949757786) | **full log** | - | gh api ok |  |
+| 157290639694 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.4 5/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290639765 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.4 6/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290639787 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 3/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290639833 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.6 4/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290639845 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 8/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290639879 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.5 5/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290639971 | jirkace:fix/17199-nested-array-reference | unit - 6 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290639997 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.5 3/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290640025 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.6 3/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290640060 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.6 2/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290640266 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.2 5/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290640329 | jirkace:fix/17199-nested-array-reference | unit - 11 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290640358 | jirkace:fix/17199-nested-array-reference | unit - 10 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290640370 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 2/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290640415 | jirkace:fix/17199-nested-array-reference | unit - 5 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290640443 | jirkace:fix/17199-nested-array-reference | unit - 4 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290640479 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 5/8 | [50951169114](https://github.com/vimeo/psalm/actions/runs/50951169114) | **full log** | - | gh api ok |  |
+| 157290640483 | jirkace:fix/17199-nested-array-reference | unit - 7 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290640515 | jirkace:fix/17199-nested-array-reference | unit - 12 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290640532 | jirkace:fix/17199-nested-array-reference | unit - 2 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157290640621 | jirkace:fix/17199-nested-array-reference | unit - 8 | [50951169155](https://github.com/vimeo/psalm/actions/runs/50951169155) | **full log** | - | gh api ok |  |
+| 157291502224 | alies-dev:plugin-inputs | unit - 7 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502436 | alies-dev:plugin-inputs | unit - 11 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502491 | alies-dev:plugin-inputs | unit - 12 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502547 | alies-dev:plugin-inputs | unit - 5 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502552 | alies-dev:plugin-inputs | unit - 4 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502593 | alies-dev:plugin-inputs | unit - 8 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502606 | alies-dev:plugin-inputs | unit - 2 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502667 | alies-dev:plugin-inputs | unit - 10 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157291502723 | alies-dev:plugin-inputs | unit - 6 | [50951427953](https://github.com/vimeo/psalm/actions/runs/50951427953) | **full log** | - | gh api ok |  |
+| 157292776155 | alies-dev:plugin-inputs | unit - PHP 8.3 6/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776402 | alies-dev:plugin-inputs | unit - PHP 8.3 3/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776403 | alies-dev:plugin-inputs | unit - PHP 8.2 6/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776481 | alies-dev:plugin-inputs | unit - PHP 8.5 3/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776552 | alies-dev:plugin-inputs | unit - PHP 8.2 5/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776577 | alies-dev:plugin-inputs | unit - PHP 8.4 5/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776652 | alies-dev:plugin-inputs | unit - PHP 8.6 4/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776658 | alies-dev:plugin-inputs | unit - PHP 8.4 3/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776715 | alies-dev:plugin-inputs | unit - PHP 8.4 7/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776736 | alies-dev:plugin-inputs | unit - PHP 8.5 7/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776739 | alies-dev:plugin-inputs | unit - PHP 8.6 6/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776747 | alies-dev:plugin-inputs | unit - PHP 8.6 5/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157292776912 | alies-dev:plugin-inputs | unit - PHP 8.4 4/8 | [50951427877](https://github.com/vimeo/psalm/actions/runs/50951427877) | **full log** | - | gh api ok |  |
+| 157302785991 | alies-dev:overlay-4-server-api | unit - 12 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786394 | alies-dev:overlay-4-server-api | unit - 8 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786403 | alies-dev:overlay-4-server-api | unit - 7 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786494 | alies-dev:overlay-4-server-api | unit - 10 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786514 | alies-dev:overlay-4-server-api | unit - 5 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786533 | alies-dev:overlay-4-server-api | unit - 11 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786541 | alies-dev:overlay-4-server-api | unit - 2 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786573 | alies-dev:overlay-4-server-api | unit - 6 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157302786762 | alies-dev:overlay-4-server-api | unit - 4 | [50954812559](https://github.com/vimeo/psalm/actions/runs/50954812559) | **full log** | - | gh api ok |  |
+| 157304641565 | alies-dev:read-only-cache | unit - 10 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304641807 | alies-dev:read-only-cache | unit - 6 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304641853 | alies-dev:read-only-cache | unit - 7 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304641909 | alies-dev:read-only-cache | unit - 2 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304641970 | alies-dev:read-only-cache | unit - 8 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304642018 | alies-dev:read-only-cache | unit - PHP 8.6 5/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642063 | alies-dev:read-only-cache | unit - PHP 8.5 8/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642078 | alies-dev:read-only-cache | unit - 11 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304642085 | alies-dev:read-only-cache | unit - PHP 8.5 6/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642114 | alies-dev:read-only-cache | unit - 12 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304642115 | alies-dev:read-only-cache | unit - 4 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304642120 | alies-dev:read-only-cache | unit - PHP 8.2 5/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642171 | alies-dev:read-only-cache | unit - PHP 8.6 6/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642174 | alies-dev:read-only-cache | unit - PHP 8.6 3/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642216 | alies-dev:read-only-cache | unit - 5 | [50955377105](https://github.com/vimeo/psalm/actions/runs/50955377105) | **full log** | - | gh api ok |  |
+| 157304642418 | alies-dev:read-only-cache | unit - PHP 8.3 6/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642603 | alies-dev:read-only-cache | unit - PHP 8.3 5/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642639 | alies-dev:read-only-cache | unit - PHP 8.2 6/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642724 | alies-dev:read-only-cache | unit - PHP 8.3 2/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642741 | alies-dev:read-only-cache | unit - PHP 8.3 4/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157304642750 | alies-dev:read-only-cache | unit - PHP 8.3 3/8 | [50955377083](https://github.com/vimeo/psalm/actions/runs/50955377083) | **full log** | - | gh api ok |  |
+| 157312140656 | alies-dev:overlay-4-server-api | unit - 8 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140658 | alies-dev:overlay-4-server-api | unit - 5 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140687 | alies-dev:overlay-4-server-api | unit - 12 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140701 | alies-dev:overlay-4-server-api | unit - 6 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140709 | alies-dev:overlay-4-server-api | unit - 11 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140790 | alies-dev:overlay-4-server-api | unit - 4 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140799 | alies-dev:overlay-4-server-api | unit - 7 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140851 | alies-dev:overlay-4-server-api | unit - 10 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157312140911 | alies-dev:overlay-4-server-api | unit - 2 | [50957641775](https://github.com/vimeo/psalm/actions/runs/50957641775) | **full log** | - | gh api ok |  |
+| 157314604309 | alies-dev:overlay-4-server-api | unit - PHP 8.2 5/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604387 | alies-dev:overlay-4-server-api | unit - PHP 8.2 3/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604395 | alies-dev:overlay-4-server-api | unit - PHP 8.6 6/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604500 | alies-dev:overlay-4-server-api | unit - PHP 8.4 6/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604530 | alies-dev:overlay-4-server-api | unit - PHP 8.4 2/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604532 | alies-dev:overlay-4-server-api | unit - PHP 8.3 5/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604556 | alies-dev:overlay-4-server-api | unit - PHP 8.4 7/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604565 | alies-dev:overlay-4-server-api | unit - PHP 8.5 3/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604586 | alies-dev:overlay-4-server-api | unit - PHP 8.6 3/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604606 | alies-dev:overlay-4-server-api | unit - PHP 8.5 6/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604622 | alies-dev:overlay-4-server-api | unit - PHP 8.4 3/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604640 | alies-dev:overlay-4-server-api | unit - PHP 8.4 4/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604778 | alies-dev:overlay-4-server-api | unit - PHP 8.5 8/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157314604849 | alies-dev:overlay-4-server-api | unit - PHP 8.5 5/8 | [50957641672](https://github.com/vimeo/psalm/actions/runs/50957641672) | **full log** | - | gh api ok |  |
+| 157444306795 | alex00010:fix/report-this-rebinding | unit - 6 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444306837 | alex00010:fix/report-this-rebinding | unit - 8 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444306877 | alex00010:fix/report-this-rebinding | unit - 11 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444306885 | alex00010:fix/report-this-rebinding | unit - 2 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444306889 | alex00010:fix/report-this-rebinding | unit - 12 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444306903 | alex00010:fix/report-this-rebinding | unit - 7 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444307076 | alex00010:fix/report-this-rebinding | unit - 5 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444307080 | alex00010:fix/report-this-rebinding | unit - 4 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444307107 | alex00010:fix/report-this-rebinding | unit - 10 | [50998082376](https://github.com/vimeo/psalm/actions/runs/50998082376) | **full log** | - | gh api ok |  |
+| 157444307172 | alex00010:fix/report-this-rebinding | unit - PHP 8.2 6/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307240 | alex00010:fix/report-this-rebinding | unit - PHP 8.5 2/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307247 | alex00010:fix/report-this-rebinding | unit - PHP 8.5 8/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307252 | alex00010:fix/report-this-rebinding | unit - PHP 8.2 2/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307280 | alex00010:fix/report-this-rebinding | unit - PHP 8.2 3/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307286 | alex00010:fix/report-this-rebinding | unit - PHP 8.3 5/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307326 | alex00010:fix/report-this-rebinding | unit - PHP 8.6 8/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307354 | alex00010:fix/report-this-rebinding | unit - PHP 8.6 3/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307369 | alex00010:fix/report-this-rebinding | unit - PHP 8.3 3/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307376 | alex00010:fix/report-this-rebinding | unit - PHP 8.6 2/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307393 | alex00010:fix/report-this-rebinding | unit - PHP 8.2 7/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307422 | alex00010:fix/report-this-rebinding | unit - PHP 8.3 2/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307539 | alex00010:fix/report-this-rebinding | unit - PHP 8.3 8/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307552 | alex00010:fix/report-this-rebinding | unit - PHP 8.2 4/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307591 | alex00010:fix/report-this-rebinding | unit - PHP 8.4 5/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307649 | alex00010:fix/report-this-rebinding | unit - PHP 8.5 3/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307663 | alex00010:fix/report-this-rebinding | unit - PHP 8.4 3/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307684 | alex00010:fix/report-this-rebinding | unit - PHP 8.5 6/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307838 | alex00010:fix/report-this-rebinding | unit - PHP 8.6 6/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157444307935 | alex00010:fix/report-this-rebinding | unit - PHP 8.5 7/8 | [50998082443](https://github.com/vimeo/psalm/actions/runs/50998082443) | **full log** | - | gh api ok |  |
+| 157467679651 | orklah:strict-non-literal-offsets | unit - 5 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467679878 | orklah:strict-non-literal-offsets | unit - 12 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467679942 | orklah:strict-non-literal-offsets | unit - 7 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467679955 | orklah:strict-non-literal-offsets | unit - 11 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467679994 | orklah:strict-non-literal-offsets | unit - 2 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467680009 | orklah:strict-non-literal-offsets | unit - 10 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467680028 | orklah:strict-non-literal-offsets | unit - 4 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467680053 | orklah:strict-non-literal-offsets | unit - 8 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157467680124 | orklah:strict-non-literal-offsets | unit - 6 | [51005217583](https://github.com/vimeo/psalm/actions/runs/51005217583) | **full log** | - | gh api ok |  |
+| 157468588529 | orklah:closure-in-property-taint | unit - 5 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468588834 | orklah:closure-in-property-taint | unit - 2 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468588870 | orklah:closure-in-property-taint | unit - 10 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468588879 | orklah:closure-in-property-taint | unit - 6 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468588890 | orklah:closure-in-property-taint | unit - 12 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468588930 | orklah:closure-in-property-taint | unit - 7 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468588941 | orklah:closure-in-property-taint | unit - 8 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468588987 | orklah:closure-in-property-taint | unit - 11 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157468589017 | orklah:closure-in-property-taint | unit - 4 | [51005487509](https://github.com/vimeo/psalm/actions/runs/51005487509) | **full log** | - | gh api ok |  |
+| 157470102974 | orklah:claude/taint-flow-graph-file | unit - PHP 8.2 4/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470102995 | orklah:claude/taint-flow-graph-file | unit - PHP 8.3 6/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470102997 | orklah:claude/taint-flow-graph-file | unit - PHP 8.3 3/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103004 | orklah:claude/taint-flow-graph-file | unit - PHP 8.3 2/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103007 | orklah:claude/taint-flow-graph-file | unit - PHP 8.5 6/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103057 | orklah:claude/taint-flow-graph-file | unit - PHP 8.4 6/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103096 | orklah:claude/taint-flow-graph-file | unit - 5 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470103224 | orklah:claude/taint-flow-graph-file | unit - PHP 8.2 6/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103242 | orklah:claude/taint-flow-graph-file | unit - PHP 8.6 6/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103361 | orklah:claude/taint-flow-graph-file | unit - PHP 8.2 5/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103453 | orklah:claude/taint-flow-graph-file | unit - PHP 8.6 5/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103660 | orklah:claude/taint-flow-graph-file | unit - 7 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470103705 | orklah:claude/taint-flow-graph-file | unit - 2 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470103728 | orklah:claude/taint-flow-graph-file | unit - PHP 8.3 5/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103789 | orklah:claude/taint-flow-graph-file | unit - PHP 8.6 3/8 | [51005953569](https://github.com/vimeo/psalm/actions/runs/51005953569) | **full log** | - | gh api ok |  |
+| 157470103844 | orklah:claude/taint-flow-graph-file | unit - 6 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470103913 | orklah:claude/taint-flow-graph-file | unit - 12 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470103937 | orklah:claude/taint-flow-graph-file | unit - 11 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470104001 | orklah:claude/taint-flow-graph-file | unit - 4 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470104482 | orklah:claude/taint-flow-graph-file | unit - 10 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157470105455 | orklah:claude/taint-flow-graph-file | unit - 8 | [51005953531](https://github.com/vimeo/psalm/actions/runs/51005953531) | **full log** | - | gh api ok |  |
+| 157473898735 | orklah:invariant-template-argument | unit - PHP 8.5 3/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473898819 | orklah:invariant-template-argument | unit - PHP 8.5 5/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473898858 | orklah:invariant-template-argument | unit - PHP 8.5 8/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473898878 | orklah:invariant-template-argument | unit - PHP 8.6 3/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473898913 | orklah:invariant-template-argument | unit - PHP 8.3 2/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473898956 | orklah:invariant-template-argument | unit - PHP 8.5 6/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899101 | orklah:invariant-template-argument | unit - PHP 8.5 2/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899137 | orklah:invariant-template-argument | unit - PHP 8.6 7/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899396 | orklah:invariant-template-argument | unit - PHP 8.3 7/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899462 | orklah:invariant-template-argument | unit - PHP 8.2 7/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899490 | orklah:invariant-template-argument | unit - PHP 8.2 3/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899519 | orklah:invariant-template-argument | unit - PHP 8.3 3/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899530 | orklah:invariant-template-argument | unit - PHP 8.2 5/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899598 | orklah:invariant-template-argument | unit - PHP 8.3 5/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899600 | orklah:invariant-template-argument | unit - PHP 8.4 5/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899638 | orklah:invariant-template-argument | unit - PHP 8.4 7/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899710 | orklah:invariant-template-argument | unit - PHP 8.2 8/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899809 | orklah:invariant-template-argument | unit - PHP 8.4 3/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899823 | orklah:invariant-template-argument | unit - PHP 8.4 6/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157473899943 | orklah:invariant-template-argument | unit - PHP 8.3 8/8 | [51006208458](https://github.com/vimeo/psalm/actions/runs/51006208458) | **full log** | - | gh api ok |  |
+| 157477201841 | alies-dev:overlay-4-server-api | unit - PHP 8.2 5/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201858 | alies-dev:overlay-4-server-api | unit - PHP 8.5 5/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201872 | alies-dev:overlay-4-server-api | unit - PHP 8.4 7/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201875 | alies-dev:overlay-4-server-api | unit - PHP 8.6 3/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201879 | alies-dev:overlay-4-server-api | unit - PHP 8.4 3/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201885 | alies-dev:overlay-4-server-api | unit - PHP 8.4 5/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201932 | alies-dev:overlay-4-server-api | unit - PHP 8.6 8/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201966 | alies-dev:overlay-4-server-api | unit - PHP 8.5 4/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477201980 | alies-dev:overlay-4-server-api | unit - PHP 8.4 2/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477202024 | alies-dev:overlay-4-server-api | unit - PHP 8.3 5/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477202109 | alies-dev:overlay-4-server-api | unit - PHP 8.2 2/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477202136 | alies-dev:overlay-4-server-api | unit - 4 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202140 | alies-dev:overlay-4-server-api | unit - PHP 8.5 2/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477202473 | alies-dev:overlay-4-server-api | unit - 7 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202475 | alies-dev:overlay-4-server-api | unit - 5 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202480 | alies-dev:overlay-4-server-api | unit - 2 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202565 | alies-dev:overlay-4-server-api | unit - 6 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202583 | alies-dev:overlay-4-server-api | unit - 8 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202589 | alies-dev:overlay-4-server-api | unit - 12 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202670 | alies-dev:overlay-4-server-api | unit - PHP 8.6 7/8 | [51008088451](https://github.com/vimeo/psalm/actions/runs/51008088451) | **full log** | - | gh api ok |  |
+| 157477202765 | alies-dev:overlay-4-server-api | unit - 11 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477202791 | alies-dev:overlay-4-server-api | unit - 10 | [51008088468](https://github.com/vimeo/psalm/actions/runs/51008088468) | **full log** | - | gh api ok |  |
+| 157477211692 | alies-dev:overlay-3-cli | unit - 6 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212057 | alies-dev:overlay-3-cli | unit - 5 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212133 | alies-dev:overlay-3-cli | unit - 2 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212165 | alies-dev:overlay-3-cli | unit - 8 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212169 | alies-dev:overlay-3-cli | unit - 4 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212171 | alies-dev:overlay-3-cli | unit - 7 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212238 | alies-dev:overlay-3-cli | unit - 12 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212245 | alies-dev:overlay-3-cli | unit - 11 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477212392 | alies-dev:overlay-3-cli | unit - 10 | [51008090676](https://github.com/vimeo/psalm/actions/runs/51008090676) | **full log** | - | gh api ok |  |
+| 157477235229 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.3 6/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235242 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.5 2/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235260 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.4 3/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235263 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.5 5/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235291 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.2 6/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235392 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.4 7/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235405 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 5 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477235434 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.4 6/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235475 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.6 3/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235580 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 12 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477235787 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 2 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477235850 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 6 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477235869 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.3 5/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235872 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.2 5/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235889 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 8 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477235907 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.3 3/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235934 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 7 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477235961 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 11 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477235974 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.2 3/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477235997 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 4 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477236048 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - 10 | [51008097578](https://github.com/vimeo/psalm/actions/runs/51008097578) | **full log** | - | gh api ok |  |
+| 157477236228 | jirkace:fix/15895-coalesced-type-check-narrowing | unit - PHP 8.3 2/8 | [51008097607](https://github.com/vimeo/psalm/actions/runs/51008097607) | **full log** | - | gh api ok |  |
+| 157477335533 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 8 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477335918 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 4 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477335995 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 10 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477336034 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 7 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477336037 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 12 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477336135 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 6 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477336221 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 5 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477336266 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 11 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477336293 | jirkace:fix/15894-list-iterable-countable-keep-template | unit - 2 | [51008128029](https://github.com/vimeo/psalm/actions/runs/51008128029) | **full log** | - | gh api ok |  |
+| 157477352962 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 6 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353209 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 12 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353332 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 10 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353450 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 8 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353468 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 5 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353475 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 2 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353512 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 4 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353516 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 11 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477353916 | jirkace:fix/17028-class-no-args-mutual-bounds | unit - 7 | [51008133807](https://github.com/vimeo/psalm/actions/runs/51008133807) | **full log** | - | gh api ok |  |
+| 157477367180 | jirkace:fix/17165-template-offset-coalesce | unit - 4 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367578 | jirkace:fix/17165-template-offset-coalesce | unit - 12 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367595 | jirkace:fix/17165-template-offset-coalesce | unit - 11 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367715 | jirkace:fix/17165-template-offset-coalesce | unit - 8 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367764 | jirkace:fix/17165-template-offset-coalesce | unit - 2 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367827 | jirkace:fix/17165-template-offset-coalesce | unit - 5 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367852 | jirkace:fix/17165-template-offset-coalesce | unit - 6 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367866 | jirkace:fix/17165-template-offset-coalesce | unit - 7 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477367867 | jirkace:fix/17165-template-offset-coalesce | unit - 10 | [51008138088](https://github.com/vimeo/psalm/actions/runs/51008138088) | **full log** | - | gh api ok |  |
+| 157477433939 | jirkace:fix/17199-nested-array-reference | unit - 6 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434344 | jirkace:fix/17199-nested-array-reference | unit - 7 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434374 | jirkace:fix/17199-nested-array-reference | unit - 5 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434422 | jirkace:fix/17199-nested-array-reference | unit - 11 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434442 | jirkace:fix/17199-nested-array-reference | unit - 8 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434447 | jirkace:fix/17199-nested-array-reference | unit - 2 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434513 | jirkace:fix/17199-nested-array-reference | unit - 12 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434537 | jirkace:fix/17199-nested-array-reference | unit - 10 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477434712 | jirkace:fix/17199-nested-array-reference | unit - 4 | [51008158200](https://github.com/vimeo/psalm/actions/runs/51008158200) | **full log** | - | gh api ok |  |
+| 157477435274 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.2 3/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435453 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 5/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435480 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.2 2/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435484 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 2/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435501 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.2 7/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435535 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.4 5/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435573 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.4 6/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435599 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 3/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435700 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 4/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435752 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.5 2/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435769 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.6 8/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435784 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.6 4/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435856 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.5 8/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435876 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.3 8/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435922 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.5 6/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477435988 | jirkace:fix/17199-nested-array-reference | unit - PHP 8.6 7/8 | [51008158242](https://github.com/vimeo/psalm/actions/runs/51008158242) | **full log** | - | gh api ok |  |
+| 157477438668 | jirkace:fix/class-string-of-a-union-bound | unit - 6 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439028 | jirkace:fix/class-string-of-a-union-bound | unit - 11 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439096 | jirkace:fix/class-string-of-a-union-bound | unit - 8 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439185 | jirkace:fix/class-string-of-a-union-bound | unit - 12 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439229 | jirkace:fix/class-string-of-a-union-bound | unit - 2 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439328 | jirkace:fix/class-string-of-a-union-bound | unit - 10 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439425 | jirkace:fix/class-string-of-a-union-bound | unit - 5 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439449 | jirkace:fix/class-string-of-a-union-bound | unit - 7 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477439651 | jirkace:fix/class-string-of-a-union-bound | unit - 4 | [51008159548](https://github.com/vimeo/psalm/actions/runs/51008159548) | **full log** | - | gh api ok |  |
+| 157477451820 | jirkace:fix/17706-stub-trait-body | unit - 8 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477451831 | jirkace:fix/17706-stub-trait-body | unit - 10 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477451842 | jirkace:fix/17706-stub-trait-body | unit - 7 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477451883 | jirkace:fix/17706-stub-trait-body | unit - 12 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477451935 | jirkace:fix/17706-stub-trait-body | unit - 4 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477451971 | jirkace:fix/17706-stub-trait-body | unit - 5 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477452059 | jirkace:fix/17706-stub-trait-body | unit - 11 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477452365 | jirkace:fix/17706-stub-trait-body | unit - 6 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477452467 | jirkace:fix/17706-stub-trait-body | unit - 2 | [51008163526](https://github.com/vimeo/psalm/actions/runs/51008163526) | **full log** | - | gh api ok |  |
+| 157477453212 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.5 6/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453326 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.3 5/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453462 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.2 7/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453579 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.5 8/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453595 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.4 5/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453650 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.4 2/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453682 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.5 5/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453757 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.5 4/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477453800 | jirkace:fix/17706-stub-trait-body | unit - PHP 8.5 3/8 | [51008163643](https://github.com/vimeo/psalm/actions/runs/51008163643) | **full log** | - | gh api ok |  |
+| 157477517079 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 11 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517359 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 4 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517367 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 12 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517445 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 7 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517466 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 8 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517478 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 5 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517578 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 10 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517732 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 2 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477517792 | jirkace:fix/coalesce-untyped-arrayaccess-literal-keys | unit - 6 | [51008182295](https://github.com/vimeo/psalm/actions/runs/51008182295) | **full log** | - | gh api ok |  |
+| 157477519830 | jirkace:fix/17724-mcp-setup-issues | unit - 5 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520155 | jirkace:fix/17724-mcp-setup-issues | unit - 11 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520229 | jirkace:fix/17724-mcp-setup-issues | unit - 6 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520262 | jirkace:fix/17724-mcp-setup-issues | unit - 8 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520301 | jirkace:fix/17724-mcp-setup-issues | unit - 4 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520338 | jirkace:fix/17724-mcp-setup-issues | unit - 7 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520369 | jirkace:fix/17724-mcp-setup-issues | unit - 12 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520391 | jirkace:fix/17724-mcp-setup-issues | unit - 10 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477520592 | jirkace:fix/17724-mcp-setup-issues | unit - 2 | [51008182566](https://github.com/vimeo/psalm/actions/runs/51008182566) | **full log** | - | gh api ok |  |
+| 157477525965 | jirkace:fix/ls-scan-issues-of-other-files | unit - 10 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526220 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.6 6/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526411 | jirkace:fix/ls-scan-issues-of-other-files | unit - 11 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526427 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 5/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526444 | jirkace:fix/ls-scan-issues-of-other-files | unit - 7 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526462 | jirkace:fix/ls-scan-issues-of-other-files | unit - 4 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526501 | jirkace:fix/ls-scan-issues-of-other-files | unit - 12 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526529 | jirkace:fix/ls-scan-issues-of-other-files | unit - 8 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526554 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 3/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526561 | jirkace:fix/ls-scan-issues-of-other-files | unit - 6 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526567 | jirkace:fix/ls-scan-issues-of-other-files | unit - 5 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526603 | jirkace:fix/ls-scan-issues-of-other-files | unit - 2 | [51008185099](https://github.com/vimeo/psalm/actions/runs/51008185099) | **full log** | - | gh api ok |  |
+| 157477526676 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.6 5/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526788 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 2/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526825 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.3 5/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526860 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.4 5/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526883 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.3 3/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526891 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.4 3/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526900 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 6/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477526987 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.5 7/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477527023 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.6 2/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477527049 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.3 6/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477527181 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.5 3/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477527201 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.5 8/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477527375 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.6 3/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477527613 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.2 8/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477527686 | jirkace:fix/ls-scan-issues-of-other-files | unit - PHP 8.5 5/8 | [51008185055](https://github.com/vimeo/psalm/actions/runs/51008185055) | **full log** | - | gh api ok |  |
+| 157477578803 | jirkace:fix/array-assignment-message-names-the-array | unit - 4 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579234 | jirkace:fix/array-assignment-message-names-the-array | unit - 2 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579303 | jirkace:fix/array-assignment-message-names-the-array | unit - 6 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579310 | jirkace:fix/array-assignment-message-names-the-array | unit - 11 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579326 | jirkace:fix/array-assignment-message-names-the-array | unit - 12 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579337 | jirkace:fix/array-assignment-message-names-the-array | unit - 5 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579361 | jirkace:fix/array-assignment-message-names-the-array | unit - 8 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579382 | jirkace:fix/array-assignment-message-names-the-array | unit - 7 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477579435 | jirkace:fix/array-assignment-message-names-the-array | unit - 10 | [51008201666](https://github.com/vimeo/psalm/actions/runs/51008201666) | **full log** | - | gh api ok |  |
+| 157477585807 | jirkace:fix/write-under-optional-key | unit - 11 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477585891 | jirkace:fix/write-under-optional-key | unit - 5 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477585923 | jirkace:fix/write-under-optional-key | unit - 7 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477585951 | jirkace:fix/write-under-optional-key | unit - 2 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477585961 | jirkace:fix/write-under-optional-key | unit - 8 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477586032 | jirkace:fix/write-under-optional-key | unit - 6 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477586047 | jirkace:fix/write-under-optional-key | unit - 10 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477586115 | jirkace:fix/write-under-optional-key | unit - 4 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477586360 | jirkace:fix/17797-assert-shape-optional-key | unit - 12 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586394 | jirkace:fix/write-under-optional-key | unit - 12 | [51008203798](https://github.com/vimeo/psalm/actions/runs/51008203798) | **full log** | - | gh api ok |  |
+| 157477586418 | jirkace:fix/17797-assert-shape-optional-key | unit - 8 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586422 | jirkace:fix/17797-assert-shape-optional-key | unit - 10 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586454 | jirkace:fix/17797-assert-shape-optional-key | unit - 11 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586466 | jirkace:fix/17797-assert-shape-optional-key | unit - 6 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586494 | jirkace:fix/17797-assert-shape-optional-key | unit - 2 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586563 | jirkace:fix/17797-assert-shape-optional-key | unit - 5 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586642 | jirkace:fix/17797-assert-shape-optional-key | unit - 7 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477586710 | jirkace:fix/17797-assert-shape-optional-key | unit - 4 | [51008204130](https://github.com/vimeo/psalm/actions/runs/51008204130) | **full log** | - | gh api ok |  |
+| 157477587824 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.3 7/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477587834 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.2 3/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477587895 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.5 6/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477587991 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.2 8/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477588019 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.4 2/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477588045 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.3 5/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477588079 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.4 7/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477588217 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.4 3/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477588441 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.6 5/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477588672 | jirkace:fix/17797-assert-shape-optional-key | unit - PHP 8.5 3/8 | [51008204185](https://github.com/vimeo/psalm/actions/runs/51008204185) | **full log** | - | gh api ok |  |
+| 157477654585 | jirkace:fix/13142-static-method-through-instance | unit - 10 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477654615 | jirkace:fix/13142-static-method-through-instance | unit - 8 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477654662 | jirkace:fix/13142-static-method-through-instance | unit - 4 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477654663 | jirkace:fix/13142-static-method-through-instance | unit - 2 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477654676 | jirkace:fix/13142-static-method-through-instance | unit - 5 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477654712 | jirkace:fix/13142-static-method-through-instance | unit - 12 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477654779 | jirkace:fix/13142-static-method-through-instance | unit - 11 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477654887 | jirkace:fix/13142-static-method-through-instance | unit - 7 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477655289 | jirkace:fix/13142-static-method-through-instance | unit - 6 | [51008223904](https://github.com/vimeo/psalm/actions/runs/51008223904) | **full log** | - | gh api ok |  |
+| 157477655598 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 3/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655698 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 2/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655703 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.2 7/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655731 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 7/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655752 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 8/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655764 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.6 6/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655772 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.4 7/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655790 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.4 2/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655795 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.2 5/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655811 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.2 6/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655828 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.2 8/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655859 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.4 8/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655897 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.6 5/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655904 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.4 4/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477655921 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.3 5/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477656070 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.4 6/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477656171 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.5 7/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477656248 | jirkace:fix/13142-static-method-through-instance | unit - PHP 8.5 2/8 | [51008223919](https://github.com/vimeo/psalm/actions/runs/51008223919) | **full log** | - | gh api ok |  |
+| 157477658362 | jirkace:feat/13298-base-check | unit - 2 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658405 | jirkace:feat/13298-base-check | unit - 5 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658418 | jirkace:feat/13298-base-check | unit - 6 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658456 | jirkace:feat/13298-base-check | unit - 8 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658523 | jirkace:feat/13298-base-check | unit - 4 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658537 | jirkace:feat/13298-base-check | unit - 7 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658549 | jirkace:feat/13298-base-check | unit - 10 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658629 | jirkace:feat/13298-base-check | unit - 11 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477658843 | jirkace:feat/13298-base-check | unit - 12 | [51008224410](https://github.com/vimeo/psalm/actions/runs/51008224410) | **full log** | - | gh api ok |  |
+| 157477659288 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 5 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477659517 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 2 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477659776 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 12 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477659851 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 10 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477659882 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 4 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477659919 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 8 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477659961 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 7 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477659965 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 11 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477660000 | jirkace:fix/17862-array-find-class-string-map-crash | unit - 6 | [51008225262](https://github.com/vimeo/psalm/actions/runs/51008225262) | **full log** | - | gh api ok |  |
+| 157477720088 | jirkace:fix/12386- | unit - 4 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720412 | jirkace:fix/12386- | unit - 10 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720478 | jirkace:fix/12386- | unit - 11 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720603 | jirkace:fix/12386- | unit - 5 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720691 | jirkace:fix/12386- | unit - 12 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720731 | jirkace:fix/12386- | unit - 7 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720788 | jirkace:fix/12386- | unit - 2 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720798 | jirkace:fix/12386- | unit - 8 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477720924 | jirkace:fix/12386- | unit - 6 | [51008243030](https://github.com/vimeo/psalm/actions/runs/51008243030) | **full log** | - | gh api ok |  |
+| 157477728882 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 7 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729308 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 4 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729319 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 12 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729320 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 2 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729362 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 6 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729389 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 8 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729536 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 5 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729632 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 10 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477729639 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - 11 | [51008245633](https://github.com/vimeo/psalm/actions/runs/51008245633) | **full log** | - | gh api ok |  |
+| 157477730620 | jirkace:fix/11762-plugin-sink-message | unit - 2 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730728 | jirkace:fix/11762-plugin-sink-message | unit - 11 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730738 | jirkace:fix/11762-plugin-sink-message | unit - 12 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730824 | jirkace:fix/11762-plugin-sink-message | unit - 10 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730847 | jirkace:fix/11762-plugin-sink-message | unit - 5 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730849 | jirkace:fix/11762-plugin-sink-message | unit - 8 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730860 | jirkace:fix/11762-plugin-sink-message | unit - 7 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730924 | jirkace:fix/11762-plugin-sink-message | unit - 6 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477730957 | jirkace:fix/11762-plugin-sink-message | unit - 4 | [51008246124](https://github.com/vimeo/psalm/actions/runs/51008246124) | **full log** | - | gh api ok |  |
+| 157477731016 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 8/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731039 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 2/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731055 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 7/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731065 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 3/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731076 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.5 3/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731082 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 6/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731119 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 6/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731138 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 5/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731154 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 3/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731201 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 7/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731202 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 2/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731208 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 8/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731220 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.2 4/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731247 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 3/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731272 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 7/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731318 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 5/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731401 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.6 3/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731408 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.5 2/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731422 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.5 5/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731481 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 8/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731500 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.3 6/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731527 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 6/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731917 | jirkace:fix/11762-plugin-sink-message | unit - PHP 8.4 2/8 | [51008246106](https://github.com/vimeo/psalm/actions/runs/51008246106) | **full log** | - | gh api ok |  |
+| 157477731977 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.2 3/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732017 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.2 5/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732109 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.6 5/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732145 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.4 8/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732168 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.2 8/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732180 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 2/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732214 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.3 7/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732220 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.6 3/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477732471 | jirkace:fix/17886-trait-alias-of-redeclared-method | unit - PHP 8.5 3/8 | [51008245718](https://github.com/vimeo/psalm/actions/runs/51008245718) | **full log** | - | gh api ok |  |
+| 157477758651 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.5 8/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758671 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.6 4/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758675 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.2 6/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758705 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.3 3/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758783 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.5 6/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758805 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.4 3/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758836 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.6 6/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758840 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.4 2/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758867 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.4 6/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758938 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.3 6/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758956 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.6 3/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758985 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.5 2/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477758999 | fatihuzuntas:wildcard-constant-shapes | unit - PHP 8.4 4/8 | [50946161834](https://github.com/vimeo/psalm/actions/runs/50946161834) | **full log** | - | gh api ok |  |
+| 157477791971 | jirkace:fix/arrayaccess-null-write | unit - 6 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792243 | jirkace:fix/arrayaccess-null-write | unit - 2 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792270 | jirkace:fix/arrayaccess-null-write | unit - 4 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792313 | jirkace:fix/arrayaccess-null-write | unit - 7 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792320 | jirkace:fix/arrayaccess-null-write | unit - 11 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792399 | jirkace:fix/arrayaccess-null-write | unit - 8 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792460 | jirkace:fix/arrayaccess-null-write | unit - 12 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792476 | jirkace:fix/arrayaccess-null-write | unit - 10 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477792565 | jirkace:fix/arrayaccess-null-write | unit - 5 | [51008263455](https://github.com/vimeo/psalm/actions/runs/51008263455) | **full log** | - | gh api ok |  |
+| 157477794547 | jirkace:fix/method-exists-undefined-class | unit - 5 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795094 | jirkace:fix/method-exists-undefined-class | unit - 6 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795106 | jirkace:fix/method-exists-undefined-class | unit - 8 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795138 | jirkace:fix/method-exists-undefined-class | unit - 2 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795151 | jirkace:fix/method-exists-undefined-class | unit - 7 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795183 | jirkace:fix/method-exists-undefined-class | unit - 10 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795192 | jirkace:fix/method-exists-undefined-class | unit - 12 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795346 | jirkace:fix/method-exists-undefined-class | unit - 4 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477795391 | jirkace:fix/method-exists-undefined-class | unit - 11 | [51008264597](https://github.com/vimeo/psalm/actions/runs/51008264597) | **full log** | - | gh api ok |  |
+| 157477925655 | alies-dev:overlay-oracle-test | unit - PHP 8.2 5/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925664 | alies-dev:overlay-oracle-test | unit - PHP 8.2 3/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925675 | alies-dev:overlay-oracle-test | unit - PHP 8.3 8/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925687 | alies-dev:overlay-oracle-test | unit - PHP 8.6 4/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925693 | alies-dev:overlay-oracle-test | unit - PHP 8.6 3/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925730 | alies-dev:overlay-oracle-test | unit - PHP 8.2 2/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925760 | alies-dev:overlay-oracle-test | unit - PHP 8.3 3/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925779 | alies-dev:overlay-oracle-test | unit - PHP 8.3 2/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925783 | alies-dev:overlay-oracle-test | unit - PHP 8.6 8/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925843 | alies-dev:overlay-oracle-test | unit - PHP 8.5 6/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925873 | alies-dev:overlay-oracle-test | unit - PHP 8.2 6/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925932 | alies-dev:overlay-oracle-test | unit - PHP 8.3 5/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925978 | alies-dev:overlay-oracle-test | unit - PHP 8.5 5/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477925988 | alies-dev:overlay-oracle-test | unit - PHP 8.5 7/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926025 | alies-dev:overlay-oracle-test | unit - PHP 8.3 6/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926059 | alies-dev:overlay-oracle-test | unit - PHP 8.4 3/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926086 | alies-dev:overlay-oracle-test | unit - PHP 8.5 2/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926127 | alies-dev:overlay-oracle-test | unit - PHP 8.5 3/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926138 | alies-dev:overlay-oracle-test | unit - PHP 8.4 8/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926154 | alies-dev:overlay-oracle-test | unit - PHP 8.4 5/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926222 | alies-dev:overlay-oracle-test | unit - 5 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926223 | alies-dev:overlay-oracle-test | unit - PHP 8.6 6/8 | [51008303455](https://github.com/vimeo/psalm/actions/runs/51008303455) | **full log** | - | gh api ok |  |
+| 157477926626 | alies-dev:overlay-oracle-test | unit - 7 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926638 | alies-dev:overlay-oracle-test | unit - 2 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926659 | alies-dev:overlay-oracle-test | unit - 6 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926752 | alies-dev:overlay-oracle-test | unit - 12 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926770 | alies-dev:overlay-oracle-test | unit - 10 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926784 | alies-dev:overlay-oracle-test | unit - 8 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926791 | alies-dev:overlay-oracle-test | unit - 4 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477926815 | alies-dev:overlay-oracle-test | unit - 11 | [51008303649](https://github.com/vimeo/psalm/actions/runs/51008303649) | **full log** | - | gh api ok |  |
+| 157477937065 | alies-dev:cache-identity-inputs | unit - PHP 8.6 3/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937141 | alies-dev:cache-identity-inputs | unit - PHP 8.3 8/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937220 | alies-dev:cache-identity-inputs | unit - PHP 8.4 4/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937227 | alies-dev:cache-identity-inputs | unit - PHP 8.3 7/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937231 | alies-dev:cache-identity-inputs | unit - PHP 8.5 3/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937241 | alies-dev:cache-identity-inputs | unit - PHP 8.4 5/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937334 | alies-dev:cache-identity-inputs | unit - PHP 8.3 3/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937367 | alies-dev:cache-identity-inputs | unit - PHP 8.6 5/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937418 | alies-dev:cache-identity-inputs | unit - PHP 8.2 5/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937466 | alies-dev:cache-identity-inputs | unit - PHP 8.6 6/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157477937669 | alies-dev:cache-identity-inputs | unit - PHP 8.2 7/8 | [51008307209](https://github.com/vimeo/psalm/actions/runs/51008307209) | **full log** | - | gh api ok |  |
+| 157478002561 | alex00010:fix/report-this-rebinding | unit - 12 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478002944 | alex00010:fix/report-this-rebinding | unit - 7 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478003157 | alex00010:fix/report-this-rebinding | unit - 8 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478003240 | alex00010:fix/report-this-rebinding | unit - 10 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478003299 | alex00010:fix/report-this-rebinding | unit - 6 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478003372 | alex00010:fix/report-this-rebinding | unit - 4 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478003376 | alex00010:fix/report-this-rebinding | unit - 2 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478003385 | alex00010:fix/report-this-rebinding | unit - 5 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 157478003528 | alex00010:fix/report-this-rebinding | unit - 11 | [51008326662](https://github.com/vimeo/psalm/actions/runs/51008326662) | **full log** | - | gh api ok |  |
+| 158148564045 | alies-dev:overlay-4-server-api | unit - 2 | [51202431004](https://github.com/vimeo/psalm/actions/runs/51202431004) | **full log** | - | gh api ok | 1) Psalm\Tests\EndToEnd\OverlayServerTest::testNothingOutlivesAServerThatIsStopped<br>ERRORS! |
