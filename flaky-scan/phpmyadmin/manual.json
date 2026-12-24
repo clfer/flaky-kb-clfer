@@ -3050,11 +3050,12 @@
   "status": "triaged"
  },
  "UNATTRIBUTED Selenium (SqlQuery)#40b9188f": {
+  "board": "pma-03",
   "cause": "selenium-sqlquery-inline-edit-click",
   "classification_override": "flaky",
-  "notes": "full analysis 2026-12-24: flaky, 3 of 23 failures; the entry mixes causes, read in the logs. 17 are a real regression of master, 2026-11-16..22: #20633 changed the delimiter handling, #20644 (2026-11-23) fixed it. 3 are breakage of a whole run. The 3 left, on QA_5_2 test code, are clicks or edits during the query box animation (jobs 111240685675, 151964055860, 111234995241).",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky, 3 of 23 failures; the entry mixes causes, read in the logs. 17 are a real regression of master, 2026-11-16..22: #20633 changed the delimiter handling, #20644 (2026-11-23) fixed it. 3 are breakage of a whole run. The 3 left, on QA_5_2 test code, are clicks or edits during the query box animation (jobs 111240685675, 151964055860, 111234995241).\n2026-12-24: pma-03: 3 jobs are the inline edit click (111234995241, 111240685675, 151964055860), fixed on fix-sqlquery-inline-edit; the rest: master regression 2026-11-16..22 fixed by #20644, jobs without tests, one login timeout. repro/sqlquery-inline-edit.",
+  "owner": "pma-03",
+  "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (Table/Browse)#40b9188f": {
   "classification_override": "real",
