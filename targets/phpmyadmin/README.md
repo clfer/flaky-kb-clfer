@@ -3,7 +3,7 @@
 Ids and scan directory: `KNOWLEDGE.md` "This analysis". Upstream PR rules: `CHECKLIST.md`.
 
 ## Test runs
-- **Selenium tests:** `<kb>/targets/phpmyadmin/selenium.sh` from the worktree: `install`, `up`, `test pma test/selenium/Database/ProceduresTest.php`, `down` (usage in its header). `test/selenium` on `QA_5_2`, `tests/end-to-end` on `master` (the script is written for `QA_5_2`). About 35 s per test; two stacks can run side by side.
+- **Selenium tests:** `<kb>/targets/phpmyadmin/selenium.sh` from the worktree: `install`, `up`, `test pma test/selenium/Database/ProceduresTest.php`, `down` (usage in its header). `test/selenium` on `QA_5_2`, `tests/end-to-end` on `master`; the script finds which one the worktree has. About 35 s per test; two stacks can run side by side.
 - Static checks of a changed file, in the `pma-php84` image: `vendor/bin/phpcs <file>` and `vendor/bin/phpstan analyse <file>`. On one file alone PHPStan always reports the two PHPUnit attribute classes as missing.
 
 ## Lessons
@@ -12,3 +12,5 @@ Ids and scan directory: `KNOWLEDGE.md` "This analysis". Upstream PR rules: `CHEC
 - Links with the class `disableAjax` (the tabs of the menu) and forms whose page does not load the script that handles them load a whole new page. The web server's log (`docker logs <name>-web`) shows it: no `ajax_request` in the URL (pma-02).
 - A killed `selenium.sh test` leaves its container and its browser session behind, and the next test waits for the session: remove the container, then `down` and `up`.
 - An `UNATTRIBUTED Selenium (...)` entry groups every failure of that job name, whatever its cause: count the jobs by exception and line before trusting its total (pma-03: 3 jobs of the cause among an entry's 23 failures; most others were a regression of `master`).
+- Check the path in the stack before choosing the base: `tests/end-to-end` is the code of `master`, `test/selenium` that of `QA_5_2`, whatever the branch of the job (pma-04).
+- A "timeout" error is not always a wait that ran out: compare it with the length of the browser session in the job log (pma-04: "script timeout" in sessions of a few seconds).

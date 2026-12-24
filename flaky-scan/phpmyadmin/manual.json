@@ -3018,11 +3018,12 @@
   "status": "not-flaky"
  },
  "UNATTRIBUTED Selenium (Export)#40b9188f": {
+  "board": "pma-04",
   "cause": "selenium-waitajax-script-timeout",
   "classification_override": "flaky",
-  "notes": "full analysis 2026-12-24: flaky, 5 of 8 failures, read in the logs: 3 script timeouts in waitAjax() after Go (ExportTest.php:166, jobs 117703605568, 140456776099, 146370356249); 2 are a 30 s wait in the QA_5_2 test, data set #2 (ExportTest.php:176, jobs 123164024100, 137908808621), possibly another cause. 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. ",
+  "notes": "full analysis 2026-12-24: flaky, 5 of 8 failures, read in the logs: 3 script timeouts in waitAjax() after Go (ExportTest.php:166, jobs 117703605568, 140456776099, 146370356249); 2 are a 30 s wait in the QA_5_2 test, data set #2 (ExportTest.php:176, jobs 123164024100, 137908808621), possibly another cause. 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. \n2026-12-24: pma-04 (2026-12-24): cause confirmed and reproduced, fix on branch fix-waitajax-page-load (base master), repro/waitajax-page-load. Not this cause: 2 QA_5_2 jobs (123164024100, 137908808621), 30 s without #textSQLDUMP at ExportTest.php:176, cause unknown (watch).",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (Import)#40b9188f": {
   "classification_override": "real",
@@ -3043,11 +3044,12 @@
   "status": "not-flaky"
  },
  "UNATTRIBUTED Selenium (ServerSettings)#40b9188f": {
+  "board": "pma-04",
   "cause": "selenium-waitajax-script-timeout",
   "classification_override": "flaky",
-  "notes": "full analysis 2026-12-24: flaky, 8 of 11 failures, read in the logs: 6 script timeouts in waitAjax() after Apply (e.g. jobs 113586145606, 126077290092) and 2 \"Node with given id does not belong to the document\" (121756122514, 146163404561). 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. ",
+  "notes": "full analysis 2026-12-24: flaky, 8 of 11 failures, read in the logs: 6 script timeouts in waitAjax() after Apply (e.g. jobs 113586145606, 126077290092) and 2 \"Node with given id does not belong to the document\" (121756122514, 146163404561). 22 jobs of run 44333807030 (webmozart-assert-v2) and 21 of run 35514497344 (garak:pdo) or 41668931307 (master, broken ug.po) failed together: breakage, not flakes. \n2026-12-24: pma-04 (2026-12-24): cause confirmed and reproduced, fix on branch fix-waitajax-page-load (base master), repro/waitajax-page-load. Jobs 121756122514 and 146163404561 are its 'Node with given id' variant, in waitUntilElementIsStale().",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (SqlQuery)#40b9188f": {
   "board": "pma-03",

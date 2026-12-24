@@ -1,0 +1,12 @@
+<!doctype html><title>chain</title><body><script>
+window.AJAX = { active: true }; // a page still loading: waitAjax() has to wait
+var c = JSON.parse(sessionStorage.getItem('chain'));
+if (c.n-- > 0) {
+    sessionStorage.setItem('chain', JSON.stringify(c));
+    setTimeout(function () { location.replace('index.php?' + c.n); }, 150);
+} else {
+    var f = document.createElement('form'); f.method = 'post'; f.action = c.action;
+    c.fields.forEach(function (p) { var i = document.createElement('textarea'); i.name = p[0]; i.value = p[1]; f.append(i); });
+    document.body.append(f); HTMLFormElement.prototype.submit.call(f);
+}
+</script>

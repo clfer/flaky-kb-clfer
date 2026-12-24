@@ -113,13 +113,14 @@
   "actionable_why": "",
   "board": "pma-04",
   "evidence": [
-   "ServerSettingsTest, 6 script timeouts 2026-10-04..11-18: jobs 111454283359, 113586145606 (master), 123579296485, 123581771471, 126077290092, 134944862951, stack TestBase.php:1070 < ServerSettingsTest.php:56",
-   "ServerSettingsTest, stale node: jobs 121756122514, 146163404561",
-   "ExportTest.php:166, 3 script timeouts: jobs 117703605568 (master), 140456776099 (master), 146370356249"
+   "ServerSettingsTest, 6 script timeouts 2026-10-04..11-18: jobs 111454283359, 113586145606 (master), 123579296485, 123581771471, 126077290092, 134944862951, all on the code of master",
+   "ServerSettingsTest, 'Node with given id' in waitUntilElementIsStale(): jobs 121756122514, 146163404561",
+   "ExportTest.php:166, 3 script timeouts: jobs 117703605568 (master), 140456776099 (master), 146370356249",
+   "not this cause: Export jobs 123164024100, 137908808621 (QA_5_2), 30 s without #textSQLDUMP"
   ],
-  "fix_idea": "Make waitAjax() a WebDriverWait on return !window.AJAX.active from PHP, which survives a page load, instead of one async script.",
-  "mechanism": "TestBase::waitAjax() runs an async script that polls window.AJAX.active with setTimeout. Likely: after a click that replaces or reloads the page (Apply in the settings, Go in Export) the polling script dies with the old document, its callback never runs and WebDriver reports a script timeout; the variant \"Node with given id does not belong to the document\" is a click on an element of the replaced page. Not reproduced.",
+  "fix_idea": "waitAjax() polls AJAX.active with sync scripts; waitUntilElementIsStale() takes the Node error as stale (branch fix-waitajax-page-load).",
+  "mechanism": "Apply (settings) and Export submit a form that loads a new page. When the page is replaced while ChromeDriver starts the async script of waitAjax(), it answers 'script timeout' at once; the same race in the isEnabled() of waitUntilElementIsStale() gives 'Node with given id does not belong to the document'. Reproduced with both CI messages (repro/waitajax-page-load).",
   "ticket": "",
-  "title": "Selenium waitAjax(): script timeout after a click that reloads the page"
+  "title": "Selenium waitAjax(): script timeout when a click loads a new page (master)"
  }
 }

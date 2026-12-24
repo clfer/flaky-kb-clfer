@@ -5,16 +5,18 @@
 #   selenium.sh up [name]          start the stack (default name: pma); again with other settings: replaces its web server
 #   selenium.sh test [name] <file> [filter]
 #   selenium.sh down [name]
-# Settings of `up`: SLOW_MS=400 delays the answer to a submitted query; WEB_OPTS="-v <file>:<path>:ro" replaces a served file.
+# Both layouts work: QA_5_2 (test/selenium) and master (tests/end-to-end, document root public/).
+# Settings of `up`: SLOW_MS=400 delays the answer to a submitted query (SLOW_URI=export: to the POSTs whose URL holds "export"); WEB_OPTS="-v <file>:<path>:ro" replaces a served file.
 # Two stacks at once fit in 5 GB of free memory; never run two tests on one stack (they share @@GLOBAL.sql_mode).
 set -e
 WD=${WD:-$PWD}; cmd=$1; n=${2:-pma}; u="$(id -u):$(id -g)"
+if [ -d "$WD/tests/end-to-end" ]; then suite=end-to-end conf=tests/config.e2e.inc.php docroot=public; else suite=selenium conf=test/config.e2e.inc.php docroot=.; fi
 image() { docker image inspect pma-php84 >/dev/null 2>&1 || printf 'FROM sf-php84\nUSER root\nRUN docker-php-ext-install mysqli\n' | docker build -q -t pma-php84 - >/dev/null; }
 case $cmd in
 install)
   docker run --rm --user "$u" -e HOME=/tmp -v "$WD:$WD" -w "$WD" composer:2 install --no-progress --ignore-platform-reqs
   docker run --rm --user "$u" -e HOME=/tmp -v "$WD:$WD" -w "$WD" node:22 corepack yarn install --non-interactive --production
-  cp "$WD/test/config.e2e.inc.php" "$WD/config.inc.php" ;;
+  cp "$WD/$conf" "$WD/config.inc.php" ;;
 up)
   image
   if ! docker inspect "$n-sel" >/dev/null 2>&1; then
@@ -23,8 +25,8 @@ up)
   fi
   docker rm -f "$n-web" >/dev/null 2>&1 || true
   # shellcheck disable=SC2016,SC2086
-  docker run -d --name "$n-web" --network "container:$n-sel" --user "$u" -e PHP_CLI_SERVER_WORKERS=5 -e SLOW_MS="${SLOW_MS:-0}" \
-    -v "$WD:$WD:ro" -w "$WD" $WEB_OPTS pma-php84 sh -c 'echo "<?php if ((\$_SERVER[\"REQUEST_METHOD\"] ?? \"\") === \"POST\" && strpos(\$_SERVER[\"REQUEST_URI\"] ?? \"\", \"import\") !== false) { usleep(1000 * (int) getenv(\"SLOW_MS\")); }" > /tmp/slow.php; exec php -d auto_prepend_file=/tmp/slow.php -S 0.0.0.0:8000' >/dev/null
+  docker run -d --name "$n-web" --network "container:$n-sel" --user "$u" -e PHP_CLI_SERVER_WORKERS=5 -e SLOW_MS="${SLOW_MS:-0}" -e SLOW_URI="${SLOW_URI:-import}" -e DOCROOT="$docroot" \
+    -v "$WD:$WD:ro" -w "$WD" $WEB_OPTS pma-php84 sh -c 'echo "<?php if ((\$_SERVER[\"REQUEST_METHOD\"] ?? \"\") === \"POST\" && strpos(\$_SERVER[\"REQUEST_URI\"] ?? \"\", getenv(\"SLOW_URI\")) !== false) { usleep(1000 * (int) getenv(\"SLOW_MS\")); }" > /tmp/slow.php; exec php -d auto_prepend_file=/tmp/slow.php -S 0.0.0.0:8000 -t "$DOCROOT"' >/dev/null
   for _ in $(seq 60); do
     docker exec "$n-db" mysqladmin -h127.0.0.1 -uroot -ptestbench ping >/dev/null 2>&1 \
       && docker exec "$n-sel" curl -sf localhost:4444/status | grep -q '"ready": true' && { echo "$n is up"; exit 0; }
@@ -35,7 +37,7 @@ test)
   docker run --rm --network "container:$n-sel" --user "$u" -e HOME=/tmp -v "$WD:$WD" -w "$WD" -e CI_MODE=selenium \
     -e TESTSUITE_SELENIUM_BROWSER=chrome -e TESTSUITE_USER=root -e TESTSUITE_PASSWORD=testbench -e TESTSUITE_URL=http://127.0.0.1:8000 \
     -e TESTSUITE_DATABASE_PREFIX=selenium -e TESTSUITE_SELENIUM_HOST=127.0.0.1 -e TESTSUITE_SELENIUM_PORT=4444 \
-    pma-php84 php -d error_reporting=8191 vendor/bin/phpunit --testsuite selenium --no-logging --no-coverage --testdox "$3" --filter "${4:-.}" ;;
+    pma-php84 php -d error_reporting=8191 vendor/bin/phpunit --testsuite "$suite" --no-logging --no-coverage --testdox "$3" --filter "${4:-.}" ;;
 down) docker rm -f "$n-web" "$n-db" "$n-sel" >/dev/null ;;
 *) sed -n '2,10p' "$0"; exit 2 ;;
 esac

@@ -1,0 +1,37 @@
+# pma-04: ServerSettingsTest::testHideLogo, testHideDatabase, ExportTest::testDbExport, testTableExport (waitAjax)
+
+- Board record: `pma-04` · cause: `selenium-waitajax-script-timeout` · entries: `UNATTRIBUTED Selenium (ServerSettings)#40b9188f`, `UNATTRIBUTED Selenium (Export)#40b9188f` · repository: `phpmyadmin/phpmyadmin` · base branch: `master`
+- CI failures: 11 jobs, 2026-10-04 to 12-07, all on the code of `master` (`tests/end-to-end`):
+  - 9 `ScriptTimeoutException: script timeout` in `waitAjax()`: 6 in `ServerSettingsTest::saveConfig()` (111454283359, 113586145606, 123579296485, 123581771471, 126077290092, 134944862951), 3 in `ExportTest::doExport()` (117703605568, 140456776099, 146370356249).
+  - 2 `UnknownErrorException … Node with given id does not belong to the document` in `waitUntilElementIsStale()`, second save of a `ServerSettingsTest` test (121756122514, 146163404561).
+- Not this cause: the other jobs of the two entries failed before any test, or with the whole suite. Two Export jobs of `QA_5_2` (123164024100, 137908808621) waited 30 s for `#textSQLDUMP` at `ExportTest.php:176`; cause unknown.
+
+## Intent
+A setting saved with Apply is confirmed and takes effect in the page that follows; the custom export of a server, database or table shows a text with the expected rows and statements. The two helpers only synchronise. Read from the test bodies.
+
+## Mechanism
+Apply and Export submit a form of class `disableAjax`, so the browser loads a new page. ChromeDriver checks that no navigation is pending, then prepares the async script; when the page is replaced in between, it answers "script timeout" at once. Its log shows it: `Done waiting for pending navigations. Status: ok`, `Page.frameStartedNavigating`, `Runtime.executionContextsCleared`, then the error 70 ms after the command. In CI too the failing sessions last a few seconds, not 30. A page replaced later, while the script polls, does no harm: the driver runs the script again in the new page (30/30), so the triage's "the polling script dies with the old document" was wrong.
+
+The same race in `isEnabled()`, which `stalenessOf()` calls, gives the "Node with given id" error instead of a stale element.
+
+## Repro
+`driver-race.php` replaces a plain page once, 0 to 30 ms after a script (chromedriver 156 started by hand in the browser container, `chromedriver --port=9515`):
+
+| Call made while the page is replaced | Page changes | CI error |
+|---|---|---|
+| async script that calls back at once | 342 | 41 |
+| sync script | 586 | 0 |
+| `isEnabled()` | 202 | 23 |
+| `isEnabled()`, with the fixed condition | 199 | 0 (21 taken as stale) |
+
+In the tests, one replacement hits rarely, so the page is replaced 20 times, 150 ms apart, before the real one:
+
+    cat public/js/main.js <kb>/repro/waitajax-page-load/replace-many.js > /tmp/main.js
+    WEB_OPTS="-v /tmp/main.js:$PWD/public/js/main.js:ro -v <kb>/repro/waitajax-page-load/chain.html:$PWD/public/setup/index.php:ro" <kb>/targets/phpmyadmin/selenium.sh up
+    <kb>/targets/phpmyadmin/selenium.sh test pma tests/end-to-end/ServerSettingsTest.php testHide
+    <kb>/targets/phpmyadmin/selenium.sh test pma tests/end-to-end/ExportTest.php 'testDbExport.*#0'
+
+Before the fix 3/3 fail, with the CI message and calls; after it 3/3 pass. This repeats the race, it does not show how often one replacement hits. With 60 replacements 10 ms apart the sync script fails too ("timeout"), once the driver's own retries are used up: a real page change replaces the page once.
+
+## Fix and verification
+Branch `fix-waitajax-page-load`: `waitAjax()` polls `AJAX.active` with sync scripts, for up to 30 s as before; `waitUntilElementIsStale()` takes the "Node with given id" error as stale. No assertion removed or weakened. Mutations: preferences not saved, both `testHide…` tests fail on the hidden element; CSV export without rows, `testDbExport` fails on `1,2`.
