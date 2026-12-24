@@ -4,7 +4,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "pma-02",
   "evidence": [
    "counted by hand in the job logs: Change column 8 runs, 2026-10-03..12-15, all on QA_5_2 or its pull requests",
    "run 40609029787 job 122555778341 (attempt 2 green), run 39044024731 job 117429091067 (push QA_5_2)",
