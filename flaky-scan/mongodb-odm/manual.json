@@ -1,0 +1,393 @@
+{
+ "CI-ERROR The action 'Create MongoDB Atlas Local' has timed out after 5 minutes.#d5d1f768": {
+  "classification_override": "real",
+  "notes": "full analysis 2026-12-25: the script that waited for Atlas Local ran out of its 5 minutes on 2026-10-06; #3069 removed it the next day.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Aggregation\\BuilderTest::testAggregationBuilderResetHydration#b779733e": {
+  "cause": "sharded-leftover-documents",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: leftovers read from the counts; why tearDown skips the drop is inferred.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Aggregation\\BuilderTest::testGetAggregation#b779733e": {
+  "cause": "sharded-leftover-documents",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: leftovers read from the counts; why tearDown skips the drop is inferred.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\AtlasSearchTest::testAtlasSearch#3b41815c": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\LockTest::testLockDateImmutableThrowsException#39208db5": {
+  "cause": "lock-date-same-millisecond",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: read in the test and in DateType::getNextVersion(); not reproduced. Best candidate.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\LockTest::testLockDateThrowsException#39208db5": {
+  "cause": "lock-date-same-millisecond",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: read in the test and in DateType::getNextVersion(); not reproduced. Best candidate.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\SchemaManagerWaitForSearchIndexesTest::testWait@1#41811d93": {
+  "cause": "search-index-wait-10s",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: one failure.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\ShardKeyTest::testUpsert#bfc20312": {
+  "classification_override": "unknown",
+  "links": [
+   {
+    "date": "2014-01-20",
+    "matched": "testUpsert",
+    "number": 774,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix upsert on insert new document with defined id"
+   }
+  ],
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: watch: one failure on the branch fix/classmetadata-type-provider, sharded job; the branch or the cluster, not known.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasAutoEmbedding#3b41815c": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-09-10",
+    "matched": "testAtlasAutoEmbedding",
+    "number": 3046,
+    "pr": true,
+    "state": "closed",
+    "title": "PHPORM-472: Gate auto-embedding test on MongoDB 8.2 instead of Atlas"
+   }
+  ],
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasAutoEmbedding#7a6e3116": {
+  "cause": "voyage-rate-limit",
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-09-10",
+    "matched": "testAtlasAutoEmbedding",
+    "number": 3046,
+    "pr": true,
+    "state": "closed",
+    "title": "PHPORM-472: Gate auto-embedding test on MongoDB 8.2 instead of Atlas"
+   }
+  ],
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: one failure, live service.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasVectorSearchWithBinaryType#d23b1778": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-09-10",
+    "matched": "testAtlasVectorSearchWithBinaryType",
+    "number": 3046,
+    "pr": true,
+    "state": "closed",
+    "title": "PHPORM-472: Gate auto-embedding test on MongoDB 8.2 instead of Atlas"
+   }
+  ],
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VersionTest::testVersioningWhenManipulatingEmbedMany#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\XmlMappingQueryableEncryptionTest::testCreateAndQueryEncryptedCollection#3b41815c": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Mapping\\AnnotationDriverTest::testGetClassNamesReturnsOnlyTheAppropriateClasses#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Mapping\\ClassMetadataTest::testInvokeLifecycleCallbacksShouldAllowProxyOfExactClass#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Mapping\\XmlMappingDriverTest::testLoadMapping#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#16b02b55": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#17ad98fd": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#1b7bd9f2": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#292090ec": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#46c8e281": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#52ddc71c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#66bfd7fb": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#97b3ce45": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#a8638db8": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#b621d17b": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#c221b54a": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#e394305d": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#e927940f": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#f16aeb21": {
+  "classification_override": "real",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\QueryTest::testSelectAndSelectSliceOnSameField#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Query\\BuilderTest::testCurrentDateUpdateQuery@1#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Query\\BuilderTest::testProxiedExprMethods@pull()#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Query\\BuilderTest::testThatAndAcceptsAnotherQuery#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Query\\ExprTest::testNearSphereWithGeoJsonPointAndMinDistance#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\CreateCommandTest::testClassScopedCreateIncludesSearchIndex#263da791": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\CreateCommandTest::testClassScopedCreateOrder#263da791": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\CreateCommandTest::testCollectionOnly#263da791": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\DropCommandTest::testClassScopedDropIncludesSearchIndex#213558d8": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testClassScopedUpdateIncludesSearchIndex#213558d8": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testClassScopedUpdateOrder#263da791": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testProcessValidator#9137bb4b": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testProcessValidators#9137bb4b": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\UnitOfWorkCommitConsistencyTest::testInsertErrorKeepsFailingInsertions#3b41815c": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\UnitOfWorkTransactionalCommitConsistencyTest::testTransientUpdateError#3b41815c": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
+ "Doctrine\\Tests\\ODM\\MongoDB\\Pagination\\QueryOffsetPaginatorTest::testThirdPage#8522a0bb": {
+  "cause": "atlas-local-server-lost",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-24",
+  "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ }
+}

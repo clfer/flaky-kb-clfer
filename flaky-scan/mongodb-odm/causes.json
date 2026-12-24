@@ -1,0 +1,75 @@
+{
+ "atlas-local-server-lost": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "2 runs, 2 jobs: 37538292914 (2026-10-06, image started by a script, replaced by #3069) and 46615397977 (2026-12-01, image run as a service)"
+  ],
+  "fix_idea": "None in the tests; a fixed image version instead of latest",
+  "mechanism": "The server closes its connections: before the tests on 2026-10-06, for about a minute in the middle of the suite on 2026-12-01. Several hundred tests then fail together. Why the server stopped is not in the logs.",
+  "ticket": "",
+  "title": "MongoDB Atlas Local stops answering, every test of the job fails"
+ },
+ "lock-date-same-millisecond": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "5 runs, 5 jobs on 5 branches, 2026-10-14..2026-12-01, 1 on 2.18.x",
+   "first run 38561856145 job 115844623001, last run 46615398127 job 142531063446",
+   "green after a re-run: 39255177216, 40315293468"
+  ],
+  "fix_idea": "Write a version that cannot be the current one, e.g. a fixed past date or the current version plus 1 s, in both tests",
+  "mechanism": "The document version is the time of the flush, in milliseconds. The test then sets it to `time() * 1000 + 600`. When the flush fell on millisecond 600 of the same second, both are equal, there is no conflict and no LockException: 1 chance in 1000 per test and job.",
+  "ticket": "",
+  "title": "LockTest date tests write a version that can equal the current one"
+ },
+ "search-index-wait-10s": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "1 run: 48861891570 job 150254731623, 2026-12-11"
+  ],
+  "fix_idea": "Pass maxTimeMs: 120_000, as VectorSearchTest does",
+  "mechanism": "waitForSearchIndexes() stops after 10,000 ms by default; Atlas Local on a slow runner needs longer.",
+  "ticket": "",
+  "title": "SchemaManagerWaitForSearchIndexesTest::testWait gives 50,000 documents 10 s to be indexed"
+ },
+ "sharded-leftover-documents": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "3 runs, 3 jobs, only the sharded_cluster job, 2026-10-09..2026-10-24: 37918615553, 38711007042, 40131844348",
+   "none since 2026-10-24, with no known fix"
+  ],
+  "fix_idea": "Drop the collections without asking listDatabases first, or use a database per test",
+  "mechanism": "The counts (4, then 6, instead of 2) are the tags of 2 and 3 tests together: tearDown() did not drop the collection. It returns early when listDatabases does not list the test database, which a sharded cluster that has just started may not do yet (inferred; these are the first tests of the suite that write).",
+  "ticket": "",
+  "title": "Aggregation BuilderTest finds the documents of the previous test (sharded cluster)"
+ },
+ "voyage-rate-limit": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "1 run: 50302088519 job 155158394640, 2026-12-18, green after a re-run"
+  ],
+  "fix_idea": "Retry or skip on that error, as the test already skips without a registered model",
+  "mechanism": "The embedding provider answers `rate limit exceeded, retry later`.",
+  "ticket": "",
+  "title": "VectorSearchTest::testAtlasAutoEmbedding calls the live Voyage AI service"
+ }
+}

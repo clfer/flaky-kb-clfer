@@ -1,0 +1,46 @@
+{
+ "note": "doctrine/mongodb-odm first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. performance.yml runs phpbench only: left out.",
+ "repo": "doctrine/mongodb-odm",
+ "workflows": [
+  "continuous-integration.yml",
+  "atlas-ci.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "2.15.x",
+  "2.16.x",
+  "2.17.x",
+  "2.18.x",
+  "3.0.x"
+ ],
+ "base_branch": "2.18.x",
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "failed_step",
+   "infra",
+   "ci_error"
+  ],
+  "ci_errors": true,
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "Doctrine\\ODM\\MongoDB\\Tests\\",
+    "tests/Tests/"
+   ],
+   [
+    "Documentation\\",
+    "tests/Documentation/"
+   ]
+  ]
+ },
+ "since": "2026-09-27",
+ "until": "2026-12-25"
+}
