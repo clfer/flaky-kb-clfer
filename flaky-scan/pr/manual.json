@@ -8387,7 +8387,7 @@
  "Symfony\\Component\\HttpClient\\Tests\\GuzzleHttpHandlerTest::testDelayOptionPausesResponse#cd2a78aa": {
   "board": "fix-65",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; Guzzle delay measured 38.7 ms vs >= 40 ms for 50 ms delay; fix: tolerance or hrtime; gate: pass\n2026-12-24: fix-65: MockResponse has no pause handler, so the handler calls usleep(50 ms); on Windows it can end up to one clock tick (15.6 ms) early. Fix: 200 ms, bound 160 ms, hrtime(); base 8.1, branch fix-guzzle-delay-lower-bound, review pending. repro/guzzle-delay-short-sleep-windows",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; Guzzle delay measured 38.7 ms vs >= 40 ms for 50 ms delay; fix: tolerance or hrtime; gate: pass\n2026-12-24: fix-65: MockResponse has no pause handler, so the handler calls usleep(50 ms); on Windows it can end up to one clock tick (15.6 ms) early. Fix: 200 ms, bound 160 ms, hrtime(); base 8.1, branch fix-guzzle-delay-lower-bound, review pending. repro/guzzle-delay-short-sleep-windows\n2026-12-24: fix-65: review GREEN on db30214ba96, branch pushed to the fork",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientBundleTest::testScopedClientsAreRegistered#fde378cc": {
