@@ -66,10 +66,12 @@
   "status": "fixed"
  },
  "Predis\\Command\\Redis\\HEXPIREAT_Test::testHashExpiresCorrectlyWithFlags#263da791": {
+  "board": "pd-02",
   "cause": "expiry-second-boundary",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-24: pd-02: reproduced with a stall across a change of second, fix on branch fix-expiry-second-boundary, see repro/expiry-second-boundary/README.md",
+  "status": "fix-proposed"
  },
  "Predis\\Command\\Redis\\HGETALL_Test::testReturnsAllTheFieldsAndTheirValuesUsingCluster#7f79c1b5": {
   "classification_override": "flaky",
@@ -388,16 +390,20 @@
   "status": "fixed"
  },
  "Predis\\Command\\Redis\\HPEXPIREAT_Test::testHashExpiresCorrectlyWithFlags#263da791": {
+  "board": "pd-02",
   "cause": "expiry-second-boundary",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-24: pd-02: reproduced with a stall across a change of second, fix on branch fix-expiry-second-boundary, see repro/expiry-second-boundary/README.md",
+  "status": "fix-proposed"
  },
  "Predis\\Command\\Redis\\HPEXPIREAT_Test::testHashExpiresCorrectlyWithNoFlags@with all fields expired#263da791": {
+  "board": "pd-02",
   "cause": "expiry-second-boundary",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-24: pd-02: reproduced with a stall across a change of second, fix on branch fix-expiry-second-boundary, see repro/expiry-second-boundary/README.md",
+  "status": "fix-proposed"
  },
  "Predis\\Command\\Redis\\HSET_Test::testSetsValueOfSpecifiedFieldUsingCluster#7f79c1b5": {
   "classification_override": "flaky",
@@ -428,10 +434,12 @@
   "status": "fixed"
  },
  "Predis\\Command\\Redis\\PEXPIRETIME_Test::testReturnsCorrectExpirationTimeForGivenKey#4af63f9c": {
+  "board": "pd-02",
   "cause": "expiry-second-boundary",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-24: pd-02: reproduced with a stall across a change of second, fix on branch fix-expiry-second-boundary, see repro/expiry-second-boundary/README.md",
+  "status": "fix-proposed"
  },
  "Predis\\Command\\Redis\\SADDEX_Test::testAddsMembersWithExpiration@with PX modifier#263da791": {
   "cause": "saddex-relay-expired-members",
