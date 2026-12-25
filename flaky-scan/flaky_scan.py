@@ -5144,9 +5144,9 @@ def cmd_nightly(args, here=None, run=None):
     for d in tracked_state_dirs(here):
         scan = jload(os.path.join(d, "scan.json"), {}) or {}
         if scan.get("nightly", True) and scan.get("until") and not scan.get("gitlab"):
-            dirs.append((scan.get("scanned_at") or "", d))
+            dirs.append((scan.get("scanned_at") or "", d, max(args.until, scan["until"])))  # scanned by hand today: not back
     start, done, bad, late = time.time(), [], [], []
-    for _, d in sorted(dirs):
+    for _, d, until in sorted(dirs):
         name = os.path.basename(d)
         if args.dirs and name not in args.dirs:
             continue
@@ -5154,7 +5154,7 @@ def cmd_nightly(args, here=None, run=None):
             late.append(name)
             continue
         before = count_lines(os.path.join(d, "failures.jsonl"))
-        if run(d, "scan", "--until", args.until, "--overlap", str(args.overlap), "--extract"):
+        if run(d, "scan", "--until", until, "--overlap", str(args.overlap), "--extract"):
             tracked = [f for f in SCAN_FILES if git("ls-files", "--", os.path.join(d, f))]
             git("checkout", "-q", "HEAD", "--", *(os.path.join(d, f) for f in tracked))
             for f in set(SCAN_FILES) - set(tracked):
@@ -8448,17 +8448,18 @@ def selftest_nightly():
                 for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
                     git(d, "config", k, v)
                 if d == b:
-                    for name, at, extra in (("one", "2", ""), ("two", "1", ""), ("off", "0", ', "nightly": false'), ("bad", "3", "")):
+                    for name, at, extra in (("one", "2", ', "until": "2026-12-03"'), ("two", "1", ""), ("off", "0", ', "nightly": false'), ("bad", "3", "")):
                         put(b, name, "scan.json", '{"repo": "o/%s", "until": "2026-12-01", "scanned_at": "%s"%s}\n' % (name, at, extra))
                         put(b, name, "failures.jsonl", "x\n")
                         put(b, name, "manual.json", '{\n "k": "old"\n}\n')
                     push(b, "start")
-            calls, during = [], []
+            calls, during, untils = [], [], {}
 
             def run(d, *cmd):
                 name = os.path.basename(d)
                 calls.append((name, cmd[0]))
                 if cmd[0] == "scan":
+                    untils[name] = cmd[2]
                     put(a, name, "failures.jsonl", "x\nnew\n")
                     put(a, name, "manual.json", '{\n "k": "nightly"\n}\n')
                     put(a, name, "resolve.json", "[]\n")
@@ -8478,6 +8479,8 @@ def selftest_nightly():
                 return git(os.path.join(fx, "o.git"), "show", f"main:flaky-scan/{path}")
             code, out = nightly()
             c["oldest scan first, \"nightly\": false left out"] = [n for n, k in calls] == ["two", "one", "bad"]
+            c["a directory scanned further by hand is not scanned back"] = untils == {
+                "one": "2026-12-03", "two": "2026-12-02", "bad": "2026-12-02"}
             c["a failed scan: exit 1, its files back, named"] = code == 1 and "bad" in out and main_has("bad/failures.jsonl") == "x" and (
                 git(a, "status", "--porcelain", "--", "flaky-scan/bad") == "?? flaky-scan/bad/notes.txt")
             c["the others are in one commit, scan files only"] = main_has("one/failures.jsonl") == "x\nnew" and sorted(
