@@ -26,5 +26,19 @@
   "mechanism": "After #69038 the test still calls putOffExpiration($key, 1.9) on sqlite; the store checks the key is not expired after the UPDATE, so a stall over 1.9 s of the Windows x86 all-extensions runner throws LockExpiredException \"Failed to store\"",
   "ticket": "",
   "title": "DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl: 1.9 s lifetime must survive putOffExpiration on Windows"
+ },
+ "messenger-ampsql-1s-busy-timeout": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "job 159630957913 (2026-12-24, PR branch tui-restore-title, which is about Tui; Windows x86, PHP 8.4.1): testAWorkerStoppingMidBatchLeavesTheRestAvailable, \"Could not start the SQLite child process: Unable to prepare statement: database is locked\""
+  ],
+  "fix_idea": "Raise the busy timeout of createTransport() to the 30 s its connector already allows the child process; first check that no test of the class asserts the 1 s.",
+  "mechanism": "createTransport() sets withBusyTimeout(1000) (AmpSqlTransportTest.php:699 on 8.3; the library default is 5000). When the second transport first uses the database, its child process enables WAL and retries for the busy timeout only (amp-sqlite3 WorkerProcess::enableWal), so a connection of the first transport that holds the lock for more than 1 s makes the start fail with \"database is locked\". Likely: the lock wait was inferred from the code and the message, the stall is not in the log.",
+  "ticket": "",
+  "title": "AmpSqlTransportTest: a second transport gives up after 1 s on a locked SQLite file"
  }
 }

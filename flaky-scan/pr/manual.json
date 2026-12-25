@@ -5392,6 +5392,13 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own tests mock Predis getConnectionByCommand, absent in low-deps version (job 120307241693); same sha other jobs green; next commit 5146d6ed20 all green"
  },
+ "Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRedisProxy#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: the unit (8.7) job fails on every PR branch and base since 2026-12-25 05:16Z (61 failures): the redis extension of that image has other signatures (#[\\SensitiveParameter] on $options and $context, _digest) than the proxies in the repository. The proxies have to be generated again. Read in one log, 160034858861.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Clock\\Tests\\DatePointTest::testDatesOutsideThe32BitTimestampRange#331d70a5": {
   "classification_override": "real",
   "notes": "2026-12-22: re-scan triage 2026-12-22: caused by the PR's own change: #69647",
@@ -7635,6 +7642,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseDuringBody#cd2a78aa": {
+  "cause": "httpclient-pause-body-wall-clock",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-09-16",
@@ -7646,8 +7655,8 @@
    }
   ],
   "links_searched": "2026-12-23",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: watch: single hit, 0.78 s instead of 1 s or more, Windows x86, PR touches Messenger only",
-  "owner": "symfony-triage",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: watch: single hit, 0.78 s instead of 1 s or more, Windows x86, PR touches Messenger only\n2026-12-25: triage 2026-12-25: second failure of the same assertion (symfony, Amp, 0.9997 s): the test reads the wall clock, the pause the monotonic one; likely the same cause for 0.78 s.",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
@@ -10048,7 +10057,11 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Mailer\\Bridge\\Sendgrid\\Tests\\Transport\\SendgridSmtpTransportTest::testDefaultTrackingFlagsOfTheMessageListener#9388e36c": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: high-deps jobs on 2026-12-24 only, 08:57Z to 16:26Z (14 failures): the test came with symfony/symfony#70095, which also changes symfony/mailer, and high-deps installed mailer 8.3.x-dev 059907c from the split. Likely the split lag of deps-job-sibling-split-lag; the content of that split commit was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Mailer\\Bridge\\Sendora\\Tests\\Transport\\SendoraApiTransportTest::testTheCcAndBccRecipientsThatTheEnvelopeKeepsGetTheMessage#263da791": {
   "classification_override": "real",
@@ -10235,7 +10248,12 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testAWorkerStoppingMidBatchLeavesTheRestAvailable#ed00ea84": {
-  "links_searched": "2026-12-25"
+  "cause": "messenger-ampsql-1s-busy-timeout",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: flaky: \"database is locked\" when the second transport starts; the PR branch does not touch Messenger, by its name. Not the \"Starting the process failed\" of the other AmpSql entries with this signature.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
   "classification_override": "unknown",
