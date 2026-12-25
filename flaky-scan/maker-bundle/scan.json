@@ -42,11 +42,11 @@
  "repo": "symfony/maker-bundle",
  "since": "2026-05-28",
  "source": "mcp",
- "until": "2026-12-24",
+ "until": "2026-12-25",
  "workflows": [
   "ci-linux.yaml",
   "ci-static-analysis.yaml",
   "ci-windows.yaml"
  ],
- "scanned_at": "2026-12-25T19:06:51Z"
+ "scanned_at": "2026-12-25T21:57:08Z"
 }
