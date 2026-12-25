@@ -17,13 +17,13 @@
   "actionable_why": "",
   "board": "gz-02",
   "evidence": [
-   "job 136327224637 (c6643f800d): CurlMultiHandlerTest::testSendsRequest got 500 instead of 200; re-run passed",
-   "job 146933703837 (fe84311902): testDoesNotTransferANonPrintableAsciiUriHost Server::received() not [] ; attempt 2 passed",
-   "tests/Handler/CurlMultiHandlerTest.php:1558 testSendsRequest has no Server::flush() before Server::enqueue()",
-   "job 153946600414 (29842a226d, 2026-12-17): testMultiplexNoneFailsClosedWhenFreshConnectCannotBeApplied got 500 although it calls flush() then enqueue() just before its request (CurlMultiHandlerTest.php:1437-1440): a missing flush() cannot explain this one, a late request of an earlier test taking the queued response can. Look for that test first"
+   "seed replay, job 136327224637 (c6643f800d): testCloseFromPrematureRemovalCallbackDefersClose ran 1 test before testSendsRequest got 500",
+   "seed replay, job 146933703837 (fe84311902): testCloseFromPrematureRemovalCallbackDefersClose ran 2 tests before testDoesNotTransferANonPrintableAsciiUriHost; the unexpected request is a plain GET / as that test sends",
+   "seed replay, job 153010181198 (98d493a6): testCloseChainedFromPrematureRemovalDisposesRemainingTransfer ran 5 tests before testSendsRequest got 500, no test in between uses the queue",
+   "seed replay, job 153946600414 (29842a226d): testCancelChainedFromPrematureRemovalIsDrained ran 2 tests before testMultiplexNoneFailsClosedWhenFreshConnectCannotBeApplied got 500"
   ],
-  "fix_idea": "Call Server::flush() in setUp() of the handler test classes (or at the top of testSendsRequest) and find the earlier test whose request completes after its test ends (e.g. unwaited promise).",
-  "mechanism": "All handler tests share one node server queue; CurlMultiHandlerTest::testSendsRequest enqueues without Server::flush() and a leftover queued response/received request from an earlier test gives a 500 or a non-empty Server::received().",
+  "fix_idea": "Done upstream by guzzle/guzzle#4242 (8.9, 9.0): the abandoned transfers request guzzle-server/read-timeout, which neither takes a queued response nor is recorded. A flush() in setUp() would not help: the request arrives after it. 7.19 and 8.8 do not have the fix.",
+  "mechanism": "Likely: a CurlMultiHandlerTest test cancels or closes a transfer whose request is already on the wire; the shared node test server reads it after the next test has flushed and enqueued, so it takes that response (the next test gets 500) or shows up in Server::received().",
   "ticket": "",
   "title": "guzzle handler tests leave state in the shared node test server"
  },

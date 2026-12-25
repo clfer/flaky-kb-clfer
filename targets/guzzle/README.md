@@ -3,7 +3,7 @@
 Fork, ids and scan directory: `KNOWLEDGE.md` "This analysis". Upstream PR rules: `CHECKLIST.md`.
 
 ## Setup (2026-12-04)
-- Target `8.6` (latest); `7.17` maintenance gets a separate counterpart PR only with the user's go.
+- Target `8.8` (latest on 2026-12-25; a new minor comes out every week or two, so check first: `CHECKLIST.md`, "Branches"); `7.19` maintenance gets a separate counterpart PR only with the user's go.
 - The maintainer fixes flaky tests himself (#3994, #3815): search upstream for a fix of the same test before starting a fixer.
 - The environment `guzzle-fork` seeds Composer's cache for the dist-only `guzzle/client-integration-tests`, then runs `composer install --prefer-source` (next section).
 - The scan reads the push and pull_request runs of `ci.yml`.

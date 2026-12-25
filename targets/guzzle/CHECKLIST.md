@@ -1,16 +1,17 @@
 # guzzle PR checklist (for flaky-test fixes)
 
 Each rule names its source. Paths are in `guzzle/guzzle` on `8.6` (tip `d55f64a`, 2026-12-01; fork `clfer/guzzle-fork`). PR numbers are guzzle/guzzle PRs, read with the GitHub connector on 2026-12-04. **Re-verify before each PR**; edit this file only when something changed (update the date).
-Last verified: 2026-12-04 (guzzle coordinator v1, stack setup).
+Last verified: 2026-12-04 (guzzle coordinator v1, stack setup); "Branches" on 2026-12-25.
 
 Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are in `targets/guzzle/guzzle-fork.sh` (`CLOUD.md` section 4).
 
 ## Branches
 | Rule | Source |
 |---|---|
-| **Target `8.6`** (latest, PHP >=7.4,<8.7): fork from `8.6`, PR back from a fix branch. `7.17` is maintenance (PHP >=7.2.5,<8.7); `6.5` is end of life. | `README.md` "Version Guidance"; default branch `8.6` |
-| A fix that applies to `7.17` too gets its own PR there; the maintainer opens such pairs and cross-references them in the bodies (e.g. #4104 on 8.6 / #4103 on 7.17, #3819 / #3820 for a flaky test). Ask the user before opening a `7.17` counterpart. | merged PRs #4103, #4104, #3819, #3820 |
-| `8.7` and `9.0` are the next minor and major branches; `8.6` is merged up into them (#4089 fixes a merge of `8.6` into `9.0`). Don't target them unless the flake exists only there. | branch list (`git ls-remote`, 2026-12-04); PRs #4085, #4089 |
+| **Target the latest 8.x branch, `8.8`** (PHP >=7.4,<8.7): fork from it, PR back from a fix branch. `7.19` is maintenance (PHP >=7.2.5,<8.7); `6.5` is end of life. Minors follow each other fast (8.7.0 on 2026-12-10, 8.8.0 on 2026-12-15): read the default branch and `README.md` again before branching. | `README.md` "Version Guidance" on `8.8`; default branch `8.8`; releases (2026-12-25) |
+| A fix that applies to `7.19` too gets its own PR there; the maintainer opens some of these himself, the same day (#4104 on 8.6 / #4103 on 7.17, #3819 / #3820 for a flaky test) or once the test fails there (#4264 ports #3994 two months later). Ask the user before opening a `7.19` counterpart. | merged PRs #4103, #4104, #3819, #3820, #3994, #4264 |
+| `8.9` and `9.0` are the next minor and major branches; `8.8` is merged up into them. Don't target them unless the flake exists only there. The maintainer may choose otherwise: #4242 (test-only) went to `8.9`. Test fixes are not ported down to an older 8.x (none of the 22 test-only PRs merged since 2026-07). | branch list and merge commits (2026-12-25); merged PRs |
+| The contribution guide says nothing about branches or backports. | `docs/overview.md` "Contributing"; `AGENTS.md`; `guzzle/.github` `CONTRIBUTING.md` (2026-12-25) |
 
 ## PR text and commit
 | Rule | Source |
@@ -27,7 +28,7 @@ Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are
 ## Building and testing locally
 | Rule | Source |
 |---|---|
-| Install: the `guzzle-fork` environment's setup script seeds Composer's cache for `guzzle/client-integration-tests` (dist-only, 403 behind the proxy) and runs `composer install --prefer-source` with `COMPOSER_ROOT_VERSION=8.6.x-dev`. | environment setup script; KNOWLEDGE.md key Cloud facts |
+| Install: the `guzzle-fork` environment's setup script seeds Composer's cache for `guzzle/client-integration-tests` (dist-only, 403 behind the proxy) and runs `composer install --prefer-source` with `COMPOSER_ROOT_VERSION=8.6.x-dev` (cloud only). Locally use the value at the top of the branch's `ci.yml` (`8.8.x-dev` on `8.8`). | environment setup script; KNOWLEDGE.md key Cloud facts |
 | Run: `./vendor/bin/http_test_server &` (Node 22), then `./vendor/bin/phpunit`; `tests/bootstrap.php` also starts the guzzle test server. Narrow with the test file and `--filter`. | `.github/workflows/ci.yml` steps "Start test servers", "Run tests"; `tests/bootstrap.php` |
 | Unset the session's proxy variables when running tests: with them set, two `CurlFactoryTest` proxy tests fail every run (local only). | KNOWLEDGE.md key Cloud facts (2026-12-04) |
 | CI matrix: Linux PHP 7.4-8.6 plus a lowest-deps job (PHP 7.4, `--prefer-lowest`), Windows (`windows-2025`) PHP 7.4-8.6. Timing tests fail mostly on Windows and slow runners. | `.github/workflows/ci.yml` jobs `build-lowest-version`, `build`, `build-windows` |
@@ -35,4 +36,4 @@ Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are
 
 ## User rules
 Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
-- Compare link: `https://github.com/guzzle/guzzle/compare/8.6...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`.
+- Compare link: `https://github.com/guzzle/guzzle/compare/8.8...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`.
