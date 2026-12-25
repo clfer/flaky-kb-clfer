@@ -5,19 +5,13 @@ runs whole on one side, local or cloud (`PROTOCOL.md` section 0, "Starting sessi
 side between two processes needs. Its counterpart for cloud sessions (claude.ai/code) is `CLOUD.md`, which a local
 session can skip.
 
-A local session reads `PROTOCOL.md` sections 0-1, then this file, then the status board.
+A local session reads `PROTOCOL.md`, then this file, then its record on the board; a fixer also `FIXER.md`. What each role
+does and reads: `PROTOCOL.md`, "Who does what".
 
-## 1. Local or cloud: which work goes where
-| Work | Local | Cloud |
-|---|---|---|
-| KB edits, candidate triage from committed data, board writes | yes (board tools: `PROTOCOL.md` section 0) | yes, with board tools (`PROTOCOL.md` section 0) |
-| First check of candidate repos | yes: one session for all of them, `discovery/README.md` section 3.1 | one analyst session per repo, section 3.2 there |
-| Setup of a new stack (fork, checklist, first scan) | yes: the local steps of `discovery/README.md` section 5.1, no cloud environment | the cloud steps of that section |
-| Scan (`collect`, `resolve`: Actions runs and job logs) | yes: path A of `flaky-scan/README.md` with `gh` on the laptop. Actions logs of a public repository are readable with any authenticated `gh`, so no CI helper sub-session | CI helper session sourced from the upstream repo (`KNOWLEDGE.md` key **Cloud facts**) |
-| Fixer steps 0-3 (triage, mechanism, injected repro, fix) | yes: a worktree of the local fork clone, tests through the analysis's test runner (section 2) | yes |
-| Reviewer (Fixer protocol step 5) | a separate local session (`PROTOCOL.md` section 1, "Reviewer") | reviewer subagent |
-| PR prep (step 6: PR text, compare link, board write) | yes; the session pushes (section 3) | yes; the session pushes |
-| `/flaky-kb-board-refresh` | yes: local path of the skill (`gh api` reads the PRs of public repositories directly) | yes |
+## 1. What runs locally
+Everything but the nightly scan: the triage, the fixes, their reviews, first checks and stack setups
+(`discovery/README.md` sections 3.1 and 5.1), the board refresh. Actions logs of a public repository are readable with any
+authenticated `gh`.
 
 ## 2. Prerequisites
 - **`gh` authenticated** (`gh auth status`) with read access to public repositories: scans, duplicate searches,
@@ -28,7 +22,7 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   that the analysis checkout is reachable from a fork worktree by the path "This analysis" gives (`<kb>` below), each
   with the upstream as remote `upstream`:
   `git clone https://github.com/<fork account>/<repo>-fork && git -C <repo>-fork remote add upstream https://github.com/<owner>/<repo> && git -C <repo>-fork fetch upstream`.
-- **Git identity on fix branches** per `PROTOCOL.md` section 1 step 6a (noreply address, unsigned). A machine's
+- **Git identity on fix branches** per `FIXER.md` step 6a (noreply address, unsigned). A machine's
   global identity and signing may differ, so never rely on them: pass the identity on each commit,
   `git -c user.name='<name>' -c user.email=<email> -c commit.gpgsign=false commit …` (the commit identity of
   `KNOWLEDGE.md` "This analysis"), or set it once in the fork clone's local config (`git -C <fork> config user.name …`,
@@ -46,14 +40,15 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
     the host's own tools unless the runner says so. Remove the worktree once the fix is final
     (`git -C <fork> worktree remove ../<fork>-fix-<slug>`); the branch stays.
   - **Its KB work** (claim, `manual.json`, `causes.json`, repro notes, `KNOWLEDGE.md` rows), in a worktree of the
-    analysis repository: start the fixer with `start_session` `use_worktree: true` from the analysis checkout (the app
-    puts it in `.claude/worktrees/<name>` on `claude/<name>`). The analysis checkout itself (`<kb>`, read by fork
+    analysis repository: `/flaky-next` starts the fixer in one (`start_session` `use_worktree: true`: the app
+    puts it in `.claude/worktrees/<name>` on `claude/<name>`); a fixer started from a copied prompt makes its own. Its path goes in the
+    record's `kb_worktree`. The analysis checkout itself (`<kb>`, read by fork
     worktrees and reviewers) stays on `main`, with no session's commits; nobody works on a long-lived shared branch.
     `out/` is git-ignored, so run `flaky_scan.py --dir flaky-scan/<dir> all` in the worktree before reading candidates.
 - **The fixer pushes its own work** (user rule, 2026-12-17; never a force-push without the user's yes):
   - **KB commits go straight to `main`, landed by their author**, not handed to a merger: the author knows what its
     change means, a merger would have to rediscover it, and KB commits are small. `claim` pushes the claim itself
-    (`PROTOCOL.md` section 1 step 1); the rest goes at the end (step 8):
+    (`FIXER.md` step 1); the rest goes at the end (step 8):
     `git pull --no-rebase origin main && git push origin HEAD:main`; on a rejected push, the same again. The pull
     makes a merge commit, so the identity of section 2 is set first; never rebase (`PROTOCOL.md` section 0).
     Conflicts: in `manual.json` or `causes.json`, take `origin/main`'s side (`git checkout --theirs <file>`) and re-run
@@ -61,10 +56,9 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
     session's content, stop and ask the user; don't push a branch for someone else to merge.
   - **The fix branch**, once the reviewer is `GREEN` (step 7): `git -C <worktree> push -u origin fix-<slug>`.
     `/flaky-kb-board-refresh` writes `pushed_at`. The user still opens the upstream PR.
-  - **When done** (the fix pushed and its KB commits on `main`, or the fixer stops), remove the KB worktree as well:
-    the app's worktree cleanup, or `git -C <kb> worktree remove .claude/worktrees/<name>` and
+  - **When the fix is final**, the morning run archives its sessions and removes both worktrees, when nothing in them would be lost
+    (`board/worktrees.py`). By hand: the app's worktree cleanup, or `git -C <kb> worktree remove .claude/worktrees/<name>` and
     `git -C <kb> branch -d claude/<name>` (`-d` refuses while a commit is not on `main`).
-- **Where handovers live** is an analysis setting: `KNOWLEDGE.md` "This analysis", key **Handovers**.
 - **Board tools:** `PROTOCOL.md` section 0, **Board tools**: the desktop app's local sessions have the
   `claude-artifacts` tools (since 2026-12-08), with the action names mapped there.
 - **The local session's account must be an editor of the board** (or its owner). A refused write means it is not:
@@ -78,15 +72,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   section 0 "Token cost" rule 3; write it outside the worktree (e.g. under `/tmp`).
 
 ## 4. Changing side between two processes
-A fix, a check, a setup or a scan never changes side on its way (`PROTOCOL.md` section 0, "Starting sessions"): finish it
-where it started, or wait for that side. Between two processes the user may change side, e.g. a stack scanned locally and
-fixed in the cloud, or a later rework of a PR, which is a new process. The state that moves is the board record (stage,
-`fix_branch`, `note`), the latest handover document, what is on the analysis's `main` and the pushed fix branch; nothing
-else (a local `cache/` stays behind).
-- **Local, then cloud:** the local session has landed its KB commits on `main`, pushed its fix branch if there is one
-  (section 3), and written the board record and the handover. A stack set up locally has no cloud environment yet: the first
-  cloud session follows the cloud steps of `discovery/README.md` section 5.1.
-- **Cloud, then local:** the cloud session has done the same. Locally: the fork clone of section 2 if it is missing,
-  `git -C <kb> pull --no-rebase origin main` (a merge commit when `<kb>` has commits of its own: identity of section 2),
-  then the handover. For a rework:
-  `git -C <fork> fetch origin && git -C <fork> worktree add ../<fork>-fix-<slug> fix-<slug>`.
+A fix, a check, a setup or a scan never changes side on its way (`PROTOCOL.md` section 0, "Starting sessions"). Between two
+processes the user may change side; `CLOUD.md` is unmaintained, so check it first. What moves is the board record (stage,
+`fix_branch`, `note`, `next`), what is on the analysis's `main` and the pushed fix branch; nothing else (a local `cache/` stays
+behind). Taking up a branch pushed from elsewhere:
+`git -C <fork> fetch origin && git -C <fork> worktree add ../<fork>-fix-<slug> fix-<slug>`.

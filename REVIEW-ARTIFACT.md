@@ -5,7 +5,7 @@ the PR (user rule, 2026-12-07). This file belongs to the method (`METHOD-PATHS`)
 by hand in 2026-12; change it when a review shows a section is missing or unused.
 
 ## When and where
-- **Only when the reviewer answered `GREEN`** (`PROTOCOL.md` section 1, Fixer protocol step 6; the board stage
+- **Only when the reviewer answered `GREEN`** (`FIXER.md`, Fixer protocol step 6; the board stage
   becomes `green` in the write that sets `review_url`). Not for `investigating`, `fix-proposed`, `rework`, `on-hold`
   or rejected candidates. A fix that goes back to `rework` and returns to `green` republishes the same page.
 - One page per board record, published by the fixer as a **private artifact** (the session's artifact tools,
@@ -38,7 +38,7 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
    real bug?" (where a fix that only silences the failure shows); someone else's draft, when the record has an `other_pr_url`,
    is one of them, with why ours differs. The mutation check (what was broken in the product
    code, and that the fixed test fails). The injected repro before and after. What is no longer checked, or
-   "nothing". **Windows-load fallback** (`PROTOCOL.md` section 1): the real fix of commit 1 as above, its cost (time
+   "nothing". **Windows-load fallback** (`FIXER.md`): the real fix of commit 1 as above, its cost (time
    added, extra steps), the decision to move the tests to `transient-on-windows` and who made it, then commit 2's
    diff; the candidate-fixes table lists both, and the page says that dropping commit 2 keeps the real fix.
 7. **Sources.** Run and job ids, SHAs, PR numbers, and the repro in the analysis repository, with two links: "Repro

@@ -9,7 +9,7 @@ flaky card), `{pick}` (the text below the third line, or, once `/flaky-next` has
 below the fourth: `flaky_scan.py next --prompt <dir>/<cause> --board <id>`). Edit the template here, then run `all`.
 
 ---
-Act as the fixer of the flaky-test cause `{slug}` of {repo}, in this analysis repository. Read `PROTOCOL.md` sections 0 and 1 first, then follow its Workflow and Fixer protocol.{type_note}
+Act as the fixer of the flaky-test cause `{slug}` of {repo}, in this analysis repository. Read `PROTOCOL.md` and `FIXER.md` first, then follow its Workflow and Fixer protocol.{type_note}
 
 Cause: {title}
 Mechanism (from the triage, to confirm): {mechanism}
@@ -20,7 +20,7 @@ Evidence:
 Members ({entries} entries, {failures} failures; ids for `annotate`):
 {members}
 
-Gate (PROTOCOL.md section 1, Fixer protocol): 2 failures or more summed over the cause group ({failures} here), plus the pre-fix gate of KNOWLEDGE.md "This analysis" if it sets one (ticket recorded on this cause: {ticket}); when that gate is not met, stop after the triage and say so.
+Gate (FIXER.md, Fixer protocol): 2 failures or more summed over the cause group ({failures} here), plus the pre-fix gate of KNOWLEDGE.md "This analysis" if it sets one (ticket recorded on this cause: {ticket}); when that gate is not met, stop after the triage and say so.
 {pick} Before any investigation, search for someone else's pull request on these tests (section 1 step 2 and "Someone else's pull request"): an open one that is not a draft stops the work. One fix covers every member; record each member with `annotate` at step 4.
 ---
 This cause is a state leak, and the failing tests only reveal it: fix it at its source (reset the state, or scope it to the test that sets it), list every test the leaked state can reach, and restore any assertion that was weakened to live with it.

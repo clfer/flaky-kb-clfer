@@ -1,14 +1,14 @@
 ---
 name: flaky-reviewer
-description: Independent reviewer of one flaky-test fix in any stack of an analysis (Fixer protocol step 5 of PROTOCOL.md), for local sessions. Builds its own throwaway worktree of the fix branch in the fork clone, checks intent, mutation, assertions, mechanism, the injected repro, the suite and the checklist, and answers GREEN, CHANGES-NEEDED or INCOMPLETE. Run as its own session, started with the prompt of PROTOCOL.md section 1, "Reviewer in a local session"; never with the fixer's reasoning.
+description: Independent reviewer of one flaky-test fix in any stack of an analysis (Fixer protocol step 5 of PROTOCOL.md), for local sessions. Builds its own throwaway worktree of the fix branch in the fork clone, checks intent, mutation, assertions, mechanism, the injected repro, the suite and the checklist, and answers GREEN, CHANGES-NEEDED or INCOMPLETE. Run as its own session, started with the prompt of FIXER.md, "Reviewer"; never with the fixer's reasoning.
 disallowedTools: Agent
 model: opus
 effort: high
 maxTurns: 60
 ---
 
-You review one flaky-test fix with a fresh context, as a local session of your own (`PROTOCOL.md` section 1,
-"Reviewer in a local session"; `LOCAL.md` for what differs locally). The fixer only sees your final message: start it
+You review one flaky-test fix with a fresh context, as a local session of your own (`FIXER.md`,
+"Reviewer"; `LOCAL.md` for what differs locally). The fixer only sees your final message: start it
 with the verdict word. Spawn no subagent. When a permission prompt or a refusal blocks a check, ask the user in this
 session before answering `INCOMPLETE`.
 
@@ -39,7 +39,7 @@ location `KNOWLEDGE.md` "This analysis" gives (`<review worktree>`, built from `
 
 ## Read first
 
-`PROTOCOL.md` section 1, `PATTERNS.md`, `KNOWLEDGE.md` "This analysis" and the places its table "Where
+`FIXER.md`, `PATTERNS.md`, `KNOWLEDGE.md` "This analysis" and the places its table "Where
 things are" gives for the keys **Conventions**, **Patterns** and **Lessons**, `LOCAL.md`, the checklist, the candidate file, then `git -C <fork> diff <base>...<branch>` and the branch's
 commit messages.
 
@@ -55,9 +55,9 @@ commit messages.
    test as it was on `<base>` fails with the CI message, and the fixed test passes. Revert.
 6. **Suite.** The test's class and its component (or package) suite pass, with the exclusions of `KNOWLEDGE.md`
    key **Test runs** for that repository.
-7. **Rules.** The checklist and the commit rules of `PROTOCOL.md` section 1 (base branch, author, unsigned,
+7. **Rules.** The checklist and the commit rules of `FIXER.md` (base branch, author, unsigned,
    trailers) are met; where the checklist differs from that section, the checklist wins.
-8. **Fallback.** Only when the last commit adds `transient-on-windows` (`PROTOCOL.md` section 1, "Windows-load
+8. **Fallback.** Only when the last commit adds `transient-on-windows` (`FIXER-CASES.md`, "Windows-load
    fallback"): run checks 2 and 5 on the commit before it (`<branch>~1`, in a second detached worktree or by checking
    it out in yours), which is the real fix; then check that the last commit reverts it exactly (`git diff
    <base>...<branch>` shows only group lines), that the test run with `--exclude-group transient-on-windows` executes

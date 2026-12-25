@@ -4531,13 +4531,13 @@ def cmd_candidates(args):
             for n_ in note_hits) if note_hits else "none (write one from `repro/TEMPLATE.md` when you investigate)"))
         lines += ["", "## Worker brief", "",
                   (f"- Base branch: **{scan['base_branch']}** (scan.json `base_branch`; the repository's checklist decides, "
-                   "PROTOCOL.md section 1 step 3)." if scan.get("base_branch") else
+                   "FIXER.md step 3)." if scan.get("base_branch") else
                    f"- Base branch to try: **{branches[0]}** (lowest branch with an occurrence); first check lower maintained "
-                   f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (PROTOCOL.md section 1 step 3)."),
+                   f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (FIXER.md step 3)."),
                   f"- Test: `{tp}`" if tp else f"- Signature `{md(e['key'])}` is not a single test: find the failing test in the run logs first.",
                   "- Duplicates first, before any investigation: someone else's pull request, open, draft, merged or closed, and issues, by method "
-                  "name (PROTOCOL.md section 1 step 2 and \"Someone else's pull request\"). An open one that is not a draft stops the work.",
-                  "- Intent first: write what the test must catch before the mechanism (PROTOCOL.md section 1, step 0b).",
+                  "name (FIXER.md step 2 and FIXER-CASES.md, \"Someone else's pull request\"). An open one that is not a draft stops the work.",
+                  "- Intent first: write what the test must catch before the mechanism (FIXER.md, step 0b).",
                   "- Repro: " + ("Windows only: KNOWLEDGE.md key Windows repro (fork Actions). " if windows_only else "")
                   + "Inject the delay, clock shift or leftover state at the suspected point rather than looping "
                   "(PATTERNS.md section 2).",
@@ -4558,7 +4558,7 @@ def cmd_candidates(args):
               f"({WATCH_DAYS} days before scan.json `until`) is not listed. " if cutoff else "") +
            "The fixer gate counts failures summed over a cause group (groups.json); a row with 1 failure and no cause passes it "
            "only with a pattern row (PATTERNS.md, KNOWLEDGE.md key Patterns) or a sibling fix "
-           "(PROTOCOL.md section 1, gate)."
+           "(FIXER.md, gate)."
            + (f" Out-of-scope branches (scan.json): {', '.join(skip)}." if skip else "")
            + (f" Not listed, no file: {len(noise)} entries whose test class + signature failed on fewer than {min_br} "
               "branches and never in a run that passed on re-run (scan.json `candidate_min_branches`; on PR runs, "
@@ -4912,7 +4912,7 @@ def cmd_pages(args, here=None):
         print(f"{os.path.join(args.out, 'data', n)}: {len(d['rows'])} rows", file=sys.stderr)
 
 
-PENDING_FAILURES = 2  # a cause with fewer failures is not pending: the fixer gate's minimum (PROTOCOL.md section 1)
+PENDING_FAILURES = 2  # a cause with fewer failures is not pending: the fixer gate's minimum (FIXER.md)
 
 
 def pending_work(merged):
@@ -5148,7 +5148,7 @@ def spread(cards, n):
 
 def open_prs(repo, tests):
     """Open pull requests of `repo` whose text names a test method of `tests` (3 at most), whoever wrote them; None when
-    the search failed. A name found proves nothing: PROTOCOL.md section 1, "Someone else's pull request"."""
+    the search failed. A name found proves nothing: FIXER-CASES.md, "Someone else's pull request"."""
     found = {}
     for t in list(dict.fromkeys(re.split(r"::|#| ", x)[1 if "::" in x else 0] for x in tests))[:3]:
         try:

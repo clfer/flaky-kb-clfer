@@ -9,8 +9,8 @@ No session id, scheduled-task id, board URL or secret in files or commit message
 ## What to read
 | Task | Read |
 |---|---|
-| Any work on flaky tests | `PROTOCOL.md`, then `LOCAL.md` (laptop) or `CLOUD.md` (claude.ai/code), then the analysis's `KNOWLEDGE.md` |
-| A fix in one repository | the stack's checklist, patterns and lessons (`KNOWLEDGE.md` keys **Checklist**, **Patterns**, **Lessons**); general patterns: `PATTERNS.md` |
+| Any work on flaky tests | `PROTOCOL.md` (its table "Who does what" says what each role reads), then `LOCAL.md` and the analysis's `KNOWLEDGE.md`. `CLOUD.md` only in a cloud session |
+| A fix in one repository | `FIXER.md`; `FIXER-CASES.md` when one of its cases arises; the stack's checklist, patterns and lessons (`KNOWLEDGE.md` keys **Checklist**, **Patterns**, **Lessons**); general patterns: `PATTERNS.md` |
 | Scanning, triage, analysis | the skill `/flaky-scan`; the scanner: `flaky-scan/README.md` |
 | The Candidates site, the board's page | `board/README.md` |
 | A new repository to follow | `discovery/README.md` |
@@ -25,7 +25,7 @@ No session id, scheduled-task id, board URL or secret in files or commit message
   `KNOWLEDGE.md` has the key **Trials** tries method changes in commits `[T] <piece>: …` that touch method files alone
   (`METHOD-PATHS` header, "Trials"; `flaky_scan.py trials` lists them).
 - A checkout that tracks no `KNOWLEDGE.md` is the method repository: it holds no analysis. Flaky-test work (scans,
-  fixes, handovers, board updates) is done in the analysis repository; a session started here for such work, a cloud
+  fixes, board updates) is done in the analysis repository; a session started here for such work, a cloud
   one whose environment still names this repository included, stops and asks the user which analysis repository to
   start on. Here, only method changes (`METHOD-PATHS` header).
 - Never rebase an analysis's `main`: on a rejected push, `git pull --no-rebase origin main` (`PROTOCOL.md` section 0).

@@ -11,7 +11,7 @@
 ## Intent
 <1-2 sentences: what the test must catch, and where that was read (test body, the commit/PR that added it, the
 product code, a fixture or data provider). If the intent looks wrong or obsolete: stop and ask the user first
-(PROTOCOL.md section 1, "Test intent").>
+(FIXER.md, "Test intent").>
 
 ## Mechanism
 <file:line, the timing window or shared state, why the CI runner hits it; the fingerprint of this mechanism found in
