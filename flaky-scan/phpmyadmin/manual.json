@@ -2888,7 +2888,7 @@
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live\n2026-12-25: pma-06: the local-server fix (branch fix-httprequest-live) is dropped; replaced by branch httprequest-options (QA_5_2), which splits HttpRequest so that its tests send no request. repro/httprequest-live",
   "owner": "pma-06",
   "status": "fix-proposed"
  },
@@ -2897,7 +2897,7 @@
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live\n2026-12-25: pma-06: the local-server fix (branch fix-httprequest-live) is dropped; replaced by branch httprequest-options (QA_5_2), which splits HttpRequest so that its tests send no request. repro/httprequest-live",
   "owner": "pma-06",
   "status": "fix-proposed"
  },
@@ -2906,7 +2906,7 @@
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live\n2026-12-25: pma-06: the local-server fix (branch fix-httprequest-live) is dropped; replaced by branch httprequest-options (QA_5_2), which splits HttpRequest so that its tests send no request. repro/httprequest-live",
   "owner": "pma-06",
   "status": "fix-proposed"
  },
@@ -2915,7 +2915,7 @@
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live\n2026-12-25: pma-06: the local-server fix (branch fix-httprequest-live) is dropped; replaced by branch httprequest-options (QA_5_2), which splits HttpRequest so that its tests send no request. repro/httprequest-live",
   "owner": "pma-06",
   "status": "fix-proposed"
  },
@@ -2924,7 +2924,7 @@
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live\n2026-12-25: pma-06: the local-server fix (branch fix-httprequest-live) is dropped; replaced by branch httprequest-options (QA_5_2), which splits HttpRequest so that its tests send no request. repro/httprequest-live",
   "owner": "pma-06",
   "status": "fix-proposed"
  },
@@ -2933,7 +2933,7 @@
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live\n2026-12-25: pma-06: the local-server fix (branch fix-httprequest-live) is dropped; replaced by branch httprequest-options (QA_5_2), which splits HttpRequest so that its tests send no request. repro/httprequest-live",
   "owner": "pma-06",
   "status": "fix-proposed"
  },
@@ -2956,7 +2956,7 @@
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live\n2026-12-25: pma-06: the local-server fix (branch fix-httprequest-live) is dropped; replaced by branch httprequest-options (QA_5_2), which splits HttpRequest so that its tests send no request. repro/httprequest-live",
   "owner": "pma-06",
   "status": "fix-proposed"
  },
