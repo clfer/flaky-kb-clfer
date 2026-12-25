@@ -29,9 +29,9 @@
  "repo": "PHPOffice/PhpSpreadsheet",
  "since": "2026-09-05",
  "source": "mcp",
- "until": "2026-12-23",
+ "until": "2026-12-24",
  "workflows": [
   "main.yml"
  ],
- "scanned_at": "2026-12-23T23:50:38Z"
+ "scanned_at": "2026-12-25T19:07:16Z"
 }

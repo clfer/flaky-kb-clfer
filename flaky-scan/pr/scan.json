@@ -22,11 +22,11 @@
  "repo": "symfony/symfony",
  "since": "2026-09-03",
  "source": "gh",
- "until": "2026-12-23",
+ "until": "2026-12-24",
  "workflows": [
   "integration-tests.yml",
   "unit-tests.yml",
   "windows.yml"
  ],
- "scanned_at": "2026-12-23T23:50:38Z"
+ "scanned_at": "2026-12-25T19:09:05Z"
 }

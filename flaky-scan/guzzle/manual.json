@@ -77,6 +77,7 @@
   "status": "triaged"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testDebugAttributeWritesToStream#91799d52": {
+  "links_searched": "2026-12-25",
   "notes": "full analysis 2026-12-24: watch: connect to the local node server timed out once on Windows, just after the same server had accepted the queue request (job 153479091186). The PR (#4237) does not change plain-http connects. Missing: a second failure, or the server state at that moment; not the start-up race of guzzle-ci-test-server-no-readiness.",
   "owner": "scan-triage",
   "status": "triaged"
@@ -113,6 +114,25 @@
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly#11770d95": {
   "classification_override": "unknown",
+  "links": [
+   {
+    "date": "2026-07-16",
+    "matched": "testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly",
+    "number": 3892,
+    "pr": true,
+    "state": "closed",
+    "title": "Widen live timeout test margins against runner jitter"
+   },
+   {
+    "date": "2026-07-09",
+    "matched": "testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly",
+    "number": 3818,
+    "pr": true,
+    "state": "closed",
+    "title": "Widen stream handler test timeout margins for slow runners"
+   }
+  ],
+  "links_searched": "2026-12-25",
   "notes": "2026-12-23: scan triage 2026-12-23: watch: Windows, response headers not received before the timeout, one failure (run 49826209267)",
   "owner": "scan-triage",
   "status": "triaged"
@@ -150,6 +170,17 @@
    "merged_at": "2026-12-17T02:33:59Z",
    "pr": 4243
   },
+  "links": [
+   {
+    "date": "2026-12-17",
+    "matched": "testTimeoutAbortsDrainingWhileStackedCodingsAreDecoded",
+    "number": 4243,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow for an early wake in the stacked codings timeout test"
+   }
+  ],
+  "links_searched": "2026-12-25",
   "notes": "full analysis 2026-12-24: flaky, fixed upstream by #4243 (b6f7d0a72, 2026-12-17, \"Allow for an early wake in the stacked codings timeout test\"): the sink slept 1.5 s against TIMEOUT 1.5, no margin, and usleep() can return early on Windows (job 153954591820).",
   "owner": "scan-triage",
   "status": "fixed"

@@ -30,12 +30,12 @@
  "repo": "livewire/livewire",
  "since": "2026-09-04",
  "source": "gh",
- "until": "2026-12-23",
+ "until": "2026-12-24",
  "workflows": [
   "test-3.x.yml",
   "test-4.x.yml",
   "test-main.yml",
   "test-prs.yml"
  ],
- "scanned_at": "2026-12-23T23:50:38Z"
+ "scanned_at": "2026-12-25T19:06:38Z"
 }

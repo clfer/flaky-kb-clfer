@@ -1911,3 +1911,4 @@
 {"base": "8.9", "branch": "TomasVotruba:null-coalescing-assignment", "conclusion": "success", "created_at": "2026-12-18T13:04:11Z", "event": "pull_request", "run_attempt": 1, "run_id": 50301067473, "sha": "438f05b5f9", "workflow": "ci.yml"}
 {"base": "9.0", "branch": "TomasVotruba:php80-string-functions", "conclusion": "success", "created_at": "2026-12-18T13:04:11Z", "event": "pull_request", "run_attempt": 1, "run_id": 50301068576, "sha": "c841fc87f6", "workflow": "ci.yml"}
 {"base": "9.0", "branch": "TomasVotruba:tests-native-types", "conclusion": "success", "created_at": "2026-12-18T13:04:11Z", "event": "pull_request", "run_attempt": 1, "run_id": 50301068763, "sha": "cf11160719", "workflow": "ci.yml"}
+{"base": "9.0", "branch": "binaryfire:fix/upstream-fixes-9.0", "conclusion": "success", "created_at": "2026-12-24T16:49:06Z", "event": "pull_request", "run_attempt": 1, "run_id": 51628255004, "sha": "175f9a867c", "workflow": "ci.yml"}

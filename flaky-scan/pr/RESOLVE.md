@@ -488,3 +488,5 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 158315847493 | andreybolonin:idempotency-poc | unit (8.4) | [51252708614](https://github.com/symfony/symfony/actions/runs/51252708614) | **full log** | - | gh api ok |  |
 | 158620035347 | nicolas-grekas:fix-lokalise-keys | x86 / minimal-exts / lowest-php | [51343361434](https://github.com/symfony/symfony/actions/runs/51343361434) | **full log** | - | gh api ok | KO src\Symfony/Component/Uid |
 | 158635562370 | rabbybubun:i18n/bn-translations | Integration (8.2) | [51347880116](https://github.com/symfony/symfony/actions/runs/51347880116) | **full log** | - | gh api ok |  |
+| 159312142815 | nicolas-grekas:transport-error-messages | x86 / minimal-exts / lowest-php | [51547800783](https://github.com/symfony/symfony/actions/runs/51547800783) | **full log** | - | gh api ok | KO src\Symfony/Component/Mailer |
+| 159749931676 | clfer:fix-guzzle-delay-lower-bound | unit (8.4) | [51679124585](https://github.com/symfony/symfony/actions/runs/51679124585) | **full log** | - | gh api ok |  |

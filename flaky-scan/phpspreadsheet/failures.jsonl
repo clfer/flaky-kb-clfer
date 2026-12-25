@@ -1,3 +1,5 @@
+{"key": "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\LookupRef\\LookupNumericTextTest::testNumericText@LOOKUP", "sig": "3e506af7", "kind": "test", "section": "error", "component": null, "excerpt": "PhpOffice\\PhpSpreadsheet\\Calculation\\Exception: Worksheet!Z99 -> Increment on non-numeric string is deprecated, use str_increment() instead /home/runner/work/PhpSpreadsheet/PhpSpreadsheet/src/PhpSprea", "jobs": [159528988911, 159529033731]}
+{"key": "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\LookupRef\\LookupNumericTextTest::testNumericText@LOOKUP", "sig": "3e506af7", "kind": "test", "section": "error", "component": null, "excerpt": "PhpOffice\\PhpSpreadsheet\\Calculation\\Exception: Worksheet!Z99 -> Increment on non-numeric string is deprecated, use str_increment() instead D:\\a\\PhpSpreadsheet\\PhpSpreadsheet\\src\\PhpSpreadsheet\\Calcul", "jobs": [159528988840, 159529033597]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\Web\\ServerTest::testAll", "sig": "571d370c", "kind": "test", "section": "error", "component": null, "excerpt": "Exception: file_get_contents(http://localhost:8080/direct.php): Failed to open stream: No connection could be made because the target machine actively refused it D:\\a\\PhpSpreadsheet\\PhpSpreadsheet\\tes", "jobs": [126394974678, 145847356404]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\Web\\WebServiceTest::testWEBSERVICE@5", "sig": "aace950a", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that '#VALUE!' [ASCII](length: 7) contains \"Example Domain\" [ASCII](length: 14).", "jobs": [108558136733]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Calculation\\XlfnFunctionsTest::testXlfn", "sig": "590db587", "kind": "test", "section": "error", "component": null, "excerpt": "Exception: Undefined variable $fontName /home/runner/work/PhpSpreadsheet/PhpSpreadsheet/src/PhpSpreadsheet/Worksheet/Worksheet.php 826", "jobs": [133434878712, 133434878869]}
@@ -523,3 +525,7 @@
 {"job_id": 158124021789, "run_id": 51195183889, "job": "PHP 8.5"}
 {"job_id": 158124183394, "run_id": 51195232978, "job": "PHPWin 8.5"}
 {"job_id": 158124183594, "run_id": 51195232978, "job": "PHP 8.5"}
+{"job_id": 159528988840, "run_id": 51612800314, "job": "PHPWin 8.5"}
+{"job_id": 159528988911, "run_id": 51612800314, "job": "PHP 8.6"}
+{"job_id": 159529033597, "run_id": 51612814762, "job": "PHPWin 8.5"}
+{"job_id": 159529033731, "run_id": 51612814762, "job": "PHP 8.6"}

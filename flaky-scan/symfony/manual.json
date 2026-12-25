@@ -3568,6 +3568,19 @@
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (loop stall on timed pauses); gate: pass\n2026-12-10: analysis 2026-12-10: already fixed upstream by #67222 (testPause family); single old hit",
   "status": "fixed"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseDuringBody#cd2a78aa": {
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "testPauseDuringBody",
+    "number": 66123,
+    "pr": true,
+    "state": "closed",
+    "title": "[Yaml] Fix the line offset handed to nested block parsers"
+   }
+  ],
+  "links_searched": "2026-12-25"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
   "board": "fix-11",
   "fixed_by": {
@@ -5216,6 +5229,9 @@
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: single hit 10-10; watch\n2026-12-10: analysis 2 2026-12-10: Real resolver message asserted: got \"dns_get_record(): A temporary server error occurred.\" (10-10, 8.2 unit 8.5) and \"DNS Query failed\" (10-07 PR Windows) instead of \"Could not resolve host\".",
   "status": "triaged"
+ },
+ "Symfony\\Component\\HttpFoundation\\Tests\\File\\UploadedFileTest::testGetMaxFilesizeWithUnlimitedSettings#b3d4e433": {
+  "links_searched": "2026-12-25"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\CacheWarmer\\CacheWarmerAggregateTest::testWarmupReadsTheDeprecationLogWithoutInstantiatingObjects#f05ef4b9": {
   "classification_override": "flaky",
@@ -8633,6 +8649,9 @@
   "notes": "real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
   "owner": "scan",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\Security\\Csrf\\Tests\\TokenStorage\\NativeSessionTokenStorageTest::testClearDoesNotRemoveSessionValuesFromOtherNamespaces#7cca2ed5": {
+  "links_searched": "2026-12-25"
  },
  "Symfony\\Component\\Security\\Csrf\\Tests\\TokenStorage\\NativeSessionTokenStorageTest::testGetNonExistingToken#7cca2ed5": {
   "links": [
