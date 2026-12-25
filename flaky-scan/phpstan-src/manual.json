@@ -401,7 +401,11 @@
   "status": "not-flaky"
  },
  "FATAL Namespace declaration statement has to be the very first statement or after any #8db8d396": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: PHP fatal at load in the old-PHPUnit jobs (PHP 7.4) of one commit of the PR branch staabm:phpunit14, which rewrites tests/run-tests.php, tests/bootstrap.php and the ParaTest patch; never on a maintained branch. Inferred from the diff file list, not from the line itself.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Null can not be used as a standalone type on line 124#0fb3bb49": {
   "classification_override": "real",
