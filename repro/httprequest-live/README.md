@@ -11,7 +11,7 @@
 ## Mechanism
 The data provider requests `https://www.phpmyadmin.net/test/data` and `/test/nothing` for real. Without an answer, `curl()` and `fopen()` return null after their 10 s timeout, and every data set that expects a 200 or a 404 fails; the POST and the `nonexisting` ones expect null and pass.
 
-Fingerprint: in job 127736855893 the progress line that holds the class took 119 s, about 12 requests of 10 s; 18 sibling jobs of the run passed. The site was out of reach from that runner for about 2 minutes, so a retry would not help. Why it was out of reach is not known.
+Fingerprint: in job 127736855893 the progress line that holds the class took 119 s, the length of about 12 timeouts of 10 s; the 18 sibling jobs of the run passed. The site was out of reach from that runner for most of 2 minutes (`testFopen` got its answer for two data sets, `@0` and `@4`), so a retry would not help. Why it was out of reach is not known.
 
 ## Deterministic repro
 Make the site unreachable for the unmodified test, in the `pma-php84` image, from the worktree:
