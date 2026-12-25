@@ -4,6 +4,7 @@ Ids and scan directory: `KNOWLEDGE.md` "This analysis". Upstream PR rules: `CHEC
 
 ## Test runs
 - **Selenium tests:** `<kb>/targets/phpmyadmin/selenium.sh` from the worktree: `install`, `up`, `test pma test/selenium/Database/ProceduresTest.php`, `down` (usage in its header). `test/selenium` on `QA_5_2`, `tests/end-to-end` on `master`; the script finds which one the worktree has. About 35 s per test; two stacks can run side by side.
+- Unit tests: `vendor/bin/phpunit --no-logging --no-coverage <file>` in the `pma-php84` image (whole suite `--testsuite unit`: under 1 minute). `QA_5_2` also runs on PHP 7.2, on Linux and on Windows: `php:7.2-cli` needs `mysqli`, and a `vendor/` installed with `platform.php` 7.2.34 in a copy of the worktree.
 - Static checks of a changed file, in the `pma-php84` image: `vendor/bin/phpcs <file>` and `vendor/bin/phpstan analyse <file>`. On one file alone PHPStan always reports the two PHPUnit attribute classes as missing.
 
 ## Lessons

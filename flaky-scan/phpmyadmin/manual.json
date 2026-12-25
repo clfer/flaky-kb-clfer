@@ -2884,68 +2884,81 @@
   "status": "triaged"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testCreate@0#3dc71ff3": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "owner": "pma-06",
+  "status": "fix-proposed"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testCreate@3#89a2b4e3": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "owner": "pma-06",
+  "status": "fix-proposed"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testCreate@4#657836a3": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "owner": "pma-06",
+  "status": "fix-proposed"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testCurl@0#3dc71ff3": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "owner": "pma-06",
+  "status": "fix-proposed"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testCurl@3#89a2b4e3": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "owner": "pma-06",
+  "status": "fix-proposed"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testCurl@4#657836a3": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "owner": "pma-06",
+  "status": "fix-proposed"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testFopen@1#b711c861": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "QA_5_2": "679a39777d"
+   }
+  },
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: product bug, not the outage itself: fopen() read $http_response_header[0] of an empty array; fixed upstream by 679a39777d (issue 20615), after this run.",
+  "owner": "pma-06",
+  "status": "fixed"
  },
  "PhpMyAdmin\\Tests\\Utils\\HttpRequestTest::testFopen@3#89a2b4e3": {
+  "board": "pma-06",
   "cause": "httprequest-live-phpmyadmin-net",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: site out of reach for about 2 minutes (10 s timeout per request); branch fix-httprequest-live (QA_5_2) serves the requests from a local HTTPS server. repro/httprequest-live",
+  "owner": "pma-06",
+  "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (ChangePassword)#40b9188f": {
   "classification_override": "real",
