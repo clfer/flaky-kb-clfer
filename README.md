@@ -23,7 +23,7 @@ written for those sessions; this page is for people.
 [PROTOCOL.md](PROTOCOL.md) has the full rules.
 
 ## Method and analyses
-- The **method** repository holds what serves any project. It names no target.
+- The **method** repository holds what serves any project, and no project's data.
 - An **analysis** repository follows a set of projects. It adds its `KNOWLEDGE.md` (settings, and where things are), its
   scans, and its notes on each project. It takes the method with `git merge`.
 
@@ -56,7 +56,7 @@ python3 flaky-scan/flaky_scan.py --help
 
 ## Changing the method
 Method files are edited in the method repository only; analyses then merge the change. `selftest` passes before every push
-that touches `flaky-scan/`. The other rules are in [CLAUDE.md](CLAUDE.md).
+that touches `flaky-scan/` or `board/`. The other rules are in [CLAUDE.md](CLAUDE.md).
 
 ## Licence
 Copyright 2026 Clément FERRIER. Free to use, change and share, companies included, but **not to sell**: Apache License 2.0
