@@ -4,7 +4,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "pma-06",
   "evidence": [
    "run 42170474826 job 127736855893 (2026-11-06): 7 data sets of the 3 tests in one job, PR #20611 unrelated",
    "run 38366005435 job 115191178444 (2026-10-13): testFopen POST, Undefined offset: 0, PR #20303 unrelated"
