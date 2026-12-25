@@ -303,5 +303,16 @@
   "run_id": 48245227626,
   "source": "full log",
   "workflow": "continuous-integration.yml"
+ },
+ {
+  "branch": "mansur-akhmadi:archive-gitattributes-matching",
+  "fetch": "gh api ok",
+  "job": "CI (8.5, highest, ubuntu-latest, false)",
+  "job_id": 159669971417,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51654967885,
+  "source": "full log",
+  "workflow": "continuous-integration.yml"
  }
 ]

@@ -7549,6 +7549,19 @@
   "owner": "symfony-triage",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testOnProgressCancel#c7c49e7b": {
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testOnProgressCancel",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
+  "links_searched": "2026-12-25"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPause#6a3b58e7": {
   "board": "fix-20",
   "fixed_by": {
@@ -10034,6 +10047,9 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #67273 adds the SendPulse bridge and registers it in Mailer/Transport.php; low-deps installs a mailer without it (sendpulse+api not supported); job 151584662740",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Mailer\\Bridge\\Sendgrid\\Tests\\Transport\\SendgridSmtpTransportTest::testDefaultTrackingFlagsOfTheMessageListener#9388e36c": {
+  "links_searched": "2026-12-25"
+ },
  "Symfony\\Component\\Mailer\\Bridge\\Sendora\\Tests\\Transport\\SendoraApiTransportTest::testTheCcAndBccRecipientsThatTheEnvelopeKeepsGetTheMessage#263da791": {
   "classification_override": "real",
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68309 adds the Sendora bridge; low-deps job 151708297484: the vendor mailer keeps an extra recipient (bo@example.com) at SendoraApiTransportTest.php:173; deterministic against the old mailer",
@@ -10217,6 +10233,9 @@
   "links_searched": "2026-12-09",
   "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail\n2026-12-16: re-scan triage 2026-12-15: \"Could not set up the AMPHP SQL transport\" on Windows x86 only (jobs 121110138676, 131088474572, 132704310218, 10-25..11-15), before #68320 (transient-on-windows, 8.2, 2026-11-23), as pr sig #a461e859",
   "status": "fixed"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testAWorkerStoppingMidBatchLeavesTheRestAvailable#ed00ea84": {
+  "links_searched": "2026-12-25"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
   "classification_override": "unknown",

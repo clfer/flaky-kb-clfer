@@ -81,6 +81,17 @@
    "merged_at": "2026-12-07T09:04:34Z",
    "pr": 2109
   },
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testLivewireCollectsView",
+    "number": 2109,
+    "pr": true,
+    "state": "closed",
+    "title": "Wait for the Livewire request in LivewireBrowserTest::testLivewireCollectsView"
+   }
+  ],
+  "links_searched": "2026-12-25",
   "notes": "full analysis 2026-12-24: dbg-01, assertSee right after an AJAX request; fixed by #2109, waitForText. 22 runs before the merge, none after.",
   "owner": "scan-triage",
   "status": "fixed"

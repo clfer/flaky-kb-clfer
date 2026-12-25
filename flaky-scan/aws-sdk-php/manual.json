@@ -90,6 +90,19 @@
   "links_searched": "2026-12-19",
   "status": "triaged"
  },
+ "Aws\\Test\\Signature\\S3SignatureV4Test::testEnsuresSigV4DurationIsLessThanOneWeek#71796198": {
+  "links": [
+   {
+    "date": "2026-12-24",
+    "matched": "testEnsuresSigV4DurationIsLessThanOneWeek",
+    "number": 3570,
+    "pr": true,
+    "state": "closed",
+    "title": "test: use a relative expiry in the SigV4 one-week presign test"
+   }
+  ],
+  "links_searched": "2026-12-25"
+ },
  "Aws\\Test\\WrappedHttpHandlerTest::testCanRejectWithAndParseResponse@query#11fd2429": {
   "classification_override": "real",
   "links_searched": "2026-12-19",

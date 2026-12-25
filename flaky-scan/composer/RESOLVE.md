@@ -28,3 +28,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 147355688977 | 2.2 | CI (7.4, macos-latest, locked, false) | [48031008313](https://github.com/composer/composer/actions/runs/48031008313) | **full log** | - | gh api ok |  |
 | 148101929919 | vasammadhu:patch-1 | Composer validation | [48245227626](https://github.com/composer/composer/actions/runs/48245227626) | **full log** | - | gh api ok |  |
 | 148101930767 | vasammadhu:patch-1 | CI (8.2, locked, ubuntu-latest, false) | [48245227626](https://github.com/composer/composer/actions/runs/48245227626) | **full log** | - | gh api ok |  |
+| 159669971417 | mansur-akhmadi:archive-gitattributes-matching | CI (8.5, highest, ubuntu-latest, false) | [51654967885](https://github.com/composer/composer/actions/runs/51654967885) | **full log** | - | gh api ok |  |

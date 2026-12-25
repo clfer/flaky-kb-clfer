@@ -47,7 +47,7 @@
  "repo": "laravel/framework",
  "since": "2026-09-04",
  "source": "mcp",
- "until": "2026-12-23",
+ "until": "2026-12-24",
  "workflows": [
   "databases.yml",
   "facades.yml",
@@ -56,5 +56,5 @@
   "static-analysis.yml",
   "tests.yml"
  ],
- "scanned_at": "2026-12-23T23:50:38Z"
+ "scanned_at": "2026-12-25T19:06:28Z"
 }

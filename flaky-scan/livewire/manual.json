@@ -450,6 +450,57 @@
  "LegacyTests\\Browser\\Loading\\Test::test#f0ba5cdf": {
   "cause": "livewire-legacy-loading-visible-race",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-12-17",
+    "matched": "test",
+    "number": 10976,
+    "pr": true,
+    "state": "open",
+    "title": "[tests] Use specific PHPUnit asserts and strict types in tests"
+   },
+   {
+    "date": "2026-12-14",
+    "matched": "test",
+    "number": 10965,
+    "pr": true,
+    "state": "closed",
+    "title": "[main] Restore navigation test tab order and Laravel 10 CI"
+   },
+   {
+    "date": "2026-12-14",
+    "matched": "test",
+    "number": 10963,
+    "pr": false,
+    "state": "open",
+    "title": "Lazy-loaded SFC script runs before @assets finished loading when the same component is rendered more than once"
+   },
+   {
+    "date": "2026-12-13",
+    "matched": "test",
+    "number": 10962,
+    "pr": true,
+    "state": "open",
+    "title": "[4.x] Preserve Livewire test types after event, redirect and validation assertions"
+   },
+   {
+    "date": "2026-12-12",
+    "matched": "test",
+    "number": 10960,
+    "pr": true,
+    "state": "open",
+    "title": "[4.x] Fix flaky wire:loading island/component browser tests"
+   },
+   {
+    "date": "2026-12-12",
+    "matched": "test",
+    "number": 10959,
+    "pr": true,
+    "state": "open",
+    "title": "[4.x] Fix flaky PersistentMiddleware authorization browser tests"
+   }
+  ],
+  "links_searched": "2026-12-25",
   "notes": "full analysis 2026-12-24: flaky: waitFor(\"@show-w-delay\") looks for a loader that is visible only between the 200 ms delay and the end of a short request; a slow browser step misses it, then waits 5 s (Test.php:51, job 154122892212). The PR does not touch it.",
   "owner": "scan-triage",
   "status": "triaged"
@@ -1248,6 +1299,7 @@
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_wire_loading_delay_is_removed_after_being_triggered_once#d753cfdc": {
   "cause": "livewire-wire-loading-delay-second",
   "classification_override": "flaky",
+  "links_searched": "2026-12-25",
   "notes": "full analysis 2026-12-24: flaky: after the second type(), pause(500) then assertDontSee(\"Loading...\"): a second request slower than the 200 ms delay shows the loader legitimately (BrowserTest.php:369, job 157428670561). Not one of the pauses the lw-02 fix changes. Likely, read in the code.",
   "owner": "scan-triage",
   "status": "triaged"

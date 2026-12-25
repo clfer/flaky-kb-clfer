@@ -5816,5 +5816,29 @@
   "run_id": 51347880116,
   "source": "full log",
   "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "nicolas-grekas:transport-error-messages",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 159312142815,
+  "lines": [
+   "KO src\\Symfony/Component/Mailer"
+  ],
+  "log_host": null,
+  "run_id": 51547800783,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "clfer:fix-guzzle-delay-lower-bound",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 159749931676,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51679124585,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
  }
 ]
