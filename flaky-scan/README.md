@@ -375,6 +375,12 @@ The commit (`[A] <dir>: <id> claims <what>`, unsigned, the identity of git's con
 
 A reopened entry (fixed, failing again) keeps its old record, so `claim` answers `already taken`: release that record first ("Releasing" below).
 
+## Trials
+```bash
+git fetch method && python3 flaky-scan/flaky_scan.py trials   # no --dir
+```
+What this analysis tries of the method before it goes there (`METHOD-PATHS` header, "Trials"): the `[T] <piece>: …` commits that no merged method commit ports yet (`Ports: <piece> <sha>`: every trial of the piece up to that commit), by piece, then the method files that differ from the method last merged. It warns of a file that differs with no unported trial (a hunk the port left out, or an edit without `[T]`) and of a trial that touches a file the method does not own.
+
 ## Closing
 ```bash
 python3 flaky-scan/flaky_scan.py close --list fix-10 fix-12 ux-08          # which of these final records are not closed

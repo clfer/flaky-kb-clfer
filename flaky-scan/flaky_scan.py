@@ -28,6 +28,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
   all          parse + classify + report + candidates
+  trials       method changes tried here ([T] commits) and not ported to the method yet
   rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
                  --from-cache: failures.jsonl and runs.jsonl == what today's parser gives from the cached logs?
 Readers of out/backlog.json re-classify first when out/STAMP (hash of the inputs + this script) is stale.
@@ -7662,7 +7663,7 @@ def cmd_selftest(args):
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
                    clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
-                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), pr_status=selftest_pr_status(), method_paths=selftest_method_paths())
+                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), pr_status=selftest_pr_status(), method_paths=selftest_method_paths(), trials=selftest_trials())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -8279,6 +8280,71 @@ def selftest_method_paths():
               f"{len(outside)} tracked files are not in METHOD-PATHS: {outside[:10]}", file=sys.stderr)
     c["method repository: every tracked file is in METHOD-PATHS"] = not outside
     return c
+
+
+def selftest_trials():
+    """`trials` in an analysis that tries two pieces in one file and ports one: {check: passed}."""
+    c, old = {}, dict(os.environ)
+    for k in [k for k in os.environ if k.startswith("GIT_")]:
+        del os.environ[k]
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            m, a = os.path.join(fx, "m"), os.path.join(fx, "a")
+
+            def git(d, *g):
+                return subprocess.run(["git", "-C", d, *g], capture_output=True, text=True, check=True).stdout.strip()
+
+            def commit(d, message, **files):
+                for name, text in files.items():
+                    with open(os.path.join(d, name.replace("_", "-")), "w", encoding="utf-8") as f:
+                        f.write(text)
+                git(d, "add", "-A")
+                git(d, "commit", "-q", "-m", message)
+                return git(d, "rev-parse", "HEAD")
+
+            def lines(*tops):  # one file, a hunk per piece, far enough apart to merge apart
+                return "\n".join([tops[0], *"abcdefgh", tops[1], ""])
+
+            def ident(d):
+                for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
+                    git(d, "config", k, v)
+            subprocess.run(["git", "init", "-q", "-b", "main", m], check=True)
+            ident(m)
+            commit(m, "[M] start", METHOD_PATHS="METHOD-PATHS\nrules\n", rules=lines("one", "two"))
+            subprocess.run(["git", "clone", "-q", "-o", "method", m, a], capture_output=True, check=True)
+            ident(a)
+
+            def run():
+                return "\n".join(trials(a, "method/main"))
+            c["nothing tried"] = "not ported" not in run() and "differ" in run() and run().endswith("none")
+            commit(a, "[A] own", KNOWLEDGE="x")
+            commit(a, "[T] first: a", rules=lines("ONE", "two"))
+            upto = commit(a, "[T] second: b", rules=lines("ONE", "TWO"))
+            got = run()
+            c["both pieces listed, own commits not"] = ("first: 1 trial commit not ported" in got and "own" not in got
+                                                        and "second: 1 trial commit not ported" in got and "rules" in got)
+            commit(m, f"[M] a, general\n\nPorts: first {upto}", rules=lines("ONE", "two"))
+            git(a, "fetch", "-q", "method")
+            c["a port not merged here changes nothing"] = "first: 1" in run() and "1 commit not merged here" in run()
+            git(a, "merge", "-q", "--no-edit", "method/main")
+            got = run()
+            c["ported piece gone, the other one intact"] = "first:" not in got and "second: 1" in got and "warning" not in got
+            with open(os.path.join(a, "rules"), encoding="utf-8") as f:
+                c["the other piece's hunk survives the port"] = f.read() == lines("ONE", "TWO")
+            commit(a, "[T] first: again", rules=lines("ONE!", "TWO"))
+            c["a trial made after the port is listed"] = "first: 1" in run()
+            commit(m, f"[M] both\n\nPorts: first {git(a, 'rev-parse', 'HEAD')}\nPorts: second {git(a, 'rev-parse', 'HEAD')}",
+                   other="y")
+            git(a, "fetch", "-q", "method")
+            git(a, "merge", "-q", "--no-edit", "method/main")
+            c["a hunk the port left out is named"] = "warning: no unported trial touches rules" in run()
+            commit(a, "[T] third: mixed", rules=lines("1", "2"), KNOWLEDGE="z")
+            c["a trial that touches an own file is named"] = "does not own: KNOWLEDGE" in run()
+    finally:
+        os.environ.clear()
+        os.environ.update(old)
+    return {f"trials: {k}": v for k, v in c.items()}
 
 
 def selftest_progress():
@@ -9226,6 +9292,62 @@ def selftest_suggested():
     return out
 
 
+# ---------------------------------------------------------------- trials
+TRIAL = re.compile(r"\[T\] ([a-z0-9][a-z0-9-]*): ")
+PORTS = re.compile(r"^Ports: ([a-z0-9][a-z0-9-]*) ([0-9a-f]{7,40})$", re.M)
+
+
+def cmd_trials(args):
+    print("\n".join(trials(os.path.dirname(os.path.abspath(__file__)), args.method)))
+
+
+def trials(cwd, method):
+    """Lines of `trials`: the method changes this analysis tries out before they go to the method (METHOD-PATHS header).
+    A trial is a commit `[T] <piece>: ...`. The method commit that ports a piece says `Ports: <piece> <sha>`, the analysis
+    commit it was made from: once merged here, that commit's trials of the piece are done, later ones are not. The files
+    come from the diff with the last method commit merged, so a hunk the port left out shows up there."""
+    def git(*a):
+        r = claim_git(top, *a)
+        if r.returncode:
+            sys.exit(f"trials: git {a[0]} failed: {' '.join(r.stderr.split())}")
+        return r.stdout.strip()
+
+    def paths_of(rev):
+        r = claim_git(top, "show", f"{rev}:METHOD-PATHS")
+        return [ln.strip() for ln in r.stdout.splitlines() if ln.strip() and not ln.startswith("#")]
+    top = cwd
+    top = git("rev-parse", "--show-toplevel")
+    if claim_git(top, "rev-parse", "-q", "--verify", f"{method}^{{commit}}").returncode:
+        sys.exit(f"trials: no {method} here: add the remote of the method (METHOD-PATHS header) and fetch it")
+    base = git("merge-base", method, "HEAD")
+    ports = PORTS.findall(git("log", "--format=%B", base))
+    paths = paths_of(base) + paths_of("HEAD")
+    open_, touched, out = {}, set(), []
+    for line in filter(None, git("log", "--no-merges", "--reverse", "--format=%H %s", f"{base}..HEAD").split("\n")):
+        sha, subject = line.split(" ", 1)
+        m = TRIAL.match(subject)
+        if not m or any(piece == m[1] and claim_git(top, "merge-base", "--is-ancestor", sha, upto).returncode == 0
+                        for piece, upto in ports):
+            continue
+        open_.setdefault(m[1], []).append(f"  {sha[:10]} {subject[m.end():]}")
+        files = git("show", "--format=", "--name-only", sha).split("\n")
+        touched.update(files)
+        other = [f for f in files if f and not method_path_covers(paths, f)]
+        if other:
+            out.append(f"warning: {sha[:10]} also touches files the method does not own: {', '.join(other)}")
+    for piece, commits in sorted(open_.items()):
+        out += [f"{piece}: {len(commits)} trial commit{'s' * (len(commits) > 1)} not ported", *commits]
+    differ = [f for f in git("diff", "--name-only", base, "HEAD").split("\n") if f and method_path_covers(paths, f)]
+    out.append(f"method files that differ from the method merged here ({base[:10]}): {', '.join(differ) or 'none'}")
+    left = [f for f in differ if f not in touched]
+    if left:
+        out.append(f"warning: no unported trial touches {', '.join(left)}: a hunk a port left out, or an edit without [T]")
+    behind = int(git("rev-list", "--count", f"HEAD..{method}"))
+    if behind:
+        out.append(f"{method} has {behind} commit{'s' * (behind > 1)} not merged here")
+    return out
+
+
 # ---------------------------------------------------------------- main
 def load_repo_config(args):
     """scan.json "repo" and "parser" of this state directory; absent = symfony/symfony."""
@@ -9417,6 +9539,8 @@ def main():
     st.add_argument("--update", action="store_true", help="rewrite selftest/*.expected.json")
     pg = sub.add_parser("pages", help="build the Candidates site (board/pages/ and its data) from the committed scans (no --dir)")
     pg.add_argument("--out", required=True, help="output directory, e.g. _site")
+    tr = sub.add_parser("trials", help="method changes tried in this analysis and not ported to the method yet (no --dir)")
+    tr.add_argument("--method", default="method/main", help="the method's branch, fetched before (default method/main)")
     sc = sub.add_parser("scan", help="the scan recipe: three collects, all, resolve --full-logs, all, link --quick, all")
     sc.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive), the new end of the window")
     sc.add_argument("--since", help="YYYY-MM-DD: start of a first scan (default: scan.json until)")
@@ -9458,6 +9582,8 @@ def main():
         return cmd_release(args)
     if args.cmd == "fix-states":
         return cmd_fix_states(args)
+    if args.cmd == "trials":
+        return cmd_trials(args)
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")

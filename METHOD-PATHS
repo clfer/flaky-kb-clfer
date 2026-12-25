@@ -7,6 +7,18 @@
 #
 # Method files are edited in the method repository only, by commits that touch nothing else. An analysis never edits
 # them: a method change it needs is made in a clone of the method repository, pushed there, then taken as below.
+# The exception is a trial.
+#
+# Trials: an analysis whose KNOWLEDGE.md "This analysis" has the key Trials may try a method change in its own checkout
+# before it goes to the method.
+#   - A trial commit is `[T] <piece>: <what>`, `<piece>` a short name (lowercase, digits, hyphens) shared by the commits that
+#     belong together. It touches method files only; a new method file joins the list below in the same commit.
+#   - python3 flaky-scan/flaky_scan.py trials (after git fetch method) lists the trials not ported yet, by piece, and the
+#     method files that differ from the method.
+#   - Porting a piece, in a clone of the method repository: take its changes, make them general (no stack, path or time of
+#     the analysis), commit `[M] ...` whose message ends with a line `Ports: <piece> <sha>`, the analysis commit the piece
+#     was taken from, push. Then take the method as below, and read `trials` again: what differs must be exactly the
+#     other pieces, since a hunk the port left out stays here silently.
 #
 # A clone of an analysis, scratch ones included, needs once:
 #   git remote add method https://github.com/clfer/flaky-kb
@@ -19,9 +31,11 @@
 #   python3 flaky-scan/flaky_scan.py selftest
 # then push the merge at once (git push origin main): cloud sessions start with `git checkout -B main origin/main`, which
 # drops an unpublished merge.
-#   - A conflict on a method file means the analysis edited it: take the method's side (git checkout --theirs <file>,
-#     or git rm <file> when the method deleted it), then propose the analysis's change to the method repository, or
-#     move it to a file of the analysis.
+#   - A conflict on a method file means the analysis edited it. Without the key Trials: take the method's side (git
+#     checkout --theirs <file>, or git rm <file> when the method deleted it), then propose the analysis's change to the
+#     method repository, or move it to a file of the analysis. With it: resolve hunk by hunk, never a whole file, since
+#     several pieces share files. The method's side wins for the hunks of a piece this merge ports; elsewhere keep both
+#     changes.
 #   - A conflict on a file the merge adds means the analysis has its own file of that name: move its facts to another
 #     file of the analysis, repoint the citations (git grep <name>), then take the method's file.
 #   - Then KNOWLEDGE.md holds every key PROTOCOL.md's introduction lists, both lists ("Where things are" and "This
