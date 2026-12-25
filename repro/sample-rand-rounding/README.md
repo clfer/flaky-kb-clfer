@@ -20,6 +20,7 @@ Expected: before the fix, the data sets fail with the CI message; after it, 4/4 
 `Random::sampleRand($min, $max)` cuts off the decimals after the 6th, and never returns less than `$min` (0.0157 would become 0.015699). New test `tests/phpt/sample_rand_stays_in_range.phpt`: it fails on master (`float(1)`, a transaction at rate 1 not sampled) and passes with the fix.
 - Mutations: rounding again, or no lower limit: the new test fails for each.
 - No existing test changed. Unit suite: 2207 tests pass, 71 skipped. PHPStan, Mago, php-cs-fixer clean. The changed files parse on PHP 7.2, where the helper gives the same values.
+- Independent review: GREEN on 7db962f; it saw the repro fail 4/4 before and pass 4/4 after, and 4 mutations caught.
 - 6 million random draws over random ranges: none out of range.
 
 ## Links

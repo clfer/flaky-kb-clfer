@@ -115,7 +115,7 @@
   "cause": "sample-rand-rounds-to-one",
   "classification_override": "flaky",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: one failure; likely, from the code and the arithmetic (round(0.9999999995, 6) = 1.0). Product bug: a user at rate 1 loses about 1 transaction in 2 million.\n2026-12-25: sen-02: reproduced with the highest random draw; branch fix-sample-rand-rounding, repro/sample-rand-rounding",
+  "notes": "full analysis 2026-12-25: one failure; likely, from the code and the arithmetic (round(0.9999999995, 6) = 1.0). Product bug: a user at rate 1 loses about 1 transaction in 2 million.\n2026-12-25: sen-02: reproduced with the highest random draw; branch fix-sample-rand-rounding, repro/sample-rand-rounding\n2026-12-25: sen-02: reviewed GREEN, branch pushed (7db962f)",
   "owner": "scan-triage",
   "status": "fix-proposed"
  },
