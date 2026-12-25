@@ -5161,10 +5161,11 @@ def open_prs(repo, tests):
 
 
 def next_cards(dirs, scans, rows, patterns, only=()):
-    """(eligible, single, setup): the cause cards a fixer can take, ranked by failures then last failure. `rows`: the merged
+    """(eligible, single, setup, parked): the cause cards a fixer can take, ranked by failures then last failure. `rows`: the merged
     rows of board_merge. eligible: PENDING_FAILURES failures or more, no board record, in a directory whose scan.json names its
-    `stack`; single: one failure whose text a pattern row knows (the gate's other way in); setup: eligible but for the stack."""
-    out = {"eligible": [], "single": [], "setup": []}
+    `stack`; single: one failure whose text a pattern row knows (the gate's other way in); setup: eligible but for the stack;
+    parked: every card of a directory whose scan.json says `parked`, a reason."""
+    out = {"eligible": [], "single": [], "setup": [], "parked": []}
     texts = {}
     for r in rows["candidates.json"] + rows["others.json"]:
         texts.setdefault((r["dir"], r.get("cause")), []).append(f"{r.get('test')} {r.get('excerpt')}")
@@ -5173,6 +5174,10 @@ def next_cards(dirs, scans, rows, patterns, only=()):
         slug = g.get("id", "").split("/")[-1]
         repo = scan.get("repo") or DEFAULT_REPO
         if not g["prompt"] or g["board"] or (only and not {repo, repo.split("/")[-1], scan.get("stack")} & set(only)):
+            continue
+        if scan.get("parked"):  # the user wants no new fix there for now
+            out["parked"].append({"cause": f"{g['dir']}/{slug}", "stack": scan.get("stack") or "", "failures": g["failures"],
+                                  "last_seen": g["last_seen"], "why": scan["parked"]})
             continue
         c = {"cause": f"{g['dir']}/{slug}", "stack": scan.get("stack") or "", "repo": repo, "title": g["title"], "type": g["type"],
              "failures": g["failures"], "last_seen": g["last_seen"], "tests": g["members"][:3], "entries": g["entries"],
@@ -5187,7 +5192,7 @@ def next_cards(dirs, scans, rows, patterns, only=()):
             out["eligible" if c["stack"] else "setup"].append(c)
     for cards in out.values():
         cards.sort(key=lambda c: (-c["failures"], [-ord(x) for x in c["last_seen"]]))
-    return out["eligible"], out["single"], out["setup"]
+    return out["eligible"], out["single"], out["setup"], out["parked"]
 
 
 def cmd_next(args):
@@ -5211,7 +5216,7 @@ def cmd_next(args):
         list(pool.map(dir_pipe, dirs))
     rows = board_merge(dirs)[0]
     scans = {os.path.basename(d): jload(os.path.join(d, "scan.json"), {}) for d in dirs}
-    eligible, single, setup = next_cards(here, scans, rows, pattern_rows(default_kb()), args.repo or ())
+    eligible, single, setup, parked = next_cards(here, scans, rows, pattern_rows(default_kb()), args.repo or ())
     picks = spread(eligible, args.parallel)
     left = [c for c in eligible if c not in picks]
     shown = picks + spread(left, 3) + single[:1]
@@ -5220,6 +5225,7 @@ def cmd_next(args):
             c["open_prs"] = open_prs(c["repo"], c["tests"])
     print(json.dumps({"picks": picks, "alternates": shown[len(picks):], "eligible": len(eligible),
                       "stacks": len({c["stack"] for c in eligible}), "single": len(single),
+                      "parked": {c["stack"]: c["why"] for c in parked},
                       "setup": [{k: c[k] for k in ("cause", "repo", "failures", "title")} for c in setup]}, indent=1, ensure_ascii=False))
 
 
@@ -8544,7 +8550,9 @@ def selftest_next():
                                 {"dir": "one", "cause": "unknown", "test": "A::t", "excerpt": "boom"}], "others.json": []}
     scans = {"one": {"repo": "o/one", "stack": "s"}, "two": {"repo": "o/two"}}
     pats = [("/kb/PATTERNS.md", ("", "", "", ["Idle timeout"]))]
-    el, one, setup = next_cards("/kb/flaky-scan", scans, rows, pats)
+    el, one, setup, _ = next_cards("/kb/flaky-scan", scans, rows, pats)
+    held = next_cards("/kb/flaky-scan", dict(scans, one=dict(scans["one"], parked="later")), rows, pats)
+    c["a parked directory offers nothing, and says why"] = held[0] == held[1] == [] and {x["why"] for x in held[3]} == {"later"}
     c["ranked by failures, then the latest"] = [x["title"] for x in el] == ["late", "early", "low"]
     c["one failure: only with a known pattern"] = [(x["title"], x["pattern"]) for x in one] == [("known", "PATTERNS.md")]
     c["no stack: apart"] = [x["title"] for x in setup] == ["bare"]
