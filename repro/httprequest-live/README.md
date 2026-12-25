@@ -26,7 +26,9 @@ Branch `fix-httprequest-live`: the test starts its own HTTPS server on a free po
 
 No assertion removed or changed. No longer checked: that the CA bundle of the system accepts the certificate of www.phpmyadmin.net. The proxy of the environment is no longer read.
 
-Mutations of `HttpRequest`, each fails the fixed test: 404 gives null (5 failures), other statuses give true (5), empty body (5), POST sent as GET (5), CA bundle ignored in `curl()` (12) or in `fopen()` (3).
+Mutations of `HttpRequest`, each fails the fixed test: 404 gives null (5 failures), other statuses give true (5), empty body (5), POST sent as GET (5), CA bundle ignored in `curl()` (12) or in `fopen()` (3). Not caught, before the fix either: `CURLOPT_SSL_VERIFYPEER` set to false, since no case has a bad certificate.
+
+Runs: PHP 7.2 and 8.4 without network, on Windows 5 times each (fork workflow, branch `ci-repro-httprequest-live`); unit suite on PHP 8.4, 3252 tests, no failure. With `composer/ca-bundle` 1.2.0, the lowest version allowed, 15 of 25 fail (it reads `SSL_CERT_FILE` with `getenv()` only); no CI job installs it. Independent review: GREEN on 20cea5e072.
 
 ## Not fixed here
 `testFopen@1`: `fopen()` read `$http_response_header[0]` of an empty array. Product bug, fixed upstream by 679a39777d (issue 20615, 2026-11-09), after the failing run.
