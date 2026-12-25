@@ -18,7 +18,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "sen-01",
   "evidence": [
    "9 runs, 9 jobs, 2026-11-23..2026-12-24, 5 of them pushes to master, Linux jobs of 7 PHP versions",
    "first run 45178265254 job 137705075404, last run 51552388484 job 159327351723",
