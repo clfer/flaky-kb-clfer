@@ -1,5 +1,6 @@
 {
  "stack": "livewire",
+ "parked": "the first pull requests have not landed yet (user, 2026-12-25)",
  "candidate_min_branches": 2,
  "events": [
   "pull_request",
