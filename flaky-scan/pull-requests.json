@@ -52,6 +52,7 @@
  "mb-01": "symfony/maker-bundle#1865",
  "pd-01": "predis/predis#1819",
  "pd-02": "predis/predis#1821",
+ "pd-03": "predis/predis#1830",
  "pma-01": "phpmyadmin/phpmyadmin#20727",
  "pma-02": "phpmyadmin/phpmyadmin#20731",
  "pma-03": "phpmyadmin/phpmyadmin#20732",
