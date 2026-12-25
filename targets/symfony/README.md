@@ -43,3 +43,26 @@ The symfony stack also covers its amphp side PRs and symfony/ai. Forks, ids and 
 
 ## Prior contributions
 - symfony/symfony#67636, #67637 (user's earlier flaky-test fixes).
+
+## Scan directories
+How each directory was first set up, moved here from the scanner's README on 2026-12-25; the options are explained in
+`flaky-scan/README.md`, "Pull request runs". Later scans: the `SCAN-*.md` of each directory. For a long window,
+`flaky-scan/symfony/collect90.sh` runs the steps of `scan` by hand.
+
+### Push runs (`symfony/`): scan 2026-11-20..27
+Push runs of the 3 workflows on 5.4, 6.4, 7.4, 8.1, 8.2, 8.3: 524 runs, 104 failed, 282 failed-job logs (MCP 5000-line tails); plus 11 failed Windows pull_request runs sampled (all UrlSanitizer). Summary: `flaky-scan/symfony/SCAN-2026-11-27.md`. Ledger, signatures, fix tracking and `candidates/` were added with this scan; `fixed_by` was back-filled from the notes.
+
+### Push runs (`symfony/`): seed state (2026-11-21)
+The tool was seeded from the MCP scan of push runs between 2026-11-07 and 2026-11-19. That covers 29 failed runs and 39 job logs, and gives 19 backlog entries: 10 flaky, 3 real, 6 unknown.
+Open leads:
+- `CurlHttpClientTest::testTimeoutOnDestruct` (7.4 Windows) has no issue.
+- The AmpSql transport tests on Windows have no issue.
+- Three AmpHttpClient tests are not covered by #68183/#68184.
+
+### symfony/symfony pull_request runs (`pr/`, scan 2026-12-02, window 2026-09-03..12-01)
+Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--reruns` as separate calls). The push backlog is in `symfony/`; `pr/` takes its decisions (`inherit_decisions_from`), and the board shows a signature found in both as one record. A PR run's `head_branch` is the contributor's branch and can be named `7.4`, `8.2` or `patch-1` in a fork, so `collect` records PR runs as `branch` = `<head owner>:<head branch>` (the PR head label: never matched by `maintained_branches_regex`, one identity per fork branch) and `base` = the PR base branch (looked up with `pulls?head=<label>`, since `pull_requests` is empty for fork runs; cached in `cache/prs/<label>-<sha1(label)[:8]>.json`, the label with every character outside `[\w.-]` as `_`, the hash so that `abc:fix/foo` and `abc:fix_foo` keep one file each; files of the older `<label>.json` form are no longer read, so each label is looked up once more; one lookup per label, `--jobs` at a time). `out_of_scope_branches`, `fix_check` and the `--open-<branches>` files use `base`; push rows carry no `base`, so the other directories are unchanged. `parser`: `pr_commit_identity: "branch"`, `same_commit_rule: "majority"`. Result: `flaky-scan/pr/SCAN-2026-12-02.md`.
+
+In `pr/scan.json`, `parser.real_patterns` classifies the `ListenerIntrospectionInterface" not found` contracts mismatch (5,867 entries on 3 PR branches) as real.
+
+### symfony/ai (`ai/`, scan 2026-12-01, window 2026-11-10..12-01)
+Run with `--dir ai`, no parser change. Workflows `ci.yaml` (calls `tests.yaml` since 2026-11-14), `tests.yaml`, `tests-high-volume.yaml`; `pr_commit_identity: "branch"` and `same_commit_rule: "majority"` because 57 of 68 failed runs are pull requests. `collect` needs `--all-runs` and `--reruns` as separate calls (each returns early), and `gh` failed transiently on `…/jobs`: re-run it, it skips fetched runs. Result and verdict: `flaky-scan/ai/SCAN-2026-12-01.md` (2 flaky, 14 unknown, 31 real).
