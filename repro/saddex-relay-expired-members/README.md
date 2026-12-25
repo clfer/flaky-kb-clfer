@@ -9,7 +9,7 @@ SADDEX must add all the members and send the expiry (EX, PX, EXAT, PXAT, with or
 ## Mechanism
 The test calls SMEMBERS before it waits, so Relay keeps the members in its in-memory cache (`src/Connection/RelayFactory.php`, `OPT_USE_CACHE`, on by default). When members expire, Redis hides them from its own replies at once, but tells Relay to drop its copy only when the periodic expiry cycle deletes them. With `hz` 10 this cycle runs every 100 ms, and the "PX" and "combined" cases leave exactly 100 ms (PX 100, wait 200 ms).
 
-- PHP 8.0 only: at the time of the failures the CI had no Relay build for PHP 7.2 and 8.6 (job logs: "Could not install relay-nightly"), so the Relay tests did not run there. PHP 8.6 has had one since 2026-12-25 at the latest.
+- Seen on PHP 8.0 only, but not tied to it: the CI has no Relay build for PHP 7.2, and had none for 8.6 on 2026-12-11 ("Could not install relay-nightly"). On 2026-12-18 it had one: 8.6 ran the same test under Relay in the two failing runs of that day and passed.
 - SADDEX only: HPEXPIRE, SPEXPIRE, HSETEX, HGETEX... wait 200 ms too, but do not read the key first, so nothing is cached.
 
 Time after SADDEX PX 100 at which SMEMBERS is empty (`latency.php`):

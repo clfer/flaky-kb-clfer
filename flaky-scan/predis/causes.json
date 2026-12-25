@@ -60,7 +60,7 @@
    "unchanged on main on 2026-12-22 (386cd7a)"
   ],
   "fix_idea": "Read with the Relay cache disabled: createClient([\"cache\" => false]) (pd-03).",
-  "mechanism": "SADDEX_Test::testAddsMembersWithExpiration (\"PX modifier\", \"combined modifiers\") reads the set before it waits, so Relay caches the members; Redis tells Relay to drop them only when its expiry cycle (hz 10, every 100 ms) deletes them, up to 100 ms after they expire, and the test leaves 100 ms. PHP 8.0 only: the CI has no Relay build for 7.2 and 8.6. Reproduced: repro/saddex-relay-expired-members.",
+  "mechanism": "SADDEX_Test::testAddsMembersWithExpiration (\"PX modifier\", \"combined modifiers\") reads the set before it waits, so Relay caches the members; Redis tells Relay to drop them only when its expiry cycle (hz 10, every 100 ms) deletes them, up to 100 ms after they expire, and the test leaves 100 ms. Seen on PHP 8.0 only, but not tied to it: the CI has no Relay build for 7.2, and had none for 8.6 until some day between 2026-12-11 and 12-18. Reproduced: repro/saddex-relay-expired-members.",
   "ticket": "",
   "title": "SADDEX expiry test still reads the members under Relay on PHP 8.0"
  }
