@@ -375,6 +375,96 @@ The commit (`[A] <dir>: <id> claims <what>`, unsigned, the identity of git's con
 
 A reopened entry (fixed, failing again) keeps its old record, so `claim` answers `already taken`: release that record first ("Releasing" below).
 
+## Nightly scan
+```bash
+python3 flaky-scan/flaky_scan.py nightly --until 2026-12-25 [--overlap 3] [--dirs symfony pr] [--push]   # no --dir
+```
+`scan` of every state directory of GitHub, the one scanned longest ago first, without any AI: a scan needs no log cache from the previous one, since `runs.jsonl` says what was read and `resolve` in `scan` keeps the rows of `resolve.json` already settled. `"nightly": false` in a `scan.json` leaves a directory out. With `--push`, one commit of the scan files (`SCAN_FILES`) on `main`.
+
+| case | what it does |
+|---|---|
+| a scan fails | its directory goes back to its committed files; the others are committed; exit code 1 |
+| `--minutes` (300) are over | no other scan starts; those left go first the next night |
+| `main` moved, `manual.json` conflicts (a claim, a verdict) | `main`'s copy wins, then `all`, `link --quick`, `all` for that directory, and the push again |
+| any other conflict (another scan) | nothing is pushed; exit code 2 |
+
+The analysis runs it from a workflow of its own (`KNOWLEDGE.md` "This analysis", key **Nightly scan**), reference copy below. The workflow's own token is enough: it reads the runs, logs, log zips and annotations of any public repository, at 5,000 calls an hour (measured on 2026-12-25; the documentation says 1,000). The logs, extracts and scan files go in the run's artifact `scan-logs`, kept 90 days, not in git: `gh run download <run id> -n scan-logs -D <folder outside the checkout>`. A triage reads the extracts of every night since the last one.
+```yaml
+name: Nightly scan
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dirs:
+        description: State directories, separated by spaces (empty = all but "nightly" false)
+        default: ''
+      overlap:
+        description: Days before the last scan that are read again (empty = 3, 14 on Sundays)
+        default: ''
+      push:
+        description: Commit the scans to main
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: nightly-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: <name>
+      GIT_AUTHOR_EMAIL: <email>
+      GIT_COMMITTER_NAME: <name>
+      GIT_COMMITTER_EMAIL: <email>
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 flaky-scan/flaky_scan.py selftest
+      - name: Scan
+        env:
+          DIRS: ${{ inputs.dirs }}
+          OVERLAP: ${{ inputs.overlap }}
+          PUSH: ${{ github.event_name == 'schedule' || inputs.push }}
+        run: |
+          [ -n "$OVERLAP" ] || OVERLAP=$([ "$(date -u +%u)" = 7 ] && echo 14 || echo 3)
+          args=(--until "$(date -u -d yesterday +%F)" --overlap "$OVERLAP")
+          [ -z "$DIRS" ] || args+=(--dirs $DIRS)
+          [ "$PUSH" != true ] || args+=(--push)
+          git rev-parse HEAD > "$RUNNER_TEMP/before"
+          python3 flaky-scan/flaky_scan.py nightly "${args[@]}"
+      - name: Rebuild the public page
+        # a push made with the workflow's token starts no other workflow
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch -q origin main
+          if [ "$(git rev-parse HEAD)" != "$(cat "$RUNNER_TEMP/before")" ] && git merge-base --is-ancestor HEAD origin/main; then
+            gh workflow run pages.yml --ref main
+          fi
+      - uses: actions/upload-artifact@v7
+        # the only copy of the logs: a parser fix applies to them, a triage reads the extracts
+        if: ${{ !cancelled() }}
+        with:
+          name: scan-logs
+          path: |
+            flaky-scan/*/cache/logs/
+            flaky-scan/*/cache/jobs/
+            flaky-scan/*/cache/runs/
+            flaky-scan/*/extracts/
+            flaky-scan/*/resolve.json
+            flaky-scan/*/failures.jsonl
+            flaky-scan/*/runs.jsonl
+          retention-days: 90
+          if-no-files-found: ignore
+```
+
 ## Trials
 ```bash
 git fetch method && python3 flaky-scan/flaky_scan.py trials   # no --dir

@@ -28,6 +28,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
   all          parse + classify + report + candidates
+  nightly      `scan` of every state directory, one commit on origin's main (the scheduled workflow)
   trials       method changes tried here ([T] commits) and not ported to the method yet
   rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
                  --from-cache: failures.jsonl and runs.jsonl == what today's parser gives from the cached logs?
@@ -5121,6 +5122,96 @@ def cmd_scan(args):
         archive_logs(args, args.archive_month, args.archive_dir)
 
 
+# ---------------------------------------------------------------- nightly
+SCAN_FILES = ("scan.json", "runs.jsonl", "allruns.jsonl", "failures.jsonl", "manual.json", "resolve.json", "RESOLVE.md")
+
+
+def cmd_nightly(args, here=None, run=None):
+    """`scan` of every state directory but those of scan.json `"nightly": false`, then one commit on main (--push).
+    The directory scanned longest ago goes first, and none starts after --minutes, so a night cut short is made up for
+    by the next. One whose scan fails goes back to its committed files, and the exit code is 1; the others are committed.
+    A push that main rejects merges it: in a conflict on manual.json main's copy wins (a claim, a verdict) and the
+    directory is linked and classified again; any other conflict pushes nothing (exit code 2)."""
+    here = here or os.path.dirname(os.path.abspath(__file__))
+    run = run or (lambda d, *a: subprocess.run([sys.executable, os.path.abspath(__file__), "--dir", d, *a]).returncode)
+
+    def git(*a, check=True):
+        r = claim_git(here, *a)
+        if check and r.returncode:
+            sys.exit(f"nightly: git {a[0]} failed: {' '.join(r.stderr.split())}")
+        return r.stdout.strip() if check else r
+    dirs = []
+    for d in tracked_state_dirs(here):
+        scan = jload(os.path.join(d, "scan.json"), {}) or {}
+        if scan.get("nightly", True) and scan.get("until") and not scan.get("gitlab"):
+            dirs.append((scan.get("scanned_at") or "", d))
+    start, done, bad, late = time.time(), [], [], []
+    for _, d in sorted(dirs):
+        name = os.path.basename(d)
+        if args.dirs and name not in args.dirs:
+            continue
+        if time.time() - start > args.minutes * 60:
+            late.append(name)
+            continue
+        before = count_lines(os.path.join(d, "failures.jsonl"))
+        if run(d, "scan", "--until", args.until, "--overlap", str(args.overlap), "--extract"):
+            tracked = [f for f in SCAN_FILES if git("ls-files", "--", os.path.join(d, f))]
+            git("checkout", "-q", "HEAD", "--", *(os.path.join(d, f) for f in tracked))
+            for f in set(SCAN_FILES) - set(tracked):
+                if os.path.exists(os.path.join(d, f)):
+                    os.remove(os.path.join(d, f))
+            bad.append(name)
+            continue
+        done.append((name, count_lines(os.path.join(d, "failures.jsonl")) - before))
+    new = {n: k for n, k in done if k}
+    lines = [f"Nightly scan to {args.until}: {len(done)} directories, {sum(new.values())} new failure records"
+             + (f" ({', '.join(f'{n} {k}' for n, k in sorted(new.items()))})" if new else "")]
+    lines += [f"Failed, left as they were: {', '.join(bad)}"] * bool(bad) + [f"No time left for: {', '.join(late)}"] * bool(late)
+    code = 1 if bad else 0
+    if args.push and done:
+        def add(names):
+            git("add", "--", *(os.path.join(here, n, f) for n in names for f in SCAN_FILES if os.path.exists(os.path.join(here, n, f))))
+        add([n for n, _ in done])
+        git("commit", "-q", "--no-gpg-sign", "-m", f"[A] Nightly scan {args.until}: {sum(new.values())} new failure records")
+        for _ in range(PUSH_ATTEMPTS):
+            if git("push", "-q", "origin", "HEAD:refs/heads/main", check=False).returncode == 0:
+                lines.append("Pushed.")
+                break
+            git("fetch", "-q", "origin", "main")
+            if git("merge", "-q", "--no-edit", "FETCH_HEAD", check=False).returncode:
+                clash = git("diff", "--name-only", "--diff-filter=U", "--relative").split("\n")
+                if any(os.path.basename(f) != "manual.json" for f in clash):
+                    git("merge", "--abort", check=False)
+                    lines.append(f"Not pushed: conflict with main in {', '.join(clash)}")
+                    code = 2
+                    break
+                names = [os.path.dirname(f) for f in clash]
+                git("checkout", "-q", "--theirs", "--", *(os.path.join(here, f) for f in clash))
+                if any(run(os.path.join(here, n), *a) for n in names for a in (("all",), ("link", "--quick"), ("all",))):
+                    git("merge", "--abort", check=False)
+                    lines.append(f"Not pushed: {', '.join(names)} could not be classified again after the merge")
+                    code = 2
+                    break
+                add(names)
+                git("commit", "-q", "--no-gpg-sign", "--no-edit")
+        else:
+            lines.append("Not pushed: main refused every attempt")
+            code = 2
+    text = "\n\n".join(lines)
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+    return code
+
+
+def count_lines(path):
+    if not os.path.exists(path):
+        return 0
+    with open(path, "rb") as f:
+        return sum(1 for _ in f)
+
+
 # ---------------------------------------------------------------- rebuild-check
 REBUILD_INPUTS = ("failures.jsonl", "runs.jsonl", "allruns.jsonl", "scan.json", "manual.json")
 
@@ -7702,7 +7793,8 @@ def cmd_selftest(args):
              "pr_status": selftest_pr_status,
              "method_paths": selftest_method_paths,
              "trials": selftest_trials,
-             "worktrees": selftest_worktrees}
+             "worktrees": selftest_worktrees,
+             "nightly": selftest_nightly}
     # Each group sets module globals of its own, so each runs in a process of its own; the slowest first.
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
@@ -8324,6 +8416,99 @@ def selftest_method_paths():
               f"{len(outside)} tracked files are not in METHOD-PATHS: {outside[:10]}", file=sys.stderr)
     c["method repository: every tracked file is in METHOD-PATHS"] = not outside
     return c
+
+
+def selftest_nightly():
+    """`nightly` in a clone of a throwaway repository, its scans faked: {check: passed}."""
+    import contextlib
+    import io
+    c, old = {}, dict(os.environ)
+    for k in [k for k in os.environ if k.startswith("GIT_")] + ["GITHUB_STEP_SUMMARY"]:
+        os.environ.pop(k, None)
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            a, b = os.path.join(fx, "a"), os.path.join(fx, "b")
+
+            def git(d, *g):
+                return subprocess.run(["git", "-C", d, *g], capture_output=True, text=True, check=True).stdout.strip()
+
+            def put(d, name, f, text):
+                os.makedirs(os.path.join(d, "flaky-scan", name), exist_ok=True)
+                with open(os.path.join(d, "flaky-scan", name, f), "w", encoding="utf-8") as fh:
+                    fh.write(text)
+
+            def push(d, message):
+                git(d, "add", "-A")
+                git(d, "commit", "-q", "-m", message)
+                git(d, "push", "-q", "origin", "HEAD:main")
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", os.path.join(fx, "o.git")], check=True)
+            for d in (b, a):
+                subprocess.run(["git", "clone", "-q", os.path.join(fx, "o.git"), d], capture_output=True, check=True)
+                for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
+                    git(d, "config", k, v)
+                if d == b:
+                    for name, at, extra in (("one", "2", ""), ("two", "1", ""), ("off", "0", ', "nightly": false'), ("bad", "3", "")):
+                        put(b, name, "scan.json", '{"repo": "o/%s", "until": "2026-12-01", "scanned_at": "%s"%s}\n' % (name, at, extra))
+                        put(b, name, "failures.jsonl", "x\n")
+                        put(b, name, "manual.json", '{\n "k": "old"\n}\n')
+                    push(b, "start")
+            calls, during = [], []
+
+            def run(d, *cmd):
+                name = os.path.basename(d)
+                calls.append((name, cmd[0]))
+                if cmd[0] == "scan":
+                    put(a, name, "failures.jsonl", "x\nnew\n")
+                    put(a, name, "manual.json", '{\n "k": "nightly"\n}\n')
+                    put(a, name, "resolve.json", "[]\n")
+                    put(a, name, "notes.txt", "not a scan file\n")
+                    while during:
+                        during.pop()()
+                return int(cmd[0] == "scan" and name == "bad")
+
+            def nightly(**kw):
+                del calls[:]
+                ns = argparse.Namespace(**{"until": "2026-12-02", "overlap": 3, "minutes": 300, "dirs": None, "push": True, **kw})
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = cmd_nightly(ns, os.path.join(a, "flaky-scan"), run)
+                return code, out.getvalue()
+
+            def main_has(path):
+                return git(os.path.join(fx, "o.git"), "show", f"main:flaky-scan/{path}")
+            code, out = nightly()
+            c["oldest scan first, \"nightly\": false left out"] = [n for n, k in calls] == ["two", "one", "bad"]
+            c["a failed scan: exit 1, its files back, named"] = code == 1 and "bad" in out and main_has("bad/failures.jsonl") == "x" and (
+                git(a, "status", "--porcelain", "--", "flaky-scan/bad") == "?? flaky-scan/bad/notes.txt")
+            c["the others are in one commit, scan files only"] = main_has("one/failures.jsonl") == "x\nnew" and sorted(
+                git(a, "show", "--name-only", "--format=", "HEAD").split("\n")) == sorted(
+                f"flaky-scan/{n}/{f}" for n in ("one", "two") for f in ("failures.jsonl", "manual.json", "resolve.json"))
+
+            def claim_():
+                git(b, "pull", "-q", "--no-rebase", "origin", "main")
+                put(b, "one", "manual.json", '{\n "k": "claimed"\n}\n')
+                push(b, "claim")
+            put(a, "one", "manual.json", '{\n "k": "x"\n}\n')
+            during.append(claim_)
+            real_put, put_ = put, lambda d, n, f, t: real_put(d, n, f, t.replace("nightly", "nightly 2"))
+            put = put_
+            code, out = nightly(dirs=["one"])
+            c["conflict on manual.json: main's copy wins, classified again, pushed"] = code == 0 and "claimed" in main_has(
+                "one/manual.json") and calls == [("one", "scan"), ("one", "all"), ("one", "link"), ("one", "all")]
+
+            def other():
+                git(b, "pull", "-q", "--no-rebase", "origin", "main")
+                real_put(b, "two", "failures.jsonl", "x\nother\n")
+                push(b, "another scan")
+            put = lambda d, n, f, t: real_put(d, n, f, t.replace("new", "newer").replace("nightly", "nightly 3"))
+            during.append(other)
+            code, out = nightly(dirs=["two"])
+            c["any other conflict: exit 2, nothing pushed"] = code == 2 and "Not pushed" in out and main_has("two/failures.jsonl") == "x\nother"
+            c["no time left: the rest is named, not scanned"] = "No time left for" in nightly(minutes=-1, push=False)[1] and not calls
+    finally:
+        os.environ.clear()
+        os.environ.update(old)
+    return {f"nightly: {k}": v for k, v in c.items()}
 
 
 def selftest_worktrees():
@@ -9664,6 +9849,12 @@ def main():
     sc.add_argument("--archive-month", metavar="YYYY-MM",
                     help="last: archive the cached logs of the runs created that month into one .tar.xz (--archive-dir)")
     sc.add_argument("--archive-dir", help="directory of the archive, outside any git work tree")
+    ni = sub.add_parser("nightly", help="scan every state directory (scan.json \"nightly\": false leaves one out), one commit (no --dir)")
+    ni.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive): yesterday, since today's runs are not over")
+    ni.add_argument("--overlap", type=int, default=3, help="as `scan` (default 3; 14 once a week, for the late re-runs)")
+    ni.add_argument("--minutes", type=int, default=300, help="start no scan after that long (default 300)")
+    ni.add_argument("--dirs", nargs="+", metavar="NAME", help="only these state directories")
+    ni.add_argument("--push", action="store_true", help="commit the scans and push them to origin's main")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
@@ -9693,6 +9884,8 @@ def main():
         return cmd_fix_states(args)
     if args.cmd == "trials":
         return cmd_trials(args)
+    if args.cmd == "nightly":
+        sys.exit(cmd_nightly(args))
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")

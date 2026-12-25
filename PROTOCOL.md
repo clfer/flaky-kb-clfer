@@ -24,7 +24,7 @@ An analysis repository adds what is its own:
     tries method changes, `METHOD-PATHS` header), **Bots to ignore**,
     **Token use** (GitLab only: what may be read with the user's token),
     **Candidates page** (the address of the public Candidates site, `board/README.md`
-    section 3), **Examples of PROTOCOL.md rules**, **Examples of PATTERNS.md rows**.
+    section 3), **Nightly scan** (the workflow and what it leaves out, or none), **Morning run**, **Examples of PROTOCOL.md rules**, **Examples of PATTERNS.md rows**.
 - One state directory per target under `flaky-scan/` (`scan.json`, scan inputs, `manual.json`, `causes.json`), its
   checklist and environment file, its `repro/<slug>/` notes and the selftest cases it builds from
   its own CI logs (`flaky-scan/selftest-analysis/`, `flaky-scan/README.md` "selftest"), and, for the Candidates site,
