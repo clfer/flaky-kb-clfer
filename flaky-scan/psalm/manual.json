@@ -9323,6 +9323,22 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\EndToEnd\\OverlayAnswerEndToEndTest::testABuiltinCalledInANamespaceReachesNoDependent#6a35a2c4": {
+  "cause": "overlay-process-dies-php83",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: flaky: the analysis process stopped without an answer, the only failure of its job; same message as the other failures of this cause.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayAnswerEndToEndTest::testIssuesInDependentFiles@property set in the parent constructor#6a35a2c4": {
+  "cause": "overlay-process-dies-php83",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: flaky: the analysis process stopped without an answer, the only failure of its job; same message as the other failures of this cause.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Psalm\\Tests\\EndToEnd\\OverlayCommandEndToEndTest::testDeadlineCountsFromTheStart#2a89d83a": {
   "cause": "wall-clock-limit-in-test",
   "classification_override": "flaky",
@@ -9333,6 +9349,7 @@
    "merged_at": "2026-12-23T22:45:33Z",
    "pr": 18306
   },
+  "links_searched": "2026-12-25",
   "notes": "2026-12-24: full analysis 2026-12-24: the limit of 2 s was already on master and was missed by 0.09 s on Windows; fixed by #18306, which raised it to 3 s. Read in the log and the code.",
   "owner": "scan-triage",
   "status": "fixed"
@@ -9363,6 +9380,7 @@
  },
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testAnAnswerThatCannotBeWrittenExits255#978df8b5": {
   "classification_override": "unknown",
+  "links_searched": "2026-12-25",
   "notes": "2026-12-24: full analysis 2026-12-24: watch: proc_open() gave no process, Windows, one failure (run 45033254284, 2026-11-22), passed on re-run of the same commit; the test now opens the process through a shared helper. A second failure is needed to name a cause.",
   "owner": "scan-triage",
   "status": "triaged"
@@ -9423,6 +9441,7 @@
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testIssuesInDependentFiles@issue in a trait that another class has already#e5fc6128": {
   "cause": "overlay-process-dies-php83",
   "classification_override": "flaky",
+  "links_searched": "2026-12-25",
   "notes": "2026-12-24: full analysis 2026-12-24: the overlay process died without an answer on PHP 8.3 only, in two different tests on two unrelated branches the same day: flaky, mechanism not known.",
   "owner": "scan-triage",
   "status": "triaged"
@@ -12579,6 +12598,7 @@
   "status": "fixed"
  },
  "Psalm\\Tests\\EndToEnd\\PsalmReadOnlyCacheEndToEndTest::testNamesWhatTheClosestCacheDiffersIn#9388e36c": {
+  "links_searched": "2026-12-25",
   "notes": "2026-12-24: full analysis 2026-12-24: flaky in the PR read-only-cache (#17945): two caches are equally close and either may be named; one failure on PHP 8.3 only. The test was dropped before the merge and is not on master (checked 2026-12-24): nothing to fix. Mechanism read from the message, not reproduced.",
   "owner": "scan-triage",
   "status": "wontfix"
@@ -25719,6 +25739,13 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\StubTest::testMethodTagOfAProjectFileScannedAfterAStubWinsOverTheOneOfTheStub#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: the only failure of the Windows job 159796190708 on one commit of the PR branch that adds this behaviour (fix/stub-method-over-method-tag-inheritance); green on Linux at the same commit and on Windows at the next one, 14 minutes later. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\StubTest::testNarrowerParamOfAMethodLeftOutOfAStub#723a7b03": {
   "classification_override": "real",
   "notes": "[hand] the branch breaks the case (message read, one job left after cancellations or one PHP version): 931c6156 (orklah:intl-stub-classes); green after: 63ff579977 Make IntlDateFormatter::formatObject static in the intl stub | 1ecc97fb49 Declare the methods of the intl classes in the stub, so a polyfill's internal ones don't apply",
@@ -25734,6 +25761,69 @@
  "Psalm\\Tests\\StubTest::testOwnPropertyOfClassUsingStubbedTraitConstructorIsNotInitialized#e1705b8a": {
   "classification_override": "real",
   "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17707: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@addsFinal#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@addsTheInterfacesOfEachStub#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@isTheOnlyDeclaration#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@keepsNoNamedArguments#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@keepsTheInterfacesOfAClass#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@keepsTheTypeAliases#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@refinesTheArgumentsOfAnInterfaceItOmits#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@replacesSealed#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPartialStubOfALibraryClassLike@restatesTheInterfacesOfAClass#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: ten StubTest cases failed together in the Windows job 159823453020, on one commit of the PR branch partial-stub-keeps-header; the next commit, 8 minutes later, is green on Windows. Inferred from the runs, the diff was not read.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
@@ -25764,6 +25854,13 @@
  "Psalm\\Tests\\StubTest::testPropertyShadowingAPrivateOneOfStubbedParentIsNotInitialized#0c15741c": {
   "classification_override": "real",
   "notes": "2026-12-24: full analysis 2026-12-24: only on the branch of PR #17707: its own change. Inferred from the branch, the files the PR changes and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testRealFileRescannedDuringStubRegistrationKeepsTheHeaderOfTheStub#263da791": {
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: one of the ten StubTest cases that failed together in the Windows job 159823453020 (PR branch partial-stub-keeps-header), green on the next commit.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },

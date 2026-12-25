@@ -137,6 +137,8 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 124539843151 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.2 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
 | 124539843208 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.5 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
 | 124539843233 | jirkace:fix/8421-assert-conditional-type-union | unit - PHP 8.6 6/8 | [41202117146](https://github.com/vimeo/psalm/actions/runs/41202117146) | **full log** | - | gh api ok |  |
+| 124803662134 | jirkace:fix/4403-closure-param-intersection | unit - 7 | [41291541835](https://github.com/vimeo/psalm/actions/runs/41291541835) | **full log** | - | gh api ok |  |
+| 124803664155 | jirkace:fix/4403-closure-param-intersection | unit - PHP 8.6 6/8 | [41291541819](https://github.com/vimeo/psalm/actions/runs/41291541819) | **full log** | - | gh api ok |  |
 | 125949427518 | alies-dev:cache-save-item-race | unit - 8 | [41645419499](https://github.com/vimeo/psalm/actions/runs/41645419499) | **full log** | - | gh api ok |  |
 | 127047791247 | jirkace:fix/5800-int-mask-global-constant | unit - 2 | [41967487526](https://github.com/vimeo/psalm/actions/runs/41967487526) | **full log** | - | gh api ok |  |
 | 127047791261 | jirkace:fix/5800-int-mask-global-constant | unit - 4 | [41967487526](https://github.com/vimeo/psalm/actions/runs/41967487526) | **full log** | - | gh api ok |  |
@@ -280,6 +282,7 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 130870833615 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - PHP 8.6 6/8 | [43123837553](https://github.com/vimeo/psalm/actions/runs/43123837553) | **full log** | - | gh api ok |  |
 | 130870833623 | alies-dev:alies-dev/methodsignaturemismatch-reported-on-every-subcla | unit - PHP 8.6 8/8 | [43123837553](https://github.com/vimeo/psalm/actions/runs/43123837553) | **full log** | - | gh api ok |  |
 | 135978109752 | alies-dev:alies-dev/branch-pushes-commit-extension-version-drift-to | Check PHP syntax | [44642881030](https://github.com/vimeo/psalm/actions/runs/44642881030) | **full log** | - | gh api ok |  |
+| 137082388246 | jirkace:fix/5616-new-self-static-templates | unit - PHP 8.2 3/8 | [44981367251](https://github.com/vimeo/psalm/actions/runs/44981367251) | **full log** | - | gh api ok |  |
 | 137188577844 | master | unit - PHP 8.3 4/8 | [45016077315](https://github.com/vimeo/psalm/actions/runs/45016077315) | **full log** | - | gh api ok |  |
 | 137191455812 | alies-dev:alies-dev/array-map-invokable | unit - PHP 8.6 4/8 | [45017027413](https://github.com/vimeo/psalm/actions/runs/45017027413) | **full log** | - | gh api ok |  |
 | 137238031702 | jirkace:fix/11524-nullsafe-call-assertions | unit - PHP 8.3 4/8 | [45032193727](https://github.com/vimeo/psalm/actions/runs/45032193727) | **full log** | - | gh api ok |  |

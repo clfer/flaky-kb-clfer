@@ -1487,6 +1487,28 @@
   "workflow": "ci.yml"
  },
  {
+  "branch": "jirkace:fix/4403-closure-param-intersection",
+  "fetch": "gh api ok",
+  "job": "unit - 7",
+  "job_id": 124803662134,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41291541835,
+  "source": "full log",
+  "workflow": "windows-ci.yml"
+ },
+ {
+  "branch": "jirkace:fix/4403-closure-param-intersection",
+  "fetch": "gh api ok",
+  "job": "unit - PHP 8.6 6/8",
+  "job_id": 124803664155,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41291541819,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
   "branch": "alies-dev:cache-save-item-race",
   "fetch": "gh api ok",
   "job": "unit - 8",
@@ -3068,6 +3090,17 @@
   "lines": [],
   "log_host": null,
   "run_id": 44642881030,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "jirkace:fix/5616-new-self-static-templates",
+  "fetch": "gh api ok",
+  "job": "unit - PHP 8.2 3/8",
+  "job_id": 137082388246,
+  "lines": [],
+  "log_host": null,
+  "run_id": 44981367251,
   "source": "full log",
   "workflow": "ci.yml"
  },
