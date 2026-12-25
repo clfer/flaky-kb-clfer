@@ -2,6 +2,7 @@
 # hosts (beyond env/allowed-hosts-common.txt): none
 # vars (names only): COMPOSER_ALLOW_SUPERUSER, GIT_AUTHOR_NAME/EMAIL, GIT_COMMITTER_NAME/EMAIL
 # Part 2 below: as saved to the environment on 2026-12-04 (fixed: read composer.json; composer.lock is gitignored).
+# 2026-12-25: COMPOSER_ROOT_VERSION 8.6.x-dev -> 8.8.x-dev in this file only; not yet saved to the environment.
 # ===== Part 2: guzzle-fork environment only =====
 # guzzle/client-integration-tests is a dist-only "package" repository (codeload zip, no git source): GitHub's
 # per-session repo gate refuses it (403; no allowlist entry helps) and --prefer-source can't help. Seed Composer's
@@ -28,5 +29,5 @@ PY
     git -C "$D" archive --format=zip --prefix="client-integration-tests-$REF/" -o "$Z" FETCH_HEAD
     rm -rf "$D"
   fi
-  (cd guzzle-fork && COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_ROOT_VERSION=8.6.x-dev composer install -n --no-progress --prefer-source)
+  (cd guzzle-fork && COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_ROOT_VERSION=8.8.x-dev composer install -n --no-progress --prefer-source)
 fi

@@ -39,6 +39,8 @@ The test gets its client with the Relay cache disabled (`createClient(['cache' =
 - Mutations in `src/Command/Redis/SADDEX.php`, each fails the fixed test with and without Relay: expiry dropped, PX sent as EX and PXAT as EXAT, last member dropped.
 - Whole default and Relay suites on Redis 8.12.0 and PHP 8.0: the same failures on the base and on the fix (Relay 6: ACL, CLIENT, pub/sub; default 7: SSL, pub/sub), all in tests that need a setup not run locally. php-cs-fixer and PHPStan clean on the file.
 
+- Independent review: GREEN on 2692770a (2026-12-25), with its own run of the repro, the mutations and the suites.
+
 ## Left as it is
 The first read must happen within 100 ms of SADDEX: a stall that long would fail it. Not seen in CI.
 

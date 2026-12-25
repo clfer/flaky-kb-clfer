@@ -28,7 +28,7 @@ Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are
 ## Building and testing locally
 | Rule | Source |
 |---|---|
-| Install: the `guzzle-fork` environment's setup script seeds Composer's cache for `guzzle/client-integration-tests` (dist-only, 403 behind the proxy) and runs `composer install --prefer-source` with `COMPOSER_ROOT_VERSION=8.6.x-dev` (cloud only). Locally use the value at the top of the branch's `ci.yml` (`8.8.x-dev` on `8.8`). | environment setup script; KNOWLEDGE.md key Cloud facts |
+| Install: the `guzzle-fork` environment's setup script seeds Composer's cache for `guzzle/client-integration-tests` (dist-only, 403 behind the proxy) and runs `composer install --prefer-source` with `COMPOSER_ROOT_VERSION=8.8.x-dev` (cloud only). Locally use the value at the top of the branch's `ci.yml` (`8.8.x-dev` on `8.8`). | environment setup script; KNOWLEDGE.md key Cloud facts |
 | Run: `./vendor/bin/http_test_server &` (Node 22), then `./vendor/bin/phpunit`; `tests/bootstrap.php` also starts the guzzle test server. Narrow with the test file and `--filter`. | `.github/workflows/ci.yml` steps "Start test servers", "Run tests"; `tests/bootstrap.php` |
 | Unset the session's proxy variables when running tests: with them set, two `CurlFactoryTest` proxy tests fail every run (local only). | KNOWLEDGE.md key Cloud facts (2026-12-04) |
 | CI matrix: Linux PHP 7.4-8.6 plus a lowest-deps job (PHP 7.4, `--prefer-lowest`), Windows (`windows-2025`) PHP 7.4-8.6. Timing tests fail mostly on Windows and slow runners. | `.github/workflows/ci.yml` jobs `build-lowest-version`, `build`, `build-windows` |
