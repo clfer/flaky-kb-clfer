@@ -9,7 +9,7 @@ SADDEX must add all the members and send the expiry (EX, PX, EXAT, PXAT, with or
 ## Mechanism
 The test calls SMEMBERS before it waits, so Relay keeps the members in its in-memory cache (`src/Connection/RelayFactory.php`, `OPT_USE_CACHE`, on by default). When members expire, Redis hides them from its own replies at once, but tells Relay to drop its copy only when the periodic expiry cycle deletes them. With `hz` 10 this cycle runs every 100 ms, and the "PX" and "combined" cases leave exactly 100 ms (PX 100, wait 200 ms).
 
-- PHP 8.0 only: the CI has no Relay build for PHP 7.2 and 8.6 (job logs: "Could not install relay-nightly"), so the Relay tests do not run there.
+- PHP 8.0 only: at the time of the failures the CI had no Relay build for PHP 7.2 and 8.6 (job logs: "Could not install relay-nightly"), so the Relay tests did not run there. PHP 8.6 has had one since 2026-12-25 at the latest.
 - SADDEX only: HPEXPIRE, SPEXPIRE, HSETEX, HGETEX... wait 200 ms too, but do not read the key first, so nothing is cached.
 
 Time after SADDEX PX 100 at which SMEMBERS is empty (`latency.php`):
@@ -37,7 +37,7 @@ The test gets its client with the Relay cache disabled (`createClient(['cache' =
 - Repro: active expiry off, 5/5 fail before, 25/25 pass after; `hz` 1, 3/5 fail before, 25/25 pass after.
 - Natural rate, "PX" and "combined": 10 of 960 before, 0 of 960 after.
 - Mutations in `src/Command/Redis/SADDEX.php`, each fails the fixed test with and without Relay: expiry dropped, PX sent as EX and PXAT as EXAT, last member dropped.
-- Whole default and Relay suites on Redis 8.12.0 and PHP 8.0: the same failures on the base and on the fix (Relay 6: ACL, CLIENT, pub/sub; default 7: SSL, pub/sub), all in tests that need a setup not run locally. php-cs-fixer and PHPStan clean on the file.
+- Whole default and Relay suites on Redis 8.12.0 and PHP 8.0: the same failures on the base and on the fix. Default 7 and Relay 3: SSL and pub/sub tests that need a setup not run locally. The 3 others under Relay (`ACL_Test` module privileges, `CLIENT_Test::testSetInfoToCurrentClientConnection`) come from the Relay nightly built on 2026-12-25 at 10:07 UTC: they also fail in the CI of the pull request, on PHP 8.0 and 8.6 with Redis 8.2 and 8.12, and passed in the last run before that build (51726760270). php-cs-fixer and PHPStan clean on the file.
 
 - Independent review: GREEN on 2692770a (2026-12-25), with its own run of the repro, the mutations and the suites.
 
