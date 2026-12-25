@@ -31,7 +31,7 @@ Product bug found on the way and fixed in commit 1: in `fopen()` (used without t
 
 Removed: every live request; `testCurlCAPath` and `testCurlCAInfo`, which repeated `testCurl` (`curl()` ignored their last argument). No longer checked by a test: the calling code (that `curl()` and `fopen()` use these functions, that a real HTTPS request works, which one `create()` picks). Both paths were run once by hand against www.phpmyadmin.net: right answers.
 
-Runs: both classes on PHP 7.2 and 8.4 without network; unit suite on PHP 8.4, 3246 tests, no failure. Not run on Windows. Mutations: 8 of 8 caught; the independent review (GREEN on 2a9884e219) caught 21 of 21 in the options, status, result and cache, and 0 of 4 in the calling code.
+Runs: both classes on PHP 7.2 and 8.4 without network; unit suite on PHP 8.4, 3246 tests, no failure. On Windows, with the site blocked: both classes 5 times on PHP 7.2 and 8.4, all green (fork run 51829017141). Mutations: 8 of 8 caught; the independent review (GREEN on 2a9884e219) caught 21 of 21 in the options, status, result and cache, and 0 of 4 in the calling code.
 
 ## Dropped fix
 Branch `fix-httprequest-live`: the test started its own HTTPS server on 127.0.0.1, with a self-signed certificate. It worked and was reviewed, but the user dropped it: a server script and a certificate to test mostly curl and PHP. Difficulty in testing without the network was a sign that the class mixed building the request, sending it and reading the answer.
