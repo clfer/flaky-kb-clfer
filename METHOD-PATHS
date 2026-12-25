@@ -71,6 +71,7 @@ REVIEW-ARTIFACT.md
 .claude/agents/flaky-reviewer.md
 .claude/skills/flaky-kb-board-refresh/
 .claude/skills/flaky-next/
+.claude/skills/flaky-scan/
 board/README.md
 board/index.html
 board/pages/
