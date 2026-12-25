@@ -37,7 +37,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `maker-bundle` | symfony/maker-bundle | `1.x` | `maker-bundle-fork` | `mb-NN` | `maker-bundle` |
 | `laravel` | laravel/framework | `13.x` | `framework-fork` | `lv-NN` | `laravel` |
 | `livewire` | livewire/livewire | `4.x` | `livewire-fork` | `lw-NN` | `livewire` |
-| `guzzle` | guzzle/guzzle | `8.6` | `guzzle-fork` | `gz-NN` | `guzzle` |
+| `guzzle` | guzzle/guzzle | `8.8` | `guzzle-fork` | `gz-NN` | `guzzle` |
 | `phpspreadsheet` | PHPOffice/PhpSpreadsheet | `master` | `PhpSpreadsheet-fork` | `ps-NN` | `phpspreadsheet` |
 | `phpmyadmin` | phpmyadmin/phpmyadmin | `QA_5_2` | `phpmyadmin-fork` | `pma-NN` | `phpmyadmin` |
 | `codeigniter` | codeigniter4/CodeIgniter4 | `develop` | `CodeIgniter4-fork` | `cig-NN` | `codeigniter4` |
