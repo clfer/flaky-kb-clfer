@@ -1,4 +1,5 @@
 {
+ "stack": "sentry-php",
  "note": "getsentry/sentry-php first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. Only ci.yml runs tests.",
  "repo": "getsentry/sentry-php",
  "workflows": [

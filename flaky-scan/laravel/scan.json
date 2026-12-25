@@ -1,4 +1,5 @@
 {
+ "stack": "laravel",
  "candidate_min_branches": 2,
  "events": [
   "push",

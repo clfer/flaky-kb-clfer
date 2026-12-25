@@ -1,4 +1,5 @@
 {
+ "stack": "phpspreadsheet",
  "candidate_min_branches": 2,
  "events": [
   "merge_group",
