@@ -1,0 +1,10 @@
+--- a/src/Profiling/ContinuousProfiler.php
++++ b/src/Profiling/ContinuousProfiler.php
+@@ -205,6 +205,7 @@
+         $this->nextFlushTimestamp = $startTimestamp + $this->flushInterval;
+ 
+         $profiler->start();
++        $until = microtime(true) + 0.0101; while (microtime(true) < $until) { }
+     }
+ 
+     /**

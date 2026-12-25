@@ -58,10 +58,11 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `google-cloud-php` (single fixes) | googleapis/google-cloud-php | `main` | `google-cloud-php-fork` | `gcp-NN` | `google-cloud-php` |
 | `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | `debugbar` |
 | `predis` | predis/predis | `main` | `predis-fork` | `pd-NN` | `predis` |
+| `sentry-php` (single fixes) | getsentry/sentry-php | `master` | `sentry-php-fork` | `sen-NN` | `sentry-php` |
 
 - Every record carries `repo`, and `fork_repo` (`clfer/<fork>`) once it has a fix branch: the board has no default for either.
 - `pr/` and `ai/` belong to the symfony coordinator (user decision 2026-12-03). The Repos tab's document of symfony/symfony covers `symfony` and `pr` (`pipe --all` merges them, each date is the older one); symfony/ai has its own, with the stack `symfony` (user decision 2026-12-24). `flaky-scan/symfony/cache/` holds the old root cache.
-- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Since the first full scan of 2026-12-24, `cakephp` (cakephp/cakephp; the stack is not set up: no fork, no checklist). Since the first full scans of 2026-12-25, `sentry-php` (getsentry/sentry-php), `mongodb-odm` (doctrine/mongodb-odm) and `doctrine-extensions` (doctrine-extensions/DoctrineExtensions, no flake found): no fork, no checklist either. `owncloud` is closed (user decision 2026-12-24): its logs expire before they can be read.
+- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Since the first full scan of 2026-12-24, `cakephp` (cakephp/cakephp; the stack is not set up: no fork, no checklist). Since the first full scans of 2026-12-25, `mongodb-odm` (doctrine/mongodb-odm) and `doctrine-extensions` (doctrine-extensions/DoctrineExtensions, no flake found): no fork, no checklist either. `owncloud` is closed (user decision 2026-12-24): its logs expire before they can be read.
 - The symfony fork was named `clfer/symfony` until 2026-11-27: "clfer/symfony" in older text means it.
 - Each checklist is written and verified by its stack's coordinator (the cmp fixer for composer), every rule with a source.
 

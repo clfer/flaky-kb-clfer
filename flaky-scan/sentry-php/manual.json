@@ -88,12 +88,13 @@
   "status": "fixed"
  },
  "Sentry\\Tests\\Profiling\\ContinuousProfilerTest::testStopDiscardsProfileChunkWithOnlyIdleSamples#263da791": {
+  "board": "sen-01",
   "cause": "excimer-random-first-sample",
   "classification_override": "flaky",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: cause read in excimer.c; the extra report is insufficient_data => 1 in the 2 logs read. Not reproduced. Best candidate.",
+  "notes": "full analysis 2026-12-25: cause read in excimer.c; the extra report is insufficient_data => 1 in the 2 logs read. Not reproduced. Best candidate.\n2026-12-25: sen-01: mechanism confirmed by an injected stall; branch fix-excimer-first-sample, test only. Notes: repro/excimer-first-sample/README.md",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Sentry\\Tests\\Profiling\\ContinuousProfilerTest::testStopRecordsClientReportForProfileChunkWithTooFewSamples#263da791": {
   "cause": "profiler-one-chunk-assumed",
