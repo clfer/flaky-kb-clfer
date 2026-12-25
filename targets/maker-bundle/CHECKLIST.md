@@ -29,6 +29,6 @@ Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable nam
 | Windows CI: one job, PHP 8.2, highest deps, `MAKER_SKIP_MERCURE_TEST=1`, `MAKER_SKIP_PANTHER_TEST=1`, `MAKER_TEST_WINDOWS=1`, `MAKER_DISABLE_FILE_LINKS=1`, `core.autocrlf input`, SQLite via choco. Linux CI: PHP 8.4 × {7.4.*, ^8} highest, PHP 8.2 + 7.4.* lowest, PHP 8.5 + 8.* highest with PHPUnit 11.5; Mercure service container. | `.github/workflows/ci-windows.yaml`, `ci-linux.yaml` |
 
 ## User rules
-Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/symfony/maker-bundle/compare/1.x...clfer:maker-bundle-fork:<branch>?expand=1&title=…&body=…`.
 - Draft PRs: no upstream rule found (searched `CONTRIBUTING.md`, `.github/` 2026-11-28); open as a normal PR.

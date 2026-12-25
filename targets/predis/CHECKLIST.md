@@ -27,5 +27,5 @@ Last verified: 2026-12-23 (pd-01 fixer), against upstream `main` at 386cd7a.
 | Not covered locally: the Relay runs (`phpunit.relay.xml`), the image has no `relay` extension. | pd-01 |
 
 ## User rules
-Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/predis/predis/compare/main...clfer:predis-fork:<branch>?expand=1&title=…&body=…`.

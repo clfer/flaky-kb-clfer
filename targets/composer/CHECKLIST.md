@@ -26,5 +26,5 @@ Last verified: 2026-12-03 (cmp fixer), against upstream `main` at e9fcd9b (`clfe
 | Cloud-session workarounds (local only, never committed): run as root with `COMPOSER_ALLOW_SUPERUSER=1` (else a root warning breaks output assertions); GitHub dist zipballs fail at the proxy, so `composer config -g preferred-install source`; `phpstan/phpstan` has no git source, so drop `phpstan/*` from `composer.json`/`composer.lock` for the install and restore both files afterwards. | cmp-02, 2026-12-03 |
 
 ## User rules
-Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/composer/composer/compare/main...clfer:composer-fork:<branch>?expand=1&title=…&body=…`.

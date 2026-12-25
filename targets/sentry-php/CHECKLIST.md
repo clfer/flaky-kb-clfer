@@ -26,5 +26,5 @@ Last verified: 2026-12-25 (sen-01 and sen-02 fixers), against upstream `master` 
 | php-cs-fixer on some files needs `--config=.php-cs-fixer.dist.php --path-mode=intersection --`. | sen-02 |
 
 ## User rules
-Shared by every stack: `PROTOCOL.md` section 1 steps 6 to 7, `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+Shared by every stack: `FIXER.md` steps 6 to 7, `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/getsentry/sentry-php/compare/master...clfer:sentry-php-fork:<branch>?expand=1&title=…&body=…`.

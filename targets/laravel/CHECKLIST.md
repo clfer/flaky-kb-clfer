@@ -33,6 +33,6 @@ Cloud environment: `framework-fork`; its Part 2, extra hosts and variable names 
 | Windows-only flakes (e.g. `CommandSchedulingTest`): reproduce on the fork's Windows runners (KNOWLEDGE.md key Windows repro); Actions are enabled on `clfer/framework-fork` (user, 2026-12-04). | KNOWLEDGE.md key Windows repro |
 
 ## User rules
-Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/laravel/framework/compare/13.x...clfer:framework-fork:<branch>?expand=1&title=…`.
 - **Exceptions:** no `body` in the link and no PR footer (the user writes the body, see above); no `Co-Authored-By` trailer (user decision 2026-12-04).

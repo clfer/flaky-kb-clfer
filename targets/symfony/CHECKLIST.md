@@ -14,13 +14,13 @@ Cloud environment: `symfony-fork`; its Part 2, extra hosts and variable names ar
 | No CHANGELOG/UPGRADE entry for test-only changes (only features, behaviour changes, BC breaks, deprecations). | https://symfony.com/doc/current/contributing/code/conventions.html#writing-a-changelog-entry |
 | **No draft PRs on symfony/symfony.** The bot answers a draft with: "we don't allow \"Draft\" pull requests. Could you please click the \"ready for review\" button or close this PR and open a new one when you are done?" So open a PR only once it is ready, as a normal PR. No need to squash (squashed on merge). | bot comment on #68316, reported by the user 2026-11-22; code.html "Reworking your Pull Request" |
 | Test-only "skip/transient" tagging: precedent #66077 used "Bug fix? no". | https://github.com/symfony/symfony/pull/66077 |
-| Windows-load fallback (`PROTOCOL.md` section 1): two commits, the real fix then its revert plus `#[Group('transient-on-windows')]`. Symfony squashes on merge (row "No draft PRs"), so the body asks the maintainer to say before merging if commit 1 is acceptable; the user then force-pushes the branch without commit 2 and updates the title and body. | user rule 2026-12-17 |
+| Windows-load fallback (`FIXER.md`): two commits, the real fix then its revert plus `#[Group('transient-on-windows')]`. Symfony squashes on merge (row "No draft PRs"), so the body asks the maintainer to say before merging if commit 1 is acceptable; the user then force-pushes the branch without commit 2 and updates the title and body. | user rule 2026-12-17 |
 | AI assistance: no written policy found (code.html, conventions, standards, reviews, code of conduct). Practice: `Co-authored-by: Claude` appears on 16 upstream 7.4 commits (e.g. 0d01ca03a9). `Claude-Session` links to a private page reviewers can't open. | searched 2026-11-21 |
 
 Docs moved in 2026: `contributing/code/pull_requests.html`, `patches.html` and `tests.html` redirect to `contributing/code.html`.
 
 ## User rules
-Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/symfony/symfony/compare/<base>...clfer:symfony-fork:<branch>?expand=1&title=…&body=…`. Open it with "Create pull request", not as a draft.
 - Force-pushing a PR branch is allowed by Symfony's rework flow. No amphp contribution guide exists.
 - A session sourced from symfony/symfony reaches `create_pull_request`, but GitHub answers **403 "Resource not accessible by integration"**: the Claude GitHub App isn't installed there (2026-11-21). Don't retry.

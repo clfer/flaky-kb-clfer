@@ -32,11 +32,11 @@ Cloud environment: `livewire-fork`; its Part 2, extra hosts and variable names a
 | Setup: `composer setup` = `composer install`, `npm install`, `dusk-updater detect --auto-update`, `npm run build`. In the `livewire-fork` cloud environment, `composer install --prefer-source` is done by the setup script (GitHub archives are 403 through the proxy, `targets/maker-bundle/README.md`); run `npm install`, `vendor/bin/dusk-updater detect --auto-update --no-interaction` (hosts `googlechromelabs.github.io`, `storage.googleapis.com` allowed) and `npm run build` yourself. Container: PHP 8.3 with all CI extensions, Node 22, `/usr/bin/google-chrome`. | `composer.json` `scripts.setup`; environment check 2026-12-04 |
 | **Never run the full browser suite.** One test: `composer test:browser -- --filter="<test>"`; legacy: `vendor/bin/phpunit --testsuite LegacyBrowser --filter "<test>"`; unit: `composer test:unit -- --filter "<test>"`. | `CLAUDE.md` "Testing"; `phpunit.xml.dist` testsuites |
 | Headless is the default (`tests/TestCase.php` line 20: headed only with `DUSK_HEADLESS_DISABLED=true`). The docs' "headed by default" is outdated. | `tests/TestCase.php`; `docs/contribution-guide.md` "Running the tests" |
-| Timing flakes: inject the delay at the suspected point (Fixer protocol step 2); repeated filtered runs and CPU load only confirm. Send output to a file. Say if it only reproduces on CI. | PROTOCOL.md section 1 |
+| Timing flakes: inject the delay at the suspected point (Fixer protocol step 2); repeated filtered runs and CPU load only confirm. Send output to a file. Say if it only reproduces on CI. | FIXER.md |
 | Before committing, check the branch (`git branch`). | `.claude/rules/general.md` |
 
 ## User rules
-Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/livewire/livewire/compare/4.x...clfer:livewire-fork:<branch>?expand=1&title=…&body=…`.
 
 ## Open questions
