@@ -1,0 +1,74 @@
+# Reference copy and explanation: flaky-scan/README.md, "Nightly scan".
+name: Nightly scan
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dirs:
+        description: State directories, separated by spaces (empty = all but "nightly" false)
+        default: ''
+      overlap:
+        description: Days before the last scan that are read again (empty = 3, 14 on Sundays)
+        default: ''
+      push:
+        description: Commit the scans to main
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: nightly-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: Clément FERRIER
+      GIT_AUTHOR_EMAIL: 6459155+clfer@users.noreply.github.com
+      GIT_COMMITTER_NAME: Clément FERRIER
+      GIT_COMMITTER_EMAIL: 6459155+clfer@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 flaky-scan/flaky_scan.py selftest
+      - name: Scan
+        env:
+          DIRS: ${{ inputs.dirs }}
+          OVERLAP: ${{ inputs.overlap }}
+          PUSH: ${{ github.event_name == 'schedule' || inputs.push }}
+        run: |
+          [ -n "$OVERLAP" ] || OVERLAP=$([ "$(date -u +%u)" = 7 ] && echo 14 || echo 3)
+          args=(--until "$(date -u -d yesterday +%F)" --overlap "$OVERLAP")
+          [ -z "$DIRS" ] || args+=(--dirs $DIRS)
+          [ "$PUSH" != true ] || args+=(--push)
+          git rev-parse HEAD > "$RUNNER_TEMP/before"
+          python3 flaky-scan/flaky_scan.py nightly "${args[@]}"
+      - name: Rebuild the public page
+        # a push made with the workflow's token starts no other workflow
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch -q origin main
+          if [ "$(git rev-parse HEAD)" != "$(cat "$RUNNER_TEMP/before")" ] && git merge-base --is-ancestor HEAD origin/main; then
+            gh workflow run pages.yml --ref main
+          fi
+      - uses: actions/upload-artifact@v7
+        # the only copy of the logs: a parser fix applies to them, a triage reads the extracts
+        if: ${{ !cancelled() }}
+        with:
+          name: scan-logs
+          path: |
+            flaky-scan/*/cache/logs/
+            flaky-scan/*/cache/jobs/
+            flaky-scan/*/cache/runs/
+            flaky-scan/*/extracts/
+            flaky-scan/*/resolve.json
+            flaky-scan/*/failures.jsonl
+            flaky-scan/*/runs.jsonl
+          retention-days: 90
+          if-no-files-found: ignore

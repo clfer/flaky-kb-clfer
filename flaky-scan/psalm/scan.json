@@ -1,4 +1,5 @@
 {
+ "nightly": false,
  "base_branch": "master",
  "candidate_min_branches": 2,
  "events": [
