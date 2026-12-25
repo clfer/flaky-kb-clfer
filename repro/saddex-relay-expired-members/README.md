@@ -46,4 +46,4 @@ The first read must happen within 100 ms of SADDEX: a stall that long would fail
 
 ## Links
 - Pattern row: `targets/predis/PATTERNS.md`
-- PR: not opened yet
+- PR: [predis/predis#1830](https://github.com/predis/predis/pull/1830)

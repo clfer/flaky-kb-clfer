@@ -10,7 +10,7 @@ Last verified: 2026-12-23 (pd-01 fixer), against upstream `main` at 386cd7a.
 | **Target branch:** `main` (default). Other maintained-looking heads (`next`, `v2.x`, `v1.x`) get no fix here unless the test exists and failed there. | `.github/workflows/tests.yml` (`push` branches); `git branch -r` (2026-12-23) |
 | **No PR template and no CONTRIBUTING file**, although `README.md` asks to "adhere to issue and pull request templates": only issue templates exist. Body: problem, cause, fix in plain prose. | `README.md` "Reporting bugs and contributing code"; `.github/` (2026-12-23) |
 | Commit/PR title: capitalized imperative sentence, no prefix, no trailing period (e.g. "Fix error counter tests failing under Relay"). Maintainers squash-merge and append ` (#N)`. | `git log upstream/main` |
-| No CHANGELOG entry for a test-only fix. | #1807 (9303c65f) changed tests only and added none |
+| No CHANGELOG entry for a test-only fix. The check "Changelog" then fails unless a maintainer sets the label `no-changelog`: expected, nothing to do. | #1807 and #1826 (tests only, label set); #1819 and #1821 (ours, merged with the check red); job `changelog` of `.github/workflows/linters.yml` (2026-12-25) |
 | Linters: php-cs-fixer (`.php-cs-fixer.dist.php`), PHPStan on `src` and on `tests` (`phpstan-tests.dist.neon`), parallel-lint, spellcheck. | `.github/workflows/linters.yml` |
 | Tests run on PHP 7.2 to 8.6: no newer syntax. | `.github/workflows/tests.yml` |
 | No AI/LLM contribution policy found; `AGENTS.md` only covers adding commands. | `AGENTS.md`, `.github/` (2026-12-23) |
