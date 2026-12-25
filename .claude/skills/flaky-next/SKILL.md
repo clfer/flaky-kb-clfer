@@ -27,6 +27,7 @@ One shot: it picks, starts the workers and ends. It follows nobody: the board ho
    3. **Prompt.** `python3 flaky-scan/flaky_scan.py --quiet next --prompt <dir>/<cause> --board <id> 2>/dev/null`.
    4. **Session.** `start_session`: `initiation: "user_asked"` (the user ticked it), `context: "fresh"`, `use_worktree: true`, title `<id> worker - <test or component and symptom>`, under 60 characters, `name: "<id>"`, no `model` nor `effort` (it inherits Opus, high), `prompt`: the text of 7.3, unchanged; `background`: "Fixer of one flaky-test cause, started by /flaky-next. The board record <id> exists and holds the claim. First `git pull --no-rebase origin main` in this worktree. Nobody follows this session: the board record is the only report; the user reads it."
    5. **Detach** it (`detach_session`), so that its end does not wake this session.
+   Over Remote Control, the app starts sessions only in a turn that a message of the user began: refused, do not try again in that turn; the reply gives `/flaky-next <id>` to send.
    A session that does not start keeps its record and claim, `next` included: `/flaky-next <id>` tries again. Never `release` it: that would write "earlier attempt" in the cause's evidence for good.
 8. **Count the use** when every session started and the user corrected nothing: piece `next` (`flaky-scan/README.md`, "Trials"), only where the analysis has the key **Trials**.
 9. **Reply**, one line per cause: board id, stack, cause, link to its session, or why it did not start. Nothing else, and do not wait for the workers.
