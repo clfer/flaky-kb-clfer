@@ -204,6 +204,22 @@
   "mechanism": "The test pauses 0.8 s on /timeout-body (server sends <1>, sleeps 0.5 s, sends <2>) with a 0.3 s timeout; idle time counts from the pause expiry, so a stall of 0.3 s or more of the client right after the pause throws 'Idle timeout reached'. #68318 tagged only the AmpHttpClientTest override transient-on-windows; the shared test still fails for NativeHttpClientTest.",
   "title": "HttpClientTestCase::testPauseDuringBodyLongerThanTimeout: 0.3 s idle margin after the pause expires (Native/Curl/Amp on Windows)"
  },
+ "httpclient-pause-body-wall-clock": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "job 159562103241 (3c102bd997, 7.4, 2026-12-24, AmpHttpClientTest, unit 8.4 high-deps): 0.9997 is less than 1",
+   "pr: AsyncDecoratorTraitTest, Windows x86, 0.78 instead of 1 (watch of 2026-12-22, PR touching Messenger only)",
+   "the last microtime() of the file on 7.4, 8.1 and 8.2: testPauseReplace moved to hrtime() with fix-38 (437346cce8e)"
+  ],
+  "fix_idea": "Read hrtime(true) / 1E9 in testPauseDuringBody, like the neighbouring tests; keep the lower bound of 1 s, which is what the test proves.",
+  "mechanism": "HttpClientTestCase::testPauseDuringBody (7.4, lines 408-412) asserts microtime(true) - $time >= 1, but the pause expiry is hrtime() + 1 (AmpResponseV5.php:105, CurlResponse.php:112). A wall clock that is slewed or stepped back during the second makes the measure shorter than the pause: 0.9997 s on Linux; likely the same for 0.78 s on Windows. Inferred from the code and the values, no clock change read in a log.",
+  "ticket": "",
+  "title": "testPauseDuringBody measures a 1 s pause with microtime(), the clients time it with hrtime()"
+ },
  "httpclient-pause-max-duration-margin": {
   "board": "",
   "evidence": [

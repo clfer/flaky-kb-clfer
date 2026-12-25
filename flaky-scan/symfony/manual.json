@@ -3569,6 +3569,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseDuringBody#cd2a78aa": {
+  "cause": "httpclient-pause-body-wall-clock",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-09-16",
@@ -3579,7 +3581,10 @@
     "title": "[Yaml] Fix the line offset handed to nested block parsers"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: flaky: 0.9997 s measured for a 1 s pause; the test reads the wall clock, the pause the monotonic one. Same test and signature seen in pr on Windows (0.78 s).",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
   "board": "fix-11",
@@ -5231,7 +5236,10 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\File\\UploadedFileTest::testGetMaxFilesizeWithUnlimitedSettings#b3d4e433": {
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: runner memory (Windows x86, PHP 8.2.0: a child php prints \"Cannot initialize heap: [0x000001e7]\"), not a test bug (precedent #7cca2ed5); the child started by shell_exec() returned nothing, so unserialize(null) is false; the same heap line is in the job log",
+  "owner": "scan-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\CacheWarmer\\CacheWarmerAggregateTest::testWarmupReadsTheDeprecationLogWithoutInstantiatingObjects#f05ef4b9": {
   "classification_override": "flaky",
@@ -8651,7 +8659,10 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Security\\Csrf\\Tests\\TokenStorage\\NativeSessionTokenStorageTest::testClearDoesNotRemoveSessionValuesFromOtherNamespaces#7cca2ed5": {
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: runner memory (Windows x86, PHP 8.2.0: a child php prints \"Cannot initialize heap: [0x000001e7]\"), not a test bug (precedent #7cca2ed5)",
+  "owner": "scan-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Security\\Csrf\\Tests\\TokenStorage\\NativeSessionTokenStorageTest::testGetNonExistingToken#7cca2ed5": {
   "links": [
@@ -9447,6 +9458,11 @@
  "UNATTRIBUTED x86 / minimal-exts / lowest-php#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "status": "wontfix"
+ },
+ "src/Symfony/Component/Console/Tests/phpt/single_application/default.phpt#972074b4": {
+  "notes": "triage 2026-12-25: runner memory (Windows x86, PHP 8.2.0: a child php prints \"Cannot initialize heap: [0x000001e7]\"), not a test bug (precedent #7cca2ed5); the phpt output is that line instead of Hello World!",
+  "owner": "scan-triage",
   "status": "wontfix"
  },
  "src/Symfony/Component/HttpClient/Response/StreamWrapper.php:185#71eb4d82": {

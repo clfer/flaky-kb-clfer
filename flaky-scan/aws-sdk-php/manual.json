@@ -91,6 +91,7 @@
   "status": "triaged"
  },
  "Aws\\Test\\Signature\\S3SignatureV4Test::testEnsuresSigV4DurationIsLessThanOneWeek#71796198": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-24",
@@ -101,7 +102,10 @@
     "title": "test: use a relative expiry in the SigV4 one-week presign test"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-25: not flaky: the test presigns until a fixed date, 2026-12-31, less than a week away since 2026-12-24, so it failed on every branch from that day; fixed by aws/aws-sdk-php#3570 (merged 2026-12-24T13:33Z), which uses +8 days.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Aws\\Test\\WrappedHttpHandlerTest::testCanRejectWithAndParseResponse@query#11fd2429": {
   "classification_override": "real",

@@ -200,3 +200,10 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 158030725687 | 8.2 | unit (8.4, high-deps) | [51168139097](https://github.com/symfony/symfony/actions/runs/51168139097) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Form |
 | 158225267911 | 7.4 | unit (8.2) | [51225365847](https://github.com/symfony/symfony/actions/runs/51225365847) | **full log** | - | gh api ok |  |
 | 159332006790 | 7.4 | unit (8.3) | [51553814409](https://github.com/symfony/symfony/actions/runs/51553814409) | **full log** | - | gh api ok |  |
+| 160043139703 | 8.1 | unit (8.5) | [51769472076](https://github.com/symfony/symfony/actions/runs/51769472076) | **full log** | - | gh api ok |  |
+| 160043141000 | 8.2 | unit (8.4) | [51769472511](https://github.com/symfony/symfony/actions/runs/51769472511) | **full log** | - | gh api ok |  |
+| 160043382400 | 7.4 | unit (8.4) | [51769549714](https://github.com/symfony/symfony/actions/runs/51769549714) | **full log** | - | gh api ok |  |
+| 160045070098 | 7.4 | Integration (8.2) | [51770079446](https://github.com/symfony/symfony/actions/runs/51770079446) | **full log** | - | gh api ok |  |
+| 160045720224 | 7.4 | unit (8.4, high-deps) | [51770274891](https://github.com/symfony/symfony/actions/runs/51770274891) | **full log** | - | gh api ok |  |
+| 160235527021 | 7.4 | unit (8.5) | [51829733727](https://github.com/symfony/symfony/actions/runs/51829733727) | **full log** | - | gh api ok |  |
+| 160236132666 | 7.4 | unit (8.4) | [51829924296](https://github.com/symfony/symfony/actions/runs/51829924296) | **full log** | - | gh api ok |  |

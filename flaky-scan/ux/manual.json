@@ -1856,6 +1856,13 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/avatar/basic dark#a4325c4d": {
+  "cause": "ux-toolkit-avatar-image-fallback",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-25: flaky: 36 px differ on both tries, the exact count this cause gives on shadcn/avatar (targets/ux/PATTERNS.md); the only test of the job that failed (645 passed). Matched by the count: the artifact image was not opened.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/calendar/date-and-time-picker dark#a4325c4d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."

@@ -51,12 +51,14 @@
   "evidence": [
    "run 51317976312 job 158533777519 (2026-12-23, branch encapsulated-string-analyzer): OverlayEndToEndTest::testSignatureChangeAnalysesTheDependentsTheIndexNames, \"The analysis stopped without an answer\"",
    "run 51285628980 job 158423737609 (2026-12-23, branch fix/owner-location): OverlayEndToEndTest::testIssuesInDependentFiles, \"A worker stopped without an answer\"",
-   "both on Linux PHP 8.3 1/8, two unrelated branches; in the second run the same tests passed on every other PHP version"
+   "run 51464144140 job 159036882609 (2026-12-23, master, PHP 8.3 6/8): OverlayAnswerEndToEndTest::testIssuesInDependentFiles, the only failure of 5359 tests",
+   "run 51597238524 job 159476896469 (2026-12-24, branch atomic-native-type-defaults, PHP 8.2 6/8): OverlayAnswerEndToEndTest::testABuiltinCalledInANamespaceReachesNoDependent, the only failure of 5077 tests, so not PHP 8.3 alone",
+   "four failures in two days on four branches, Linux only; none of the logs holds the STDERR of the dead process"
   ],
-  "fix_idea": "Print the STDERR of the dead process in the failure message, then look for a PHP 8.3 crash (JIT or fork)",
+  "fix_idea": "Print the STDERR of the dead process in the failure message, then look for a crash of the worker (JIT or fork), on PHP 8.2 as well as 8.3",
   "mechanism": "Not known: the analysis process or one of its workers stops without an answer (crash or out of memory); the log does not hold its STDERR",
   "ticket": "",
-  "title": "Overlay analysis: the process or a worker dies without an answer on PHP 8.3"
+  "title": "Overlay analysis: the process or a worker dies without an answer (PHP 8.2 and 8.3)"
  },
  "pool-late-fork-inherits-event-loop": {
   "actionable": "",

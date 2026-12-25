@@ -173,3 +173,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 155441387880 | andreybolonin:perf/twig-component-render | browser (7/8) | [50383248373](https://github.com/symfony/ux/actions/runs/50383248373) | **full log** | - | gh api ok |  |
 | 155484420263 | Kocal:perf/twig-component-instantiable-components | browser (8/8) | [50395534865](https://github.com/symfony/ux/actions/runs/50395534865) | **full log** | - | gh api ok |  |
 | 157824912384 | Kocal:ux-core | php (8.4, 7.4.*, windows-latest) | [51109177237](https://github.com/symfony/ux/actions/runs/51109177237) | **full log** | - | gh api ok |  |
+| 160032737655 | 3.x | vite / js-packages | [51766236378](https://github.com/symfony/ux/actions/runs/51766236378) | **full log** | - | gh api ok |  |
