@@ -74,6 +74,7 @@ board/README.md
 board/index.html
 board/pages/
 board/pr_status.py
+board/worktrees.py
 discovery/README.md
 flaky-scan/.gitignore
 flaky-scan/README.md

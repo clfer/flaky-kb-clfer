@@ -7663,7 +7663,7 @@ def cmd_selftest(args):
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
                    clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
-                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), pr_status=selftest_pr_status(), method_paths=selftest_method_paths(), trials=selftest_trials())
+                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), pr_status=selftest_pr_status(), method_paths=selftest_method_paths(), trials=selftest_trials(), worktrees=selftest_worktrees())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -8280,6 +8280,71 @@ def selftest_method_paths():
               f"{len(outside)} tracked files are not in METHOD-PATHS: {outside[:10]}", file=sys.stderr)
     c["method repository: every tracked file is in METHOD-PATHS"] = not outside
     return c
+
+
+def selftest_worktrees():
+    """board/worktrees.py keeps every worktree that something would be lost with: {check: passed}."""
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "board", "worktrees.py")
+    spec = importlib.util.spec_from_file_location("worktrees", path)
+    wt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wt)
+    c, old = {}, dict(os.environ)
+    for k in [k for k in os.environ if k.startswith("GIT_")]:
+        del os.environ[k]
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            def git(d, *g):
+                subprocess.run(["git", "-C", d, *g], capture_output=True, text=True, check=True)
+
+            def write(*parts):
+                os.makedirs(os.path.dirname(os.path.join(fx, *parts)), exist_ok=True)
+                with open(os.path.join(fx, *parts), "w", encoding="utf-8") as f:
+                    f.write("x")
+            for name in ("kb", "r-fork"):
+                subprocess.run(["git", "init", "-q", "--bare", "-b", "main", os.path.join(fx, name + ".git")], check=True)
+                subprocess.run(["git", "clone", "-q", os.path.join(fx, name + ".git"), os.path.join(fx, name)], capture_output=True, check=True)
+                for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
+                    git(os.path.join(fx, name), "config", k, v)
+                with open(os.path.join(fx, name, ".gitignore"), "w", encoding="utf-8") as f:
+                    f.write("cache/\nvendor/\n.env.local\n")
+                git(os.path.join(fx, name), "add", "-A")
+                git(os.path.join(fx, name), "commit", "-q", "-m", "x")
+                git(os.path.join(fx, name), "push", "-q", "origin", "HEAD:main")
+            kb, fork = os.path.join(fx, "kb"), os.path.join(fx, "r-fork")
+            for n in ("clean", "logs"):
+                git(kb, "worktree", "add", "-q", "-b", n, os.path.join(fx, "kb-" + n))
+            write("kb-logs", "flaky-scan", "one", "cache", "log")
+            names = ("done", "open", "dirty", "ahead", "locked", "env")
+            for n in names:
+                git(fork, "worktree", "add", "-q", "-b", n, os.path.join(fx, "f-" + n))
+                git(fork, "push", "-q", "origin", n)
+                write("f-" + n, "vendor", "a")
+            write("f-dirty", "new")
+            write("f-env", ".env.local")
+            git(os.path.join(fx, "f-ahead"), "commit", "-q", "--allow-empty", "-m", "y")
+            git(fork, "worktree", "lock", os.path.join(fx, "f-locked"))
+            recs = [{"id": n, "stage": "created" if n == "open" else "merged", "fork_repo": "o/r-fork", "fix_branch": n} for n in names]
+
+            def run(**kw):
+                got = wt.main(recs, kb, None, kw.get("apply", False), kw.get("remove", []))
+                return {os.path.basename(r["path"]): r for r in got}
+            rows = run()
+            c["why each is kept"] = {n: [k.split(":")[0] for k in r["keep"]] for n, r in rows.items()} == {
+                "kb-clean": [], "kb-logs": ["scan logs in flaky-scan/*/cache/"], "f-done": [], "f-open": [],
+                "f-dirty": ["modified or untracked"], "f-ahead": ["a commit that is not on origin"], "f-locked": ["locked"],
+                "f-env": ["ignored files"]}
+            c["listing removes nothing"] = not any("removed" in r for r in rows.values())
+            rows = run(apply=True)
+            c["--apply removes the final, clean fix only"] = [n for n, r in rows.items() if r.get("removed")] == ["f-done"]
+            c["the others are still there"] = all(os.path.isdir(os.path.join(fx, n)) for n in rows if n != "f-done")
+            rows = run(remove=[os.path.join(fx, "kb-clean"), os.path.join(fx, "kb-logs")])
+            c["--remove obeys the same reasons"] = [n for n, r in rows.items() if r.get("removed")] == ["kb-clean"]
+    finally:
+        os.environ.clear()
+        os.environ.update(old)
+    return {f"worktrees: {k}": v for k, v in c.items()}
 
 
 def selftest_trials():

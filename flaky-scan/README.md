@@ -381,6 +381,8 @@ git fetch method && python3 flaky-scan/flaky_scan.py trials   # no --dir
 ```
 What this analysis tries of the method before it goes there (`METHOD-PATHS` header, "Trials"): the `[T] <piece>: …` commits that no merged method commit ports yet (`Ports: <piece> <sha>`: every trial of the piece up to that commit), by piece, then the method files that differ from the method last merged. It warns of a file that differs with no unported trial (a hunk the port left out, or an edit without `[T]`) and of a trial that touches a file the method does not own.
 
+**Uses.** How many uses without a correction make a piece ready to port is in the analysis's key **Trials**. They are counted on the board, `data/flaky/sessions/trials`, one field per piece: `{"commit": <its last trial commit>, "uses": n}`. A run of the piece that ended as it should adds 1 (`update`, `ifVersion`); when `commit` is not the piece's last trial commit any more, the piece was corrected: write the new commit and `uses: 1`. A run that had to be corrected by hand counts nothing.
+
 ## Closing
 ```bash
 python3 flaky-scan/flaky_scan.py close --list fix-10 fix-12 ux-08          # which of these final records are not closed
