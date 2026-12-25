@@ -28,6 +28,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
   all          parse + classify + report + candidates
+  next         the causes to fix next, spread over the stacks (/flaky-next), or the start prompt of one
   nightly      `scan` of every state directory, one commit on origin's main (the scheduled workflow)
   trials       method changes tried here ([T] commits) and not ported to the method yet
   rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
@@ -4368,11 +4369,27 @@ FIXER_PROMPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixer-p
 
 
 def fixer_template():
-    """(template, type notes) of fixer-prompt.md for cause_groups. The file's parts, split by `---` lines: what it
-    documents, the template, the sentence {type_note} takes on a state-leak card."""
+    """(template, type notes) of fixer-prompt.md for card_prompt. The file's parts, split by `---` lines: what it
+    documents, the template, the sentence {type_note} takes on a state-leak card, then what {pick} takes in a prompt
+    with no board record and in one whose record and claim are made (`next --prompt --board`)."""
     with open(FIXER_PROMPT, encoding="utf-8") as f:
-        _, template, leak_note = f.read().split("\n---\n", 2)
-    return template, {"state-leak": " ".join(leak_note.split())}
+        _, template, leak_note, pick, picked = f.read().split("\n---\n", 4)
+    return template, {"state-leak": " ".join(leak_note.split()), "pick": pick.strip(), "picked": picked.strip()}
+
+
+def card_prompt(card, repo, state_dir, template, type_notes, board=""):
+    """The fixer's start prompt for a cause card; `board`: the record that already claims it."""
+    notes = type_notes or {}
+    vals = {"slug": card["id"], "title": card["title"], "mechanism": card["mechanism"], "fix_idea": card["fix_idea"] or "—",
+            "evidence": "\n".join(f"- {x}" for x in card["evidence"]) or "- —",
+            "members": "\n".join(f"- `{i}`" for i in card["members"]), "entries": str(card["entries"]),
+            "failures": str(card["failures"]), "ticket": card["ticket"] or "none", "repo": repo or "", "dir": state_dir,
+            "type_note": (" " + notes[card["type"]]) if notes.get(card["type"]) else "", "board": board}
+
+    def fill(text):
+        return re.sub(r"\{(\w+)\}", lambda m: vals.get(m.group(1), m.group(0)), text)
+    vals["pick"] = fill(notes.get("picked" if board else "pick", ""))
+    return fill(template).strip() + "\n"
 
 
 CI_FIRST = ("torule", "repeat")  # CI card states shown first: a verdict to give, a "no" that failed again
@@ -4403,9 +4420,9 @@ def cause_groups(records, causes, template, type_notes=None, state_dir=""):
     are members, so a card whose members are all fixed is not written. `type`: `ci`, `state-leak` (a member of class
     state-leak) or `flaky`. `ticket`: the cause's (the analysis's pre-fix gate; a page may hold the fixer prompt back
     until it is set). A CI card carries the cause's ACTIONABLE_FIELDS and its state (ci_state) as subgroup.
-    `prompt` (test cards with no board record): `template` with {slug}, {title}, {mechanism}, {fix_idea}, {evidence},
-    {members}, {entries}, {failures}, {ticket}, {repo}, {dir}, and {type_note}: `type_notes[type]` after a space,
-    empty for a type with none."""
+    `prompt` (test cards with no board record): card_prompt, `template` with {slug}, {title}, {mechanism}, {fix_idea},
+    {evidence}, {members}, {entries}, {failures}, {ticket}, {repo}, {dir}, {pick}, and {type_note}: `type_notes[type]`
+    after a space, empty for a type with none."""
     held = {c["board"]: s for s, c in causes.items() if c.get("board")}
     cards = {}
     for r in records:
@@ -4425,16 +4442,10 @@ def cause_groups(records, causes, template, type_notes=None, state_dir=""):
              "fix_idea": c.get("fix_idea", ""), "ticket": c.get("ticket", ""), "members": ids, "entries": len(ids),
              "failures": sum(r["occurrences"] for r in members), "last_seen": max(r["last_seen"] for r in members),
              "branches": sorted({b for r in members for b in r["branches"]}, key=lambda b: (branch_version(b), b))}
-        vals = {"slug": gid, "title": g["title"], "mechanism": g["mechanism"], "fix_idea": g["fix_idea"] or "—",
-                "evidence": "\n".join(f"- {x}" for x in g["evidence"]) or "- —",
-                "members": "\n".join(f"- `{i}`" for i in ids), "entries": str(len(ids)),
-                "failures": str(g["failures"]), "ticket": g["ticket"] or "none", "repo": REPO or "", "dir": state_dir,
-                "type_note": (" " + (type_notes or {})[typ]) if (type_notes or {}).get(typ) else ""}
         if ci:
             g.update({f: c.get(f, "") for f in ACTIONABLE_FIELDS})
             g["group"] = ["ci", ci_state(g)]
-        g["prompt"] = "" if ci or g["board"] or not c else re.sub(r"\{(\w+)\}", lambda m: vals.get(m.group(1), m.group(0)),
-                                                                   template).strip() + "\n"
+        g["prompt"] = "" if ci or g["board"] or not c else card_prompt(g, REPO, state_dir, template, type_notes)
         out.append(g)
     sort_cards(out)
     return out
@@ -5120,6 +5131,96 @@ def cmd_scan(args):
         cmd_extract(argparse.Namespace(**{**plain, "refresh": False}))
     if args.archive_month:
         archive_logs(args, args.archive_month, args.archive_dir)
+
+
+# ---------------------------------------------------------------- next
+def spread(cards, n):
+    """`n` of `cards` (ranked best first), over as many stacks as possible and as evenly: one per stack and round, the
+    stacks in the order of their best card."""
+    queues = {}
+    for c in cards:
+        queues.setdefault(c["stack"], []).append(c)
+    picks = []
+    while len(picks) < n and any(queues.values()):
+        picks += [q.pop(0) for q in queues.values() if q][:n - len(picks)]
+    return picks
+
+
+def open_prs(repo, tests):
+    """Open pull requests of `repo` whose text names a test method of `tests` (3 at most), whoever wrote them; None when
+    the search failed. A name found proves nothing: PROTOCOL.md section 1, "Someone else's pull request"."""
+    found = {}
+    for t in list(dict.fromkeys(re.split(r"::|#| ", x)[1 if "::" in x else 0] for x in tests))[:3]:
+        try:
+            got = json.loads(gh("-X", "GET", "search/issues", "-f", f"q=repo:{repo} is:pr is:open {t}", "-f", "per_page=5"))
+        except (RuntimeError, ValueError):
+            return None
+        for i in got.get("items") or []:
+            found[i["number"]] = {"number": i["number"], "title": i["title"][:100], "author": i["user"]["login"], "draft": bool(i.get("draft"))}
+    return [found[k] for k in sorted(found)]
+
+
+def next_cards(dirs, scans, rows, patterns, only=()):
+    """(eligible, single, setup): the cause cards a fixer can take, ranked by failures then last failure. `rows`: the merged
+    rows of board_merge. eligible: PENDING_FAILURES failures or more, no board record, in a directory whose scan.json names its
+    `stack`; single: one failure whose text a pattern row knows (the gate's other way in); setup: eligible but for the stack."""
+    out = {"eligible": [], "single": [], "setup": []}
+    texts = {}
+    for r in rows["candidates.json"] + rows["others.json"]:
+        texts.setdefault((r["dir"], r.get("cause")), []).append(f"{r.get('test')} {r.get('excerpt')}")
+    for g in rows["groups.json"]:
+        scan = scans[g["dir"]]
+        slug = g.get("id", "").split("/")[-1]
+        repo = scan.get("repo") or DEFAULT_REPO
+        if not g["prompt"] or g["board"] or (only and not {repo, repo.split("/")[-1], scan.get("stack")} & set(only)):
+            continue
+        c = {"cause": f"{g['dir']}/{slug}", "stack": scan.get("stack") or "", "repo": repo, "title": g["title"], "type": g["type"],
+             "failures": g["failures"], "last_seen": g["last_seen"], "tests": g["members"][:3], "entries": g["entries"],
+             "ticket": g["ticket"]}
+        if g["failures"] < PENDING_FAILURES:
+            text = " ".join(texts.get((g["dir"], slug), []))
+            c["pattern"] = next((os.path.relpath(path, os.path.dirname(dirs)) for path, row in patterns
+                                 if any(f in text for f in row[3])), "")
+            if c["pattern"] and c["stack"]:
+                out["single"].append(c)
+        else:
+            out["eligible" if c["stack"] else "setup"].append(c)
+    for cards in out.values():
+        cards.sort(key=lambda c: (-c["failures"], [-ord(x) for x in c["last_seen"]]))
+    return out["eligible"], out["single"], out["setup"]
+
+
+def cmd_next(args):
+    """What to fix next, as JSON (the /flaky-next skill): `picks` (--parallel of them, spread over the stacks), `alternates`, `setup`
+    (causes of repositories with no stack yet) and counts. --prompt <dir>/<cause>: the fixer's start prompt instead."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    dirs = tracked_state_dirs(here)
+    if args.prompt:
+        name, _, slug = args.prompt.partition("/")
+        d = os.path.join(here, name)
+        if d not in dirs:
+            sys.exit(f"next: no state directory {name!r}")
+        dir_pipe(d)
+        card = next((g for g in jload(os.path.join(d, "out", "candidates", "groups.json"), []) if g["id"] == slug), None)
+        if not card or card["type"] == "ci":
+            sys.exit(f"next: {args.prompt} is no open cause of a test")
+        print(card_prompt(card, REPO, f"flaky-scan/{name}", *fixer_template(), board=args.board or ""), end="")
+        return
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        list(pool.map(dir_pipe, dirs))
+    rows = board_merge(dirs)[0]
+    scans = {os.path.basename(d): jload(os.path.join(d, "scan.json"), {}) for d in dirs}
+    eligible, single, setup = next_cards(here, scans, rows, pattern_rows(default_kb()), args.repo or ())
+    picks = spread(eligible, args.parallel)
+    left = [c for c in eligible if c not in picks]
+    shown = picks + spread(left, 3) + single[:1]
+    if not args.no_gh:
+        for c in shown:
+            c["open_prs"] = open_prs(c["repo"], c["tests"])
+    print(json.dumps({"picks": picks, "alternates": shown[len(picks):], "eligible": len(eligible),
+                      "stacks": len({c["stack"] for c in eligible}), "single": len(single),
+                      "setup": [{k: c[k] for k in ("cause", "repo", "failures", "title")} for c in setup]}, indent=1, ensure_ascii=False))
 
 
 # ---------------------------------------------------------------- nightly
@@ -7794,7 +7895,8 @@ def cmd_selftest(args):
              "method_paths": selftest_method_paths,
              "trials": selftest_trials,
              "worktrees": selftest_worktrees,
-             "nightly": selftest_nightly}
+             "nightly": selftest_nightly,
+             "next": selftest_next}
     # Each group sets module globals of its own, so each runs in a process of its own; the slowest first.
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
@@ -8416,6 +8518,46 @@ def selftest_method_paths():
               f"{len(outside)} tracked files are not in METHOD-PATHS: {outside[:10]}", file=sys.stderr)
     c["method repository: every tracked file is in METHOD-PATHS"] = not outside
     return c
+
+
+def selftest_next():
+    """`next`: who is eligible, the ranking, and the spread over the stacks: {check: passed}."""
+    c = {}
+
+    def names(cards):
+        return [x["stack"] + str(x["n"]) for x in cards]
+
+    def cards(spec):
+        return [{"stack": x[0], "n": int(x[1])} for x in spec.split()]
+    c["5 over 3 stacks: 2, 2, 1"] = names(spread(cards("a1 a2 a3 b1 b2 c1 c2"), 5)) == ["a1", "b1", "c1", "a2", "b2"]
+    c["3 over 5 stacks: the three best"] = names(spread(cards("a1 a2 b1 c1 d1 e1"), 3)) == ["a1", "b1", "c1"]
+    c["a stack that runs out leaves its place"] = names(spread(cards("a1 a2 a3 b1"), 4)) == ["a1", "b1", "a2", "a3"]
+    c["fewer cards than asked"] = names(spread(cards("a1"), 3)) == ["a1"] and spread([], 3) == []
+
+    def card(d, slug, failures, last, board="", prompt="x"):
+        return {"dir": d, "id": f"{d}/{slug}", "board": board, "prompt": prompt, "failures": failures, "last_seen": last, "title": slug,
+                "type": "flaky", "members": ["A::t#1"], "entries": 1, "ticket": ""}
+    rows = {"groups.json": [card("one", "low", 2, "2026-12-01"), card("one", "late", 3, "2026-12-09"), card("one", "early", 3, "2026-12-02"),
+                            card("one", "taken", 9, "2026-12-09", board="fix-1", prompt=""), card("one", "known", 1, "2026-12-01"),
+                            card("one", "unknown", 1, "2026-12-01"), card("two", "bare", 5, "2026-12-01")],
+            "candidates.json": [{"dir": "one", "cause": "known", "test": "A::t", "excerpt": "Idle timeout reached"},
+                                {"dir": "one", "cause": "unknown", "test": "A::t", "excerpt": "boom"}], "others.json": []}
+    scans = {"one": {"repo": "o/one", "stack": "s"}, "two": {"repo": "o/two"}}
+    pats = [("/kb/PATTERNS.md", ("", "", "", ["Idle timeout"]))]
+    el, one, setup = next_cards("/kb/flaky-scan", scans, rows, pats)
+    c["ranked by failures, then the latest"] = [x["title"] for x in el] == ["late", "early", "low"]
+    c["one failure: only with a known pattern"] = [(x["title"], x["pattern"]) for x in one] == [("known", "PATTERNS.md")]
+    c["no stack: apart"] = [x["title"] for x in setup] == ["bare"]
+    c["--repo by repository, name or stack"] = [len(next_cards("/kb/flaky-scan", scans, rows, pats, (k,))[0]) for k in (
+        "o/one", "one", "s", "o/two")] == [3, 3, 3, 0]
+    template, notes = fixer_template()
+    g = dict(card("one", "low", 2, ""), id="low", mechanism="m {slug}", fix_idea="", evidence=[])
+    free, held = (card_prompt(g, "o/one", "flaky-scan/one", template, notes, b) for b in ("", "fix-7"))
+    c["prompt: the pick asked for once, or already made"] = ("claim low --board <id>" in free and "fix-7" not in free
+                                                              and "fix-7" in held and "claim low --board" not in held)
+    c["prompt: nothing left to fill, a brace of the text kept"] = all(
+        not re.search(r"\{(?!slug\})\w+\}", x) and "m {slug}" in x for x in (free, held))
+    return {f"next: {k}": v for k, v in c.items()}
 
 
 def selftest_nightly():
@@ -9852,6 +9994,12 @@ def main():
     sc.add_argument("--archive-month", metavar="YYYY-MM",
                     help="last: archive the cached logs of the runs created that month into one .tar.xz (--archive-dir)")
     sc.add_argument("--archive-dir", help="directory of the archive, outside any git work tree")
+    nx = sub.add_parser("next", help="the causes to fix next, spread over the stacks, as JSON; or the fixer's prompt of one (no --dir)")
+    nx.add_argument("--parallel", type=int, default=3, help="how many fixers (default 3)")
+    nx.add_argument("--repo", nargs="+", help="only these: owner/repo, repo or stack")
+    nx.add_argument("--no-gh", action="store_true", help="do not search for open pull requests on the picks")
+    nx.add_argument("--prompt", metavar="DIR/CAUSE", help="print the start prompt of that cause, claimed or not")
+    nx.add_argument("--board", help="with --prompt: the board record that already claims it")
     ni = sub.add_parser("nightly", help="scan every state directory (scan.json \"nightly\": false leaves one out), one commit (no --dir)")
     ni.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive): yesterday, since today's runs are not over")
     ni.add_argument("--overlap", type=int, default=3, help="as `scan` (default 3; 14 once a week, for the late re-runs)")
@@ -9887,6 +10035,8 @@ def main():
         return cmd_fix_states(args)
     if args.cmd == "trials":
         return cmd_trials(args)
+    if args.cmd == "next":
+        return cmd_next(args)
     if args.cmd == "nightly":
         sys.exit(cmd_nightly(args))
     if not args.dir or not os.path.isfile(p(args, "scan.json")):

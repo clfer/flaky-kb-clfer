@@ -14,7 +14,8 @@ No session id, scheduled-task id, board URL or secret in files or commit message
 | Scanning, triage, candidates | `flaky-scan/README.md` |
 | The Candidates site, the board's page | `board/README.md` |
 | A new repository to follow | `discovery/README.md` |
-| Refreshing PR stages | the skill `/flaky-kb-board-refresh` |
+| Starting the next fixes | the skill `/flaky-next` |
+| Refreshing PR stages, the morning run | the skill `/flaky-kb-board-refresh` |
 | Taking or changing the method | the `METHOD-PATHS` header |
 
 ## Rules
