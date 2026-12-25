@@ -400,6 +400,9 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "FATAL Namespace declaration statement has to be the very first statement or after any #8db8d396": {
+  "links_searched": "2026-12-25"
+ },
  "FATAL Null can not be used as a standalone type on line 124#0fb3bb49": {
   "classification_override": "real",
   "links": [
