@@ -39,7 +39,7 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 
 | `status` | meaning |
 |---|---|
-| `tracked` | an active stack with its own coordinator |
+| `tracked` | an active stack: a fork, a checklist, a row in `KNOWLEDGE.md` "This analysis", **Stacks** |
 | `scan` | the 90-day check found 3 or more distinct flaky tests or causes, or re-runs that pass in logs that name no test: worth a full scan. Once scanned, it waits for the user's decision to set up a stack |
 | `partial` | no stack, fixed one by one: 1 or 2 distinct flaky tests or causes (single-fix handoff), or more when the user chose single fixes |
 | `no` | failures are infrastructure or deterministic, or the logs expire before they can be read |

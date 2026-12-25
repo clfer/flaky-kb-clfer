@@ -1,4 +1,5 @@
 {
+ "stack": "composer",
  "candidate_min_branches": 2,
  "repo": "composer/composer",
  "source": "gh",

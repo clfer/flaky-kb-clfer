@@ -1,4 +1,5 @@
 {
+ "stack": "debugbar",
  "note": "fruitcake/laravel-debugbar first scan (local session, 2026-12-24), window 2026-09-26..2026-12-24, full logs through gh. integration-tests.yml runs no PHPUnit and is not scanned.",
  "repo": "fruitcake/laravel-debugbar",
  "workflows": [
