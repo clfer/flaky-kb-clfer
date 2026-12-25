@@ -4393,5 +4393,16 @@
   "run_id": 51109177237,
   "source": "full log",
   "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": "gh api ok",
+  "job": "vite / js-packages",
+  "job_id": 160032737655,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51766236378,
+  "source": "full log",
+  "workflow": "app-bundler.yaml"
  }
 ]
