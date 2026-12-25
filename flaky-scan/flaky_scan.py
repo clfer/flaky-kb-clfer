@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import glob
 import gzip
 import hashlib
@@ -1849,6 +1850,7 @@ def root_name(x):
     return x.id if isinstance(x, ast.Name) else None
 
 
+@functools.lru_cache(maxsize=32)  # a pure function of the source, over a second a call
 def parser_source_key(src):
     """sha1 of the code job_records runs, from this script's source `src`: the top-level functions, classes and
     assignments it reaches by name, transitively; every top-level function, and the __main__ guard, that writes a
@@ -7659,11 +7661,29 @@ def cmd_selftest(args):
     if not all(sc.values()):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
-    groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
-                   subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
-                   flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
-                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
-                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), pr_status=selftest_pr_status(), method_paths=selftest_method_paths(), trials=selftest_trials(), worktrees=selftest_worktrees())
+    named = {"notice_kind": selftest_notice,
+             "allruns_listing": selftest_listing,
+             "subject_kind": selftest_subject_kind,
+             "sig_path": selftest_sig_path,
+             "flaky_patterns": selftest_flaky_patterns,
+             "failed_command": selftest_failed_command,
+             "clear_fix": selftest_clear_fix,
+             "board_groups": selftest_board_groups,
+             "progress": selftest_progress,
+             "pages": selftest_pages,
+             "broken_runs": selftest_broken_runs,
+             "claim": selftest_claim,
+             "close": selftest_close,
+             "gitlab": selftest_gitlab,
+             "pr_status": selftest_pr_status,
+             "method_paths": selftest_method_paths,
+             "trials": selftest_trials,
+             "worktrees": selftest_worktrees}
+    # Each group sets module globals of its own, so each runs in a process of its own; the slowest first.
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
+        jobs = {name: pool.submit(fn) for name, fn in {"": selftest_suggested, **named}.items()}
+        groups_ = dict(jobs.pop("").result(), **{name: job.result() for name, job in jobs.items()})
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
