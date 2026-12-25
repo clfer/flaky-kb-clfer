@@ -3119,7 +3119,9 @@ def ordered_map(fn, items, workers):
 
 
 def cmd_resolve(args):
-    """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none (--full-logs: full log always)."""
+    """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none (--full-logs: full log always).
+    args.keep_rows (`scan`): a job that resolve.json already settles keeps its row, with no call: its log was read, or is
+    gone (404, 410). So a checkout without cache/ asks for the new jobs only, and a row outlives its log."""
     if on_gitlab():  # a job log needs a token there: never read in number
         print("resolve: nothing to do on GitLab: a job's failures come from its JUnit report. Read the log of one job by "
               "hand (KNOWLEDGE.md \"This analysis\" says with which token).", file=sys.stderr)
@@ -3130,6 +3132,12 @@ def cmd_resolve(args):
     urls = jload(args.log_urls, {}) if args.log_urls else {}
     todo = [jid for jid in jobs if not out_of_scope(args.skip_branches, meta_by_job.get(jid, {}).get("branch", "?"),
                                                      meta_by_job.get(jid, {}).get("base"))]
+
+    kept = {r["job_id"]: r for r in jload(p(args, "resolve.json"), None) or []
+            if r.get("fetch") in ("gh api ok", "HTTP 200") or re.search(r"HTTP 4(04|10)\b", r.get("fetch") or "")
+            } if getattr(args, "keep_rows", False) else {}
+    asked = [jid for jid in todo if jid not in kept]
+    jdump(p(args, "cache", "resolve-asked.json"), asked)  # what this run fetched, for scan-report
 
     def attempt(jid):
         """Network part of one job (annotations, full log), run in a worker: returns (row, downloaded full log text or
@@ -3195,9 +3203,9 @@ def cmd_resolve(args):
                 os.remove(dest)  # a full log is kept gzipped in cache/logs (save_job, below)
         return row, text, tail, reused
 
-    rows, nreused = [], 0
+    rows, nreused = [kept[jid] for jid in todo if jid in kept], 0
     for row, text, tail, reused in with_progress_of(
-            "resolve: jobs", len(todo), ordered_map(attempt, todo, args.parallel)):  # written in job order, as sequential
+            "resolve: jobs", len(asked), ordered_map(attempt, asked, args.parallel)):  # written in job order, as sequential
         nreused += reused
         if text is not None and not reused:  # longest log wins; `all` re-attributes
             save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text,
@@ -3205,6 +3213,7 @@ def cmd_resolve(args):
         if row["source"] == "none":
             row["lines"] = tail[:3] or ["unattributed (log truncated)"]
         rows.append(row)
+    rows.sort(key=lambda r: r["job_id"])
     jdump(p(args, "resolve.json"), rows)
     out = ["# Unattributed jobs - resolution attempts", "",
            "Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> none. Signed query strings are never stored.", "",
@@ -3218,7 +3227,7 @@ def cmd_resolve(args):
     by = {}
     for r in rows:
         by[r["source"]] = by.get(r["source"], 0) + 1
-    print(f"resolve: {len(rows)} jobs {dict(sorted(by.items()))}, {nreused} full logs reused from the cache "
+    print(f"resolve: {len(rows)} jobs {dict(sorted(by.items()))}, {len(rows) - len(asked)} settled before, {nreused} full logs reused from the cache "
           f"(--refetch downloads them); wrote RESOLVE.md (run `all` next)", file=sys.stderr)
 
 
@@ -5096,7 +5105,7 @@ def cmd_scan(args):
     set_scan_value(scan_path, "scanned_at", utc_now())
     plain = {**vars(args), "kb": args.kb, "full": False}
     resolve = {**plain, "log_urls": None, "jobs": None, "no_gh": False, "refetch": False, "full_logs": True,
-               "parallel": args.jobs}
+               "parallel": args.jobs, "keep_rows": True}
     link = {**plain, "classes": list(LINK_CLASSES), "refresh": False, "quick": True, "match": None, "sleep": None,
             "all_entries": False, "dry_run": False}
     after = (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
@@ -5300,11 +5309,14 @@ RESOLVE_FETCH_OK = (None, "gh api ok", "HTTP 200", "no URL and --no-gh")
 
 
 def resolve_fetch_errors(args):
-    """(fetch errors of the last `resolve`, from resolve.json; its jobs that have no full log in cache/, or None
+    """(fetch errors of the last `resolve`, from resolve.json, among the jobs it asked for; those jobs that have no full log in cache/, or None
     without a cache: the second count, read from the files a fetch writes), or None without resolve.json."""
     rows = jload(p(args, "resolve.json"), None)
     if rows is None:
         return None
+    asked = jload(p(args, "cache", "resolve-asked.json"), None)
+    if asked is not None:  # the rows `scan` kept from before may have no log here
+        rows = [r for r in rows if r["job_id"] in set(asked)]
 
     def full(jid):
         path = p(args, "cache", "full", f"{jid}.log")
@@ -7223,6 +7235,18 @@ def cmd_selftest(args):
                 f"repos/{REPO}/check-runs/803/annotations"]
             rc["same resolve.json on every run"] = runs[0][1] == runs[1][1] == runs[2][1] and [
                 r["source"] for r in runs[0][1]] == ["annotations", "full log", "full log"]
+            del netcalls[:]
+            old = [dict(r, fetch="gh api ok" if r["job_id"] == 801 else "gh api failed: HTTP 410" if r["job_id"] == 802 else
+                        "gh api failed: HTTP 502") for r in runs[2][1]]
+            jdump(os.path.join(fx, "resolve.json"), old)
+            import shutil
+            shutil.rmtree(os.path.join(fx, "cache"))
+            cmd_resolve(argparse.Namespace(**{**vars(rn), "full_logs": True, "keep_rows": True}))
+            now = jload(os.path.join(fx, "resolve.json"))
+            rc["scan without a cache: settled rows kept, only the passing failure asked again"] = (
+                now[:2] == old[:2] and [r["job_id"] for r in now] == [801, 802, 803] and bool(netcalls)
+                and all("803" in c for c in netcalls))
+            rc["scan-report counts the asked jobs only"] = resolve_fetch_errors(rn) == (0, 0)
             rc["--refetch asks again"] = len([c for c in runs[2][0] if c.endswith("/annotations")]) == 3
     finally:
         globals()["gh"] = real_gh
@@ -7310,7 +7334,7 @@ def cmd_selftest(args):
             globals().update(
                 cmd_collect=lambda a: calls.append(("collect", a.since, a.until, a.all_runs, a.reruns, a.workflows)),
                 cmd_all=lambda a: calls.append(("all", a.repo)),
-                cmd_resolve=lambda a: calls.append(("resolve", a.full_logs, a.jobs, a.parallel)),
+                cmd_resolve=lambda a: calls.append(("resolve", a.full_logs, a.jobs, a.parallel, a.keep_rows)),
                 cmd_link=lambda a: calls.append(("link", a.quick)),
                 failed_runs=lambda a, wf, ev, window: calls.append(("list", wf, ev, window)) or [{"id": r} for r in missed])
             sn = argparse.Namespace(dir=fx, until="2026-11-27", since=None, overlap=14, repo="/clone", kb=None, jobs=3,
@@ -7321,7 +7345,7 @@ def cmd_selftest(args):
                 ("collect", "2026-11-20", "2026-11-27", False, False, ["u.yml"]),
                 ("collect", "2026-11-06", "2026-11-27", True, False, ["u.yml"]),
                 ("collect", "2026-11-06", "2026-11-27", False, True, ["u.yml"]),
-                ("all", "/clone"), ("resolve", True, None, 3), ("all", "/clone"), ("link", True), ("all", "/clone")]
+                ("all", "/clone"), ("resolve", True, None, 3, True), ("all", "/clone"), ("link", True), ("all", "/clone")]
             with open(os.path.join(fx, "scan.json"), encoding="utf-8") as f:
                 sc["scan.json: only until and scanned_at change, layout kept"] = re.sub(
                     r',\n "scanned_at": "\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"', "", f.read()) == layout.replace("2026-11-20", "2026-11-27")
