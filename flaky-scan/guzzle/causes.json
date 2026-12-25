@@ -15,7 +15,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "gz-02",
   "evidence": [
    "job 136327224637 (c6643f800d): CurlMultiHandlerTest::testSendsRequest got 500 instead of 200; re-run passed",
    "job 146933703837 (fe84311902): testDoesNotTransferANonPrintableAsciiUriHost Server::received() not [] ; attempt 2 passed",
