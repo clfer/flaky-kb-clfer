@@ -1,7 +1,7 @@
 ---
 name: flaky-scan
 description: Triage and analyse the CI failures of the repositories this flaky-test analysis follows, from the scan data on main, or after a fresh scan (--scan); also the first scan of a new repository. Publishes to main, the public Candidates site and the private board as it goes. Use when the user asks to scan, triage or analyse one, several or all repositories, or to add a repository to scan. Not for starting fixes (/flaky-next), nor for refreshing pull requests (/flaky-kb-board-refresh), nor for looking for new repositories (discovery/README.md).
-argument-hint: "[--scan] [--skip-triage] [--skip-analyse] [--all | <owner>/<repo> | <repo> …]"
+argument-hint: "[--scan] [--parallel [N]] [--skip-triage] [--skip-analyse] [--all | <owner>/<repo> | <repo> …]"
 model: sonnet
 effort: medium
 ---
@@ -15,6 +15,7 @@ Three phases per repository, each skippable: **scan** (a script downloads and cl
 |---|---|
 | nothing | no scan: triage, then analysis, of the data on `main`, which the nightly scan keeps fresh |
 | `--scan` | a fresh scan first |
+| `--parallel`, `--parallel N` | with `--scan`: N scans at a time, 4 by default, 6 at most ("Scans in parallel"). The rest still goes one repository after the other |
 | `--skip-triage` | no triage: the analysis takes only the entries already ruled flaky with no cause; say how many unsorted ones it leaves |
 | `--skip-analyse`, `--skip-analysis` | no analysis |
 | `--all` | every followed repository, those the nightly scan leaves out included; no name with it |
@@ -24,7 +25,8 @@ Three phases per repository, each skippable: **scan** (a script downloads and cl
 Settle them in this order, before reading anything else:
 1. An unknown flag, or a name together with `--all`: show the table's first column with one line each, and stop.
 2. `--skip-triage` and `--skip-analyse` without `--scan`: **"Nothing to do: both phases are skipped and no scan is asked for."**, then the usage, and stop. It is no error, and no question comes before it.
-3. The repositories, below.
+3. `--parallel` without `--scan`: say that it only speeds up scans, and go on without it. A number after `--parallel` is N, not a repository.
+4. The repositories, below.
 
 ## Repositories
 Followed: the `repo` of each line of `python3 flaky-scan/flaky_scan.py --quiet pipe --all 2>/dev/null` (about 15 s; its `dirs` are the state directories, several for one repository; `to_classify` is what a triage waits for, `candidates` what an analysis waits for).
@@ -46,6 +48,13 @@ Finish one before the next: a session cut short leaves whole phases on `main`, a
 2. In the background, output to a file: `python3 flaky-scan/flaky_scan.py --dir flaky-scan/<dir> scan --until <yesterday, UTC; today when the directory is already there> --extract`, with `--repo <clone>` when a clone of the upstream is next to the analysis checkout (`git fetch` it first). Tell the user the size of a first scan before it starts: psalm's took 9,200 logs.
 3. `scan-report` to a file: a `DISAGREE` is explained before the figures are used. Write `SCAN-<date>.md` in the form of the directory's last one, or of another directory's.
 4. Commit the scan files, `SCAN-<date>.md` and, for a new repository, `scan.json`. Then add the new logs to the analysis checkout's cache: `rsync -a --ignore-existing flaky-scan/<dir>/cache/ <analysis checkout>/flaky-scan/<dir>/cache/`.
+
+### Scans in parallel (`--parallel N`)
+1. `git fetch` each clone once, before anything starts. Then the command of step 2 above for every repository, in one background queue of N lanes (`xargs -P N`), a log and a `scan-report` file per directory, and one line in a progress file when a directory is done. The directories of one repository share a lane, the one the others take their decisions from (`inherit_decisions_from`) first; the largest repositories start first.
+2. Take the repositories as they finish, one at a time: `SCAN-<date>.md`, triage, analysis, commit, push, board. A scan writes in its own directory only, so commit by directory, never `git add` of everything.
+3. Write no verdict in a directory before its `scan-report` has ended: the report's `rebuild-check` would see a difference that is only the triage.
+4. **GitHub quota:** 5,000 calls an hour for the whole account, every lane and session included. Read `gh api rate_limit` before the queue starts and before any loop of calls. A failed run with no row that was already in that state in the last commit is not looked up again. When the quota is spent the scans wait for the reset by themselves: say so, and do meanwhile what needs no call.
+5. No subagent, unless the user asks for one: a daily scan leaves few entries to rule.
 
 ### Triage
 What: the entries of class `unknown` and status `new` that the candidates list (`to_classify`), and those `regressed`. None: skip to the analysis.

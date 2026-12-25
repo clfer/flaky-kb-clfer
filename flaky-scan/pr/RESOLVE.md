@@ -490,3 +490,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 158635562370 | rabbybubun:i18n/bn-translations | Integration (8.2) | [51347880116](https://github.com/symfony/symfony/actions/runs/51347880116) | **full log** | - | gh api ok |  |
 | 159312142815 | nicolas-grekas:transport-error-messages | x86 / minimal-exts / lowest-php | [51547800783](https://github.com/symfony/symfony/actions/runs/51547800783) | **full log** | - | gh api ok | KO src\Symfony/Component/Mailer |
 | 159749931676 | clfer:fix-guzzle-delay-lower-bound | unit (8.4) | [51679124585](https://github.com/symfony/symfony/actions/runs/51679124585) | **full log** | - | gh api ok |  |
+| 160139299460 | jaggx:console-arrayinput-false-option | unit (8.7) | [51799544674](https://github.com/symfony/symfony/actions/runs/51799544674) | **full log** | - | gh api ok |  |
+| 160165222766 | dylanpulver:fix/mailer-ahasend-short-fraction | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51807691577](https://github.com/symfony/symfony/actions/runs/51807691577) | **full log** | - | gh api ok |  |
+| 160165223092 | dylanpulver:fix/mailer-ahasend-short-fraction | unit (8.4, high-deps) | [51807691577](https://github.com/symfony/symfony/actions/runs/51807691577) | **full log** | - | gh api ok |  |
