@@ -6409,9 +6409,16 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
   "board": "fix-29",
+  "fixed_by": {
+   "commits": {
+    "6.4": "31ddb8e3090"
+   },
+   "merged_at": "2026-11-16T12:46:39Z",
+   "pr": 68211
+  },
   "links_searched": "2026-12-09",
   "notes": "AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail\n2026-12-10: analysis 2026-12-10: covered by fix-29",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery#263da791": {
   "fixed_by": {
