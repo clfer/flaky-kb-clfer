@@ -1,7 +1,7 @@
 # sen-01: ContinuousProfilerTest::testStopDiscardsProfileChunkWithOnlyIdleSamples
 
 - Board record: `sen-01` · entry id: `Sentry\Tests\Profiling\ContinuousProfilerTest::testStopDiscardsProfileChunkWithOnlyIdleSamples#263da791` · repository: `getsentry/sentry-php` · base branch: `master`
-- CI failures: 9 runs, 2026-11-23..12-24 (cause `excimer-random-first-sample`), last [51552388484](https://github.com/getsentry/sentry-php/actions/runs/51552388484): `Failed asserting that two arrays are identical`, `'profile_chunk' => ['insufficient_data' => 1]` for `[]`, at `assertClientReports([])`
+- CI failures: 9 runs, 2026-11-23..12-24 (cause `excimer-random-first-sample`; the extra report is in all 9 logs), last [51552388484](https://github.com/getsentry/sentry-php/actions/runs/51552388484): `Failed asserting that two arrays are identical`, `'profile_chunk' => ['insufficient_data' => 1]` for `[]`, at `assertClientReports([])`
 
 ## Intent
 When no code was sampled and the chunk holds only the idle sample that `pause()` adds, `stop()` must send no profile chunk and record no `insufficient_data` client report: no profiling data was lost. Read in the test body and its comment, #2310 which added it, and `ContinuousProfiler::completeChunk()`.
@@ -27,3 +27,4 @@ Test only. The profiler starts before a client is bound, with 1 sample per chunk
 ## Links
 - Pattern row: `targets/sentry-php/PATTERNS.md`
 - PR: not opened yet
+- Review: GREEN on 20b9d55 (2026-12-25); own repro, a 10.2 ms stall in `pause()`, 5/5 fail on the base, 5/5 pass on the fix; 20000 plain repeats: 14 failures on the base, 0 on the fix
