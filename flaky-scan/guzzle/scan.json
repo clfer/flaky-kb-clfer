@@ -53,5 +53,6 @@
  "until": "2026-12-23",
  "workflows": [
   "ci.yml"
- ]
+ ],
+ "scanned_at": "2026-12-23T23:50:38Z"
 }
