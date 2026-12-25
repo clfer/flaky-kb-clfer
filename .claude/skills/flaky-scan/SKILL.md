@@ -27,7 +27,7 @@ Settle them in this order, before reading anything else:
 3. The repositories, below.
 
 ## Repositories
-Followed: the `repo` of each line of `python3 flaky-scan/flaky_scan.py --quiet pipe --all` (about 15 s; its `dirs` are the state directories, several for one repository; `to_classify` is what a triage waits for, `candidates` what an analysis waits for).
+Followed: the `repo` of each line of `python3 flaky-scan/flaky_scan.py --quiet pipe --all 2>/dev/null` (about 15 s; its `dirs` are the state directories, several for one repository; `to_classify` is what a triage waits for, `candidates` what an analysis waits for).
 - **A name:** `owner/repo`, or `repo` alone when it is the end of one followed repository only, or the name of one stack or state directory. Several matches: ask which.
 - **No name:** `AskUserQuestion`, `multiSelect`, 4 options a question, 4 questions at most: those with work waiting first (`to_classify` + `candidates`), then the ones scanned longest ago. Description: what waits, last scan. Say that any other can be typed. Nothing ticked: stop.
 - **Not followed:** the full `<owner>/<repo>` is required; for a bare name that matches nothing, say so and ask for the full one. Then check that it exists (`gh api repos/<owner>/<repo>`, its `full_name`: a renamed one takes its new name), and **confirm** all the new ones in one `multiSelect` question before anything runs: what each is (description, stars, CI on GitHub Actions or not), and its board document if it has one (status `no` or `excluded`, the user's `decision`). Only the ticked ones go on. They need `--scan`: without it, say that `main` holds no data for them and leave them out.
