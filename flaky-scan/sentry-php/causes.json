@@ -62,7 +62,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "sen-02",
   "evidence": [
    "1 run, 1 job: 42047061641 job 127312784242, 2026-11-05, master, Windows PHP 7.2",
    "GuzzleTracingMiddlewareTest::testTrace, `captureEvent` expected once, called 0 times"
