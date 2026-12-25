@@ -58,26 +58,47 @@
   "board": "gz-02",
   "cause": "guzzle-handler-server-queue-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.9": "0b325afd018"
+   },
+   "merged_at": "2026-12-17T02:18:25Z",
+   "pr": 4242
+  },
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Shared test-server state: leftover received request in Server (expected empty array); PR run attempt 2 on fe84311902 passed (job 146933703837).\n2026-12-25: already fixed upstream on 8.9 and 9.0 by guzzle/guzzle#4242 (0b325afd, 2026-12-17T02:18:25Z), which no failing commit contains. Replaying the random seed of the job shows a test rewritten by it (testCloseFromPrematureRemovalCallbackDefersClose, testCloseChainedFromPrematureRemovalDisposesRemainingTransfer or testCancelChainedFromPrematureRemovalIsDrained) 1 to 5 tests before the failure. 7.19 and 8.8 do not have the fix.",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testMultiplexNoneFailsClosedWhenFreshConnectCannotBeApplied#ff17c858": {
   "board": "gz-02",
   "cause": "guzzle-handler-server-queue-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.9": "0b325afd018"
+   },
+   "merged_at": "2026-12-17T02:18:25Z",
+   "pr": 4242
+  },
   "links_searched": "2026-12-23",
   "notes": "scan triage 2026-12-23: 500 instead of 200 from the shared test server, right after flush() and enqueue(); one failure on a PR branch (run 49946250909), same symptom as the cause, the earlier test not identified\n2026-12-25: already fixed upstream on 8.9 and 9.0 by guzzle/guzzle#4242 (0b325afd, 2026-12-17T02:18:25Z), which no failing commit contains. Replaying the random seed of the job shows a test rewritten by it (testCloseFromPrematureRemovalCallbackDefersClose, testCloseChainedFromPrematureRemovalDisposesRemainingTransfer or testCancelChainedFromPrematureRemovalIsDrained) 1 to 5 tests before the failure. 7.19 and 8.8 do not have the fix.",
   "owner": "scan-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testSendsRequest#ff17c858": {
   "board": "gz-02",
   "cause": "guzzle-handler-server-queue-leftover",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.9": "0b325afd018"
+   },
+   "merged_at": "2026-12-17T02:18:25Z",
+   "pr": 4242
+  },
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Shared test-server state: node test server answered 500 instead of 200 (leftover/queue state); re-run passed on c6643f800d (job 136327224637).\n2026-12-25: already fixed upstream on 8.9 and 9.0 by guzzle/guzzle#4242 (0b325afd, 2026-12-17T02:18:25Z), which no failing commit contains. Replaying the random seed of the job shows a test rewritten by it (testCloseFromPrematureRemovalCallbackDefersClose, testCloseChainedFromPrematureRemovalDisposesRemainingTransfer or testCancelChainedFromPrematureRemovalIsDrained) 1 to 5 tests before the failure. 7.19 and 8.8 do not have the fix.",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testDebugAttributeWritesToStream#91799d52": {
   "links_searched": "2026-12-25",
