@@ -54,5 +54,6 @@
   "redis.yml",
   "static-analysis.yml",
   "tests.yml"
- ]
+ ],
+ "scanned_at": "2026-12-23T23:50:38Z"
 }

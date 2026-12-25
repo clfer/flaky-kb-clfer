@@ -32,5 +32,6 @@
  "until": "2026-12-23",
  "workflows": [
   "main.yml"
- ]
+ ],
+ "scanned_at": "2026-12-23T23:50:38Z"
 }

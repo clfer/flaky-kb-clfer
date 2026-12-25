@@ -46,5 +46,6 @@
   "ci-linux.yaml",
   "ci-static-analysis.yaml",
   "ci-windows.yaml"
- ]
+ ],
+ "scanned_at": "2026-12-23T23:50:38Z"
 }

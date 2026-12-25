@@ -94,5 +94,6 @@
  "workflows": [
   "ci.yml",
   "windows-ci.yml"
- ]
+ ],
+ "scanned_at": "2026-12-24T00:46:21Z"
 }
