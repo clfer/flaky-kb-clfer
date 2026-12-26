@@ -4,7 +4,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "pt-01",
   "evidence": [
    "Alone since the isolation: jobs 145625322275 (2026-12-04, pull request of #1181), 145639106672 (2026-12-05, 7.x, green after a re-run), 157997681415 (2026-12-22, green after a re-run).",
    "First of 33 to 35 failures: 2026-10-13 jobs 115485265889, 115487252194 and 115488408862 (three attempts of run 38452081510, 7.x, then green), 115485588037, 115570811707; 2026-10-21 job 119056220217 (7.x, green after a re-run). The nested reports list testWrapperRunnerHandlesBatchSize as failure 1.",
