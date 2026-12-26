@@ -1,5 +1,26 @@
 {
+ "CI-ERROR The operation was canceled.#49f5cc19": {
+  "cause": "batch-size-worker-race",
+  "classification_override": "flaky",
+  "notes": "2026-12-26: triage 2026-12-26: not a GitHub incident. All in Tests jobs, all after the row of F of the batch size cascade, 60 to 100 s into PHPUnit; memory exhaustion by the nested reports is inferred.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "CI-ERROR The runner has received a shutdown signal. This can happen when the runner service is stopped, or a #a6bebfb8": {
+  "cause": "batch-size-worker-race",
+  "classification_override": "flaky",
+  "notes": "2026-12-26: triage 2026-12-26: not a GitHub incident. All in Tests jobs, all after the row of F of the batch size cascade, 60 to 100 s into PHPUnit; memory exhaustion by the nested reports is inferred.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA composer: dist download refused (HTTP 429 or 5xx)#5e03a58d": {
+  "cause": "composer-dist-refused",
+  "notes": "2026-12-26: triage 2026-12-26: CI environment.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\ResultPrinterTest::testGetHeader#8a96e163": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2014-10-10",
@@ -18,21 +39,41 @@
     "title": "Instable test"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\ResultPrinterTest::testTestdoxOutputWithProgress#8a96e163": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\ResultPrinterTest::testTestdoxOutputWithoutProgress#8a96e163": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testBaselineIsRespected#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testCliOptionsThatCouldBeUsedMultipleTimes#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testControlGarbageCollector#8a3ca4a9": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2026-10-16",
@@ -43,30 +84,62 @@
     "title": "Register PHPUnit's garbage collection handler in workers"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testCoveragePhpReportContainsMergedCodeCoverageData#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDependenciesAcrossWorkItemsShareAWorkerWhenNotResolved@a process per file#0682acfc": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDependenciesAcrossWorkItemsShareAWorkerWhenNotResolved@a process per test#190433ee": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDependenciesWithinAClassAreNotResolvedWhenDisabled#ee84c96d": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDeprecationTriggerSpecsAreRespected#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDeprecationsShouldNotRaiseException#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testErrorIsRaisedIfPrivateDirectoryCannotBeCreated#37c94d59": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testExitCodes#95c6b44d": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2018-11-15",
@@ -93,42 +166,90 @@
     "title": "Flaky HHVM+PHPUnit4 tests"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testExitCodesPathWithoutTests#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testExtensionMustRunBeforeDataProvider#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testFunctionalParallelization#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testFunctionalParallelizationWithJunitLogging#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testGroupOptionWithDataProviderAndCodeCoverageEnabled#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testHandleUnexpectedOutput#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testIgnoreAttributes#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testInvalidRetryValueIsIgnored#ff17c858": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testJunitOutputWithoutTests#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testLongDataProviderShouldNotFillUnexpectedOutputFile#9f59d95f": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testOrderByCache#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testParatestEnvironmentVariable#ff17c858": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2018-06-01",
@@ -139,15 +260,27 @@
     "title": "paratest does not work when using default settings"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testParatestEnvironmentVariableWithWrapperRunnerWithoutTestTokens#95c6b44d": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testPassthrus#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testProcessIsolation#ff17c858": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2026-08-12",
@@ -158,69 +291,153 @@
     "title": "fix: `--do-not-cache-result` CLI option is deprecated"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitLoudlyWithCoverage#5295d9ba": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitLoudlyWithCoverage#9f6d7117": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitLoudlyWithoutCoverage#5295d9ba": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitLoudlyWithoutCoverage#9f6d7117": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitSilentlyWithCoverage#5295d9ba": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitSilentlyWithCoverage#9f6d7117": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitSilentlyWithoutCoverage#5295d9ba": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitSilentlyWithoutCoverage#9f6d7117": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitWithoutCoverageSingleProcess#5295d9ba": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitWithoutCoverageSingleProcess#9f6d7117": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenOnlyCoverageFileIsMissingAfterTestExecution#4b40afc6": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenOnlyCoverageFileIsMissingAfterTestExecution#668bc52d": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenResultAndCoverageFilesAreMissingAfterTestExecution#4b40afc6": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenResultAndCoverageFilesAreMissingAfterTestExecution#668bc52d": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenResultFilesAreMissingAfterTestExecution#4b40afc6": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenResultFilesAreMissingAfterTestExecution#668bc52d": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRandomnessIsDeterministic#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testReadPhpunitConfigPhpSectionBeforeLoadingTheSuite#9f59d95f": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testReadPhpunitConfigPhpSectionBeforeLoadingTheSuiteManualBootstrap#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRepeatTakesPrecedenceOverRetry#ff17c858": {
-  "links_searched": "2026-12-25"
+  "classification_override": "real",
+  "links_searched": "2026-12-25",
+  "notes": "triage 2026-12-26: ArgumentCountError from a PHPUnit API change, in every run until the fix: 13.4 (2026-10-03, fixed by #1146) or 13.5 (2026-12-04..05, fixed by #1181).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testResultsAreCorrect#208314a1": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2018-11-15",
@@ -239,9 +456,13 @@
     "title": "paratest does not work when using default settings"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: the expected coverage text no longer matched the padding of a new php-code-coverage; fixed by #1142 (4be9a05) the same day.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testResultsAreCorrect#ff17c858": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2018-11-15",
@@ -260,9 +481,13 @@
     "title": "paratest does not work when using default settings"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRunningFewerTestsThanTheWorkersIsPossible#ff17c858": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2018-11-15",
@@ -281,12 +506,20 @@
     "title": "paratest does not work when using default settings"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testSameBeginningOfName#208314a1": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testSameIssueTriggeredInMultipleProcessesIsReportedOnce#ff17c858": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2026-10-20",
@@ -297,24 +530,48 @@
     "title": "Merge the same issue triggered by tests in different processes"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testShardOnDataProviderShouldReturnCorrectSum#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testShardsWithExtendedAssertions#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testStopOnFailureEndsRunBeforeWholeTestSuite#2a89d83a": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testTimeLimit#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testTokensAreAbsentWhenNoTestTokensIsSpecified#ff17c858": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testWorkerFilesAreInAPrivateDirectoryRemovedAtTheEnd#8a3ca4a9": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2026-12-21",
@@ -325,9 +582,13 @@
     "title": "Wait for workers on a named pipe instead of polling every millisecond"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testWrapperRunnerHandlesBatchSize@Two processes with batchsize = 2 should have 2 pids and 2 tokens#b779733e": {
+  "cause": "batch-size-worker-race",
   "links": [
    {
     "date": "2026-12-21",
@@ -338,9 +599,16 @@
     "title": "Wait for workers on a named pipe instead of polling every millisecond"
    }
   ],
-  "links_searched": "2026-12-25"
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "ParaTest\\Tests\\fixtures\\paratest_only_tests\\EnvironmentTest::testTestTokenVariableIsDefinedCorrectly#ff5ff1cd": {
-  "links_searched": "2026-12-25"
+  "cause": "batch-size-worker-race",
+  "links_searched": "2026-12-25",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "owner": "scan-triage",
+  "status": "triaged"
  }
 }
