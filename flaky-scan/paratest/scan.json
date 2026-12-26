@@ -1,6 +1,7 @@
 {
  "note": "paratestphp/paratest first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. ci.yml is the only workflow that runs tests; its renovate/* branches run on push and on pull request.",
  "repo": "paratestphp/paratest",
+ "stack": "paratest",
  "workflows": [
   "ci.yml"
  ],

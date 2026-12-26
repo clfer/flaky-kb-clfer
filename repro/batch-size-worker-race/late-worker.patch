@@ -1,0 +1,14 @@
+--- a/bin/phpunit-wrapper.php
++++ b/bin/phpunit-wrapper.php
+@@ -2,6 +2,11 @@
+ 
+ declare(strict_types=1);
+ 
++if (getenv('TEST_TOKEN') === '2') {
++    usleep(500000);
++}
++
++
+ use ParaTest\WrapperRunner\ApplicationForWrapperWorker;
+ use ParaTest\WrapperRunner\WrapperWorker;
+ 

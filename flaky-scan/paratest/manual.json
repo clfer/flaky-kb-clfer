@@ -1,17 +1,19 @@
 {
  "CI-ERROR The operation was canceled.#49f5cc19": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "classification_override": "flaky",
-  "notes": "2026-12-26: triage 2026-12-26: not a GitHub incident. All in Tests jobs, all after the row of F of the batch size cascade, 60 to 100 s into PHPUnit; memory exhaustion by the nested reports is inferred.",
+  "notes": "2026-12-26: triage 2026-12-26: not a GitHub incident. All in Tests jobs, all after the row of F of the batch size cascade, 60 to 100 s into PHPUnit; memory exhaustion by the nested reports is inferred.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "CI-ERROR The runner has received a shutdown signal. This can happen when the runner service is stopped, or a #a6bebfb8": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "classification_override": "flaky",
-  "notes": "2026-12-26: triage 2026-12-26: not a GitHub incident. All in Tests jobs, all after the row of F of the batch size cascade, 60 to 100 s into PHPUnit; memory exhaustion by the nested reports is inferred.",
+  "notes": "2026-12-26: triage 2026-12-26: not a GitHub incident. All in Tests jobs, all after the row of F of the batch size cascade, 60 to 100 s into PHPUnit; memory exhaustion by the nested reports is inferred.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "INFRA composer: dist download refused (HTTP 429 or 5xx)#5e03a58d": {
   "cause": "composer-dist-refused",
@@ -59,20 +61,23 @@
   "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testBaselineIsRespected#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testCliOptionsThatCouldBeUsedMultipleTimes#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testControlGarbageCollector#8a3ca4a9": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -85,16 +90,17 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testCoveragePhpReportContainsMergedCodeCoverageData#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDependenciesAcrossWorkItemsShareAWorkerWhenNotResolved@a process per file#0682acfc": {
   "classification_override": "real",
@@ -118,18 +124,20 @@
   "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDeprecationTriggerSpecsAreRespected#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testDeprecationsShouldNotRaiseException#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testErrorIsRaisedIfPrivateDirectoryCannotBeCreated#37c94d59": {
   "classification_override": "real",
@@ -139,6 +147,7 @@
   "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testExitCodes#95c6b44d": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -167,58 +176,65 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testExitCodesPathWithoutTests#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testExtensionMustRunBeforeDataProvider#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testFunctionalParallelization#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testFunctionalParallelizationWithJunitLogging#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testGroupOptionWithDataProviderAndCodeCoverageEnabled#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testHandleUnexpectedOutput#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testIgnoreAttributes#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testInvalidRetryValueIsIgnored#ff17c858": {
   "classification_override": "real",
@@ -228,27 +244,31 @@
   "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testJunitOutputWithoutTests#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testLongDataProviderShouldNotFillUnexpectedOutputFile#9f59d95f": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testOrderByCache#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testParatestEnvironmentVariable#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -261,25 +281,28 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testParatestEnvironmentVariableWithWrapperRunnerWithoutTestTokens#95c6b44d": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testPassthrus#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testProcessIsolation#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -292,9 +315,9 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRaiseExceptionWhenATestCallsExitLoudlyWithCoverage#5295d9ba": {
   "classification_override": "real",
@@ -409,25 +432,28 @@
   "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRandomnessIsDeterministic#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testReadPhpunitConfigPhpSectionBeforeLoadingTheSuite#9f59d95f": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testReadPhpunitConfigPhpSectionBeforeLoadingTheSuiteManualBootstrap#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRepeatTakesPrecedenceOverRetry#ff17c858": {
   "classification_override": "real",
@@ -462,6 +488,7 @@
   "status": "not-flaky"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testResultsAreCorrect#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -482,11 +509,12 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testRunningFewerTestsThanTheWorkersIsPossible#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -507,18 +535,20 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testSameBeginningOfName#208314a1": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testSameIssueTriggeredInMultipleProcessesIsReportedOnce#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -531,46 +561,52 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testShardOnDataProviderShouldReturnCorrectSum#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testShardsWithExtendedAssertions#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testStopOnFailureEndsRunBeforeWholeTestSuite#2a89d83a": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testTimeLimit#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testTokensAreAbsentWhenNoTestTokensIsSpecified#ff17c858": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testWorkerFilesAreInAPrivateDirectoryRemovedAtTheEnd#8a3ca4a9": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -583,11 +619,12 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\Unit\\WrapperRunner\\WrapperRunnerTest::testWrapperRunnerHandlesBatchSize@Two processes with batchsize = 2 should have 2 pids and 2 tokens#b779733e": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links": [
    {
@@ -600,15 +637,16 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "ParaTest\\Tests\\fixtures\\paratest_only_tests\\EnvironmentTest::testTestTokenVariableIsDefinedCorrectly#ff5ff1cd": {
+  "board": "pt-01",
   "cause": "batch-size-worker-race",
   "links_searched": "2026-12-25",
-  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.",
+  "notes": "2026-12-26: triage 2026-12-26: testWrapperRunnerHandlesBatchSize, or a later test of the same process that counted its failure (nested runs shared one TestResult collector until 9b16e738). The occurrence of 2026-09-28 (job 108851672774), where present, is another failure: the output format of php-code-coverage, fixed by #1142.\n2026-12-26: pt-01: in the fixture, each worker waits until the others have started as many classes; test only, branch fix-batch-size-worker-race",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  }
 }

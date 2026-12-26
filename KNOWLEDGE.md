@@ -46,6 +46,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | `debugbar` |
 | `predis` | predis/predis | `main` | `predis-fork` | `pd-NN` | `predis` |
 | `sentry-php` (single fixes) | getsentry/sentry-php | `master` | `sentry-php-fork` | `sen-NN` | `sentry-php` |
+| `paratest` (single fixes) | paratestphp/paratest | `7.x` | `paratest-fork` | `pt-NN` | `paratest` |
 
 - Every record carries `repo`, and `fork_repo` (`clfer/<fork>`) once it has a fix branch: the board has no default for either.
 - `pr/` and `ai/` belong to the symfony stack (user decision 2026-12-03). The Repos tab's document of symfony/symfony covers `symfony` and `pr` (`pipe --all` merges them, each date is the older one); symfony/ai has its own, with the stack `symfony` (user decision 2026-12-24). `flaky-scan/symfony/cache/` holds the old root cache.
