@@ -15,7 +15,7 @@ The method files name these by key (`KNOWLEDGE.md` key **Test runs**), never by 
 | **Windows repro** | Reproducing CI-only and Windows-only flakes on a fork | `WINDOWS-REPRO.md` |
 | **Conventions** | How a target marks flaky tests, its branch rules | `targets/<stack>/README.md`, else its `CHECKLIST.md` |
 | **Test runs** | Test commands, exclusions, known local failures | `targets/<stack>/README.md` and `CHECKLIST.md`; the container: "PHP 8.4 container" below |
-| **PR text** | Whether PRs open as drafts, PR footer, body rules | "PR text" below, then the stack's `CHECKLIST.md`, which wins |
+| **PR text** | Whether PRs open as drafts, PR footer, body rules | "PR text" below; the stack's `CHECKLIST.md` wins |
 | **Patterns** | Signature → cause → fix rows | `targets/<stack>/PATTERNS.md` |
 | **Lessons** | What investigations of a target taught | `targets/<stack>/README.md` |
 | **Fix log** | One line per finished fix | `targets/<stack>/FIXES.md` |
@@ -94,7 +94,9 @@ Pitfalls:
 - Pre-existing local failure on 8.2 in Docker: `XmlUtilsTest::testLoadFile` ("is not readable" expected), because the container runs as root and `chmod 0` doesn't stop root. Ignore it.
 
 ## PR text
-- **No draft PRs (user rule, 2026-11-29):** from the links we prepare, either the PR is ready or the user doesn't open it (`board/README.md` section 4, PR stages); symfony/symfony doesn't accept draft PRs.
+- **The upstream's contribution guidelines win (user rule, 2026-12-26)** over every user rule on what goes upstream: draft or not, branch name, commit and PR text, trailer, footer. The stack's `CHECKLIST.md` states the guideline with its source, and names the user rule it replaces. Never note a guideline there as set aside for a user rule.
+- **Draft or not:** as the checklist says; where the upstream has no rule, not a draft (user rule, 2026-11-29): either the PR is ready or the user doesn't open it. symfony/symfony and laravel refuse drafts; getsentry/sentry-php asks for one first.
+  - **Our own draft** (stacks whose checklist asks for one): stage `created`, summary "Draft open, CI running." until the checks have passed, then "Draft, checks green: the user marks it ready for review." Once it is ready, the usual stages. The record's `summary` says "open it as a draft" while the PR is not open. A draft made by a maintainer stays `maintainer-hold`.
 - **Upstream rules:** the stack's `CHECKLIST.md` (rules with sources and a last-verified date; re-check each one before every PR). Body files and compare URLs are produced by the PR session.
 - **PR footer (user rule, 2026-12-16):** every PR body in a prefilled link (`draft_link`) ends with this block, after a blank line, with `XXX` from the board record's `review_url`. It replaces any other "Generated with" line. Keep the two spaces at the end of the first line (line break).
 
