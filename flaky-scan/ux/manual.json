@@ -1364,6 +1364,14 @@
   "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
   "status": "fix-proposed"
  },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render rectangles#8db81b86": {
+  "board": "ux-10",
+  "cause": "ux-map-firefox-goto-load-timeout",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-26: flaky: page.goto load timeout (30 s) on firefox-latest, job 108737124044 of 2026-09-27, a run read late; same message, file and browser as the other entries of this cause.",
+  "owner": "scan-triage",
+  "status": "fix-proposed"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/accordion/rtl dark#a4325c4d": {
   "classification_override": "real",
   "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
@@ -1857,11 +1865,18 @@
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/avatar/basic dark#a4325c4d": {
+  "board": "ux-11",
   "cause": "ux-toolkit-avatar-image-fallback",
   "classification_override": "flaky",
-  "notes": "triage 2026-12-25: flaky: 36 px differ on both tries, the exact count this cause gives on shadcn/avatar (targets/ux/PATTERNS.md); the only test of the job that failed (645 passed). Matched by the count: the artifact image was not opened.",
+  "fixed_by": {
+   "commits": {
+    "3.x": "4811ba145bc"
+   },
+   "pr": 4566
+  },
+  "notes": "triage 2026-12-25: flaky: 36 px differ on both tries, the exact count this cause gives on shadcn/avatar (targets/ux/PATTERNS.md); the only test of the job that failed (645 passed). Matched by the count: the artifact image was not opened.\n2026-12-26: triage 2026-12-26: failed on 2026-12-24, before #4566 merged (2026-12-25T21:44Z).",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/calendar/date-and-time-picker dark#a4325c4d": {
   "classification_override": "real",

@@ -89,6 +89,12 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 120652261478 | perf/scope-live-component-listeners | js | [40023007327](https://github.com/symfony/ux/actions/runs/40023007327) | **full log** | - | gh api ok |  |
 | 120929739531 | feat/toolkit-common-sortable | browser (8/8) | [40113441457](https://github.com/symfony/ux/actions/runs/40113441457) | **full log** | - | gh api ok |  |
 | 122143006199 | move-tooling-dev-dependencies-to-root | test (7.4, chrome-lowest) | [40490501977](https://github.com/symfony/ux/actions/runs/40490501977) | **full log** | - | gh api ok |  |
+| 124542061856 | Kocal:feat/ux-css | rsbuild / js-packages | [41202892576](https://github.com/symfony/ux/actions/runs/41202892576) | **full log** | - | gh api ok |  |
+| 124542061998 | Kocal:feat/ux-css | encore / js-packages | [41202892576](https://github.com/symfony/ux/actions/runs/41202892576) | **full log** | - | gh api ok |  |
+| 124542062111 | Kocal:feat/ux-css | vite / js-packages | [41202892576](https://github.com/symfony/ux/actions/runs/41202892576) | **full log** | - | gh api ok |  |
+| 124559482041 | Kocal:feat/ux-css | vite / js-packages | [41208873944](https://github.com/symfony/ux/actions/runs/41208873944) | **full log** | - | gh api ok |  |
+| 124559482075 | Kocal:feat/ux-css | encore / js-packages | [41208873944](https://github.com/symfony/ux/actions/runs/41208873944) | **full log** | - | gh api ok |  |
+| 124559482220 | Kocal:feat/ux-css | rsbuild / js-packages | [41208873944](https://github.com/symfony/ux/actions/runs/41208873944) | **full log** | - | gh api ok |  |
 | 124567422691 | feat/ux-css | rsbuild / js-packages | [41211544711](https://github.com/symfony/ux/actions/runs/41211544711) | **full log** | - | gh api ok |  |
 | 124567422755 | feat/ux-css | encore / js-packages | [41211544711](https://github.com/symfony/ux/actions/runs/41211544711) | **full log** | - | gh api ok |  |
 | 124567422788 | feat/ux-css | vite / js-packages | [41211544711](https://github.com/symfony/ux/actions/runs/41211544711) | **full log** | - | gh api ok |  |

@@ -1093,6 +1093,72 @@
   "workflow": "browser-tests.yml"
  },
  {
+  "branch": "Kocal:feat/ux-css",
+  "fetch": "gh api ok",
+  "job": "rsbuild / js-packages",
+  "job_id": 124542061856,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41202892576,
+  "source": "full log",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "Kocal:feat/ux-css",
+  "fetch": "gh api ok",
+  "job": "encore / js-packages",
+  "job_id": 124542061998,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41202892576,
+  "source": "full log",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "Kocal:feat/ux-css",
+  "fetch": "gh api ok",
+  "job": "vite / js-packages",
+  "job_id": 124542062111,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41202892576,
+  "source": "full log",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "Kocal:feat/ux-css",
+  "fetch": "gh api ok",
+  "job": "vite / js-packages",
+  "job_id": 124559482041,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41208873944,
+  "source": "full log",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "Kocal:feat/ux-css",
+  "fetch": "gh api ok",
+  "job": "encore / js-packages",
+  "job_id": 124559482075,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41208873944,
+  "source": "full log",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "Kocal:feat/ux-css",
+  "fetch": "gh api ok",
+  "job": "rsbuild / js-packages",
+  "job_id": 124559482220,
+  "lines": [],
+  "log_host": null,
+  "run_id": 41208873944,
+  "source": "full log",
+  "workflow": "app-bundler.yaml"
+ },
+ {
   "branch": "feat/ux-css",
   "fetch": "gh api ok",
   "job": "rsbuild / js-packages",
