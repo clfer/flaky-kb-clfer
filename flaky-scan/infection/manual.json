@@ -109,6 +109,11 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "FATAL Premature end of PHP process when running Infection\\Tests\\Process\\Runner\\Paralle#27101864": {
+  "notes": "2026-12-26: triage 2026-12-26: PHP fatal error in the code of the branch, in every job or in consecutive runs of it; not the CI environment.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "FATAL Uncaught ColinODell\\Json5\\SyntaxError: Expected ']' instead of '\"' at line 28 co#07393ee9": {
   "classification_override": "real",
   "links": [
@@ -133,10 +138,20 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "FATAL Uncaught Error: Call to private method Infection\\Process\\Factory\\InitialTestsRun#5aa664d7": {
+  "notes": "2026-12-26: triage 2026-12-26: PHP fatal error in the code of the branch, in every job or in consecutive runs of it; not the CI environment.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "FATAL Uncaught TypeError: Infection\\TestFramework\\PhpUnit\\Adapter\\PhpUnitAdapter::__co#9b5fdd93": {
   "classification_override": "real",
   "links_searched": "2026-12-26",
   "notes": "2026-12-26: triage 2026-12-26: PHP error in the code of the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught Webmozart\\Assert\\InvalidArgumentException: The source directories canno#7c09a6c0": {
+  "notes": "2026-12-26: triage 2026-12-26: PHP fatal error in the code of the branch, in every job or in consecutive runs of it; not the CI environment.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
