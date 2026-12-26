@@ -1,4 +1,5 @@
 {
+ "on_hold": "2026-12-26",
  "stack": "laravel",
  "parked": "the first pull requests have not landed yet (user, 2026-12-25)",
  "candidate_min_branches": 2,
