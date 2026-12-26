@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dirs:
-        description: State directories, separated by spaces (empty = all but "nightly" false)
+        description: State directories, separated by spaces (empty = all but "nightly" false and those on hold)
         default: ''
       overlap:
         description: Days before the last scan that are read again (empty = 3, 14 on Sundays)
