@@ -22,7 +22,8 @@ The same race in `isEnabled()`, which `stalenessOf()` calls, gives the "Node wit
 | async script that calls back at once | 342 | 41 |
 | sync script | 586 | 0 |
 | `isEnabled()` | 202 | 23 |
-| `isEnabled()`, with the fixed condition | 199 | 0 (21 taken as stale) |
+
+The second fix avoids `isEnabled()`: it removes the old message, clicks, then looks for a message. On another small page (independent review), the old check failed 15 times in 147 page changes, this sequence 0 in 125.
 
 In the tests, one replacement hits rarely, so the page is replaced 20 times, 150 ms apart, before the real one:
 
@@ -31,7 +32,15 @@ In the tests, one replacement hits rarely, so the page is replaced 20 times, 150
     <kb>/targets/phpmyadmin/selenium.sh test pma tests/end-to-end/ServerSettingsTest.php testHide
     <kb>/targets/phpmyadmin/selenium.sh test pma tests/end-to-end/ExportTest.php 'testDbExport.*#0'
 
-Before the fix 3/3 fail, with the CI message and calls; after it 3/3 pass. This repeats the race, it does not show how often one replacement hits. With 60 replacements 10 ms apart the sync script fails too ("timeout"), once the driver's own retries are used up: a real page change replaces the page once.
+Before the fix 3/3 fail, with the CI message and calls; after it 3/3 pass (both versions of the fix). This repeats the race, it does not show how often one replacement hits. With 60 replacements 10 ms apart the sync script fails too ("timeout"), once the driver's own retries are used up: a real page change replaces the page once.
+
+On the real settings page with the form sent 4 to 25 ms late, one page change gave both CI errors, rarely: 1 script timeout in 27 first saves; the Node error in 0 of 37, then 1 of 72 later saves. Another try, in the independent review: 0 of 28.
 
 ## Fix and verification
-Branch `fix-waitajax-page-load`: `waitAjax()` polls `AJAX.active` with sync scripts, for up to 30 s as before; `waitUntilElementIsStale()` takes the "Node with given id" error as stale. No assertion removed or weakened. Mutations: preferences not saved, both `testHide…` tests fail on the hidden element; CSV export without rows, `testDbExport` fails on `1,2`. End-to-end suite of `master` with the fix, unmodified page: 21 files, 61 tests, all pass. Independent review: GREEN on 12dc0c5a04 (repro and mutations confirmed; `isEnabled()` alone 8 errors in 69 page changes before, 0 in 68 after; suite 61/61).
+Branch `fix-waitajax-page-load`, commit 9834f24d06:
+- `waitAjax()` polls `AJAX.active` with sync scripts, for up to 30 s as before.
+- `ServerSettingsTest::saveConfig()` removes the old `.alert-success` from the page before the click on Apply, then waits for one, up to 30 s instead of 5: it can only come from the new page. It no longer calls `waitAjax()` nor `waitUntilElementIsStale()`, which had no other caller and is removed.
+
+No assertion removed or weakened. Mutations: preferences not saved, both `testHide…` tests fail on the hidden element; second save never submitted, both time out at it; empty export, the 3 `testTableExport` cases fail. On the real settings page with the late form, 0 of 30 first saves and 0 of 36 later ones fail: too few to prove the fix, but the calls that failed are gone. End-to-end suite of `master` with the fix, unmodified page: 21 files, 61 tests, all pass. Independent review: GREEN on 9834f24d06 (`replace-many.js` 3/3 fail before and 0/3 after, mutations confirmed, suite 61/61).
+
+**First version, dropped (12dc0c5a04, 2026-12-26):** it kept `waitUntilElementIsStale()` and took the "Node with given id" error as stale, recognised by its message. The wording of a driver's message is no contract and can change without notice (user decision): change the sequence so that the failing call is not made, rather than interpret its error.
