@@ -1,0 +1,3648 @@
+{
+ "/home/runner/work/infection/infection/src/TestFramework/PhpUnit/Config/XmlConfigurationManipulator.php:332#066bd07a": {
+  "cause": "remote-xsd-unit-test",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "1928e4b390a"
+   },
+   "merged_at": "2026-12-25T16:15:16Z",
+   "pr": 4044
+  },
+  "notes": "2026-12-26: triage 2026-12-26: live download of a schema; fixed by #4044, a tool update that also changed this data set.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "/home/runner/work/infection/infection/src/TestFramework/PhpUnit/Config/XmlConfigurationManipulator.php:332#2cb08bdd": {
+  "cause": "remote-xsd-unit-test",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "1928e4b390a"
+   },
+   "merged_at": "2026-12-25T16:15:16Z",
+   "pr": 4044
+  },
+  "notes": "2026-12-26: triage 2026-12-26: live download of a schema; fixed by #4044, a tool update that also changed this data set.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "/home/runner/work/infection/infection/src/TestFramework/PhpUnit/Config/XmlConfigurationManipulator.php:332#4e6ecd78": {
+  "cause": "remote-xsd-unit-test",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "1928e4b390a"
+   },
+   "merged_at": "2026-12-25T16:15:16Z",
+   "pr": 4044
+  },
+  "notes": "2026-12-26: triage 2026-12-26: live download of a schema; fixed by #4044, a tool update that also changed this data set.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "/home/runner/work/infection/infection/src/TestFramework/PhpUnit/Config/XmlConfigurationManipulator.php:332#d7d43365": {
+  "cause": "e2e-phpunit-schema-download",
+  "classification_override": "flaky",
+  "notes": "2026-12-26: triage 2026-12-26: schema.phpunit.de did not answer.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "D:/a/infection/infection/tests/phpunit/EngineTest.php:209#257499eb": {
+  "classification_override": "real",
+  "notes": "2026-12-26: triage 2026-12-26: PHP error in the code of the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "D:/a/infection/infection/tests/phpunit/Reporter/Html/StrykerHtmlReportBuilderTest.php:114#249c8c71": {
+  "classification_override": "real",
+  "notes": "2026-12-26: triage 2026-12-26: Windows only, a test its branch adds; green at the next push.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Declaration of Infection\\TestFramework\\PhpUnit\\Adapter\\PhpUnitAdapterFactory::cr#dd06062f": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-09-02",
+    "matched": "cr",
+    "number": 3549,
+    "pr": true,
+    "state": "closed",
+    "title": "feat(source): Add source symbol selection"
+   },
+   {
+    "date": "2026-08-29",
+    "matched": "cr",
+    "number": 3529,
+    "pr": true,
+    "state": "closed",
+    "title": "fix!(test-framework): Make mutant memory limiting a test framework implementation detail"
+   },
+   {
+    "date": "2026-08-27",
+    "matched": "cr",
+    "number": 3518,
+    "pr": true,
+    "state": "closed",
+    "title": "feat(test-framework): Introduce TestFrameworkFactory"
+   },
+   {
+    "date": "2026-07-06",
+    "matched": "cr",
+    "number": 3341,
+    "pr": true,
+    "state": "closed",
+    "title": "test: Capture PHPStan failing due to the PHPUnit memory limit"
+   },
+   {
+    "date": "2026-07-05",
+    "matched": "cr",
+    "number": 3327,
+    "pr": true,
+    "state": "closed",
+    "title": "Add AGENTS.md"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: PHP error in the code of the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Infection\\Tests\\Process\\Runner\\Paralle#27101864": {
+  "notes": "2026-12-26: triage 2026-12-26: PHP fatal error in the code of the branch, in every job or in consecutive runs of it; not the CI environment.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught ColinODell\\Json5\\SyntaxError: Expected ']' instead of '\"' at line 28 co#07393ee9": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2017-09-01",
+    "matched": "Uncaught ColinODell\\Json5\\SyntaxError: Expected ']' instead of '\"' at line 28 co Uncaught",
+    "number": 28,
+    "pr": true,
+    "state": "closed",
+    "title": "Added option '-c|--configuration' for custom configuration file path."
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: a JSON5 syntax error in one commit of a stack of 8 branches, pushed together on 2026-10-20; the next push of each is green.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught DIContainer\\Exception: Unknown service \"Infection\\TestFramework\\PhpUnit#5dae9ad4": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: PHP error in the code of the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught Error: Call to private method Infection\\Process\\Factory\\InitialTestsRun#5aa664d7": {
+  "notes": "2026-12-26: triage 2026-12-26: PHP fatal error in the code of the branch, in every job or in consecutive runs of it; not the CI environment.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught TypeError: Infection\\TestFramework\\PhpUnit\\Adapter\\PhpUnitAdapter::__co#9b5fdd93": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: PHP error in the code of the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "FATAL Uncaught Webmozart\\Assert\\InvalidArgumentException: The source directories canno#7c09a6c0": {
+  "notes": "2026-12-26: triage 2026-12-26: PHP fatal error in the code of the branch, in every job or in consecutive runs of it; not the CI environment.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "INFRA GitHub: unreachable from the runner#5e03a58d": {
+  "cause": "github-unreachable",
+  "notes": "2026-12-26: triage 2026-12-26: CI environment, one incident.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA box: download failed#5e03a58d": {
+  "cause": "ci-tool-download",
+  "notes": "2026-12-26: triage 2026-12-26: CI environment.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA composer: download failed#5e03a58d": {
+  "cause": "composer-download-refused",
+  "notes": "2026-12-26: triage 2026-12-26: CI environment.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA mago: binary download failed#5e03a58d": {
+  "cause": "mago-binary-download",
+  "notes": "2026-12-26: triage 2026-12-26: CI environment.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA pie: not installed by setup-php (download answered Not Found)#5e03a58d": {
+  "cause": "ci-tool-download",
+  "notes": "2026-12-26: triage 2026-12-26: CI environment.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Infection/Tests/Git/CommandLineGitIntegrationTest#b3a4a163": {
+  "classification_override": "real",
+  "notes": "2026-12-26: triage 2026-12-26: not a failure: PHPUnit lists the class under \"There was 1 skipped test suite\", a section the scanner does not know. The class is skipped when the clone is too shallow.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\BenchmarkSmokeTest::test_all_the_benchmarks_can_be_executed@MutationGenerator#44aa06c7": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2021-10-15",
+    "matched": "test_all_the_benchmarks_can_be_executed",
+    "number": 1596,
+    "pr": true,
+    "state": "closed",
+    "title": "Run integration tests after E2E ones"
+   },
+   {
+    "date": "2020-03-19",
+    "matched": "test_all_the_benchmarks_can_be_executed",
+    "number": 1183,
+    "pr": true,
+    "state": "closed",
+    "title": "Implements dry-run mode"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: a JSON5 syntax error in one commit of a stack of 8 branches, pushed together on 2026-10-20; the next push of each is green.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\BenchmarkSmokeTest::test_all_the_benchmarks_can_be_executed@Tracing#1959a6b5": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2021-10-15",
+    "matched": "test_all_the_benchmarks_can_be_executed",
+    "number": 1596,
+    "pr": true,
+    "state": "closed",
+    "title": "Run integration tests after E2E ones"
+   },
+   {
+    "date": "2020-03-19",
+    "matched": "test_all_the_benchmarks_can_be_executed",
+    "number": 1183,
+    "pr": true,
+    "state": "closed",
+    "title": "Implements dry-run mode"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: PHP error in the code of the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\BenchmarkSmokeTest::test_all_the_benchmarks_can_be_executed@Tracing#953f62d9": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2021-10-15",
+    "matched": "test_all_the_benchmarks_can_be_executed",
+    "number": 1596,
+    "pr": true,
+    "state": "closed",
+    "title": "Run integration tests after E2E ones"
+   },
+   {
+    "date": "2020-03-19",
+    "matched": "test_all_the_benchmarks_can_be_executed",
+    "number": 1183,
+    "pr": true,
+    "state": "closed",
+    "title": "Implements dry-run mode"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: type error (`TypeError: Infection\\TestFramework\\PhpUnit\\Adapter\\PhpUnitAdapter::__construct()`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Command\\Git\\GitDiffCommandTest::test_it_writes_only_the_diff_to_stdout@default base and filter with console markup in the source#506598ec": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: path separators on Windows (D:\\ against D:/), in the one Windows job, for each commit of these branches until corrected.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Command\\Git\\GitDiffCommandTest::test_it_writes_only_the_diff_to_stdout@explicit base and filter with no changes#506598ec": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: path separators on Windows (D:\\ against D:/), in the one Windows job, for each commit of these branches until corrected.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Command\\Git\\GitDiffRootCommandTest::test_it_prints_the_root_and_sends_diagnostics_to_stderr@explicit root in verbose mode#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: path separators on Windows (D:\\ against D:/), in the one Windows job, for each commit of these branches until corrected.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Command\\ListSourcesCommand\\ListSourcesCommandTest::test_it_lists_files_for_positional_path_filters@absolute source directory with trailing slash#677954a6": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: path separators on Windows (D:\\ against D:/), in the one Windows job, for each commit of these branches until corrected.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Command\\ListSourcesCommand\\ListSourcesCommandTest::test_it_lists_source_files_for_directory_filters@absolute source directory with trailing slash#677954a6": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: path separators on Windows (D:\\ against D:/), in the one Windows job, for each commit of these branches until corrected.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Command\\ListSourcesCommand\\ListSourcesCommandTest::test_it_lists_source_files_in_an_absolute_directory_with_a_trailing_slash#677954a6": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: path separators on Windows (D:\\ against D:/), in the one Windows job, for each commit of these branches until corrected.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Command\\RunCommandTest::test_it_reports_when_no_source_to_mutate_was_found_without_a_filter#d636a3db": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: the message wraps differently on Windows; green at the next push.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\ApplicationTest::test_it_renders_git_diff_failures@normal#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: line endings on Windows, in the one Windows job, until corrected on the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\ApplicationTest::test_it_renders_git_diff_failures@quiet#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: line endings on Windows, in the one Windows job, until corrected on the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Custom_Mutator#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Custom_Mutator#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Custom_tmp_dir#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Custom_tmp_dir#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Example_Test#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Example_Test#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Exception_Code#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Exception_Code#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Exclude_By_Folder#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Exclude_By_Folder#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Exclude_by_file_name#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Exclude_by_file_name#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Github1735#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Github1735#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Ignore_All_Mutations#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Ignore_All_Mutations#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Ignore_Specific_Mutations#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Ignore_Specific_Mutations#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Multiline_Statement#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Multiline_Statement#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PCOV_Directory#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PCOV_Directory#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit9_Custom_Config_Dir#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_09-3#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_09-3#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_10-1#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_10-1#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_Custom_Config_Dir#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_Hidden_Dependency#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_Hidden_Dependency#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_XSD_Validation#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PHPUnit_XSD_Validation#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PSR_0_Autoloader#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PSR_0_Autoloader#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PhpUnit_Depends_Order#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@PhpUnit_Depends_Order#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Save_PHPUnit_Bootstrap_File#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Source_Directories_Config#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Source_Directories_Config#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Stream_Wrapper_Execution#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Stream_Wrapper_Execution#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@StyleTag#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@StyleTag#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@SymfonyBridge#0ab46dd2": {
+  "cause": "e2e-phpunit-schema-download",
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: the occurrence of 2026-12-17 (job 154676686381): schema.phpunit.de answered 503. The one of 2026-11-28 (job 140995441124) is a bug of its branch: unknown service AgentGuidanceReporterBuilder.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@SymfonyBridge#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Syntax_Error_PHPUnit#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Syntax_Error_PHPUnit#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Test_Framework_Options_Config#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Test_Framework_Options_Config#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Test_PHP_Options_Config#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Test_PHP_Options_Config#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@TimeoutSkipped#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@TimeoutSkipped#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@TimeoutSkippedByFastestTest#0ab46dd2": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: unknown service AgentGuidanceReporterBuilder: a bug of the branch, every scenario fails.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@TimeoutSkippedByFastestTest#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_configure_command_if_no_configuration#b2778a41": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2018-05-11",
+    "matched": "test_it_runs_configure_command_if_no_configuration",
+    "number": 344,
+    "pr": false,
+    "state": "closed",
+    "title": "Big difference between MSI for phpdbg and Xdebug"
+   }
+  ],
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule D suggested, confirmed by scan-triage: engine error in every failure: PHP or SQL syntax error (`ParseError`)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Differ\\ChangedLinesParserTest::test_it_parses_the_changed_lines_of_a_diff@escaped backslashes#ccf814b8": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule T suggested, confirmed by scan-triage: tests/phpunit/Differ/ChangedLinesParserTest.php changed by every failing commit since its merge-base: 2a55ddf38a (merge-base 09d11dbeee with master), caad63b3ea (merge-base 354aa0ce48 with master)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Logger\\MutationGeneration\\ConsoleProgressBarLoggerTest::test_it_flushes_diagnostics_after_finishing_the_progress_bar@an empty buffer adds no newline#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: line endings on Windows, in the one Windows job, until corrected on the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Logger\\MutationGeneration\\ConsoleProgressBarLoggerTest::test_it_flushes_diagnostics_after_finishing_the_progress_bar@buffered diagnostics appear below the finished progress bar#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: line endings on Windows, in the one Windows job, until corrected on the branch.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\Reporter\\Html\\StrykerHtmlReportBuilderTest::test_it_converts_the_source_code_to_utf8#3afb6ddc": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: Windows only, a test its branch adds; green at the next push.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\TestFramework\\PhpUnit\\Config\\XmlConfigurationManipulatorTest::test_it_passes_validation_by_xsd@remote XSD#880e3c43": {
+  "cause": "remote-xsd-unit-test",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "1928e4b390a"
+   },
+   "merged_at": "2026-12-25T16:15:16Z",
+   "pr": 4044
+  },
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: live download of a schema; fixed by #4044, a tool update that also changed this data set.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Infection\\Tests\\TestFramework\\PhpUnit\\Config\\XmlConfigurationManipulatorTest::test_it_rejects_an_invalid_schema_location@directory#c5d56ff5": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule T suggested, confirmed by scan-triage: tests/phpunit/TestFramework/PhpUnit/Config/XmlConfigurationManipulatorTest.php changed by every failing commit since its merge-base: 0bac01df25 (merge-base e14bff70d8 with master)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\TestFramework\\PhpUnit\\Config\\XmlConfigurationManipulatorTest::test_it_rejects_an_invalid_schema_location@empty#c5d56ff5": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: rule T suggested, confirmed by scan-triage: tests/phpunit/TestFramework/PhpUnit/Config/XmlConfigurationManipulatorTest.php changed by every failing commit since its merge-base: 0bac01df25 (merge-base e14bff70d8 with master)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Infection\\Tests\\TestFramework\\PhpUnit\\Config\\XmlConfigurationManipulatorTest::test_it_validates_xml_by_xsd@remote XSD#9388e36c": {
+  "cause": "remote-xsd-unit-test",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "1928e4b390a"
+   },
+   "merged_at": "2026-12-25T16:15:16Z",
+   "pr": 4044
+  },
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: live download of a schema; fixed by #4044, a tool update that also changed this data set.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Infection\\Tests\\Testing\\SingletonContainerTest::test_it_uses_the_git_project_root_from_a_subdirectory#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-26",
+  "notes": "2026-12-26: triage 2026-12-26: path separators on Windows (D:\\ against D:/), in the one Windows job, for each commit of these branches until corrected.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "STEP e2e Combined_Evaluation_Text_Report#80437a44": {
+  "cause": "phpstan-shared-tmp-container",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "6fc1f3aefb2"
+   },
+   "merged_at": "2026-12-22T21:31:22Z",
+   "pr": 4037
+  },
+  "notes": "2026-12-26: triage 2026-12-26: PHPStan crash on a shared temporary directory, counted as a kill; fixed by #4037. #4038 also stops counting such a crash as a kill.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "STEP e2e PHPStan_Baseline#80437a44": {
+  "cause": "phpstan-shared-tmp-container",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "6fc1f3aefb2"
+   },
+   "merged_at": "2026-12-22T21:31:22Z",
+   "pr": 4037
+  },
+  "notes": "2026-12-26: triage 2026-12-26: PHPStan crash on a shared temporary directory, counted as a kill; fixed by #4037. #4038 also stops counting such a crash as a kill.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "STEP e2e PHPStan_Integration#80437a44": {
+  "cause": "phpstan-shared-tmp-container",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "6fc1f3aefb2"
+   },
+   "merged_at": "2026-12-22T21:31:22Z",
+   "pr": 4037
+  },
+  "notes": "2026-12-26: triage 2026-12-26: PHPStan crash on a shared temporary directory, counted as a kill; fixed by #4037. #4038 also stops counting such a crash as a kill.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "STEP e2e PHPStan_Memory_Limit#80437a44": {
+  "cause": "phpstan-shared-tmp-container",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "6fc1f3aefb2"
+   },
+   "merged_at": "2026-12-22T21:31:22Z",
+   "pr": 4037
+  },
+  "notes": "2026-12-26: triage 2026-12-26: PHPStan crash on a shared temporary directory, counted as a kill; fixed by #4037. #4038 also stops counting such a crash as a kill.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "STEP e2e PHPUnit_10-1#80437a44": {
+  "cause": "e2e-mutant-timeout-slow-runner",
+  "classification_override": "flaky",
+  "notes": "2026-12-26: triage 2026-12-26: one mutant timed out instead of being killed.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "STEP e2e PHPUnit_13-3#80437a44": {
+  "cause": "phpunit-config-validation-2s",
+  "classification_override": "flaky",
+  "notes": "2026-12-26: triage 2026-12-26: the occurrence of 2026-11-28 only. Those of 2026-10-02 are a PHPUnit 13.3 release that refused the generated executionOrder (fixed by #3611); 2026-10-05 (job 111568790861) also fails PHPUnit_09-3, whose mutant count its branch changes.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "STEP e2e SymfonyBridge#80437a44": {
+  "cause": "e2e-phpunit-schema-download",
+  "classification_override": "flaky",
+  "notes": "2026-12-26: triage 2026-12-26: schema.phpunit.de did not answer.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "STEP e2e TimeoutSkipped#80437a44": {
+  "cause": "e2e-mutant-timeout-slow-runner",
+  "classification_override": "flaky",
+  "notes": "2026-12-26: triage 2026-12-26: one mutant timed out instead of being killed.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "note": "infection/infection first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. Workflows that run its own tests: tests.yaml, e2e-tests.yaml, benchmarks.yaml (its Tests job). Left out: mt.yaml (no failed run), mt-annotations.yaml (a mutation-score gate on the lines of the pull request), autoreview.yaml (lint and static analysis). Parsers step and ci_error stay off: every e2e job prints composer `requirements could not be resolved` errors that its step ignores (`|| true`).",
+ "repo": "infection/infection",
+ "workflows": [
+  "tests.yaml",
+  "e2e-tests.yaml",
+  "benchmarks.yaml"
+ ],
+ "events": [
+  "push",
+  "pull_request",
+  "merge_group"
+ ],
+ "maintained_branches": [
+  "master"
+ ],
+ "base_branch": "master",
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "failed_step",
+   "infra"
+  ],
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "Infection\\Benchmark\\",
+    "tests/benchmark/"
+   ],
+   [
+    "Infection\\Tests\\",
+    "tests/phpunit/"
+   ]
+  ],
+  "failed_step": {
+   "rules": [
+    [
+     "exit 1",
+     "",
+     "setup",
+     "status job (another job of the run failed)"
+    ],
+    [
+     "",
+     "Parse error: +syntax error",
+     "setup",
+     "PHP parse error"
+    ],
+    [
+     "make test-e2e",
+     "file could not be downloaded \\(HTTP/[\\d.]+ (?:429|5\\d\\d)",
+     "infra",
+     "composer: download failed"
+    ],
+    [
+     "make test-e2e",
+     "^\\./PHPStan_Integration\\s*$",
+     "setup",
+     "e2e PHPStan_Integration"
+    ],
+    [
+     "make test-e2e",
+     "^\\./PHPStan_Memory_Limit\\s*$",
+     "setup",
+     "e2e PHPStan_Memory_Limit"
+    ],
+    [
+     "make test-e2e",
+     "^\\./PHPStan_Baseline\\s*$",
+     "setup",
+     "e2e PHPStan_Baseline"
+    ],
+    [
+     "make test-e2e",
+     "^\\./PHPStan_Custom_Executable_Path\\s*$",
+     "setup",
+     "e2e PHPStan_Custom_Executable_Path"
+    ],
+    [
+     "make test-e2e",
+     "^\\./Combined_Evaluation_Text_Report\\s*$",
+     "setup",
+     "e2e Combined_Evaluation_Text_Report"
+    ],
+    [
+     "make test-e2e",
+     "^\\./SymfonyBridge\\s*$",
+     "setup",
+     "e2e SymfonyBridge"
+    ],
+    [
+     "make test-e2e",
+     "^\\./PHPUnit_13-3\\s*$",
+     "setup",
+     "e2e PHPUnit_13-3"
+    ],
+    [
+     "make test-e2e",
+     "^\\./PHPUnit_10-1\\s*$",
+     "setup",
+     "e2e PHPUnit_10-1"
+    ],
+    [
+     "make test-e2e",
+     "^\\./TimeoutSkipped\\s*$",
+     "setup",
+     "e2e TimeoutSkipped"
+    ],
+    [
+     "make test-e2e",
+     "^\\./Mago_Baseline\\s*$",
+     "setup",
+     "e2e Mago_Baseline"
+    ],
+    [
+     "make test-e2e",
+     "^\\./[A-Za-z0-9_-]+\\s*$",
+     "setup",
+     "e2e script: a tests/e2e directory failed"
+    ],
+    [
+     "make",
+     "The data provider specified for .* is invalid|The data provider \\S+ specified",
+     "setup",
+     "PHPUnit: invalid data provider"
+    ],
+    [
+     "make",
+     "The data provider ",
+     "setup",
+     "PHPUnit: invalid data provider"
+    ],
+    [
+     "make",
+     "Allowed memory size of \\d+ bytes exhausted",
+     "setup",
+     "PHP memory exhausted before the tests' results"
+    ],
+    [
+     "make",
+     "attribute, but no matching parent method exists",
+     "setup",
+     "PHP fatal error: #[Override] without a parent"
+    ],
+    [
+     "make compile",
+     "file could not be downloaded \\(HTTP/[\\d.]+ (?:429|5\\d\\d)",
+     "infra",
+     "composer: download failed"
+    ],
+    [
+     "make compile",
+     "\\.tools/box\\] Error 4",
+     "infra",
+     "box: download failed"
+    ],
+    [
+     "make",
+     "No tests executed!",
+     "setup",
+     "PHPUnit: no tests executed"
+    ],
+    [
+     "",
+     "Can't find 'action\\.yml'",
+     "setup",
+     "GitHub Actions: local action missing on the branch"
+    ],
+    [
+     "make compile",
+     "could not be resolved to an installable set",
+     "setup",
+     "composer: requirements could not be resolved"
+    ],
+    [
+     "vendor/bin/mago --version",
+     "Failed to download mago binary",
+     "infra",
+     "mago: binary download failed"
+    ],
+    [
+     "sudo pie install",
+     "",
+     "infra",
+     "pie: not installed by setup-php (download answered Not Found)"
+    ],
+    [
+     "actions/checkout",
+     "unable to access",
+     "infra",
+     "GitHub: unreachable from the runner"
+    ],
+    [
+     "composer",
+     "could not be downloaded|HTTP/[\\d.]+ 5\\d\\d|curl error|Operation timed out|Failed to download \\S+ from dist",
+     "infra",
+     "composer: download failed"
+    ],
+    [
+     "composer",
+     "is locked to version|could not be resolved to an installable set",
+     "setup",
+     "composer: requirements could not be resolved"
+    ]
+   ]
+  }
+ },
+ "since": "2026-09-27",
+ "until": "2026-12-25",
+ "scanned_at": "2026-12-26T01:51:21Z"
+}

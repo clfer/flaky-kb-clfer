@@ -1,0 +1,72 @@
+{
+ "note": "paratestphp/paratest first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. ci.yml is the only workflow that runs tests; its renovate/* branches run on push and on pull request.",
+ "repo": "paratestphp/paratest",
+ "workflows": [
+  "ci.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "7.x"
+ ],
+ "base_branch": "7.x",
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "failed_step",
+   "infra",
+   "ci_error"
+  ],
+  "ci_errors": true,
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "ParaTest\\Tests\\",
+    "test/"
+   ]
+  ],
+  "infra": [
+   [
+    "file could not be downloaded \\(HTTP/[\\d.]+ (?:429|5\\d\\d)",
+    "INFRA composer: dist download refused (HTTP 429 or 5xx)"
+   ]
+  ],
+  "failed_step": {
+   "rules": [
+    [
+     "composer validate",
+     "",
+     "setup",
+     "composer validate"
+    ],
+    [
+     "composer-normalize",
+     "",
+     "setup",
+     "composer-normalize"
+    ],
+    [
+     "composer-require-checker",
+     "",
+     "setup",
+     "composer-require-checker"
+    ],
+    [
+     "vendor/bin/phpcs",
+     "",
+     "setup",
+     "code style (phpcs)"
+    ]
+   ]
+  }
+ },
+ "since": "2026-09-27",
+ "until": "2026-12-25",
+ "scanned_at": "2026-12-25T23:19:50Z"
+}

@@ -1,0 +1,33 @@
+{
+ "batch-size-worker-race": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "Alone since the isolation: jobs 145625322275 (2026-12-04, pull request of #1181), 145639106672 (2026-12-05, 7.x, green after a re-run), 157997681415 (2026-12-22, green after a re-run).",
+   "First of 33 to 35 failures: 2026-10-13 jobs 115485265889, 115487252194 and 115488408862 (three attempts of run 38452081510, 7.x, then green), 115485588037, 115570811707; 2026-10-21 job 119056220217 (7.x, green after a re-run). The nested reports list testWrapperRunnerHandlesBatchSize as failure 1.",
+   "Runner shut down after the same row of F: jobs 131463116549, 131472382849 (2026-11-12), 136207133545 (11-20), 137550022980 (11-23), 138759219360 (11-24), 141262030515, 141488146242 (11-29); 4 of these 7 runs green after a re-run. These logs do not name the test.",
+   "None in the window before #1149 (2026-10-13), which cut the polling interval from 10 ms to 1 ms; #1152 reverted #1150 the next day for \"too many CI failures\", and the failure came back."
+  ],
+  "fix_idea": "In the test: make the split certain instead of assumed, e.g. the first class of each worker waits until both tokens have written their file, or for two processes assert what batch size guarantees (no pid ran more than 2 classes, both tokens used) rather than exactly 2 pids. Keep the exact counts of the one-process data sets. Not in WrapperRunner: restarting the fast worker is the documented behaviour.",
+  "mechanism": "The data set 'Two processes with batchsize = 2 should have 2 pids and 2 tokens' gives 4 test classes to 2 workers and expects each to take 2. WrapperRunner::assignAllPendingTests() gives a class to whichever worker is free: when one worker starts late, the other finishes its 2 classes while one is still pending, reaches the batch size and is restarted (destroyWorker, startWorker), hence a third pid: 'actual size 3 matches expected size 2'. Read in the code at 7.x HEAD; the late start itself is inferred, no log shows it. Until 9b16e738 (2026-12-05), which made TestBase isolate PHPUnit's TestResult collector, this one failure then failed 30 to 60 later tests of the class: each nested run counted it as its own. Every report embeds the previous ones, so the output about doubles at each failure; the 7 jobs of November whose runner received a shutdown signal show the same row of F, and likely ran out of memory (inferred, no log says so).",
+  "ticket": "",
+  "title": "testWrapperRunnerHandlesBatchSize: a worker that starts late makes the other one restart"
+ },
+ "composer-dist-refused": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "job 113146431336, 2026-10-08, one of the 6 Tests jobs of its run"
+  ],
+  "fix_idea": "",
+  "mechanism": "GitHub rate-limited the download of a package archive during `composer install`; no test ran.",
+  "ticket": "",
+  "title": "composer dist download refused by codeload.github.com (HTTP 429)"
+ }
+}

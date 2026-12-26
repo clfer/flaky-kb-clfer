@@ -1,0 +1,134 @@
+{
+ "ci-tool-download": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "pie: 4 runs, 2026-11-30..12-01",
+   "box: job 129481803406, 2026-11-09"
+  ],
+  "fix_idea": "",
+  "mechanism": "setup-php saved the text of a \"Not Found\" answer as /usr/local/bin/pie, and `sudo pie install` then failed; the Makefile could not fetch box.phar with wget.",
+  "ticket": "",
+  "title": "CI tools not downloaded: pie (Not Found page saved as the program), box"
+ },
+ "composer-download-refused": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "see the runs of the card, 2026-09-30..12-25"
+  ],
+  "fix_idea": "",
+  "mechanism": "Composer could not fetch package metadata or archives while installing dependencies; no test ran, or an e2e directory could not install its own.",
+  "ticket": "",
+  "title": "Composer downloads refused or cut: codeload.github.com (429), packagist, raw.githubusercontent.com (503)"
+ },
+ "e2e-mutant-timeout-slow-runner": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "TimeoutSkipped: job 137592169853, 2026-11-23, pull request of a phpstan update: Killed 1 instead of 2, Timed Out 2 instead of 1.",
+   "PHPUnit_10-1: job 156152987323, 2026-12-20, master: Killed 44 instead of 45, Timed Out 1 instead of 0."
+  ],
+  "fix_idea": "TimeoutSkipped: a wider gap between the sleep and the timeout, keeping one mutant that surely passes it. PHPUnit_10-1: find which mutant came near 25 s before changing anything; one failure is not enough to raise the timeout.",
+  "mechanism": "expected-output.txt of these scenarios gives an exact number of killed and timed out mutants. In TimeoutSkipped the source sleeps 1 s and the timeout is 2 s: a mutant that keeps the 1 s sleep has 1 s left for PHP and PHPUnit to start and run. In PHPUnit_10-1 the timeout is 25 s and one mutant went over it once. 4 directories run at a time on the runner. The slow runner is inferred: the logs show only that one mutant moved from Killed to Timed Out.",
+  "ticket": "",
+  "title": "e2e expected summaries depend on how fast a mutant runs"
+ },
+ "e2e-phpunit-schema-download": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "5 jobs of 5 runs, 2026-12-17..19: 154403214262 (no status), 154676675457 (504), 154676623531 (522), 154676686381 (503, through E2ETest), 155886380257 (522, master); 154676623531 green after a re-run of its run.",
+   "Still on master 2026-12-25: SymfonyBridge and SymfonyFlex are the two e2e directories whose phpunit.xml names that site. No failure of SymfonyFlex in the window."
+  ],
+  "fix_idea": "Point noNamespaceSchemaLocation of tests/e2e/SymfonyBridge/phpunit.xml (and SymfonyFlex) at the schema of the installed PHPUnit, vendor/phpunit/phpunit/phpunit.xsd, as the other e2e directories do. Check first that no scenario is there to test a remote schema. Wider question for the maintainers, not for a test fix: a user's run also fails when schema.phpunit.de is down.",
+  "mechanism": "tests/e2e/SymfonyBridge/phpunit.xml names https://schema.phpunit.de/9.6/phpunit.xsd as its schema. Infection validates the configuration it generates against it, and DOMDocument::schemaValidate() downloads it (XmlConfigurationManipulator::validateAgainstSchema()). When the site does not answer, Infection stops with InvalidPhpUnitConfiguration. Read in the logs and in the code on master.",
+  "ticket": "",
+  "title": "e2e SymfonyBridge: PHPUnit schema downloaded from schema.phpunit.de"
+ },
+ "github-unreachable": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "5 jobs of one run, 2026-12-18"
+  ],
+  "fix_idea": "",
+  "mechanism": "actions/checkout could not connect to github.com:443 in 5 jobs of one run.",
+  "ticket": "",
+  "title": "github.com unreachable from the runners of one run"
+ },
+ "mago-binary-download": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "28 runs, 2026-10-03..12-19: 404 in 25 of them, 11 on 2026-10-03 alone; 504 on 2026-11-05; no connection on 2026-12-18 (2)."
+  ],
+  "fix_idea": "",
+  "mechanism": "The step `vendor/bin/mago --version` of the e2e jobs downloads the binary of the locked version. It mostly answered 404: the release of that version had no binary for the platform at that time (inferred, the log gives only the code).",
+  "ticket": "",
+  "title": "vendor/bin/mago downloads its binary from a GitHub release: 404, 504 or no connection"
+ },
+ "phpstan-shared-tmp-container": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "29 jobs of 29 runs, 2026-10-05..12-22, 5 of them on master, 5 runs green after a re-run: PHPStan_Integration 19, PHPStan_Memory_Limit 5, PHPStan_Baseline 3, Combined_Evaluation_Text_Report 2.",
+   "Two logs show the crash itself: jobs 155949360346 and 156220972832 (master). The others show only the extra kill.",
+   "Last failure in the run created 2026-12-22T20:50:16Z, #4037 merged at 21:31:22Z; none after, to 2026-12-25."
+  ],
+  "fix_idea": "",
+  "mechanism": "tests/e2e_tests runs 4 directories at a time (xargs -P 4) and their PHPStan processes share /tmp/phpstan. Three of them locked an old 2.1.x-dev build, which deletes container files another process has just written; that process stops with exit code 1 (`In ContainerLoader.php line 80: Unable to include …`). Infection then counted the mutant as killed by static analysis (one kill too many in the summary), or refused to start. Explained upstream in #4037, which measured 14 crashes in 100 parallel runs of the old build and none with 2.4.1.",
+  "ticket": "",
+  "title": "e2e PHPStan scenarios: parallel runs share /tmp/phpstan"
+ },
+ "phpunit-config-validation-2s": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "job 140923029538, 2026-11-28, master: `exceeded the timeout of 2 seconds`."
+  ],
+  "fix_idea": "The limit is in the product, src/TestFramework/PhpUnit/Adapter/PhpUnitAdapter.php: a larger one also helps users on slow machines. One failure only: ask upstream before proposing it.",
+  "mechanism": "PhpUnitAdapter runs `phpunit --validate-configuration` with a timeout of 2 s (CONFIGURATION_VALIDATION_TIMEOUT_IN_SECONDS, since #3627, 2026-10-06), for PHPUnit 13.2 and newer. On a runner where 4 e2e directories run at a time the command went over it, and Infection stopped with InvalidPhpUnitConfiguration. The load is inferred.",
+  "ticket": "",
+  "title": "e2e PHPUnit_13-3: `phpunit --validate-configuration` has 2 seconds"
+ },
+ "remote-xsd-unit-test": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "14 jobs of 11 runs: 2026-11-27 (SSL: Connection reset by peer, master, green after a re-run), then 2026-12-24..25 (HTTP 503 `Backend.max_conn reached`), 3 of the jobs on master.",
+   "Last failure in the run created 2026-12-25T15:43:14Z; #4044, merged at 16:15:16Z, replaced the data set by a local file:// URL."
+  ],
+  "fix_idea": "",
+  "mechanism": "The data set gave the URL of PHPUnit's phpunit.xsd on raw.githubusercontent.com, and XmlConfigurationManipulator::validateAgainstSchema() lets DOMDocument::schemaValidate() download it. When the server answers 503 (or cuts the TLS connection) the schema cannot be loaded and both tests fail.",
+  "ticket": "",
+  "title": "XmlConfigurationManipulatorTest, data set \"remote XSD\": schema downloaded from raw.githubusercontent.com"
+ }
+}
