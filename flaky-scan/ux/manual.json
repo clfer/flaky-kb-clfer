@@ -2314,9 +2314,16 @@
   "board": "ux-11",
   "cause": "ux-toolkit-avatar-image-fallback",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "4811ba145bc"
+   },
+   "merged_at": "2026-12-25T21:44:35Z",
+   "pr": 4566
+  },
   "notes": "2026-12-10: triage 2026-12-10: toHaveScreenshot 66 px diff (retry same) on sidebar-12 default dark, job 147353258631 reports \"1 flaky\"; PR touches only flowbite-5 kit, next commit 497f8e8b green with no shadcn change; same render nondeterminism as daisyui drawer verdict\n2026-12-23: product bug: avatar image and fallback both visible; repro/toolkit-avatar-fallback",
   "owner": "clfer",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/controlled dark#a4325c4d": {
   "classification_override": "real",
