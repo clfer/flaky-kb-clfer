@@ -13,10 +13,10 @@ One shot: it picks, starts the workers and ends. It follows nobody: the board ho
 ## Before anything
 1. **Model.** `get_session` with `"self"`. A session starts others at its own model and effort or below, and fixers run on Opus at high effort (`PROTOCOL.md` section 0, "Token cost"). Not Opus, or an effort below high: say "switch this session to Opus, high effort, then type /flaky-next again" and stop.
 2. **Arguments.** `--parallel N`: how many workers, 3 without it. A repository (`owner/repo`, `repo`) or a stack: only its causes. A board id (`fix-65`, `ux-12`): go to "Take up a record". Anything else: say what is accepted and stop.
-3. `git -C <analysis checkout> pull --ff-only origin main`; refused: say why and stop.
+3. The sync of `flaky-scan/README.md`, "Repositories on hold", in the analysis checkout; its pull refused: say why and stop.
 
 ## Pick
-4. `python3 flaky-scan/flaky_scan.py --quiet next --parallel N [--repo …] 2>/dev/null` to a file (about 30 s). `picks`: N causes ranked by failures then last failure, one per stack and round, so N workers spread over as many stacks as possible, as evenly as possible. `alternates`: a few more; one with `pattern` failed once and matches a known pattern. `setup`: causes of repositories with no stack. `parked`: stacks the user set aside, with why; name them in one line, offer none. The user parks or takes back a stack in their own words: write or remove `"parked": "<why>, <date>"` in the `scan.json` of each of its directories, in an `[A]` commit pushed to `main`.
+4. `python3 flaky-scan/flaky_scan.py --quiet next --parallel N [--repo …] 2>/dev/null` to a file (about 30 s). `picks`: N causes ranked by failures then last failure, one per stack and round, so N workers spread over as many stacks as possible, as evenly as possible. `alternates`: a few more; one with `pattern` failed once and matches a known pattern. `setup`: causes of repositories with no stack. `parked`: stacks the user set aside, with why; name them in one line, offer none. `on_hold`: repositories set aside on the board, left out unless the arguments name them; name them in one line, never with the reason. One that was named: go on, and say in the reply that it is on hold, so that its records show only from the section On hold of the Repos tab and no refresh follows them. The user parks or takes back a stack in their own words: write or remove `"parked": "<why>, <date>"` in the `scan.json` of each of its directories, in an `[A]` commit pushed to `main`.
 5. `open_prs` names the open pull requests that name one of the tests. For each that is not the user's own, read its diff (`gh api repos/<repo>/pulls/<n>/files`): when it changes this test or the code that makes it fail and is not a draft, leave the cause out and say so. `null`: the search failed, say so; the worker searches again.
 6. **Ask**, one `AskUserQuestion` with `multiSelect`: the picks first, "(Recommended)" at the end of their labels, then alternates, 4 options a question, more questions when N is above 4. Label: `<stack>: <test or component>`. Description: failures, last seen, the title in plain words, a draft pull request if there is one. The question gives the number of eligible causes and, when `setup` is not empty, that those need a stack first. Nothing ticked: stop.
 
@@ -34,7 +34,7 @@ One shot: it picks, starts the workers and ends. It follows nobody: the board ho
 
 ## Take up a record
 `/flaky-next <board id>`: a worker that did not start, a maintainer's request, a red check, a rework.
-1. `db_get` the record. Final stage, or none: say so and stop.
+1. `db_get` the record. Final stage, or none: say so and stop. Its `repo` is on hold (the output of step 3's `holds`): go on, and say so in the reply as in step 4.
 2. `next` starts with `worker not started: <dir>/<cause>`: steps 7.3 to 7.5, then 9.
 3. A session titled `<id> worker …` exists (`list_sessions`) and is not archived: ask whether to go on in it (give its link; best when it was active less than an hour ago) or to start a new one. In it: nothing more to do here.
 4. `next` is empty: ask the user what is to be done and write their answer there first.

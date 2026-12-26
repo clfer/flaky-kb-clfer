@@ -18,7 +18,7 @@ Three phases per repository, each skippable: **scan** (a script downloads and cl
 | `--parallel`, `--parallel N` | with `--scan`: N scans at a time, 4 by default, 6 at most ("Scans in parallel"). The rest still goes one repository after the other |
 | `--skip-triage` | no triage: the analysis takes only the entries already ruled flaky with no cause; say how many unsorted ones it leaves |
 | `--skip-analyse`, `--skip-analysis` | no analysis |
-| `--all` | every followed repository, those the nightly scan leaves out included; no name with it |
+| `--all` | every followed repository, those of `"nightly": false` included, those on hold not; no name with it |
 | `<owner>/<repo>` or `<repo>`, one or more | those |
 | no name, no `--all` | ask which ("Repositories") |
 
@@ -29,6 +29,8 @@ Settle them in this order, before reading anything else:
 4. The repositories, below.
 
 ## Repositories
+First the sync of `flaky-scan/README.md`, "Repositories on hold", in the analysis checkout. A repository on hold is left out of `--all` and of the question below, and named in one line, never with the reason. One the user names is done as any other, and the reply says that it is on hold: its counts come from `pipe --all --held`, here and for its board document.
+
 Followed: the `repo` of each line of `python3 flaky-scan/flaky_scan.py --quiet pipe --all 2>/dev/null` (about 15 s; its `dirs` are the state directories, several for one repository; `to_classify` is what a triage waits for, `candidates` what an analysis waits for).
 - **A name:** `owner/repo`, or `repo` alone when it is the end of one followed repository only, or the name of one stack or state directory. Several matches: ask which.
 - **No name:** `AskUserQuestion`, `multiSelect`, 4 options a question, 4 questions at most: those with work waiting first (`to_classify` + `candidates`), then the ones scanned longest ago. Description: what waits, last scan. Say that any other can be typed. Nothing ticked: stop.

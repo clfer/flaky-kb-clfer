@@ -133,6 +133,12 @@
   .rt-more, .rt-sum { margin: 4px 0 0; max-width: 60ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .rt-more > summary { cursor: pointer; }
   .rt-more > p { margin: 6px 0 0; color: var(--color-fg); overflow-wrap: anywhere; }
+  /* On hold: the reason under the name, and the form that asks for it. */
+  .rt-hold { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+  .rt-hold input { font: inherit; font-size: var(--cds-font-size-body); flex: 1 1 24ch; min-width: 0; min-height: 32px; box-sizing: border-box; padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); }
+  .rt-hold input:focus-visible, .ff-act button:focus-visible { outline: 2px solid #3b7dd8; outline-offset: 2px; }
+  .rt-why { margin: 4px 0 0; max-width: 60ch; overflow-wrap: anywhere; }
+  @media (pointer: coarse) { .rt-hold input { min-height: 44px; } }
   /* On a phone, a row is a card: three lines for a followed repository, name, excerpt, values and buttons for the others. */
   @media (max-width: 600px) {
     .rt, .rt tbody { display: block; }
@@ -216,6 +222,7 @@
   </div>
 
   <p class="ff-empty" data-draw="status"></p>
+  <p class="ff-empty" id="fix-held" hidden><b data-draw="fix-held" data-source="repos" data-field="repo">—</b> is on hold: its records show here for this visit only, and are not refreshed. The Repos tab resumes it.</p>
   <p class="ff-empty" id="fix-none-shown" hidden>No fix record for this repository: choose another one above.</p>
 
   <div class="ff-view" id="view-grouped">
@@ -627,6 +634,11 @@
     <div class="rt-wrap"><table class="rt" id="repo-followed" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-ico="scan" title="Scan: when the last one ran" aria-label="Scan"><svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></th><th data-field="triaged_on" data-ico="triage" title="Triage: the last one of the open failures" aria-label="Triage"><svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16l-6.2 8v5.5l-3.6 2v-7.5z"/></svg></th><th data-field="analysed_on" data-ico="analysis" title="Analysis: the last one that read every open failure" aria-label="Analysis"><svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14M7 17.5h6M9 4l4-1.5 3 8-4 1.5zM14.7 7a6.5 6.5 0 0 1 1.3 14"/></svg></th><th class="rt-cand" title="Causes that failed at least twice and have no fix record, and failures that wait for a triage. Opens the Candidates site.">Candidates</th><th>Fixes</th></tr></thead><tbody data-draw="repo-followed"></tbody></table></div>
     <p class="ff-empty" id="repo-unsaved" hidden>That decision wasn't saved.</p>
     <div>
+    <details class="rg" id="rg-on-hold" data-g="on-hold">
+      <summary><span class="ff-pill" data-tone="warn">On hold</span> <b class="ff-count" data-draw="rg-count" data-g="on-hold">—</b></summary>
+      <p class="rg-mean">You set these aside: no scan, no refresh, and nothing of them on the Flaky tests tab nor on the Candidates site. What was recorded is kept; the Fixes numbers open it.</p>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="hold_at">Since</th><th>Fixes</th><th></th></tr></thead><tbody data-draw="repo-held"></tbody></table></div>
+    </details>
     <details class="rg" id="rg-tbd" data-g="tbd" open>
       <summary><span class="ff-pill" data-tone="muted" data-dashed>tbd</span> <b class="ff-count" data-draw="rg-count" data-g="tbd">—</b></summary>
       <p class="rg-mean">No check and no decision yet: choose to check or not interested.</p>
@@ -695,9 +707,21 @@
   // Repository menu: the repository shown on the Flaky tests tab ('' = all), kept in this browser only.
   const REPO_KEY = 'ff-repo';
   window.ffRepo = (() => { try { return localStorage.getItem(REPO_KEY) || ''; } catch (e) { return ''; } })();
-  window.ffShown = (repo) => !window.ffRepo || window.ffRepo === repo;
+  // Repositories on hold (`hold_at` of the repo document, set on the Repos tab): name -> document. Null while they load: the
+  // tab waits rather than show their records for a moment. When they cannot be read, nothing is hidden.
+  window.ffHolds = () => {
+    const d = dash.data('repos');
+    return d.status === 'loading' ? null : new Map((d.data || []).filter((r) => r.hold_at).map((r) => [r.repo, r]));
+  };
+  // One of them can be looked at, from its Fixes numbers: until another choice in the menu or another tab, never saved.
+  window.ffPeek = '';
+  // The repository shown now. A saved choice that is on hold counts as "all", and comes back when it resumes.
+  window.ffRepoNow = () => { const held = window.ffHolds(); return window.ffPeek || (held && held.has(window.ffRepo) ? '' : window.ffRepo); };
   window.ffFixRepo = (r) => ((typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo)) ? r.repo : '');
-  window.ffShownRows = () => { const rows = window.ffRows(); return rows ? rows.filter((r) => window.ffShown(window.ffFixRepo(r))) : null; };
+  window.ffShownRows = () => {
+    const rows = window.ffRows(), held = window.ffHolds(), now = window.ffRepoNow();
+    return rows && held ? rows.filter((r) => { const repo = window.ffFixRepo(r); return now ? repo === now : !held.has(repo); }) : null;
+  };
   // A repository's short name: the owner is dropped when it repeats the name (acme/acme shows as acme).
   window.ffRepoLabel = (repo) => { const [o, n] = String(repo || '').split('/'); return !repo ? '(no repository)' : n && o.toLowerCase() === n.toLowerCase() ? n : repo; };
   // Repositories by name, the records without one last.
@@ -705,23 +729,36 @@
   const ffSecHide = () => {
     const all = window.ffRows(), rows = window.ffShownRows();
     document.querySelectorAll('.ff-sec[data-stage]').forEach((sec) => { sec.hidden = !rows || !rows.some((r) => r.stage === sec.dataset.stage); });
-    document.querySelectorAll('#fix-none-shown').forEach((p) => { p.hidden = !all || !all.length || rows.length > 0; });
+    document.querySelectorAll('#fix-none-shown').forEach((p) => { p.hidden = !all || !all.length || !rows || rows.length > 0; });
+    const held = window.ffHolds();
+    document.querySelectorAll('#fix-held').forEach((p) => { p.hidden = !held || !held.has(window.ffRepoNow()); });
+  };
+  const ffRepoRedraw = () => {
+    ffSecHide();
+    ['stages', 'rows', 'count', 'fix-count', 'fix-stamp', 'fix-held', 'repo-filter'].forEach((n) => dash.draw(n));
   };
   window.ffRepoPick = (repo) => {
-    window.ffRepo = repo;
-    try { localStorage.setItem(REPO_KEY, repo); } catch (e) {}
-    ['stages', 'rows', 'count', 'fix-count', 'fix-stamp'].forEach((n) => dash.draw(n));
-    ffSecHide();
+    const held = window.ffHolds();
+    if (held && held.has(repo)) window.ffPeek = repo;
+    else {
+      window.ffPeek = ''; window.ffRepo = repo;
+      try { localStorage.setItem(REPO_KEY, repo); } catch (e) {}
+    }
+    ffRepoRedraw();
   };
+  window.ffPeekEnd = () => { if (window.ffPeek) { window.ffPeek = ''; ffRepoRedraw(); } };
+  dash.draw('fix-held', (el) => { el.textContent = window.ffRepoNow() || '—'; });
   const ffMenus = new WeakMap();
   dash.draw('repo-filter', (sel) => {
-    const repos = window.ffRepoOrder([...(window.ffRows() || []).map(window.ffFixRepo), window.ffRepo]).filter(Boolean);
+    const now = window.ffRepoNow(), held = window.ffHolds() || new Map();
+    const repos = window.ffRepoOrder([...(window.ffRows() || []).map(window.ffFixRepo).filter((r) => !held.has(r)), now]).filter(Boolean);
+    const label = (r) => window.ffRepoLabel(r) + (held.has(r) ? ' (on hold)' : ''), key = repos.map(label).join(',');
     // Rebuilt only when the set of repositories changes, so an open menu stays open.
-    if (ffMenus.get(sel) !== repos.join(',') || sel.options.length !== repos.length + 1) {
-      sel.replaceChildren(new Option('All repositories', ''), ...repos.map((r) => new Option(window.ffRepoLabel(r), r)));
-      ffMenus.set(sel, repos.join(','));
+    if (ffMenus.get(sel) !== key || sel.options.length !== repos.length + 1) {
+      sel.replaceChildren(new Option('All repositories', ''), ...repos.map((r) => new Option(label(r), r)));
+      ffMenus.set(sel, key);
     }
-    sel.value = window.ffRepo;
+    sel.value = now;
     sel.onchange = () => window.ffRepoPick(sel.value);
   });
   dash.draw('fix-stamp', (el) => {
@@ -852,7 +889,7 @@
   dash.draw('status', (el) => {
     const d = dash.data('fixes');
     const rows = window.ffRows();
-    el.textContent = d.status === 'loading' ? 'Loading…' : d.status === 'error' ? 'The fix list failed to load.'
+    el.textContent = d.status === 'loading' || (rows && !window.ffHolds()) ? 'Loading…' : d.status === 'error' ? 'The fix list failed to load.'
       : (rows && !rows.length) ? 'No fixes yet. A session adds one by writing data/flaky/fixes/fix-NN.'
       : (rows && rows.some((r) => !STAGES.includes(r.stage))) ? 'Some records have an unknown stage and are not shown.' : '';
   });
@@ -962,8 +999,9 @@
     if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = null; } }
     return p && typeof p === 'object' ? p : null;
   };
-  // Followed: tracked, partial (fixed one by one) and, once scanned, worth a stack. Every other repository is in a list by status.
+  // On hold first, whatever its status. Followed: tracked, partial (fixed one by one) and, once scanned, worth a stack. Every other repository is in a list by status.
   window.ffRepoGroup = (r) => {
+    if (r.hold_at) return 'on-hold';
     if (r.status === 'tracked' || r.status === 'partial') return 'followed';
     if (r.status === 'scan') return window.ffRepoPipe(r) ? 'followed' : 'to-scan';
     if (RG_CHECKED.includes(r.status)) return r.status;
@@ -990,14 +1028,19 @@
     return rows.filter((r) => window.ffRepoGroup(r) === 'followed').map((r) => [r, sum(r), window.ffPending(r)])
       .sort(([a, fa, pa], [b, fb, pb]) => (fb - fa) || (pb - pa) || a.repo.localeCompare(b.repo)).map(([r]) => r);
   };
-  window.ffRepoDecide = async (id, val) => {
+  window.ffRepoDecide = (id, val) => window.ffRepoSave(id, { decision: val, decision_at: new Date().toISOString() });
+  // `hold_at` '' = not on hold. The reason stays on the board: sessions copy only the day into the repository.
+  window.ffRepoHold = (id, reason) => window.ffRepoSave(id, { hold_at: new Date().toISOString(), hold_reason: reason.trim() });
+  window.ffRepoResume = (id) => window.ffRepoSave(id, { hold_at: '', hold_reason: '' });
+  window.ffRepoSave = async (id, fields) => {
     let saved = true;
     try {
       const db = await claude.use('db');
       if (!db) throw new Error('no db');
-      await db.doc('data/flaky/repos/' + id).update({ decision: val, decision_at: new Date().toISOString() });
+      await db.doc('data/flaky/repos/' + id).update(fields);
     } catch (e) { saved = false; }
     document.querySelectorAll('#repo-unsaved').forEach((p) => { p.hidden = saved; });
+    return saved;
   };
   // The board's title: the record `board` of data/flaky/links ({title}). Without it, the page's own.
   window.ffBoardTitle = () => {
@@ -1047,6 +1090,7 @@
     });
     document.querySelectorAll('[data-tabs]').forEach((x) => { x.hidden = !x.dataset.tabs.split(' ').includes(t); });
     try { localStorage.setItem(TAB_KEY, t); } catch (e) {}
+    if (t !== 'fixes') window.ffPeekEnd();
     if (link !== false) dash.setLink('tab-' + t);
   };
   document.querySelectorAll('.ff-tabs button').forEach((b) => b.addEventListener('click', () => window.ffTab(b.dataset.tab)));
@@ -1089,24 +1133,72 @@
     for (const [k, t] of [['rt-wide', wide], ['rt-narrow', narrow]]) { const x = document.createElement('span'); x.className = k; x.textContent = t; cell.append(x); }
   };
   // A repository's cell: its name, a status when given, and one sentence (`summary`, else `desc`) that opens `detail`. With no
-  // detail, the sentence stands alone; a phone still folds it. The followed table's card shows it only once open.
+  // detail, the sentence stands alone; a phone still folds it. The followed table's card shows it only once open. `more`: an
+  // element at the end of the fold, which is then always there.
   const rtOpen = new Set(); // details left open, kept when the table is drawn again
-  const repoCell = (cell, r, status) => {
+  const repoCell = (cell, r, status, more) => {
     cell.className = 'rt-repo';
     const a = document.createElement('a'); a.href = window.ffRepoUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
     cell.append(a);
     if (status) { const p = document.createElement('span'); p.className = 'ff-pill'; p.dataset.tone = status[1]; p.textContent = status[0]; cell.append(p); }
     const detail = String(r.detail ?? '').trim(), text = String(r.summary ?? '').trim() || String(r.desc ?? '').trim();
-    if (!detail && !text) return;
+    if (!detail && !text && !more) return;
     const para = (c, t) => { const p = document.createElement('p'); p.className = c; p.textContent = t; return p; };
-    if (!detail) cell.append(para('rt-sum rt-wide', text));
+    if (!detail && !more) cell.append(para('rt-sum rt-wide', text));
     const d = document.createElement('details'), s = document.createElement('summary'), x = document.createElement('span');
-    d.className = detail ? 'rt-more' : 'rt-more rt-narrow'; x.className = 'rt-ex'; x.textContent = text || 'Details'; d.open = rtOpen.has(r.id);
+    d.className = detail || more ? 'rt-more' : 'rt-more rt-narrow'; x.className = 'rt-ex'; x.textContent = text || 'Details'; d.open = rtOpen.has(r.id);
     d.ontoggle = () => { if (d.open) rtOpen.add(r.id); else rtOpen.delete(r.id); };
     s.append(x); d.append(s);
     if (text && cell.closest('#repo-followed')) d.append(para('rt-narrow', text));
     if (detail) d.append(para('', detail));
+    if (more) d.append(more);
     cell.append(d);
+  };
+  // "Put on hold", then its one-line form. What is typed is kept here, since any new data draws the table again.
+  let holdForm = null; // {id, text, busy}
+  const holdBox = (r) => {
+    const box = document.createElement('div'), f = holdForm && holdForm.id === r.id ? holdForm : null;
+    const button = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.disabled = !!(f && f.busy); b.onclick = fn; return b; };
+    const act = document.createElement('div'); act.className = 'ff-act';
+    box.className = 'rt-hold';
+    if (!f) {
+      act.append(button('Put on hold', () => {
+        holdForm = { id: r.id, text: '', busy: false }; dash.draw('repo-followed');
+        document.querySelectorAll('#repo-followed .rt-hold input').forEach((i) => i.focus());
+      }));
+      box.append(act); return box;
+    }
+    const close = () => { holdForm = null; dash.draw('repo-followed'); };
+    const save = async () => {
+      if (f.busy) return;
+      f.busy = true; dash.draw('repo-followed');
+      if (await window.ffRepoHold(r.id, f.text)) holdForm = null; else f.busy = false;
+      dash.draw('repo-followed');
+    };
+    const input = document.createElement('input');
+    input.type = 'text'; input.maxLength = 200; input.value = f.text; input.disabled = f.busy;
+    input.placeholder = 'Why? (optional, stays on this board)'; input.setAttribute('aria-label', `Why ${r.repo} is put on hold, optional`);
+    input.oninput = () => { f.text = input.value; };
+    input.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Enter') { e.preventDefault(); save(); } else if (e.key === 'Escape') close(); };
+    act.append(button('Confirm hold', save), button('Cancel', close));
+    box.append(input, act);
+    return box;
+  };
+  // A repository's Fixes numbers, which open its records on the Flaky tests tab.
+  const fixChip = (cell, r) => {
+    const f = window.ffRepoFixes(r);
+    if (!f.all) { two(cell, '—', 'No fixes'); return; }
+    const box = document.createElement('div'), a = document.createElement('a');
+    box.className = 'rt-links'; a.className = 'ff-pill fx-chip'; a.href = '#tab-fixes';
+    a.title = FX_SHOWN.map(([k, label]) => `${f.n[k] || 0} ${label}`).join(', ');
+    a.setAttribute('aria-label', `Fixes of ${r.repo}: ${a.title}`);
+    FX_SHOWN.forEach(([k], i) => {
+      const s = document.createElement('span'); s.className = 'fx-n'; s.dataset.g = k; s.textContent = f.n[k] || 0;
+      if (!f.n[k]) s.dataset.zero = '';
+      a.append(i ? ' / ' : '', s);
+    });
+    a.onclick = (e) => { e.preventDefault(); window.ffRepoPick(r.repo); window.ffTab('fixes'); };
+    box.append(a); cell.append(box);
   };
   const rowOf = (tbody, r, n) => {
     const tr = tbody.insertRow(); tr.dataset.key = r.id;
@@ -1114,11 +1206,12 @@
   };
   const FOLLOWED = { scan: ['To set up', 'info'] }; // the one status that waits for the user
   dash.draw('repo-followed', (tbody) => {
+    const typing = document.activeElement, caret = tbody.contains(typing) && typing.tagName === 'INPUT' ? [typing.selectionStart, typing.selectionEnd] : null;
     tbody.replaceChildren();
     const site = window.ffSite();
     for (const r of window.ffFollowed() || []) {
       const [cRepo, cScan, cTri, cAna, cCand, cFix] = rowOf(tbody, r, 6);
-      repoCell(cRepo, r, FOLLOWED[r.status]);
+      repoCell(cRepo, r, FOLLOWED[r.status], holdBox(r));
       const pipe = window.ffRepoPipe(r);
       // Scan: when it ran; a `pipe` without `scanned_at` gives the last day it covers.
       const at = pipe && window.ffWhen(pipe.at), ran = pipe && window.ffWhen(pipe.scanned_at);
@@ -1137,21 +1230,24 @@
         a.setAttribute('aria-label', `${window.ffPending(r)} pending candidates of ${r.repo}`);
         const box = document.createElement('div'); box.className = 'rt-links'; box.append(a); two(box, '', window.ffPending(r) === 1 ? 'candidate' : 'candidates'); cCand.append(box);
       } else two(cCand, ...{ no: ['—', 'No candidates'], uncounted: ['Not counted', 'Not counted'], unscanned: ['Not scanned', 'Not scanned'] }[pending]);
-      const f = window.ffRepoFixes(r);
       cFix.className = 'rt-fix';
-      if (f.all) {
-        const box = document.createElement('div'), a = document.createElement('a');
-        box.className = 'rt-links'; a.className = 'ff-pill fx-chip'; a.href = '#tab-fixes';
-        a.title = FX_SHOWN.map(([k, label]) => `${f.n[k] || 0} ${label}`).join(', ');
-        a.setAttribute('aria-label', `Fixes of ${r.repo}: ${a.title}`);
-        FX_SHOWN.forEach(([k], i) => {
-          const s = document.createElement('span'); s.className = 'fx-n'; s.dataset.g = k; s.textContent = f.n[k] || 0;
-          if (!f.n[k]) s.dataset.zero = '';
-          a.append(i ? ' / ' : '', s);
-        });
-        a.onclick = (e) => { e.preventDefault(); window.ffRepoPick(r.repo); dash.draw('repo-filter'); window.ffTab('fixes'); };
-        box.append(a); cFix.append(box);
-      } else two(cFix, '—', 'No fixes');
+      fixChip(cFix, r);
+    }
+    if (caret) tbody.querySelectorAll('.rt-hold input').forEach((x) => { x.focus(); x.setSelectionRange(...caret); });
+  });
+  dash.draw('repo-held', (tbody) => {
+    tbody.replaceChildren();
+    for (const r of (window.ffRepoRows() || []).filter((x) => window.ffRepoGroup(x) === 'on-hold')) {
+      const [cRepo, cAt, cFix, cAct] = rowOf(tbody, r, 4), w = window.ffWhen(r.hold_at);
+      repoCell(cRepo, r);
+      const why = String(r.hold_reason ?? '').trim();
+      if (why) { const p = document.createElement('p'); p.className = 'rt-why'; p.textContent = why; cRepo.insertBefore(p, cRepo.children[1] || null); }
+      cAt.className = 'rt-day'; two(cAt, '', 'On hold since '); cAt.append(w ? w.text : '—'); if (w) cAt.title = w.title;
+      fixChip(cFix, r);
+      const act = document.createElement('div'), b = document.createElement('button');
+      act.className = 'ff-act'; b.type = 'button'; b.textContent = 'Resume'; b.setAttribute('aria-label', `Resume ${r.repo}`);
+      b.onclick = async () => { b.disabled = true; if (!await window.ffRepoResume(r.id)) b.disabled = false; };
+      act.append(b); cAct.append(act);
     }
   });
   dash.draw('repo-rows', (tbody) => {

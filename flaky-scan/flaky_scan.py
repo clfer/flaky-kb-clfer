@@ -24,6 +24,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   close        entries of a merged fix -> fixed in every manual.json of origin's main, with its fix-log row
   release      a fix that ended unmerged: its board record off the causes and open entries of origin's main
   fix-states   every board record's coarse state -> fix-states.json of origin's main, for the site
+  holds        the repositories the user put on hold on the board -> scan.json of origin's main
   seen         "run already classified? / error already seen? / already fixed?" lookups
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
@@ -4001,6 +4002,99 @@ def write_fix_states(args, here):
     return line, notes
 
 
+# ---------------------------------------------------------------- holds
+HOLD_AT = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z")  # a board document's `hold_at`, a UTC time
+HOLD_KEY = re.compile(r'"on_hold"\s*:\s*"[^"\\]*"\s*,\s*')
+
+
+def on_hold(d):
+    """The day the user put the repository of state directory `d` on hold (scan.json `on_hold`), "" when it is not."""
+    return (jload(os.path.join(d, "scan.json"), {}) or {}).get("on_hold") or ""
+
+
+def is_named(scan, only):
+    """A scan.json's repository, its short name or its stack is among the names `only`."""
+    repo = scan.get("repo") or DEFAULT_REPO
+    return bool({repo, repo.split("/")[-1], scan.get("stack")} & set(only))
+
+
+def with_hold(text, day):
+    """The text of a scan.json with `on_hold` set to `day`, or without it when `day` is "", every other byte kept. The key goes
+    first in the file: the nightly scan rewrites the last ones, and gives up its push on a conflict there."""
+    new = HOLD_KEY.sub("", text)
+    if day:
+        m = re.match(r"\s*\{(\s*)", new)
+        if not m:
+            return None
+        new = f'{new[:m.end()]}"on_hold": {json.dumps(day)},{m.group(1) or " "}{new[m.end():]}'
+    want = {k: v for k, v in json.loads(text).items() if k != "on_hold"}
+    return new if json.loads(new) == ({**want, "on_hold": day} if day else want) else None
+
+
+def cmd_holds(args, here=None):
+    """Copy the board's holds (`hold_at` of data/flaky/repos) into scan.json on origin's main, then print them. The reason is
+    never read further than this file: the repository may be public."""
+    line, notes = write_holds(args, here or os.path.dirname(os.path.abspath(__file__)))
+    print("\n".join([line, *notes]))
+
+
+def write_holds(args, here):
+    """(line, further lines) of cmd_holds: one line per repository on hold, those without a scan directory too, then what was
+    left as it is. A repository the file does not hold keeps its flag: a page cut short must not resume it."""
+    docs, odd = {}, []
+    with open(args.repos, encoding="utf-8") as f:
+        for row in f:
+            try:
+                x = json.loads(row)
+            except ValueError:
+                continue
+            x = x.get("data") if isinstance(x, dict) else None
+            if not isinstance(x, dict) or not re.fullmatch(r"[\w.-]+(?:/[\w.-]+)+", str(x.get("repo") or "")):
+                continue
+            at = x.get("hold_at") or ""
+            if at and not (isinstance(at, str) and HOLD_AT.fullmatch(at)):
+                odd.append(x["repo"])
+            else:
+                docs[x["repo"]] = at[:10]
+    if not docs:
+        sys.exit(f"holds: nothing written, {args.repos} holds no repository document of the board")
+    notes = []
+
+    def build(top, base, prefix, tmp):
+        tracked, read = files_of(top, base, "holds")
+        files, dirs, held, kept, done = {}, collections.defaultdict(list), dict(docs), [], [0, 0]
+        for path in sorted(tracked):
+            m = re.fullmatch(re.escape(prefix) + r"/([^/]+)/scan\.json", path)
+            if not m:
+                continue
+            text = read(path).decode("utf-8")
+            scan = json.loads(text)
+            repo, day = scan.get("repo") or DEFAULT_REPO, scan.get("on_hold") or ""
+            dirs[repo].append(m.group(1))
+            if repo not in docs:
+                if day:
+                    held[repo] = day
+                    kept.append(repo)
+                continue
+            if day == docs[repo]:
+                continue
+            new = with_hold(text, docs[repo])
+            if new is None:
+                sys.exit(f"holds: nothing written, on_hold cannot be changed alone in {path}")
+            files[path] = os.path.join(tmp, m.group(1) + ".json")
+            with open(files[path], "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+            done[not docs[repo]] += 1
+        notes[:] = [f"on hold: {repo} since {day} ({', '.join(dirs[repo]) or 'no scan directory'})" for repo, day in sorted(held.items()) if day]
+        notes.extend(f"left as it is, no board document read: {repo}" for repo in sorted(set(kept) - set(odd)))
+        notes.extend(f"left as it is, hold_at is not a UTC time: {repo}" for repo in sorted(odd))
+        if not files:
+            return 0, "holds: up to date", {}, ""
+        return 0, f"holds: {done[0]} directories put on hold, {done[1]} resumed", files, "[A] Repositories on hold read from the board"
+    _, line = commit_on_main(here, "holds", "written", build)
+    return line, notes
+
+
 # ---------------------------------------------------------------- seen / backfill
 def entry_line(e):
     occ = e["occurrences"]
@@ -4846,7 +4940,7 @@ def tracked_state_dirs(here):
 def cmd_pages(args, here=None):
     """The Candidates site in --out: the page (board/pages/) and, under data/, candidates.json, others.json, groups.json
     ({"meta": {...}, "rows": [...]}, the merged rows of board_merge), realsig.json (the real bug records, trimmed, latest job only) and
-    pipe.json (the `pipe` counts per directory). Built from the tracked state directories, which must have no uncommitted
+    pipe.json (the `pipe` counts per directory). Built from the tracked state directories not on hold; none may have an uncommitted
     change; manual.json is never written. Nothing is written when a text matches PRIVATE_TEXT."""
     here = here or os.path.dirname(os.path.abspath(__file__))
     page_dir = os.path.join(here, "..", "board", "pages")
@@ -4858,6 +4952,7 @@ def cmd_pages(args, here=None):
         status = subprocess.run(["git", "-C", here, "status", "--porcelain", "--untracked-files=all", "--", *dirs],
                                 capture_output=True, text=True).stdout
         sys.exit(f"pages: the scan directories differ from the commit: commit or set aside these files first\n{status}")
+    dirs = [d for d in dirs if not on_hold(d)]  # nothing of a repository on hold is published
     prs, fixes = pull_requests(os.path.join(here, "pull-requests.json")), fix_states(os.path.join(here, "fix-states.json"))
     marks = {BUILD_MARK: commit, **{ICON_MARKS[k]: v for k, v in icon_colors(os.path.join(here, "site.json")).items()}}
     pipe = []
@@ -4983,6 +5078,22 @@ def repo_pipes(dirs):
     return out
 
 
+def all_pipes(dirs, held=False):
+    """The lines of `pipe --all`: repo_pipes by repository, then those on hold, with `on_hold` and, unless `held`, no count."""
+    days = {d: on_hold(d) for d in dirs}
+    lines = [{"repo": repo, **r} for repo, r in sorted(repo_pipes([d for d in dirs if held or not days[d]]).items())]
+    names = {os.path.basename(d): day for d, day in days.items() if day}
+    if held:
+        for r in lines:
+            r.update({"on_hold": names[n] for n in r["dirs"] if n in names})
+        return sorted(lines, key=lambda r: ("on_hold" in r, r["repo"]))
+    left = {}
+    for d in sorted(d for d in dirs if days[d]):
+        repo = jload(os.path.join(d, "scan.json"), {}).get("repo") or DEFAULT_REPO
+        left.setdefault(repo, {"repo": repo, "on_hold": days[d], "dirs": []})["dirs"].append(os.path.basename(d))
+    return lines + [r for _, r in sorted(left.items())]
+
+
 def pipe_counts(args):
     """out/backlog.json -> {to_classify, candidates, until, scanned_at}: what waits for a triage in this state dir (the site's Scans table;
     the board reads repo_pipes). Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
@@ -5016,9 +5127,8 @@ def pipe_counts(args):
 
 def cmd_pipe(args):
     if args.all:
-        dirs = tracked_state_dirs(os.path.dirname(os.path.abspath(__file__)))
-        for repo, r in sorted(repo_pipes(dirs).items()):
-            print(json.dumps({"repo": repo, **r}))
+        for r in all_pipes(tracked_state_dirs(os.path.dirname(os.path.abspath(__file__))), args.held):
+            print(json.dumps(r))
     else:
         print(json.dumps(pipe_counts(args), sort_keys=True))
 
@@ -5173,7 +5283,7 @@ def next_cards(dirs, scans, rows, patterns, only=()):
         scan = scans[g["dir"]]
         slug = g.get("id", "").split("/")[-1]
         repo = scan.get("repo") or DEFAULT_REPO
-        if not g["prompt"] or g["board"] or (only and not {repo, repo.split("/")[-1], scan.get("stack")} & set(only)):
+        if not g["prompt"] or g["board"] or (only and not is_named(scan, only)):
             continue
         if scan.get("parked"):  # the user wants no new fix there for now
             out["parked"].append({"cause": f"{g['dir']}/{slug}", "stack": scan.get("stack") or "", "failures": g["failures"],
@@ -5195,9 +5305,17 @@ def next_cards(dirs, scans, rows, patterns, only=()):
     return out["eligible"], out["single"], out["setup"], out["parked"]
 
 
+def split_held(scans, only):
+    """({repository on hold: day}, names of the directories left out). A repository named in `only` is on hold and still
+    offered: the user asked for it."""
+    held = {n: s for n, s in scans.items() if s.get("on_hold") and (not only or is_named(s, only))}
+    return ({s.get("repo") or DEFAULT_REPO: s["on_hold"] for _, s in sorted(held.items())},
+            {n for n, s in scans.items() if s.get("on_hold") and not (only and is_named(s, only))})
+
+
 def cmd_next(args):
     """What to fix next, as JSON (the /flaky-next skill): `picks` (--parallel of them, spread over the stacks), `alternates`, `setup`
-    (causes of repositories with no stack yet) and counts. --prompt <dir>/<cause>: the fixer's start prompt instead."""
+    (causes of repositories with no stack yet), `on_hold` and counts. --prompt <dir>/<cause>: the fixer's start prompt instead."""
     here = os.path.dirname(os.path.abspath(__file__))
     dirs = tracked_state_dirs(here)
     if args.prompt:
@@ -5211,11 +5329,13 @@ def cmd_next(args):
             sys.exit(f"next: {args.prompt} is no open cause of a test")
         print(card_prompt(card, REPO, f"flaky-scan/{name}", *fixer_template(), board=args.board or ""), end="")
         return
+    scans = {os.path.basename(d): jload(os.path.join(d, "scan.json"), {}) for d in dirs}
+    held, out = split_held(scans, args.repo or ())
+    dirs = [d for d in dirs if os.path.basename(d) not in out]
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
         list(pool.map(dir_pipe, dirs))
     rows = board_merge(dirs)[0]
-    scans = {os.path.basename(d): jload(os.path.join(d, "scan.json"), {}) for d in dirs}
     eligible, single, setup, parked = next_cards(here, scans, rows, pattern_rows(default_kb()), args.repo or ())
     picks = spread(eligible, args.parallel)
     left = [c for c in eligible if c not in picks]
@@ -5225,7 +5345,7 @@ def cmd_next(args):
             c["open_prs"] = open_prs(c["repo"], c["tests"])
     print(json.dumps({"picks": picks, "alternates": shown[len(picks):], "eligible": len(eligible),
                       "stacks": len({c["stack"] for c in eligible}), "single": len(single),
-                      "parked": {c["stack"]: c["why"] for c in parked},
+                      "parked": {c["stack"]: c["why"] for c in parked}, "on_hold": held,
                       "setup": [{k: c[k] for k in ("cause", "repo", "failures", "title")} for c in setup]}, indent=1, ensure_ascii=False))
 
 
@@ -5234,7 +5354,8 @@ SCAN_FILES = ("scan.json", "runs.jsonl", "allruns.jsonl", "failures.jsonl", "man
 
 
 def cmd_nightly(args, here=None, run=None):
-    """`scan` of every state directory but those of scan.json `"nightly": false`, then one commit on main (--push).
+    """`scan` of every state directory but those on hold or of scan.json `"nightly": false`, then one commit on main (--push).
+    --dirs names one on hold: it is scanned.
     The directory scanned longest ago goes first, and none starts after --minutes, so a night cut short is made up for
     by the next. One whose scan fails goes back to its committed files, and the exit code is 1; the others are committed.
     A push that main rejects merges it: in a conflict on manual.json main's copy wins (a claim, a verdict) and the
@@ -5247,10 +5368,12 @@ def cmd_nightly(args, here=None, run=None):
         if check and r.returncode:
             sys.exit(f"nightly: git {a[0]} failed: {' '.join(r.stderr.split())}")
         return r.stdout.strip() if check else r
-    dirs = []
+    dirs, held = [], []
     for d in tracked_state_dirs(here):
         scan = jload(os.path.join(d, "scan.json"), {}) or {}
-        if scan.get("nightly", True) and scan.get("until") and not scan.get("gitlab"):
+        if scan.get("on_hold") and not args.dirs:
+            held.append(os.path.basename(d))
+        elif scan.get("nightly", True) and scan.get("until") and not scan.get("gitlab"):
             dirs.append((scan.get("scanned_at") or "", d, max(args.until, scan["until"])))  # scanned by hand today: not back
     start, done, bad, late = time.time(), [], [], []
     for _, d, until in sorted(dirs):
@@ -5274,6 +5397,7 @@ def cmd_nightly(args, here=None, run=None):
     lines = [f"Nightly scan to {args.until}: {len(done)} directories, {sum(new.values())} new failure records"
              + (f" ({', '.join(f'{n} {k}' for n, k in sorted(new.items()))})" if new else "")]
     lines += [f"Failed, left as they were: {', '.join(bad)}"] * bool(bad) + [f"No time left for: {', '.join(late)}"] * bool(late)
+    lines += [f"On hold, not scanned: {', '.join(held)}"] * bool(held)
     code = 1 if bad else 0
     if args.push and done:
         def add(names):
@@ -8553,6 +8677,9 @@ def selftest_next():
     el, one, setup, _ = next_cards("/kb/flaky-scan", scans, rows, pats)
     held = next_cards("/kb/flaky-scan", dict(scans, one=dict(scans["one"], parked="later")), rows, pats)
     c["a parked directory offers nothing, and says why"] = held[0] == held[1] == [] and {x["why"] for x in held[3]} == {"later"}
+    hs = dict(scans, one=dict(scans["one"], on_hold="2026-12-26"))
+    c["on hold: left out, and named; asked for by name: offered"] = split_held(hs, ()) == ({"o/one": "2026-12-26"}, {"one"}) and all(
+        split_held(hs, (k,)) == ({"o/one": "2026-12-26"}, set()) for k in ("o/one", "one", "s")) and split_held(hs, ("o/two",)) == ({}, {"one"})
     c["ranked by failures, then the latest"] = [x["title"] for x in el] == ["late", "early", "low"]
     c["one failure: only with a known pattern"] = [(x["title"], x["pattern"]) for x in one] == [("known", "PATTERNS.md")]
     c["no stack: apart"] = [x["title"] for x in setup] == ["bare"]
@@ -8598,7 +8725,8 @@ def selftest_nightly():
                 for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
                     git(d, "config", k, v)
                 if d == b:
-                    for name, at, extra in (("one", "2", ', "until": "2026-12-03"'), ("two", "1", ""), ("off", "0", ', "nightly": false'), ("bad", "3", "")):
+                    for name, at, extra in (("one", "2", ', "until": "2026-12-03"'), ("two", "1", ""), ("off", "0", ', "nightly": false'),
+                                            ("held", "0", ', "on_hold": "2026-12-01"'), ("bad", "3", "")):
                         put(b, name, "scan.json", '{"repo": "o/%s", "until": "2026-12-01", "scanned_at": "%s"%s}\n' % (name, at, extra))
                         put(b, name, "failures.jsonl", "x\n")
                         put(b, name, "manual.json", '{\n "k": "old"\n}\n')
@@ -8629,6 +8757,7 @@ def selftest_nightly():
                 return git(os.path.join(fx, "o.git"), "show", f"main:flaky-scan/{path}")
             code, out = nightly()
             c["oldest scan first, \"nightly\": false left out"] = [n for n, k in calls] == ["two", "one", "bad"]
+            c["on hold: not scanned, and said"] = "On hold, not scanned: held" in out
             c["a directory scanned further by hand is not scanned back"] = untils == {
                 "one": "2026-12-03", "two": "2026-12-02", "bad": "2026-12-02"}
             c["a failed scan: exit 1, its files back, named"] = code == 1 and "bad" in out and main_has("bad/failures.jsonl") == "x" and (
@@ -8657,6 +8786,7 @@ def selftest_nightly():
             during.append(other)
             code, out = nightly(dirs=["two"])
             c["any other conflict: exit 2, nothing pushed"] = code == 2 and "Not pushed" in out and main_has("two/failures.jsonl") == "x\nother"
+            c["on hold, but named: scanned"] = nightly(dirs=["held"], push=False) and [n for n, k in calls] == ["held"]
             c["no time left: the rest is named, not scanned"] = "No time left for" in nightly(minutes=-1, push=False)[1] and not calls
     finally:
         os.environ.clear()
@@ -8927,6 +9057,13 @@ def selftest_pages():
                 d = os.path.join(here, name)
                 jdump(os.path.join(d, "scan.json"), {"repo": "o/r", "until": "2026-11-20"})
                 return d
+
+            def hold(d, day):
+                path = os.path.join(d, "scan.json")
+                with open(path, encoding="utf-8") as f:
+                    text = with_hold(f.read(), day)
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(text)
             one = state("one")
             state("selftest/configs/x")
             with open(os.path.join(one, "runs.jsonl"), "w", encoding="utf-8") as f, \
@@ -8960,6 +9097,17 @@ def selftest_pages():
                 pipes = repo_pipes(tracked_state_dirs(here))
             c["pipe --all: one row per repository, its oldest day"] = [
                 (k, v["at"], v["dirs"]) for k, v in pipes.items()] == [("o/r", "2026-11-20", ["one"])]
+            with contextlib.redirect_stderr(io.StringIO()):
+                hold(one, "2026-12-26")
+                c["pipe --all: on hold, no count unless asked"] = all_pipes([one]) == [
+                    {"repo": "o/r", "on_hold": "2026-12-26", "dirs": ["one"]}] and [
+                    (r["on_hold"], r["at"]) for r in all_pipes([one], True)] == [("2026-12-26", "2026-11-20")]
+                git("commit", "-qam", "held")
+                c["on hold: nothing of it on the site"] = build("site3") == "" and all(
+                    jload(os.path.join(fx, "site3", "data", n + ".json"))["rows"] == [] for n in got) and "o/r" not in "".join(
+                    open(os.path.join(fx, "site3", "data", n + ".json"), encoding="utf-8").read() for n in got)
+                hold(one, "")
+                git("commit", "-qam", "resumed")
             c["manual.json is not rewritten"] = open(manual, encoding="utf-8").read() == before
             c["meta: plain values, no repository outside Actions"] = (
                 got["others"]["meta"].get("commit"), got["others"]["meta"].get("realsig"), got["others"]["meta"].get("realsig_by_dir"),
@@ -9393,6 +9541,47 @@ def selftest_close():
     return c
 
 
+def holds_checks(here, bare, git, said):
+    """`holds` in selftest_release's repository, whose directories `rel` and `heir` scan p/q: {check: passed}."""
+    c = {}
+
+    def holds(*docs):
+        path = os.path.join(os.path.dirname(bare), "repos.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("a notice\n" + "".join(json.dumps({"id": "x", "data": d}) + "\n" for d in docs))
+        return said(write_holds, repos=path)
+
+    def text(d):
+        return git(bare, "show", f"main:flaky-scan/{d}/scan.json")
+
+    def tip():
+        return git(bare, "rev-parse", "main")
+    free = {"repo": "p/q", "hold_at": "", "hold_reason": ""}
+    held = {"repo": "p/q", "hold_at": "2026-12-26T10:00:00.123Z", "hold_reason": "SECRET why"}
+    bare_repo = {"repo": "p/none", "hold_at": "2026-12-20T10:00:00Z"}
+    before = {d: text(d) for d in ("rel", "heir")}
+    start = tip()
+    c["holds: nothing on hold, no commit"] = holds(free) == ("holds: up to date", []) and tip() == start
+    line, notes = holds(held, bare_repo)
+    c["holds: every directory of the repository, first key, one commit"] = line.startswith("holds: 2 directories put on hold, 0 resumed") and all(
+        next(iter(json.loads(text(d)).items())) == ("on_hold", "2026-12-26") for d in before) and git(bare, "rev-parse", "main^") == start
+    c["holds: each one named, with no scan directory too"] = notes == [
+        "on hold: p/none since 2026-12-20 (no scan directory)", "on hold: p/q since 2026-12-26 (heir, rel)"]
+    c["holds: the reason stays out"] = "SECRET" not in line + "".join(notes) + git(bare, "show", "main")
+    on = tip()
+    c["holds: again, no commit"] = holds(held)[0] == "holds: up to date" and tip() == on
+    c["holds: no document read, or no time in it: the flag stays"] = [holds({"repo": "p/other"}), holds(
+        {"repo": "p/other"}, dict(held, hold_at="soon"))] == [("holds: up to date", [
+            "on hold: p/q since 2026-12-26 (heir, rel)", f"left as it is, {w}: p/q"]) for w in (
+            "no board document read", "hold_at is not a UTC time")] and tip() == on
+    c["holds: no document at all is refused"] = holds()[0] == "exit" and tip() == on
+    c["holds: resumed, every byte as before"] = holds(free)[0].startswith("holds: 0 directories put on hold, 2 resumed") and {
+        d: text(d) for d in before} == before
+    c["holds: one line, or a hand-kept layout"] = all(with_hold(with_hold(x, "2026-12-26"), "") == x for x in (
+        '{"repo": "a/b", "until": "x"}\n', '{\n "stack": "s",\n   "repo": "a/b"\n}\n', '{\n\t"repo": "a/b"\n}'))
+    return c
+
+
 def selftest_release(a, here, bare, git, ids):
     """`release` and `fix-states` in selftest_close's repository, before its last check: [failed check]. Adds directories `rel`
     and `heir`, which takes its decisions, and removes them."""
@@ -9465,6 +9654,8 @@ def selftest_release(a, here, bare, git, ids):
     c["states refused"] = [w for w, r in (
         ("zz-1 missing", states(json.dumps({k: v for k, v in board.items() if k != "zz-1"}))), ("zz-1 (lost)", states(json.dumps(
             {**board, "zz-1": "lost"}))), ("no board record", states("nothing"))) if r[0] != "exit" or w not in r[1][0]] == []
+    c.update(holds_checks(here, bare, git, said))
+    git(a, "pull", "-q", "--no-rebase", "origin", "main")
     git(a, "rm", "-rq", "flaky-scan/rel", "flaky-scan/heir", "flaky-scan/fix-states.json")
     git(a, "commit", "-qm", "rel gone")
     git(a, "push", "-q", "origin", "HEAD:main")
@@ -9958,6 +10149,8 @@ def main():
     rl.add_argument("--log", metavar="ROW", help="as for `close`")
     fs = sub.add_parser("fix-states", help="write fix-states.json, the coarse state of every board record, on origin's main (no --dir)")
     fs.add_argument("records", help="saved answer of a query of all the board's records, or a JSON object {id: stage}")
+    ho = sub.add_parser("holds", help="copy the board's repositories on hold into scan.json, on origin's main (no --dir)")
+    ho.add_argument("repos", help="saved answer of a query of all the board's repository documents (data/flaky/repos)")
     se = sub.add_parser("seen", help="run already classified? / error already seen? / already fixed?")
     se.add_argument("--run", type=int)
     se.add_argument("--job", type=int)
@@ -9972,6 +10165,7 @@ def main():
     bf.add_argument("--refresh", action="store_true")
     pp = sub.add_parser("pipe", help="print what waits for a triage in --dir as JSON")
     pp.add_argument("--all", action="store_true", help="no --dir: one JSON line per repository, the `pipe` field of its board document")
+    pp.add_argument("--held", action="store_true", help="with --all: count the repositories on hold too")
     cd = sub.add_parser("candidates", help="write candidates/*.md, candidates.json, others.json and groups.json")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/); targets/ and repro/ are read next to it")
     sr = sub.add_parser("scan-report", help="the totals of a SCAN-<date>.md against a commit, each with a second count")
@@ -10008,7 +10202,7 @@ def main():
     nx.add_argument("--no-gh", action="store_true", help="do not search for open pull requests on the picks")
     nx.add_argument("--prompt", metavar="DIR/CAUSE", help="print the start prompt of that cause, claimed or not")
     nx.add_argument("--board", help="with --prompt: the board record that already claims it")
-    ni = sub.add_parser("nightly", help="scan every state directory (scan.json \"nightly\": false leaves one out), one commit (no --dir)")
+    ni = sub.add_parser("nightly", help="scan every state directory (not those on hold, nor of scan.json \"nightly\": false), one commit (no --dir)")
     ni.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive): yesterday, since today's runs are not over")
     ni.add_argument("--overlap", type=int, default=3, help="as `scan` (default 3; 14 once a week, for the late re-runs)")
     ni.add_argument("--minutes", type=int, default=300, help="start no scan after that long (default 300)")
@@ -10041,6 +10235,8 @@ def main():
         return cmd_release(args)
     if args.cmd == "fix-states":
         return cmd_fix_states(args)
+    if args.cmd == "holds":
+        return cmd_holds(args)
     if args.cmd == "trials":
         return cmd_trials(args)
     if args.cmd == "next":

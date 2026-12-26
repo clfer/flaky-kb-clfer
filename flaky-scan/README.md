@@ -20,6 +20,7 @@ backfill --repo      ──► manual.json + out/ fixed_by         from "fixed b
 close                ──► origin's main                 after the merge: a fix's entries `fixed` in every directory, with its fix-log row ("Closing" below; no --dir)
 release              ──► origin's main                 a fix ended unmerged: its board record off the causes and open entries ("Releasing" below; no --dir)
 fix-states           ──► origin's main                 every board record's coarse state, for the site: fix-states.json ("Fix states" below; no --dir)
+holds                ──► origin's main                 the repositories the user put on hold on the board: `on_hold` in scan.json ("Repositories on hold" below; no --dir)
 seen                 ──► stdout                        run already classified? error already seen? already fixed?
 extract [--refresh]  ──► extracts/<job>.txt            the failure output of each cached job log and its surroundings (committable)
 rebuild-check        ──► stdout                        is out/backlog.json what the committed inputs alone give?
@@ -257,7 +258,7 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`, and
 ## The repository's board document
 The last step of every scan, triage and full analysis, once its commit is on `main`: `update` the repository's document in the board's `data/flaky/repos` (fields and writing rules: `discovery/README.md` section 2). The Repos tab shows nothing else.
 ```bash
-python3 flaky-scan/flaky_scan.py pipe --all   # under a minute for 17 directories; writes in out/ only
+python3 flaky-scan/flaky_scan.py pipe --all   # under a minute for 17 directories; writes in out/ only; --held counts the repositories on hold too
 ```
 | field | value | written by |
 |---|---|---|
@@ -379,7 +380,7 @@ A reopened entry (fixed, failing again) keeps its old record, so `claim` answers
 ```bash
 python3 flaky-scan/flaky_scan.py nightly --until 2026-12-25 [--overlap 3] [--dirs symfony pr] [--push]   # no --dir
 ```
-`scan` of every state directory of GitHub, the one scanned longest ago first, without any AI: a scan needs no log cache from the previous one, since `runs.jsonl` says what was read and `resolve` in `scan` keeps the rows of `resolve.json` already settled. `"nightly": false` in a `scan.json` leaves a directory out. With `--push`, one commit of the scan files (`SCAN_FILES`) on `main`.
+`scan` of every state directory of GitHub, the one scanned longest ago first, without any AI: a scan needs no log cache from the previous one, since `runs.jsonl` says what was read and `resolve` in `scan` keeps the rows of `resolve.json` already settled. `"nightly": false` in a `scan.json` leaves a directory out, and so does a hold ("Repositories on hold" below) unless `--dirs` names it; the summary names those on hold. With `--push`, one commit of the scan files (`SCAN_FILES`) on `main`.
 
 | case | what it does |
 |---|---|
@@ -397,7 +398,7 @@ on:
   workflow_dispatch:
     inputs:
       dirs:
-        description: State directories, separated by spaces (empty = all but "nightly" false)
+        description: State directories, separated by spaces (empty = all but "nightly" false and those on hold)
         default: ''
       overlap:
         description: Days before the last scan that are read again (empty = 3, 14 on Sundays)
@@ -514,6 +515,41 @@ python3 flaky-scan/flaky_scan.py fix-states <file>
 ```
 `<file>`: the saved answer of a query of **all** the board's fix records, or a JSON object `{id: stage}`. It writes `flaky-scan/fix-states.json`, `{"read_on": day, "states": {id: state}}`, whole, on `origin`'s `main`; what it holds and what the site does with it: `board/README.md` section 3. It refuses an unknown stage, and a file that misses a record of `pull-requests.json` or of the previous `fix-states.json`. A line `ended (<stage>), entries still open: <id> (<n>)` names a fix that ended unmerged and still holds open entries: `release` it, `close --pr` when another pull request fixed them, or rule them out (`FIXER.md`, Fixer protocol step 8).
 
+## Repositories on hold
+```bash
+python3 flaky-scan/flaky_scan.py holds <file>
+```
+The user sets a whole repository aside, and resumes it, with a button on the board's Repos tab: `hold_at` and `hold_reason` of its document (`discovery/README.md` section 2). The board is the source. `holds` copies it to `origin`'s `main`: `"on_hold": "<day>"`, first key of the `scan.json` of each of the repository's directories, written by this command only. `<file>` is the saved answer of a query of **all** the documents of `data/flaky/repos`.
+
+**The sync**, the first thing `/flaky-next`, `/flaky-scan` and `/flaky-kb-board-refresh` do, in this order:
+1. `db_query` `data/flaky/repos`, no filter, `limit: 1000`, `as_file: true`; every page in one file.
+2. At once, since an older answer could undo a newer click: `python3 flaky-scan/flaky_scan.py --quiet holds <file>`.
+3. `git pull --ff-only origin main` in the checkout the next commands read; refused: a detached worktree of `origin/main`, removed at the end.
+
+The query or the command fails, or the session has no board tools: go on with the flags already in git, and say so in one line.
+
+| line printed | meaning |
+|---|---|
+| `on hold: <repo> since <day> (<directories>)` | the list to go by: a repository with no scan directory has no flag in git, and is on hold all the same |
+| `left as it is, no board document read: <repo>` | the file misses it (a page cut short?): its flag stays |
+| `left as it is, hold_at is not a UTC time: <repo>` | tell the user |
+
+**What a hold changes.** Nothing is deleted.
+
+| where | on hold |
+|---|---|
+| nightly scan, `next`, `pipe --all` | left out, and named; `pipe --all` gives a line with `on_hold` and no count (`--held` counts it) |
+| Candidates site | nothing of it, not even its name |
+| board refresh, morning run | its records and its document are neither read nor reported; `fix-states` still gets every record, so theirs keep their last state |
+| board page | off the Flaky tests tab, in the section On hold of the Repos tab |
+| a command that names the repository, its stack or one of its records | does the work, and says that it is on hold |
+
+**Resumed**, it catches up by itself: the next refresh reads the activity since `pr_checked_at`, the next scan starts from `until`. Logs that expired meanwhile are lost (`PROTOCOL.md` section 0, "Log retention").
+
+`hold_reason` is private: never in a file, a commit message or a reply to someone else. `holds` neither prints nor writes it, so go by its output and leave the saved query alone.
+
+A lighter level: `parked` (`next`, below), which stops new fixes only.
+
 ## Candidates files
 `groups.json` holds the cards (`cause_groups`): one per board record (id: the cause slug that holds it, else the record id), one per cause with no record, and one per CI cause, with `board`, `group` (`board`, `analyzed`, or `ci` and the CI card's state), `type` (`flaky`, `state-leak` when a member has that class, or `ci`), `title`, `mechanism`, `evidence`, `fix_idea`, `ticket`, `members` (entry ids), `entries`, `failures` (summed), `last_seen`, `branches` and `prompt` (the fixer start prompt from `fixer-prompt.md`, filled for a cause with no board record that is not a CI card; empty otherwise); a CI card adds the cause's `actionable`, `actionable_by`, `actionable_why` and `actionable_on`. Members are the records of the `board`, `analyzed` and `ci` groups only: a fixed or regressed entry leaves its card, and a card with no member is not written. Order: CI cards in state `torule` or `repeat` before the other CI cards, then failures, then last failure (`sort_cards`; the site sorts the same way). The merge recomputes a merged CI card's state from its merged `last_seen`.
 
@@ -526,7 +562,7 @@ Only for candidates with 2 failures or more, summed over the cause group when th
 python3 flaky-scan/flaky_scan.py next --parallel 5 [--repo ux symfony/symfony]   # no --dir, JSON; the skill /flaky-next
 python3 flaky-scan/flaky_scan.py next --prompt ux/<cause> [--board ux-12]        # the start prompt of one cause, claimed or not
 ```
-**`next`** ranks the cause cards with no board record and 2 failures or more, counted as the site counts them, by failures then last failure, and spreads `--parallel` of them (`picks`) over the stacks: one per stack and round, so 5 over 3 stacks gives 2, 2 and 1. `alternates` holds a few more, one of them a cause that failed once and matches a pattern row (`pattern`). `open_prs`: the open pull requests that name one of its tests, to read before the pick (`--no-gh` skips the search). `scan.json` `stack` names the stack of a directory (`KNOWLEDGE.md` "This analysis", **Stacks**); several directories may share one. Without it, a repository has no fork nor checklist yet, and its causes are listed apart, in `setup`. `scan.json` `parked`, a reason in a few words: the user wants no new fix there for now; nothing of it is offered, and `parked` says why. The scan, the triage and the open pull requests go on.
+**`next`** ranks the cause cards with no board record and 2 failures or more, counted as the site counts them, by failures then last failure, and spreads `--parallel` of them (`picks`) over the stacks: one per stack and round, so 5 over 3 stacks gives 2, 2 and 1. `alternates` holds a few more, one of them a cause that failed once and matches a pattern row (`pattern`). `open_prs`: the open pull requests that name one of its tests, to read before the pick (`--no-gh` skips the search). `scan.json` `stack` names the stack of a directory (`KNOWLEDGE.md` "This analysis", **Stacks**); several directories may share one. Without it, a repository has no fork nor checklist yet, and its causes are listed apart, in `setup`. `scan.json` `parked`, a reason in a few words: the user wants no new fix there for now; nothing of it is offered, and `parked` says why. The scan, the triage and the open pull requests go on; a hold stops those too ("Repositories on hold" below), and `on_hold` gives its day: `next` leaves its causes out unless `--repo` names it.
 
 Candidate file names are `<component>--<method>--<sig>.md`; a name shared by several entries (same method and signature in sibling test classes) gets the test class (`<component>--<class>--<method>--<sig>.md`), then a 6-character hash of the entry id if still shared, and its `annotate` hint includes the class.
 
