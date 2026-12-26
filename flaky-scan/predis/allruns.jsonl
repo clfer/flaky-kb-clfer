@@ -460,3 +460,4 @@
 {"base": "main", "branch": "predis:fix/resp3-push-before-reply", "conclusion": "success", "created_at": "2026-12-25T02:06:24Z", "event": "pull_request", "run_attempt": 1, "run_id": 51706706759, "sha": "fd78eeb56f", "workflow": "tests.yml"}
 {"base": "main", "branch": "predis:fix/cluster-read-ready-node", "conclusion": "success", "created_at": "2026-12-25T02:06:25Z", "event": "pull_request", "run_attempt": 1, "run_id": 51706709560, "sha": "73d4b2dc3d", "workflow": "tests.yml"}
 {"base": "main", "branch": "khoipn21:fix-hscan-novalues", "conclusion": "success", "created_at": "2026-12-25T04:45:55Z", "event": "pull_request", "run_attempt": 1, "run_id": 51726760270, "sha": "47e6e0f73c", "workflow": "tests.yml"}
+{"base": "main", "branch": "clfer:fix-saddex-relay-expired-members", "conclusion": "failure", "created_at": "2026-12-25T23:04:54Z", "event": "pull_request", "run_attempt": 1, "run_id": 51861623577, "sha": "2692770ab0", "workflow": "tests.yml"}
