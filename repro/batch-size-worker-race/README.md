@@ -29,3 +29,4 @@ Test only. In its nth class, each worker of the fixture waits until n classes pe
 ## Links
 - Pattern row: `targets/paratest/PATTERNS.md`
 - PR: not opened yet
+- Review: GREEN on 0b72aae (2026-12-26); own runs with worker 1 or 2 late, 5/5 fail each on the base, 5/5 pass each on the fix; 5 mutations of `WrapperRunner`, each fails the fixed test
