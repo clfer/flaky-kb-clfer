@@ -1,6 +1,6 @@
 {
  "stack": "predis",
- "note": "predis/predis first check (local session, 2026-12-19), window 2026-09-20..2026-12-19, full logs through gh; causes and fixes recorded 2026-12-22. broken_run_max_entries 400: the default leaves out 96 runs that fail several hundred tests together with a real flake; 400 keeps 77 of them (395-399 entries each), 0 floods the backlog (1,341 candidates). 19 runs stay out, so two causes give their full count in the evidence. v3.8.x is not a maintained branch.",
+ "note": "predis/predis first check (local session, 2026-12-19), window 2026-09-20..2026-12-19, full logs through gh; causes and fixes recorded 2026-12-22. known_breakages (2026-12-27): PHP 8.6 had no Relay build before 2026-12-11 or so (setup-php: Could not install relay-nightly on PHP 8.6.0), so its Relay step failed 1,304 to 1,700 tests with one message, in 100 runs (one of them on PHP 8.5); the rule makes them one entry. Until then broken_run_max_entries was 400 and left out 19 of these runs, so two causes give their full count in the evidence. v3.8.x is not a maintained branch.",
  "candidate_min_branches": 2,
  "repo": "predis/predis",
  "workflows": [
@@ -26,7 +26,13 @@
   "pr_commit_identity": "branch",
   "same_commit_rule": "majority"
  },
- "broken_run_max_entries": 400,
+ "known_breakages": [
+  {
+   "message": "The \"relay\" extension is required by this connection",
+   "job": "^PHP 8\\.[56]",
+   "label": "Relay extension missing"
+  }
+ ],
  "since": "2026-09-20",
  "until": "2026-12-27",
  "scanned_at": "2026-12-27T14:29:14Z"
