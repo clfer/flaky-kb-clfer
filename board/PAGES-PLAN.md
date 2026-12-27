@@ -26,9 +26,8 @@ Constraints: usable from several accounts, few tokens per update, no duplicated 
 
 ## Step 1: the artifact page
 Done on 2026-12-15 (decisions 1 to 5; the layout is described in `board/README.md` section 1). Left over:
-- [ ] Postponed by the user: the `data/flaky/repos` counters (`pipe`) of symfony/symfony and vimeo/psalm, and a new record for symfony/ai.
+- [ ] Postponed by the user: the `data/flaky/repos` counters (`pipe`) of symfony/symfony, and a new record for symfony/ai.
 - [x] (gone with the tab, 2026-12-22) `CD_OLD` in `board/index.html` maps three older groups (`triaged/ci`, `others/cisig`, `others/premature`) to "CI failure with no card": remove it once no row on the board carries them.
-- Psalm is not in the list until its triage names causes.
 
 ## Step 2: GitHub Pages (plan approved by the user on 2026-12-22)
 **Outcome:** the Candidates list is a public site that redeploys after each scan push. The private board keeps the Flaky tests, Repos and Handovers tabs.
