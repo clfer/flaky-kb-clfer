@@ -12,7 +12,11 @@
   "status": "fixed"
  },
  "Fruitcake\\LaravelDebugbar\\Tests\\CollectJobsTest::testItStoresFailedJobsWithoutLeakingIntoTheNextJob#b779733e": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: on the pull request that adds PHP 8.6 to the test matrix, in its two jobs PHP 8.6 with Laravel 11 and 12, while the PHP 8.5 jobs of the same commit are green (run 52117090761). That PHP 8.6 is the reason is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Fruitcake\\LaravelDebugbar\\Tests\\Controllers\\AssetControllerTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
   "fixed_by": {
