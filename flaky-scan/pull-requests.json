@@ -56,6 +56,7 @@
  "pma-01": "phpmyadmin/phpmyadmin#20727",
  "pma-02": "phpmyadmin/phpmyadmin#20731",
  "pma-03": "phpmyadmin/phpmyadmin#20732",
+ "pma-04": "phpmyadmin/phpmyadmin#20741",
  "pma-05": "phpmyadmin/phpmyadmin#20734",
  "sen-01": "getsentry/sentry-php#2553",
  "sen-02": "getsentry/sentry-php#2554",
