@@ -11,6 +11,9 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Fruitcake\\LaravelDebugbar\\Tests\\CollectJobsTest::testItStoresFailedJobsWithoutLeakingIntoTheNextJob#b779733e": {
+  "links_searched": "2026-12-27"
+ },
  "Fruitcake\\LaravelDebugbar\\Tests\\Controllers\\AssetControllerTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
   "fixed_by": {
    "commits": {
