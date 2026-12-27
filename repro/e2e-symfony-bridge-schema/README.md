@@ -33,4 +33,4 @@ Fixture only: `noNamespaceSchemaLocation` is `./vendor/bin/.phpunit/phpunit.xsd`
 
 ## Links
 - Pattern row: `targets/infection/PATTERNS.md`
-- PR: not opened yet
+- PR: https://github.com/infection/infection/pull/4050

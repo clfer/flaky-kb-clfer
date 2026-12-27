@@ -27,4 +27,5 @@ Last verified: 2026-12-27 (inf-01 fixer), against upstream `master` at 1e22032.
 
 ## User rules
 Shared by every stack: `FIXER.md` steps 6 to 7, `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+- **Short PR body** (user, 2026-12-27): the template's headings and checklist, and inside them one to three plain sentences on what changes and why, as symfony's guidelines ask. No list of the checks we ran: they stay on the review page.
 - Compare link: `https://github.com/infection/infection/compare/master...clfer:infection-fork:<branch>?expand=1&title=…&body=…`.
