@@ -2259,9 +2259,16 @@ def after_merge(created, merged_at):
     return created[:19] > merged_at[:19]
 
 
+def is_cleared(fixed_by, o):
+    """Is this occurrence on a branch the fix does not reach a failure of something else, as fixed_by.cleared {branch: {"until":
+    day, "why": text}} says? Only up to that day: a later one raises the alarm again."""
+    c = ((fixed_by or {}).get("cleared") or {}).get(o.get("base") or o["branch"])
+    return bool(c) and (o.get("date") or "9")[:10] <= c["until"]
+
+
 def fix_check(entry, git, prev_check, base_branch="", created=None):
     """Compare each occurrence with fixed_by.commits {branch: sha}.
-    open_branches: occurrences on a branch below every fix branch (the fix never reaches it).
+    open_branches: occurrences on a branch below every fix branch (the fix never reaches it), those is_cleared left out.
     regressed: occurrences whose commit already contains the fix (needs --repo; kept from the
     previous run otherwise, so `all` without --repo stays deterministic).
     No commit recorded but fixed_by.merged_at set: regressed = push runs on scan.json `base_branch` created after the
@@ -2279,7 +2286,8 @@ def fix_check(entry, git, prev_check, base_branch="", created=None):
     for o in entry["occurrences"]:
         relevant = [c for b, c in sorted(commits.items()) if branch_version(b) <= branch_version(o.get("base") or o["branch"])]
         if not relevant:
-            open_b.add(o.get("base") or o["branch"])
+            if not is_cleared(fb, o):
+                open_b.add(o.get("base") or o["branch"])
         elif git and all(git.is_ancestor(c, o["sha"]) for c in relevant):
             # contains every recorded fix commit: a regression (record a re-fix with --fix-commit to close it)
             regressed.add(o["run_id"])
@@ -3235,7 +3243,7 @@ def cmd_resolve(args):
 
 
 ACCEPT_ALONE = ("status", "override", "notes", "append_notes", "board", "fixed_by", "merged_at", "fix_commit", "all_sigs",
-                "cause")
+                "cause", "cleared")
 
 
 def accept_suggested(args, backlog):
@@ -3273,6 +3281,23 @@ def accept_suggested(args, backlog):
     return hits
 
 
+def cleared_option(args, e):
+    """{branch: {"until", "why"} or None to remove it} of `annotate --cleared BRANCH=DAY --why`, {} without it."""
+    spec, why = getattr(args, "cleared", None), (getattr(args, "why", None) or "").strip()
+    if spec is None:
+        if why:
+            sys.exit("--why goes with --cleared")
+        return {}
+    b, _, day = spec.partition("=")
+    if not b or day and not re.fullmatch(r"\d{4}-\d\d-\d\d", day):
+        sys.exit(f"--cleared {spec!r}: BRANCH=YYYY-MM-DD, the day of the last failure looked at ('BRANCH=' removes it)")
+    if args.fixed_by == "" or not (args.fix_commit or (e.get("fixed_by") or {}).get("commits")):
+        sys.exit("--cleared: the entry has no fix commit, so no branch the fix does not reach")
+    if bool(day) != bool(why):
+        sys.exit("--cleared: a day needs --why, what failed there instead of this; a removal takes none")
+    return {b: {"until": day, "why": why} if day else None}
+
+
 def cmd_annotate(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {})
@@ -3294,6 +3319,7 @@ def cmd_annotate(args):
     if args.fixed_by == "" and (args.merged_at or args.fix_commit):
         sys.exit("--fixed-by '' removes the whole fix record: not with --merged-at or --fix-commit")
     e = backlog[hits[0]]
+    clear = cleared_option(args, e)
     was = {f: json.dumps(e.get(f), sort_keys=True) for f in INHERIT_FIELDS}
     if args.status:
         e["status"] = args.status
@@ -3367,6 +3393,10 @@ def cmd_annotate(args):
             commits[b] = sha[:11]
         fb["commits"] = commits
         e["fixed_by"] = fb
+    if clear:
+        fb = {k: v for k, v in e["fixed_by"].items() if k != "cleared"}
+        left = {b: x for b, x in {**(e["fixed_by"].get("cleared") or {}), **clear}.items() if x}
+        e["fixed_by"] = {**fb, "cleared": left} if left else fb
     if e.get("inherited_from") and any(json.dumps(e.get(f), sort_keys=True) != v for f, v in was.items()):
         e.pop("inherited_from")  # an own decision: every inherited field is now this directory's
     jdump(outp(args, "backlog.json"), backlog)
@@ -4313,7 +4343,8 @@ def candidate_scopes(e, skip=(), cutoff=""):
         return [("", occ)]
     opn = [b for b in (e.get("fix_check") or {}).get("open_branches") or [] if b not in skip]
     if opn:
-        return [("--open-" + "-".join(opn), [o for o in occ if (o.get("base") or o["branch"]) in opn])]
+        return [("--open-" + "-".join(opn), [o for o in occ if (o.get("base") or o["branch"]) in opn
+                                             and not is_cleared(e.get("fixed_by"), o)])]
     return []
 
 
@@ -4606,6 +4637,8 @@ def cmd_candidates(args):
         chk = e.get("fix_check") or {}
         if chk.get("open_branches"):
             lines.append(f"- The fix does not reach: {', '.join(chk['open_branches'])} (lower than every fix commit).")
+        for b, x in sorted((fb.get("cleared") or {}).items()):
+            lines.append(f"- Failures on {b} up to {x['until']} do not count: {md(x['why'])}")
         if chk.get("regressed_runs"):
             lines.append(f"- REGRESSED after the fix in runs {', '.join(map(str, chk['regressed_runs']))}"
                          + ("." if fb.get("commits") else " (pushes on the base branch after the merge date: no fix "
@@ -6058,6 +6091,19 @@ def cmd_selftest(args):
             fix_check(dict(fe, fixed_by={"merged_at": "2026-11-10", "commits": {"develop": "abc"}}), None,
                       {"regressed_runs": [9]}, "develop", when), {"open_branches": [], "regressed_runs": [9]}),
     }
+    ce = {"kind": "test", "classification": "flaky", "status": "fixed", "occurrences": [
+        fo(1, "7.4", "2026-11-09"), fo(2, "x:y", "2026-11-10", base="7.4"), fo(3, "8.1", "2026-11-09")]}
+    def cleared(until, *more):
+        e = dict(ce, occurrences=ce["occurrences"] + list(more), fixed_by={
+            "commits": {"8.2": "abc"}, "cleared": {"7.4": {"until": until, "why": "w"}}})
+        e["fix_check"] = fix_check(e, None, {})
+        return e["fix_check"]["open_branches"], [[o["run_id"] for o in occ] for _, occ in candidate_scopes(e)]
+    fix_cases.update({
+        "cleared: that branch only, PR base included": (cleared("2026-11-10"), (["8.1"], [[3]])),
+        "cleared: a failure after the day raises it again, alone": (
+            cleared("2026-11-10", fo(4, "7.4", "2026-11-11")), (["7.4", "8.1"], [[3, 4]])),
+        "cleared: a day too early clears nothing later": (cleared("2026-11-09"), (["7.4", "8.1"], [[2, 3]])),
+    })
     # end to end: a push on the base branch at 13:00 on the merge day (12:00), its run in runs.jsonl only
     import tempfile
     with tempfile.TemporaryDirectory() as fx:
@@ -8326,7 +8372,19 @@ def selftest_clear_fix():
             c["'' with another fix field is refused"] = False
         except SystemExit:
             c["'' with another fix field is refused"] = "fixed_by" in next(iter(jload(os.path.join(sd, "manual.json")).values()))
+        def refused(**kw):
+            try:
+                annotate(**kw)
+                return False
+            except SystemExit:
+                return True
+        c["--cleared recorded, beside the fix"] = annotate(cleared="7.4=2026-11-09", why="w")["fixed_by"] == {
+            "pr": 7, "merged_at": "2026-11-02", "commits": {"main": "abc"}, "cleared": {"7.4": {"until": "2026-11-09", "why": "w"}}}
+        c["--cleared refused: no reason, no day, no branch, a reason alone"] = all(refused(**kw) for kw in (
+            {"cleared": "7.4=2026-11-10"}, {"cleared": "7.4=soon", "why": "w"}, {"cleared": "=2026-11-10", "why": "w"}, {"why": "w"}))
+        c["--cleared 'BRANCH=' removes it"] = "cleared" not in annotate(cleared="7.4=")["fixed_by"]
         m = annotate(fixed_by="")
+        c["--cleared refused with no fix commit"] = refused(cleared="7.4=2026-11-09", why="w")
         c["'' removes the fix record and nothing else"] = "fixed_by" not in m and (m["status"], m["notes"]) == ("fixed", "n")
     return c
 
@@ -10105,6 +10163,9 @@ def main():
     a.add_argument("--merged-at", help="merge date of that PR (ISO 8601)")
     a.add_argument("--fix-commit", action="append", metavar="BRANCH=SHA",
                    help="merge commit of the fix on a branch (repeatable)")
+    a.add_argument("--cleared", metavar="BRANCH=DAY", help="failures on this branch, which the fix does not reach, are something "
+                                                           "else up to that day; needs --why; 'BRANCH=' removes it")
+    a.add_argument("--why", help="with --cleared: what failed there, in one line")
     a.add_argument("--all-sigs", action="store_true", help="apply to every entry the regex matches")
     a.add_argument("--cause", help="cause slug of causes.json (a flaky or state-leak verdict, or a triaged CI entry); "
                                    "'' removes it")
