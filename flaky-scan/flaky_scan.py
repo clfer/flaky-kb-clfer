@@ -2052,19 +2052,22 @@ def entry_id(r):
     return f"{r['key']}#{r.get('sig') or sig_of(r['kind'], r.get('excerpt', ''))}"
 
 
-def broken_runs(recs, limit, maintained):
+def broken_runs(recs, limit, maintained, passed=()):
     """{run_id: distinct entries} of the runs broken as a whole (scan.json broken_run_max_entries; 0 = off): more than
     `limit` distinct entries (key#sig, every kind) failed in the run, and its own branch (own_head) does not match
-    `maintained`, a compiled regex: a break on a maintained branch stays in the backlog. classify leaves the records of
-    these runs out of the backlog; failures.jsonl keeps them."""
+    `maintained`, a compiled regex: a break on a maintained branch stays in the backlog. Nor a run whose failed jobs all
+    passed on a re-run (`passed`: passed_ids()): the same commit went green, so the branch did not break the suite.
+    classify leaves the records of these runs out of the backlog; failures.jsonl keeps them."""
     if not limit:
         return {}
-    ids, branch = {}, {}
+    ids, branch, failed = {}, {}, set()
     for r in recs:
         ids.setdefault(r["run_id"], set()).add(entry_id(r))
         branch[r["run_id"]] = r.get("branch") or ""
+        if not passed_on_rerun(r, passed):
+            failed.add(r["run_id"])
     return {rid: len(s) for rid, s in sorted(ids.items())
-            if len(s) > limit and not maintained.search(own_head(branch[rid]) or "")}
+            if len(s) > limit and rid in failed and not maintained.search(own_head(branch[rid]) or "")}
 
 
 def mass_reason(free, rules, manual=None):
@@ -2516,9 +2519,14 @@ def known_breakages(recs, scan, passed):
     """The records with the ones scan.json `known_breakages` explains given its key: [{"message": regex, "job": regex,
     "branch": regex of the whole target branch (the run's own when it has none), "label"}]. With a `message`: a failed test
     whose excerpt matches it, so that an environment that fails a thousand tests gives one entry; `job` and `branch` are
-    optional. Without: a job that names no test, both required. Never a job that an attempt passed; failures.jsonl keeps
-    the record as parsed, so a rule removed gives it back."""
+    optional. Without: a job that names no test, both required. `"kind"`: "breakage" (the default, class real: fails every
+    time, never a job that an attempt passed) or "infra" (class infra: an environment that fails now and then, jobs that
+    passed on a re-run included). failures.jsonl keeps the record as parsed, so a rule removed gives it back."""
     rules = scan.get("known_breakages") or []
+    kinds = {"breakage": "BREAKAGE", "infra": "INFRA"}
+    bad = sorted({str(b["kind"]) for b in rules if b.get("kind", "breakage") not in kinds})
+    if bad:
+        raise SystemExit(f"scan.json known_breakages: unknown kind {', '.join(bad)}: {' or '.join(kinds)}")
 
     def explains(b, r):
         if b.get("message"):
@@ -2528,11 +2536,12 @@ def known_breakages(recs, scan, passed):
             return False
         job, branch = (b.get("job", ""), b.get("branch", ".*")) if b.get("message") else (b["job"], b["branch"])
         return bool(re.search(job, r["job"]) and re.fullmatch(branch, r.get("base") or r.get("branch") or "")
-                    and not passed_on_rerun(r, passed))
+                    and (b.get("kind") == "infra" or not passed_on_rerun(r, passed)))
     out = []
     for r in recs:
         hit = next((b for b in rules if explains(b, r)), None)
-        out.append({**r, "key": f"BREAKAGE {hit['label']}", "kind": "breakage", "sig": sig_of("breakage", "")} if hit else r)
+        kind = hit.get("kind", "breakage") if hit else ""
+        out.append({**r, "key": f"{kinds[kind]} {hit['label']}", "kind": kind, "sig": sig_of(kind, "")} if hit else r)
     return out
 
 
@@ -2542,13 +2551,13 @@ def cmd_classify(args):
     manual = jload(p(args, "manual.json"), {}) or {}
     git = Git(args.repo) if getattr(args, "repo", None) else None
     scan = jload(p(args, "scan.json"), {}) or {}
-    if scan.get("known_breakages"):
-        recs = known_breakages(recs, scan, passed_ids(load_ledger(args)))
+    passed = passed_ids(load_ledger(args))
+    recs = known_breakages(recs, scan, passed) if scan.get("known_breakages") else recs
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     limit = int(scan.get("broken_run_max_entries", BROKEN_RUN_MAX_ENTRIES) or 0)
-    broken = broken_runs(recs, limit, maintained)
+    broken = broken_runs(recs, limit, maintained, passed)
     groups, left_out = {}, set()
     for r in recs:
         if r["run_id"] in broken:
@@ -8639,6 +8648,22 @@ def selftest_broken_runs():
             c["the run it explains is no longer broken"] = [r["run_id"] for r in br["runs"]] == [5, 11]
             bl, br = classify_with(known_breakages=[dict(rule, message="bang")])
             c["another message is not taken"] = set("ABC") <= set(bl) and bl["B"]["key"] == "B::t"
+            # run 1 went green on a re-run: never broken, taken by an infra rule only
+            jdump(os.path.join(sd, "manual.json"), {})
+            with open(os.path.join(sd, "runs.jsonl"), encoding="utf-8") as f:
+                led = [json.loads(ln) for ln in f]
+            with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps(dict(r, conclusion="success") if r["run_id"] == 1 else r) + "\n" for r in led)
+            bl, br = classify_with(broken_run_max_entries=2, known_breakages=[rule])
+            c["a run that passed on a re-run is not broken, nor a breakage"] = (
+                [r["run_id"] for r in br["runs"]], bl["B"]["key"], bl["B"]["classification"]) == ([5, 11], "B::t", "flaky")
+            bl, br = classify_with(broken_run_max_entries=2, known_breakages=[dict(rule, kind="infra")])
+            c["an infra rule takes it, class infra"] = (bl["I"]["key"], bl["I"]["classification"]) == ("INFRA no ext", "infra") and "B" not in bl
+            try:
+                classify_with(known_breakages=[dict(rule, kind="flaky")])
+                c["an unknown kind stops it"] = False
+            except SystemExit:
+                c["an unknown kind stops it"] = True
     finally:
         REPO = repo
         apply_parser_config(cfg)
