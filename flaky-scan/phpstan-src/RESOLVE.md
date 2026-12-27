@@ -976,3 +976,17 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 160043798405 | staabm:one-off | Mutation Testing (8.4, ubuntu-latest) | [51768765364](https://github.com/phpstan/phpstan-src/actions/runs/51768765364) | **full log** | - | gh api ok |  |
 | 160089451952 | skybleak333:key-coalesce-throw | Mutation Testing (8.3, ubuntu-latest) | [51782952313](https://github.com/phpstan/phpstan-src/actions/runs/51782952313) | **full log** | - | gh api ok |  |
 | 160089452053 | skybleak333:key-coalesce-throw | Mutation Testing (8.4, ubuntu-latest) | [51782952313](https://github.com/phpstan/phpstan-src/actions/runs/51782952313) | **full log** | - | gh api ok |  |
+| 160306011774 | SanderMuller:readonly-property-raw-generic | Mutation Testing (8.4, ubuntu-latest) | [51850945807](https://github.com/phpstan/phpstan-src/actions/runs/51850945807) | **full log** | - | gh api ok |  |
+| 160306011842 | SanderMuller:readonly-property-raw-generic | Mutation Testing (8.3, ubuntu-latest) | [51850945807](https://github.com/phpstan/phpstan-src/actions/runs/51850945807) | **full log** | - | gh api ok |  |
+| 160745519523 | MohannadElemary:fix/list-offset-after-count | Mutation Testing (8.3, ubuntu-latest) | [51989019941](https://github.com/phpstan/phpstan-src/actions/runs/51989019941) | **full log** | - | gh api ok |  |
+| 160745519531 | MohannadElemary:fix/list-offset-after-count | Mutation Testing (8.4, ubuntu-latest) | [51989019941](https://github.com/phpstan/phpstan-src/actions/runs/51989019941) | **full log** | - | gh api ok |  |
+| 160796768325 | phpstan:by-ref-argument-offsets-evaluated-once | Mutation Testing (8.3, ubuntu-latest) | [52004984025](https://github.com/phpstan/phpstan-src/actions/runs/52004984025) | **full log** | - | gh api ok |  |
+| 161052489892 | staabm:enum-obj | Mutation Testing (8.4, ubuntu-latest) | [52084670755](https://github.com/phpstan/phpstan-src/actions/runs/52084670755) | **full log** | - | gh api ok |  |
+| 161052489982 | staabm:enum-obj | Mutation Testing (8.3, ubuntu-latest) | [52084670755](https://github.com/phpstan/phpstan-src/actions/runs/52084670755) | **full log** | - | gh api ok |  |
+| 161065572912 | staabm:enum-obj | Mutation Testing (8.3, ubuntu-latest) | [52088919088](https://github.com/phpstan/phpstan-src/actions/runs/52088919088) | **full log** | - | gh api ok |  |
+| 161065572971 | staabm:enum-obj | Mutation Testing (8.4, ubuntu-latest) | [52088919088](https://github.com/phpstan/phpstan-src/actions/runs/52088919088) | **full log** | - | gh api ok |  |
+| 161094492603 | staabm:enum-obj | Mutation Testing (8.3, ubuntu-latest) | [52097847388](https://github.com/phpstan/phpstan-src/actions/runs/52097847388) | **full log** | - | gh api ok |  |
+| 161094492628 | staabm:enum-obj | Mutation Testing (8.4, ubuntu-latest) | [52097847388](https://github.com/phpstan/phpstan-src/actions/runs/52097847388) | **full log** | - | gh api ok |  |
+| 161097065502 | binaryfire:fix/object-type-enum-intersection | Mutation Testing (8.4, ubuntu-latest) | [52098582965](https://github.com/phpstan/phpstan-src/actions/runs/52098582965) | **full log** | - | gh api ok |  |
+| 161154726898 | staabm:enum-obj | Mutation Testing (8.3, ubuntu-latest) | [52116559998](https://github.com/phpstan/phpstan-src/actions/runs/52116559998) | **full log** | - | gh api ok |  |
+| 161154727172 | staabm:enum-obj | Mutation Testing (8.4, ubuntu-latest) | [52116559998](https://github.com/phpstan/phpstan-src/actions/runs/52116559998) | **full log** | - | gh api ok |  |
