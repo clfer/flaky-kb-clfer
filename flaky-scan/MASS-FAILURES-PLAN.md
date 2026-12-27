@@ -15,7 +15,7 @@ Plan of 2026-12-27, second version, after an independent review; the user approv
 | Rows in "Real bug signature" on the live site | 12,103 |
 | of which second copies of a test and signature that `symfony/` and `pr/` both hold | 682 |
 | Message groups the page makes of them, all repositories together; per repository, added up | 1,300; 1,392 |
-| `realsig.json`, now and with one row per repository and message | 8.7 MB; about 2.8 MB |
+| `realsig.json`, before and with one row per repository and message | 8.7 MB; 6.5 MB (each test keeps the link to its latest job) |
 | Squash in the backlog before the verdict, today's left-out runs still out: verdicts already given that change | 19 |
 | Runs left out as broken (`broken_run_max_entries`), and those that passed on a re-run | 102; 3 |
 
@@ -70,7 +70,7 @@ For whoever takes over: read this section, then the first step not marked done. 
 
 | Step | State |
 |---|---|
-| 1. One row per message | not started |
+| 1. One row per message | done 2026-12-27. 12,103 rows became 1,392 (1,300 messages, 11,421 tests, the same failures); every other file of the site identical. In a browser, the 19 sections of Others listed what their headline says, for all repositories, symfony, predis and CodeIgniter |
 | 2. Environment that failed | not started |
 | 3. Alerts | not started |
 | Port to `clfer/flaky-kb` | not part of this work: on the user's yes, once the trial has run (`KNOWLEDGE.md` key **Trials**) |
