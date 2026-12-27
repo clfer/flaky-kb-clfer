@@ -62,6 +62,7 @@
  "pma-06": "phpmyadmin/phpmyadmin#20735",
  "pma-07": "phpmyadmin/phpmyadmin#20744",
  "pma-07-master": "phpmyadmin/phpmyadmin#20745",
+ "pma-08": "phpmyadmin/phpmyadmin#20746",
  "pt-01": "paratestphp/paratest#1188",
  "sen-01": "getsentry/sentry-php#2553",
  "sen-02": "getsentry/sentry-php#2554",
