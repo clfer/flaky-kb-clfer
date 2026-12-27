@@ -1745,7 +1745,11 @@
   "notes": "2026-12-10: triage 2026-12-10: lazerg validator-clock PR own: low-deps FrameworkBundle test loads a translation fixture missing there (InvalidResourceException, job 112786735372); 0cbd9cf green"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testControllerExpressionLanguageListsEveryExpressionPropertyOfHttpKernelAttributes#263da791": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: the pull request adds the attribute Idempotent, whose $key takes an expression, and this test lists every such property. Job 160800773876.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testMessengerMiddlewareFactoryErroneousFormat#683270c2": {
   "classification_override": "real",
@@ -1908,7 +1912,11 @@
   "notes": "2026-12-10: triage 2026-12-10: lazerg validator-clock PR own: low-deps FrameworkBundle test loads a translation fixture missing there (InvalidResourceException, job 112786735372); 0cbd9cf green"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testControllerExpressionLanguageListsEveryExpressionPropertyOfHttpKernelAttributes#263da791": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: the pull request adds the attribute Idempotent, whose $key takes an expression, and this test lists every such property. Job 160800773876.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testMessengerMiddlewareFactoryErroneousFormat#683270c2": {
   "classification_override": "real",

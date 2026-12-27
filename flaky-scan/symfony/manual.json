@@ -9653,6 +9653,11 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: shared /tmp/sf_translation rmdir race (fix-35, #67664 ce32647a7, on 7.4); 9c85148b23 (10-28) and ff2e9ac4ff (10-30) lack it",
   "status": "fixed"
  },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dd_with_single_arg.phpt#972074b4": {
+  "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap: [0x000001e7]\" in the php child of the phpt test: runner memory, not a test bug (precedent #7cca2ed5). Job 161035009431.",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_named_args.phpt#972074b4": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: watch: one phpt string mismatch on Windows 09-18, log not cached, nothing to decide on",
   "status": "triaged"
