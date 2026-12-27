@@ -526,6 +526,18 @@
   "owner": "ux-02",
   "status": "fixed"
  },
+ "Symfony\\UX\\LiveComponent\\Tests\\Unit\\Twig\\TemplateCacheWarmerTest::testOnlyTheObscuredNameOfAChangedTemplateChanges#ecfb8bba": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests, on both Windows jobs; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\UX\\LiveComponent\\Tests\\Unit\\Twig\\TemplateCacheWarmerTest::testWarmUpKeepsATemplateTheLoaderCannotFind#263da791": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests, on both Windows jobs; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#07f97813": {
   "board": "ux-01",
   "classification_override": "flaky",
