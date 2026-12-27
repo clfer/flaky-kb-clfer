@@ -493,3 +493,7 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 160139299460 | jaggx:console-arrayinput-false-option | unit (8.7) | [51799544674](https://github.com/symfony/symfony/actions/runs/51799544674) | **full log** | - | gh api ok |  |
 | 160165222766 | dylanpulver:fix/mailer-ahasend-short-fraction | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51807691577](https://github.com/symfony/symfony/actions/runs/51807691577) | **full log** | - | gh api ok |  |
 | 160165223092 | dylanpulver:fix/mailer-ahasend-short-fraction | unit (8.4, high-deps) | [51807691577](https://github.com/symfony/symfony/actions/runs/51807691577) | **full log** | - | gh api ok |  |
+| 160543902736 | OskarStark:scheduler-one-time-tasks | unit (8.7) | [51925967481](https://github.com/symfony/symfony/actions/runs/51925967481) | **full log** | - | gh api ok |  |
+| 160688867574 | Nyholm:fix/remaining-secret-sensitive-parameters | unit (8.2) | [51972019071](https://github.com/symfony/symfony/actions/runs/51972019071) | **full log** | - | gh api ok |  |
+| 160721801917 | Nyholm:fix/remaining-secret-sensitive-parameters | unit (8.4) | [51982443525](https://github.com/symfony/symfony/actions/runs/51982443525) | **full log** | - | gh api ok |  |
+| 160767443696 | nicolas-grekas:deprecate-bundle-constructor-parameters | x86 / minimal-exts / lowest-php | [51996801742](https://github.com/symfony/symfony/actions/runs/51996801742) | **full log** | - | gh api ok |  |

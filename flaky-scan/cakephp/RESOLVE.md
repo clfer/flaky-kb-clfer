@@ -51,3 +51,11 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 141027232207 | cakephp:6.0-mago-format | Coding Standard & Static Analysis | [46160731534](https://github.com/cakephp/cakephp/actions/runs/46160731534) | **full log** | - | gh api ok |  |
 | 154959699007 | 6.x | Coding Standard & Static Analysis | [50242960666](https://github.com/cakephp/cakephp/actions/runs/50242960666) | **full log** | - | gh api ok |  |
 | 158369920080 | TomasVotruba:rector-register-applied | Coding Standard & Static Analysis | [51269284900](https://github.com/cakephp/cakephp/actions/runs/51269284900) | **full log** | - | gh api ok |  |
+| 160537601393 | cakephp:feature/entity-state-metadata | Coding Standard & Static Analysis | [51923974832](https://github.com/cakephp/cakephp/actions/runs/51923974832) | **full log** | - | gh api ok |  |
+| 160539356808 | 6.x | Coding Standard & Static Analysis | [51924530367](https://github.com/cakephp/cakephp/actions/runs/51924530367) | **full log** | - | gh api ok |  |
+| 160542021909 | cakephp:feature/validation-attributes | Coding Standard & Static Analysis | [51925371029](https://github.com/cakephp/cakephp/actions/runs/51925371029) | **full log** | - | gh api ok |  |
+| 160542692982 | cakephp:feature/entity-hidden-attribute | Coding Standard & Static Analysis | [51925557489](https://github.com/cakephp/cakephp/actions/runs/51925557489) | **full log** | - | gh api ok |  |
+| 160542717052 | cakephp:feature/entity-patchable-attributes | Coding Standard & Static Analysis | [51925561084](https://github.com/cakephp/cakephp/actions/runs/51925561084) | **full log** | - | gh api ok |  |
+| 160544059226 | cakephp:feature/validation-when | Coding Standard & Static Analysis | [51926016292](https://github.com/cakephp/cakephp/actions/runs/51926016292) | **full log** | - | gh api ok |  |
+| 160576874085 | cakephp:feature/entity-state-metadata | Coding Standard & Static Analysis | [51936414422](https://github.com/cakephp/cakephp/actions/runs/51936414422) | **full log** | - | gh api ok |  |
+| 160635445129 | TomasVotruba:rector-register-applied | Coding Standard & Static Analysis | [51955074775](https://github.com/cakephp/cakephp/actions/runs/51955074775) | **full log** | - | gh api ok |  |

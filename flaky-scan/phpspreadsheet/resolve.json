@@ -1041,5 +1041,27 @@
   "run_id": 51797057102,
   "source": "full log",
   "workflow": "main.yml"
+ },
+ {
+  "branch": "TomasVotruba:direct-return",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 160757260379,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51993590153,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "TomasVotruba:useless-comments",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 160757261558,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51993590484,
+  "source": "full log",
+  "workflow": "main.yml"
  }
 ]

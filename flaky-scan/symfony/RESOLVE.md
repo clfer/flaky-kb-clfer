@@ -207,3 +207,18 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 160045720224 | 7.4 | unit (8.4, high-deps) | [51770274891](https://github.com/symfony/symfony/actions/runs/51770274891) | **full log** | - | gh api ok |  |
 | 160235527021 | 7.4 | unit (8.5) | [51829733727](https://github.com/symfony/symfony/actions/runs/51829733727) | **full log** | - | gh api ok |  |
 | 160236132666 | 7.4 | unit (8.4) | [51829924296](https://github.com/symfony/symfony/actions/runs/51829924296) | **full log** | - | gh api ok |  |
+| 160650227055 | 7.4 | unit (8.4) | [51959798990](https://github.com/symfony/symfony/actions/runs/51959798990) | **full log** | - | gh api ok |  |
+| 160650227102 | 7.4 | unit (8.5) | [51959798990](https://github.com/symfony/symfony/actions/runs/51959798990) | **full log** | - | gh api ok |  |
+| 160650227143 | 7.4 | unit (8.2) | [51959798990](https://github.com/symfony/symfony/actions/runs/51959798990) | **full log** | - | gh api ok |  |
+| 160652112796 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51960400169](https://github.com/symfony/symfony/actions/runs/51960400169) | **full log** | - | gh api ok |  |
+| 160653121396 | 7.4 | unit (8.6) | [51960719626](https://github.com/symfony/symfony/actions/runs/51960719626) | **full log** | - | gh api ok |  |
+| 160653466381 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51960826970](https://github.com/symfony/symfony/actions/runs/51960826970) | **full log** | - | gh api ok |  |
+| 160653466580 | 7.4 | unit (8.5) | [51960826970](https://github.com/symfony/symfony/actions/runs/51960826970) | **full log** | - | gh api ok |  |
+| 160654064798 | 7.4 | unit (8.4, high-deps) | [51961017693](https://github.com/symfony/symfony/actions/runs/51961017693) | **full log** | - | gh api ok |  |
+| 160657442335 | 7.4 | unit (8.4) | [51962096872](https://github.com/symfony/symfony/actions/runs/51962096872) | **full log** | - | gh api ok |  |
+| 160658632778 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51962468926](https://github.com/symfony/symfony/actions/runs/51962468926) | **full log** | - | gh api ok |  |
+| 160659705551 | 7.4 | unit (8.7) | [51962808670](https://github.com/symfony/symfony/actions/runs/51962808670) | **full log** | - | gh api ok |  |
+| 160660538508 | 7.4 | unit (8.3) | [51963069433](https://github.com/symfony/symfony/actions/runs/51963069433) | **full log** | - | gh api ok |  |
+| 160661100922 | 7.4 | unit (8.3) | [51963250132](https://github.com/symfony/symfony/actions/runs/51963250132) | **full log** | - | gh api ok |  |
+| 160695314106 | 8.1 | Integration (8.4) | [51974067506](https://github.com/symfony/symfony/actions/runs/51974067506) | **full log** | - | gh api ok |  |
+| 160721913479 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51982477789](https://github.com/symfony/symfony/actions/runs/51982477789) | **full log** | - | gh api ok |  |

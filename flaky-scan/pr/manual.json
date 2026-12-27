@@ -1723,6 +1723,9 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: lazerg validator-clock PR own: low-deps FrameworkBundle test loads a translation fixture missing there (InvalidResourceException, job 112786735372); 0cbd9cf green"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testControllerExpressionLanguageListsEveryExpressionPropertyOfHttpKernelAttributes#263da791": {
+  "links_searched": "2026-12-27"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testMessengerMiddlewareFactoryErroneousFormat#683270c2": {
   "classification_override": "real",
   "notes": "2026-12-04: symfony coordinator pipe review: PR-branch breakage, not flaky: every occurrence is a run where >= 5 tests failed with this signature, on <= 3 PR branches (same change; e.g. METADATA_SAVE_FAILED on the cache-save-failed PR stack, Redis mock TypeError)",
@@ -1882,6 +1885,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testComparisonAndRangeValidatorsUseTheClock#8323438d": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: lazerg validator-clock PR own: low-deps FrameworkBundle test loads a translation fixture missing there (InvalidResourceException, job 112786735372); 0cbd9cf green"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testControllerExpressionLanguageListsEveryExpressionPropertyOfHttpKernelAttributes#263da791": {
+  "links_searched": "2026-12-27"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testMessengerMiddlewareFactoryErroneousFormat#683270c2": {
   "classification_override": "real",

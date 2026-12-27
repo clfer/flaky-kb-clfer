@@ -443,6 +443,52 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testCompileQuery#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectDiscardsConnectionOnFailedSetup@postgres init#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectRetry#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConstructor#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConstructorException#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testDestructor#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testDisableQueryLogging#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testExecuteWithBinding#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testGetLoggerDefault#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testNewTableSchema#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testSchemaValue@2#dcc4aaa1": {
+  "links": [
+   {
+    "date": "2021-05-26",
+    "matched": "testSchemaValue",
+    "number": 15557,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1: Incompatible PDO return types"
+   }
+  ],
+  "links_searched": "2026-12-27"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testSetLogger#dcc4aaa1": {
+  "links_searched": "2026-12-27"
+ },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpression#151d0129": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
@@ -484,6 +530,9 @@
   "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Database\\QueryTest::testUnion#ccf814b8": {
+  "links_searched": "2026-12-27"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTests\\CommonTableExpressionQueryTest::testWithInDeleteQuery#ed55efc2": {
   "classification_override": "real",
@@ -2965,6 +3014,27 @@
   "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaTest::testDescribeTable#cafbcdb4": {
+  "links": [
+   {
+    "date": "2022-07-29",
+    "matched": "testDescribeTable",
+    "number": 16656,
+    "pr": false,
+    "state": "closed",
+    "title": "MysqlSchemaTest::testDescribeTable fails with latest mysql version"
+   },
+   {
+    "date": "2019-11-05",
+    "matched": "testDescribeTable",
+    "number": 13843,
+    "pr": true,
+    "state": "closed",
+    "title": "Added TableSchema::TYPE_CHAR to replace fixed-length strings"
+   }
+  ],
+  "links_searched": "2026-12-27"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaTest::testDescribeTable#d22e39be": {
   "classification_override": "real",

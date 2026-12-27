@@ -30,9 +30,9 @@
  "repo": "PHPOffice/PhpSpreadsheet",
  "since": "2026-09-05",
  "source": "mcp",
- "until": "2026-12-25",
+ "until": "2026-12-26",
  "workflows": [
   "main.yml"
  ],
- "scanned_at": "2026-12-26T08:42:25Z"
+ "scanned_at": "2026-12-27T08:59:54Z"
 }

@@ -89,3 +89,5 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 155418003475 | gh-readonly-queue/master/pr-5249-16b1c7f8afbf8a06a7f790817434763f3fc2d7c4 | coverage | [50376852124](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/50376852124) | **full log** | - | gh api ok |  |
 | 155418003677 | gh-readonly-queue/master/pr-5249-16b1c7f8afbf8a06a7f790817434763f3fc2d7c4 | PHP nightly | [50376852124](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/50376852124) | **full log** | - | gh api ok |  |
 | 160131397157 | gA7179:feature/exclusive-percentiles | PHPWin 8.5 | [51797057102](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/51797057102) | **full log** | - | gh api ok |  |
+| 160757260379 | TomasVotruba:direct-return | php-cs-fixer | [51993590153](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/51993590153) | **full log** | - | gh api ok |  |
+| 160757261558 | TomasVotruba:useless-comments | php-cs-fixer | [51993590484](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/51993590484) | **full log** | - | gh api ok |  |

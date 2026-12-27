@@ -515,5 +515,93 @@
   "run_id": 51269284900,
   "source": "full log",
   "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:feature/entity-state-metadata",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160537601393,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51923974832,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "6.x",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160539356808,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51924530367,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:feature/validation-attributes",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160542021909,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51925371029,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:feature/entity-hidden-attribute",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160542692982,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51925557489,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:feature/entity-patchable-attributes",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160542717052,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51925561084,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:feature/validation-when",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160544059226,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51926016292,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:feature/entity-state-metadata",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160576874085,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51936414422,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "TomasVotruba:rector-register-applied",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 160635445129,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51955074775,
+  "source": "full log",
+  "workflow": "ci.yml"
  }
 ]

@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "branch": "clean99:contrib/debugbar-logs-default-file",
+  "fetch": "gh api ok",
+  "job": "Livewire^4",
+  "job_id": 160741447790,
+  "lines": [],
+  "log_host": null,
+  "run_id": 51779250421,
+  "source": "full log",
+  "workflow": "livewire-tests.yml"
+ }
+]
