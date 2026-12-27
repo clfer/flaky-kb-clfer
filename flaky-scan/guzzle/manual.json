@@ -59,6 +59,12 @@
   "cause": "guzzle-handler-server-queue-leftover",
   "classification_override": "flaky",
   "fixed_by": {
+   "cleared": {
+    "8.7": {
+     "until": "2026-12-07",
+     "why": "8.7 is no longer maintained and its one failure predates the fix, which is on 8.9 and up"
+    }
+   },
    "commits": {
     "8.9": "0b325afd018"
    },

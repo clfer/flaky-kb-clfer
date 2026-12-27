@@ -2140,6 +2140,12 @@
   "cause": "security-env-unset-before-reboot",
   "classification_override": "flaky",
   "fixed_by": {
+   "cleared": {
+    "7.4": {
+     "until": "2026-12-09",
+     "why": "another break with the same message: #69127 made TraceableFirewallListener call a reset() that the security-http 8.1.x-dev installed by high-deps did not have until the merge-up c3288a419f; every 7.4 failure is of that day and AccessTokenTest of 7.4 has no RESOURCE_URL test"
+    }
+   },
    "commits": {
     "8.2": "fc83961627c"
    },
@@ -2220,6 +2226,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testEventIsDispatched#12719404": {
+  "board": "fix-18",
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {},
@@ -2717,6 +2724,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testAnUnchangedGeneratedFileNeedsOnlyOneCorrectiveBuild#6a3b58e7": {
+  "board": "fix-03",
   "fixed_by": {
    "commits": {},
    "pr": 68317
@@ -2736,6 +2744,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
+  "board": "fix-40",
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {},
@@ -3634,6 +3643,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
+  "board": "fix-39",
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {},
@@ -3956,6 +3966,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
+  "board": "fix-16",
   "fixed_by": {
    "commits": {},
    "pr": 68514
@@ -4884,6 +4895,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#04e5a358": {
+  "board": "fix-16",
   "fixed_by": {
    "commits": {},
    "pr": 68514
@@ -4968,6 +4980,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
+  "board": "fix-16",
   "fixed_by": {
    "commits": {},
    "pr": 68514
@@ -4994,6 +5007,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#04e5a358": {
+  "board": "fix-16",
   "fixed_by": {
    "commits": {},
    "pr": 68514
@@ -5058,6 +5072,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
+  "board": "fix-16",
   "fixed_by": {
    "commits": {},
    "pr": 68514
@@ -5519,6 +5534,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\InlineFragmentRendererTest::testHeadersSetOnTheRequestAreKeptInSubrequest#c28b516e": {
+  "board": "fix-05",
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {

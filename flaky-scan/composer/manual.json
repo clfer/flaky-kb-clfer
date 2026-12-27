@@ -121,6 +121,7 @@
   "status": "not-flaky"
  },
  "Composer\\Test\\Command\\AuditCommandTest::testAbandonedReplacementIsPrintedLiterally#7f7bb582": {
+  "board": "cmp-02",
   "fixed_by": {
    "commits": {
     "main": "21e8b08f581"
@@ -150,6 +151,7 @@
   "status": "not-flaky"
  },
  "Composer\\Test\\Command\\AuditCommandTest::testAuditPackageWithNoSecurityVulnerabilities#7f7bb582": {
+  "board": "cmp-02",
   "fixed_by": {
    "commits": {
     "main": "21e8b08f581"
@@ -280,6 +282,7 @@
   "status": "not-flaky"
  },
  "Composer\\Test\\Command\\ShowCommandTest::testNotExistingPackage@package with --all option#99946f7d": {
+  "board": "cmp-02",
   "fixed_by": {
    "commits": {
     "main": "21e8b08f581"
