@@ -30,7 +30,10 @@
     "title": "Renaming \"Entities\" to \"Entity\""
    }
   ],
-  "links_searched": "2026-12-27"
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: Windows x86, PHP 8.2.0, minimal-exts: PHPUnit of the Mailer suite got no memory at 2 MB allocated: runner memory, like \"Can't initialize heap\" (precedent #7cca2ed5). Job 161010647826.",
+  "owner": "scan-triage",
+  "status": "wontfix"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bridge\\PsrHttpMessage\\Tests\\Fu#79f31905": {
   "classification_override": "real",
@@ -8655,6 +8658,13 @@
   "owner": "symfony-triage",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryDelayLongerThanTimeout#854d9dfa": {
+  "cause": "httpclient-retry-delay-server-stall",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: the test server stalled longer than 0.5 s on Windows x86; the pull request does not touch HttpClient (by its branch name).",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryOnTimeoutWithMultipleAsyncDecorators#a835ba0c": {
   "classification_override": "real",
   "notes": "2026-12-22: re-scan triage 2026-12-22: caused by the PR's own change: #69671 (readonly properties, over 80 failures per job)",
@@ -8786,6 +8796,11 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\NativeFileSessionHandlerTest::testConstructSavePath#7cca2ed5": {
+  "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\NullSessionHandlerTest::testNothingIsPersisted#40753d97": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
@@ -8806,6 +8821,11 @@
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\NullSessionHandlerTest::testSession#7cca2ed5": {
+  "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
+  "owner": "scan-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\PdoSessionHandlerTest::testSessionGC#40753d97": {
   "classification_override": "infra",
@@ -9028,6 +9048,11 @@
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Proxy\\SessionHandlerProxyTest::testRead#7cca2ed5": {
+  "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
+  "owner": "scan-triage",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Proxy\\SessionHandlerProxyTest::testUpdateTimestampWithUpdateTimestampHandler#40753d97": {
   "classification_override": "infra",
@@ -10244,6 +10269,11 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Mailer\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsPartOfSchemeToPackageMap#7cca2ed5": {
+  "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
+  "owner": "scan-triage",
+  "status": "wontfix"
+ },
  "Symfony\\Component\\Mailer\\Tests\\MailerTest::testSendingRawMessages#f99740cb": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
@@ -10458,6 +10488,20 @@
   "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending",
   "status": "fixed"
  },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAConsumingTransportPublishesWhileTheBrokerPushesDeliveries#55b7212b": {
+  "cause": "messenger-amqp-prefetch-batch-1ms",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItConsumesMessagesWithAPrefetchCount#b779733e": {
+  "cause": "messenger-amqp-prefetch-batch-1ms",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItReceivesSignals#c070a267": {
   "cause": "messenger-amqp-signal-race",
   "classification_override": "flaky",
@@ -10473,6 +10517,20 @@
   ],
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: AmqpExtIntegrationTest::testItReceivesSignals: SIGTERM sent 100 ms after the child printed its banner, handler registration race on loaded runner (job 115725644503); unrelated PR; Integration green on next commit accd5f1bc6",
+  "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItSendsABatchOfMessagesAndWaitsForTheirConfirmsOnce#b779733e": {
+  "cause": "messenger-amqp-prefetch-batch-1ms",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItSendsAndReceivesMessagesThroughDefaultExchange#b779733e": {
+  "cause": "messenger-amqp-prefetch-batch-1ms",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpReceiverTest::testItThrowsATransportExceptionIfItCannotAcknowledgeMessage#05d73be6": {
@@ -14042,6 +14100,13 @@
   },
   "notes": "2026-12-16: re-scan triage 2026-12-15: new phpt of #67264 (10-21) crashed with undefined proc_open() (FATAL ProcessStream.php#b1989c91, same jobs 119753731282, 119834118090) on x86 minimal-exts while opcache stayed on; #67317 adds opcache.enable=0 (2026-10-22T16:38Z); both hits predate it",
   "status": "fixed"
+ },
+ "src/Symfony/Component/Messenger/Bridge/Amqp/Tests/Transport/AmqpExtIntegrationTest.php:136#801a8f13": {
+  "cause": "messenger-amqp-prefetch-batch-1ms",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "src/Symfony/Component/Process/Tests/ProcessTest.php:220#6977aa20": {
   "cause": "windows-tempfile-held-after-create",

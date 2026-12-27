@@ -13,6 +13,20 @@
   "ticket": "",
   "title": "CrawlerTest ...InLinearTime compares XPath filtering wall-clock time to a loadXML time"
  },
+ "httpclient-retry-delay-server-stall": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 52071373398 job 161006755796 (7.4, x86 / minimal-exts / lowest-php, 2026-12-27), on a pull request about Filesystem"
+  ],
+  "fix_idea": "Raise the timeout and the retry delay together, so that the delay stays longer than the timeout (what the test proves), or retry on a timeout as fix-55 does.",
+  "mechanism": "The test asks the local php -S server for /404 with a timeout of 0.5 s, twice (one retry after 1 s). On the loaded Windows x86 runner the server can get no CPU for longer than that, and the client reports 'Idle timeout reached'. Same mechanism as fix-55 (symfony causes, httpclient-testserver-restart-race: stalls up to 2.6 s measured), whose fix does not cover this test. Inferred from that precedent, not reproduced.",
+  "ticket": "",
+  "title": "RetryableHttpClientTest::testRetryDelayLongerThanTimeout: 0.5 s timeout while the test server stalls on Windows"
+ },
  "lock-dbal-fractional-ttl-windows-stall": {
   "actionable": "",
   "actionable_by": "",
@@ -40,5 +54,20 @@
   "mechanism": "createTransport() sets withBusyTimeout(1000) (AmpSqlTransportTest.php:699 on 8.3; the library default is 5000). When the second transport first uses the database, its child process enables WAL and retries for the busy timeout only (amp-sqlite3 WorkerProcess::enableWal), so a connection of the first transport that holds the lock for more than 1 s makes the start fail with \"database is locked\". Likely: the lock wait was inferred from the code and the message, the stall is not in the log.",
   "ticket": "",
   "title": "AmpSqlTransportTest: a second transport gives up after 1 s on a locked SQLite file"
+ },
+ "messenger-amqp-prefetch-batch-1ms": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 52115170036 job 161146986574 (8.3, Integration (8.4), 2026-12-27): size 1 instead of 2, then three later tests of the class receive nothing",
+   "seen on one pull request, about download assertions, not about Messenger"
+  ],
+  "fix_idea": "Collect until the expected number has arrived (as receiveEnvelopes() does) instead of asserting on one get(2), keeping the check that get(2) returns no more than 2; and close the connection when the test fails (try/finally or tearDown). The product's 1 ms is deliberate (its comment says so).",
+  "mechanism": "Connection::consume() (8.3, Messenger AMQP bridge) waits for the first message up to read_timeout, then lowers the read timeout to 0.001 s to collect what the broker has already pushed. The test sends three messages, calls get(2) and asserts 2 at once (AmqpExtIntegrationTest.php:108): when the second delivery comes more than 1 ms after the first, it gets 1. The failed test never reaches close(), so its consumer likely stays registered on the shared queue 'messages' with a prefetch of 10 and takes the messages of the next tests, which get none. Read in the code; the 1 ms window fits the message, the leftover consumer is inferred. Not reproduced.",
+  "ticket": "",
+  "title": "AmqpExtIntegrationTest::testItConsumesMessagesWithAPrefetchCount expects two messages from one fetch, which waits 1 ms for the second"
  }
 }
