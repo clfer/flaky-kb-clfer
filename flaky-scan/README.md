@@ -71,6 +71,11 @@ Every command takes `--dir <state dir>` (the dir must hold `scan.json`) unless t
 
 The limit, measured on 2026-12-16 on the ten state dirs of the analysis that set it: the 99th-percentile failed run held 6 to 301 distinct entries, by dir; counted per run with maintained branches kept, a limit of 200 leaves out only class `real` entries (`others/realsig`, `others/ruled`), one of them on a board record a triage had rejected, while 100 also takes a flaky entry on a cause (ux) and a triaged entry on a board record (pr). Counted per branch instead, flaky entries on a cause go at every limit up to 1000.
 
+### Known breakages of the environment
+`scan.json` `known_breakages` (top level): `[{"message", "job", "branch", "label"}]`. An environment that fails every test (a PHP extension with no build yet) would give one entry per test; a rule with a `message`, a regex searched in the excerpt of each failed test, gives one entry `BREAKAGE <label>` (kind `breakage`, class real) for all of them. `job` (regex on the job name) and `branch` (regex of the whole target branch, or of the run's own without one) narrow it; both are optional with a `message`. A job that passed on a re-run is never taken. Without a `message`, the rule takes a job that names no failed test, and needs both.
+
+`classify` applies it before it looks for broken runs, so a run that only the environment broke comes back with its other failures: check `broken_run_max_entries` again after adding a rule. `failures.jsonl` keeps every record as parsed; remove the rule and the entries are back at the next `classify`. Write a rule only for a message that a test cannot cause by itself, and once the environment is known to be the cause (the setup step of one log).
+
 ### Lookups (`seen`)
 ```bash
 python3 flaky_scan.py --dir symfony seen --run 45144322785      # in runs.jsonl? which entries did it produce?
@@ -152,7 +157,7 @@ A repository whose CI runs mostly on pull requests, or a second directory for th
 | `gitlab` | `{"host", "forks", "delay"}`. `forks`: also the merge request pipelines that ran in a fork, which can be most of them |
 | `events` | pipeline sources (default `merge_request_event`, `push`, `schedule`); a child pipeline counts under its parent's |
 | `test_jobs`, `skip_jobs` | regexes on the job name, applied before any download: lint jobs publish JUnit reports too. A job allowed to fail (`allow_failure`) is always left out |
-| `known_breakages` | `[{"job", "branch", "label"}]`: a job that names no failed test and that no attempt passed gets the key `BREAKAGE <label>` (kind `breakage`, class real). `branch` is a regex of the whole target branch, or of the run's own without one. Applied by `classify`: remove the rule and the job is `UNATTRIBUTED` again |
+| `known_breakages` | not only for a GitLab: **Known breakages of the environment** above |
 | `tracker` | the list of issues `link` matches by test class, read once a day: `url`, `page_param`, `items`, `number`, `title`, `state`, `created` (keys of the JSON), `closed` (state values), `delay` (s), `issue` (address with `{number}`) |
 | `parser.infra` | `[[regex, key]]` (key `INFRA …`), matched here against each failure's whole message: an outage that fails dozens of tests gives one infrastructure entry per job, not one per test |
 | `parser.report_root` | regex removed from the start of a test's file path in the report |

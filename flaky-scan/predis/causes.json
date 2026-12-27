@@ -6,7 +6,7 @@
   "actionable_why": "",
   "board": "pd-02",
   "evidence": [
-   "8 runs on 7 branches, 2026-10-01..12-18: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
+   "8 runs on 7 branches, 2026-10-01..12-18: counts read job by job on 2026-12-19",
    "HPEXPIREAT flags: run 36921777475 job 110569327969, run 43194749332 job 131102696882, run 49653598248 job 152932776834, run 50366528964 job 155382027069; HEXPIREAT flags: run 46888845104 job 143487322272",
    "PEXPIRETIME: run 43828094315 job 133166582587, run 45596439195 job 139143625209; HPEXPIREAT all fields expired: run 46892957046 job 143501672523",
    "unchanged on main on 2026-12-22 (386cd7a); PEXPIRETIME_Test has the same pattern in its Resp3 variant, not seen failing"
@@ -23,7 +23,7 @@
   "actionable_why": "",
   "board": "pd-01",
   "evidence": [
-   "12 runs on 10 branches, 2026-11-12..12-18, Redis 8.12, 2 of them outside this card: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
+   "12 runs on 10 branches, 2026-11-12..12-18, Redis 8.12, 2 of them outside this card: counts read job by job on 2026-12-19",
    "run 49467490582 job 152279580197 (attempt 2 green), run 50332871166 job 155264885054, run 44266672372 job 134672807934 (push main), run 48756873879 job 149886467048 (push main)",
    "unchanged on main on 2026-12-22 (386cd7a)"
   ],
@@ -55,7 +55,7 @@
   "actionable_why": "",
   "board": "pd-03",
   "evidence": [
-   "6 runs on 6 branches, 2026-11-17..12-18, always job PHP 8.0 (Redis 8.12), step phpunit -c phpunit.relay.xml: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
+   "6 runs on 6 branches, 2026-11-17..12-18, always job PHP 8.0 (Redis 8.12), step phpunit -c phpunit.relay.xml: counts read job by job on 2026-12-19",
    "run 48839109046 job 150173873351 (attempt 2 green), run 50385187906 job 155448272193, run 50262041705 job 155023414884, run 48667672431 job 149585061992 (push main), run 46894413164 job 143506819362, run 44179839665 job 134380890462",
    "unchanged on main on 2026-12-22 (386cd7a)"
   ],
