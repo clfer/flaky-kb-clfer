@@ -603,5 +603,16 @@
   "run_id": 51955074775,
   "source": "full log",
   "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:6.0-cookie-decrypt",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 161252931903,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52148227860,
+  "source": "full log",
+  "workflow": "ci.yml"
  }
 ]
