@@ -40,8 +40,11 @@ fix, or to this repository: it is not a finding, go on without it. A field neith
 7. **Public.** Nothing private: no session id, board address, local path or secret.
 8. **Pull request text.** It follows the checklist. `XXX` in its footer is expected (the page has no address yet), and the
    line "Reviewed before opening the PR" is the user's own statement.
-9. **Length.** Only a fact stated twice outside the verdict, or, when the page is over the target of `REVIEW-ARTIFACT.md`,
-   a passage that can go without losing a key point. Always `minor`.
+9. **Easy to follow.** A passage that a maintainer who doesn't know the case can't follow: a missing step, a term or a cited commit
+   whose role is not explained, a "this" or "it" with no clear target. `minor`, or `misleading` when they would understand
+   something false.
+10. **Length.** Only a fact stated twice outside the verdict, or, when the page is over the limit of `REVIEW-ARTIFACT.md`,
+   a whole fact that can go without losing a key point. Always `minor`. Never propose a shorter wording that is harder to follow.
 
 ## Reply
 First line, one word: `PASS` (no `error` nor `misleading`), `FINDINGS`, or `INCOMPLETE: <what could not run and why>`.

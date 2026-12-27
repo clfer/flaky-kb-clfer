@@ -50,9 +50,13 @@ Sections 1, 2, 4, 5, 6 and 7 are on every page; the parts marked *when useful* o
    session ids.
 
 ## Length
-(User decision, 2026-12-27.) Written short from the first draft, not cut after the check.
-- **Target: 600 words or fewer**, counted on the English text by `python3 board/page_words.py <page.html>` (tables count, code
-  and drawings don't). A complex case may go over: the reply to the user says why.
+(User decision, 2026-12-27; limit raised from 600 the same day: it led to shortcuts that made pages harder to read.) The aim is
+a page that is easy to read, not a short one.
+- **Limit: 800 words**, counted on the English text by `python3 board/page_words.py <page.html>` (tables count, code and
+  drawings don't). It is no target: a simple case needs fewer. A complex case may go over: the reply to the user says why.
+- **For a maintainer who doesn't know the case:** whole sentences, every step of the reasoning, and what a cited commit, issue or
+  function has to do with it.
+- **Too long:** take out a whole fact, never squeeze the sentences that stay.
 - **Goes first:** a fact told twice (the verdict aside), a section with nothing to say, the history of the investigation, a
   hypothesis ruled out that changes nothing.
 - **Never goes:** the cause, its evidence, the fix, what is no longer checked, what was not checked.
