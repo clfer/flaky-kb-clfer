@@ -20,12 +20,23 @@
   "parsers": [
    "phpunit",
    "step",
+   "failed_step",
    "infra"
   ],
   "ci_errors": false,
   "data_set_in_key": true,
   "pr_commit_identity": "branch",
-  "same_commit_rule": "majority"
+  "same_commit_rule": "majority",
+  "failed_step": {
+   "rules": [
+    [
+     "",
+     "msgfmt(?:\\.exe)?: found \\d+ fatal error|Error when compiling (?:resources/)?po/",
+     "setup",
+     "compile the translations"
+    ]
+   ]
+  }
  },
  "since": "2026-09-20",
  "until": "2026-12-27",
