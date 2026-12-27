@@ -3982,8 +3982,8 @@ def cmd_fix_states(args, here=None):
 
 
 def read_stages(path):
-    """{board id: stage} from the saved answer of a query of all the board's records (one JSON document per line, {"id",
-    "data": {"stage"}}; other lines are left out), or from a JSON object {id: stage}."""
+    """{board id: {"stage", "draft", "other_pr_url"}} from the saved answer of a query of all the board's records (one JSON
+    document per line, {"id", "data": {...}}; other lines are left out), or from a JSON object {id: the same fields}."""
     with open(path, encoding="utf-8") as f:
         text = f.read()
 
@@ -3993,10 +3993,23 @@ def read_stages(path):
         except ValueError:
             return None
     whole = parsed(text)
-    if isinstance(whole, dict) and whole and all(isinstance(v, str) for v in whole.values()):
-        return whole
-    docs = [x for x in map(parsed, text.splitlines()) if isinstance(x, dict) and isinstance(x.get("data"), dict) and x.get("id")]
-    return {x["id"]: x["data"].get("stage") or "" for x in docs}
+    if not (isinstance(whole, dict) and whole and all(isinstance(v, dict) and "stage" in v for v in whole.values())):
+        docs = [x for x in map(parsed, text.splitlines()) if isinstance(x, dict) and isinstance(x.get("data"), dict) and x.get("id")]
+        whole = {x["id"]: x["data"] for x in docs}
+    return {i: {k: v.get(k) or "" for k in ("stage", "draft", "other_pr_url")} for i, v in whole.items()}
+
+
+def fix_state(rec):
+    """The STAGE_STATES value of a board record {"stage", "draft"}: an open pull request that is a draft is `draft`."""
+    state = STAGE_STATES[rec["stage"]]
+    return "draft" if state == "open" and rec["draft"] is True else state
+
+
+def pr_ref(url):
+    """A pull request's address as pull-requests.json writes it (PR_REF), "" when it is not one."""
+    m = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/pull/([1-9]\d*)/?", str(url or ""))
+    ref = f"{m[1]}#{m[2]}" if m else str(url or "").strip()
+    return ref if PR_REF.match(ref) else ""
 
 
 def write_fix_states(args, here):
@@ -4005,11 +4018,14 @@ def write_fix_states(args, here):
     stages = read_stages(args.records)
     if not stages:
         sys.exit(f"fix-states: nothing written, {args.records} holds no board record")
-    bad = sorted(f"{i} ({stage or 'no stage'})" for i, stage in stages.items() if not BOARD_ID.match(i) or stage not in STAGE_STATES)
+    bad = sorted(f"{i} ({x['stage'] or 'no stage'})" for i, x in stages.items() if not BOARD_ID.match(i) or x["stage"] not in STAGE_STATES)
     if bad:
         sys.exit(f"fix-states: nothing written, not a board id with a known stage: {', '.join(bad)}")
     new = {"read_on": dt.datetime.now(dt.timezone.utc).date().isoformat(),
-           "states": {i: STAGE_STATES[stage] for i, stage in sorted(stages.items())}}
+           "states": {i: fix_state(x) for i, x in sorted(stages.items())}}
+    theirs = {i: pr_ref(x["other_pr_url"]) for i, x in sorted(stages.items()) if x["stage"] == "already-open"}
+    if any(theirs.values()):  # public addresses; anything else the field holds stays on the board
+        new["theirs"] = {i: x for i, x in theirs.items() if x}
     notes = []
 
     def build(top, base, prefix, tmp):
@@ -4021,8 +4037,10 @@ def write_fix_states(args, here):
                      "filter; for a record deleted from the board, delete its line in fix-states.json and pull-requests.json first")
         open_ = collections.Counter(holder for st in close_states(tracked, read, prefix).values()
                                     for _, holder, status in st["held"].values() if status in OPEN_STATUSES)
-        notes[:] = [f"ended ({stages[i]}), entries still open: {i} ({n})" for i, n in sorted(open_.items())
+        notes[:] = [f"ended ({stages[i]['stage']}), entries still open: {i} ({n})" for i, n in sorted(open_.items())
                     if new["states"].get(i) in ("closed", "already-fixed", "dropped")]
+        notes.extend(f"no line in pull-requests.json: {i} ({stages[i]['stage']}): the site shows its fix as someone else's"
+                     for i, x in new["states"].items() if x in ("open", "draft", "merged") and i not in prs)
         if old == new:
             return 0, "fix-states: up to date", {}, ""
         path = os.path.join(tmp, "fix-states.json")
@@ -4445,14 +4463,16 @@ BOARD_GROUPS = (("regressed", "again"), ("regressed", "open"), ("board", ""), ("
                 ("triaged", "inconclusive"), ("todo", "flakysig"), ("todo", "unknown"), ("todo", "ci"),
                 ("todo", "nocause"), ("others", "realsig"), ("others", "ruled"), ("others", "expired"),
                 ("others", "fixed"), ("others", "unattributed"))
-# Pairs the site shows in parts, which `pages` tells apart (site_group) once the state directories are merged.
-FIX_FOLDS = ("wip", "open", "already-open", "hold", "merged-open", "release", "merged", "already-fixed", "closed")
+# Pairs the site shows in parts, which `pages` tells apart (site_place) once the state directories are merged.
+FIX_FOLDS = ("wip", "draft", "open", "merged", "closed")
 SITE_SPLITS = {("board", ""): FIX_FOLDS, ("others", "fixed"): ("fixed-here", "fixed-elsewhere")}
-# Board stage -> the state fix-states.json holds: all the public repository and site know of a stage.
+SITE_ONLY = {("others", "open-elsewhere")}  # pairs only the site has (site_place)
+# Board stage -> the state fix-states.json holds: all the public repository and site know of a stage. An `open` one is `draft`
+# when the record says so (fix_state).
 STAGE_STATES = {
     **dict.fromkeys(("investigating", "fix-proposed", "in-review", "rework", "green"), "wip"),
     **dict.fromkeys(("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change"), "open"),
-    **dict.fromkeys(("on-hold", "maintainer-hold"), "hold"),
+    "maintainer-hold": "draft", "on-hold": "hold",
     "merged": "merged", "rejected": "closed", "already-fixed": "already-fixed", "already-open": "already-open",
     "dropped": "dropped"}
 
@@ -4729,7 +4749,7 @@ def cmd_candidates(args):
                        "inherited": e.get("inherited_from") or "",
                        **({"suggested": e["suggested"]} if e.get("suggested") else {}),
                        "fixed_pr": (e.get("fixed_by") or {}).get("pr") or 0,
-                       **fixed_url(e, scan),
+                       **fixed_url(e, scan), **fixed_commit(e),
                        "branches": sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b)),
                        "occurrences": len(occ), "first_seen": occ[-1]["date"], "last_seen": occ[0]["date"],
                        "jobs": [{"url": job_url(o["run_id"], o["job_id"], o.get("project")), "branch": o["branch"], "date": o["date"],
@@ -4749,6 +4769,16 @@ def fixed_url(e, scan):
     its address is scan.json `tracker.issue`. {} on GitHub, where the page makes the pull request's address."""
     pr, issue = (e.get("fixed_by") or {}).get("pr"), (scan.get("tracker") or {}).get("issue")
     return {"fixed_url": issue.replace("{number}", str(pr)) if issue else ""} if on_gitlab() and pr else {}
+
+
+def fixed_commit(e):
+    """{"fixed_commit"}: the address of the commit that fixed an entry, on the lowest branch, when no number names what did."""
+    fb = e.get("fixed_by") or {}
+    commits = fb.get("commits") or {}
+    if fb.get("pr") or not commits:
+        return {}
+    sha = commits[min(commits, key=lambda b: (branch_version(b), b))]
+    return {"fixed_commit": f"https://{GITLAB['host']}/{REPO}/-/commit/{sha}" if on_gitlab() else f"https://github.com/{REPO}/commit/{sha}"}
 
 
 BOARD_FILES = ("candidates.json", "others.json", "groups.json")
@@ -4932,58 +4962,73 @@ def icon_colors(path):
 
 def fix_states(path):
     """fix-states.json, {"read_on": day, "states": {board id: a STAGE_STATES value}}: the board's stages, coarse, as the last
-    `fix-states` read them. No file: none."""
+    `fix-states` read them; "theirs", {board id: a PR_REF}: someone else's open pull request. No file: none."""
     x = jload(path, {}) or {}
-    states = x.get("states") or {}
+    states, theirs = x.get("states") or {}, x.get("theirs") or {}
     bad = sorted(k for k, v in states.items() if not BOARD_ID.match(k) or v not in STAGE_STATES.values())
+    bad += sorted(k for k, v in theirs.items() if not BOARD_ID.match(k) or not isinstance(v, str) or not PR_REF.match(v))
     if bad or states and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(x.get("read_on"))):
-        sys.exit(f"{path}: not {{read_on: day, states: {{board id: state}}}}: {', '.join(bad) or 'read_on'}")
-    return {"read_on": x.get("read_on") or "", "states": states}
+        sys.exit(f"{path}: not {{read_on: day, states: {{board id: state}}, theirs: {{board id: pull request}}}}: {', '.join(bad) or 'read_on'}")
+    return {"read_on": x.get("read_on") or "", "states": states, "theirs": theirs}
 
 
 def fixed_by_ours(r, prs):
-    """Is the pull request that fixed this entry one of ours? None when the entry gives none (no number, or a GitLab issue's)."""
-    if not r.get("fixed_pr") or "fixed_url" in r:
-        return None
-    return f"{r.get('repo')}#{r['fixed_pr']}".lower() in {x.lower() for x in prs.values()}
+    """The board record whose pull request fixed this entry; "" when someone else's change did; None when not known: nothing
+    recorded, or a GitLab project, where the number is an issue's. A commit with no number is someone else's: `close` always
+    records the number of ours. Two records of one pull request: the entry's own, else the first."""
+    if "fixed_url" in r or not r.get("fixed_pr"):
+        return "" if str(r.get("fixed_commit")).startswith("https://github.com/") else None
+    ref = f"{r.get('repo')}#{r['fixed_pr']}".lower()
+    ids = sorted(i for i, x in prs.items() if x.lower() == ref)
+    return r["board"] if r.get("board") in ids else ids[0] if ids else ""
 
 
-def site_group(r, prs, states):
-    """[group, subgroup] of a merged row with no fix record, or of a CI or `analyzed` card, on the site: its own, or its part of
-    others/fixed. A fixed entry is ours when the pull request that fixed it is one of ours; the record decides only where that
-    is not known."""
-    if r["group"] != ["others", "fixed"]:
-        return list(r["group"])
-    ours = fixed_by_ours(r, prs)
-    here = states.get(r.get("board") or "") == "merged" if ours is None else ours
-    return ["others", "fixed-here" if here else "fixed-elsewhere"]
+def site_place(r, prs, states):
+    """(group, record, fields to add) of a merged row on the site; the group ["board", ""]: a member of the record's card. An
+    entry follows the change that fixed it, whatever became of its own record; one still open follows its record's pull
+    request, and a record with none that is not being worked on leaves its entries where they would be without it."""
+    group, board, status = r["group"], r.get("board") or "", r.get("status")
+    state = states.get(board, "")
+    if group in (["others", "fixed"], ["others", "ruled"]):
+        ours = fixed_by_ours(r, prs)
+        if group[1] == "ruled" and (status != "wontfix" or ours is None):
+            return group, board, {}
+        if ours is None and state == "merged":
+            ours = board
+        return (["board", ""], ours, {"done": True}) if ours else (["others", "fixed-elsewhere"], board, {})
+    if group != ["board", ""]:
+        return group, board, {}
+    if state == "already-open":
+        return ["others", "open-elsewhere"], board, {}
+    if board not in prs:
+        if state == "hold":
+            return ["triaged", "inconclusive"], board, {"hold": True}
+        if state in ("closed", "dropped", "already-fixed"):
+            return ["analyzed", ""], board, {"ended": "close" if state == "already-fixed" else "release"}
+    return group, board, {}
 
 
 def fix_fold(board, rows, prs, states):
-    """The FIX_FOLDS fold of a board record on the site, from its state and its entries `rows` (`done`: fixed or ruled out). The
-    snapshot of the board can lag: with every entry done and one fixed by the record's own pull request, it is merged. A record
-    that `states` does not hold, or holds from before its pull request, goes by the pull request."""
-    state, still = states.get(board, ""), any(not r.get("done") for r in rows)
-    if not still and board in prs and any(fixed_by_ours(r, {board: prs[board]}) for r in rows):
+    """The FIX_FOLDS fold of a board record's card, the status of its pull request. The snapshot of the board can lag: an entry
+    `done` was fixed by this pull request, so it is merged; a record that `states` does not hold, or holds from before its pull
+    request, has an open one once `prs` names it."""
+    state = states.get(board, "")
+    if state == "merged" or any(r.get("done") for r in rows):
         return "merged"
-    if state in ("", "wip"):
-        return "open" if board in prs else "wip"
-    if state == "merged":
-        return "merged-open" if still else "merged"
-    if state in ("already-fixed", "dropped") or state == "closed" and board not in prs:
-        return "release" if still else "already-fixed" if state == "already-fixed" else "closed"
-    return state
+    if state in ("closed", "dropped", "already-fixed"):
+        return "closed"
+    return state if state == "draft" else "open" if board in prs or state == "open" else "wip"
 
 
 def site_fix_cards(merged, causes, prs, states):
-    """`merged` (board_merge) with one card per repository and board record, over all its entries: the site shows a fix from its
-    claim to its end, where the backlog's cards (cause_groups) stop at the open entries. For the site only: the choice of the
-    next cause, the gate and the failure counts read `merged` as it is. An entry of a record, fixed or ruled out, leaves Others
-    for its record's card, marked `done`; one in Regressed or on a CI card stays there. Every `board` row is a member of one
-    card, whose `dirs` hold the row's, since the page finds a member by its directory. `open_tests`: the members not done.
-    `causes`: directory -> its causes.json; the card's texts are those of the cause that holds the record, else of the one
-    cause its entries name."""
-    out, repo_of, recs = {}, {}, {}
+    """`merged` (board_merge) as the site shows it: each row where site_place puts it, and one card per repository and board
+    record, over all the entries its pull request fixed or is to fix, where the backlog's cards (cause_groups) stop at the open
+    ones. For the site only: the choice of the next cause, the gate and the failure counts read `merged` as it is. Every row in
+    a card group is a member of one card, whose `dirs` hold the row's, since the page finds a member by its directory.
+    `open_tests`: the members not done. A record with a CI card has no other: what it fixed is in others/fixed-here. `causes`:
+    directory -> its causes.json; the card's texts are those of the cause that holds the record, else of the one cause its
+    entries name."""
+    out, repo_of, recs, ended = {}, {}, {}, {}
     for r in merged["candidates.json"] + merged["others.json"]:
         for d in r.get("dirs") or [r["dir"]]:
             repo_of.setdefault(d, r.get("repo") or "")
@@ -4991,13 +5036,19 @@ def site_fix_cards(merged, causes, prs, states):
     for n in ("candidates.json", "others.json"):
         out[n] = []
         for r in merged[n]:
-            k = (r.get("repo") or "", r.get("board") or "")
-            if k[1] and (r["group"] == ["board", ""] or k not in on_ci and r["group"] in (["others", "fixed"], ["others", "ruled"])):
-                r = dict(r, **({} if r["group"][0] == "board" else {"done": True}))
+            group, board, more = site_place(r, prs, states)
+            k = (r.get("repo") or "", board)
+            if more.get("done") and k in on_ci:
+                group, more = ["others", "fixed-here"], {}
+            if "ended" in more:
+                ended[k] = more.pop("ended")
+            r = dict(r, **({"board": board} if "board" in r or board else {}), group=list(group), **more)
+            if group == ["board", ""]:
                 recs.setdefault(k, []).append(r)
             out[n].append(r)
     cards = {(repo_of.get(g["dir"], ""), g["board"]): g for g in merged["groups.json"] if g["group"] == ["board", ""]}
     groups = [g for g in merged["groups.json"] if g["group"] != ["board", ""]]
+    groups += [dict(cards[k], group=["analyzed", ""], ended=what) for k, what in ended.items()]
     for (repo, board), rows in recs.items():
         dirs = list(dict.fromkeys(d for r in rows for d in r.get("dirs") or [r["dir"]]))
         g = cards.get((repo, board))
@@ -5072,8 +5123,10 @@ def cmd_pages(args, here=None):
         for r in rows:
             if n == "groups.json":
                 r["card_id"] = r.pop("id")
-            r["group"] = site_group(r, prs, fixes["states"])
-            if r.get("board") in prs:
+            if r["group"][1:] == ["open-elsewhere"]:
+                if r["board"] in fixes["theirs"]:
+                    r["other_pr"] = fixes["theirs"][r["board"]]
+            elif r.get("board") in prs and r["group"][1:] != ["fixed-elsewhere"]:  # there, the change that fixed it is linked
                 r["pr"] = prs[r["board"]]
         data[n] = {"meta": dict(meta, records=len(rows)), "rows": rows}
     data["groups.json"]["meta"]["states_read_on"] = fixes["read_on"]
@@ -9094,93 +9147,120 @@ def selftest_board_groups():
         html = f.read()
     subs = set(re.findall(r'<details class="cd-sub" data-g="([^"]+)" data-s="([^"]+)"', html))
     cards = {(g, "") for g in re.findall(r'<details class="cd-g" data-g="([^"]+)" data-cards', html)}
-    shown = {(g, x) for g, s in BOARD_GROUPS for x in SITE_SPLITS.get((g, s), (s,))}
-    c["board/pages/index.html lists every BOARD_GROUPS pair, SITE_SPLITS applied, and no other"] = (
+    shown = {(g, x) for g, s in BOARD_GROUPS for x in SITE_SPLITS.get((g, s), (s,))} | SITE_ONLY
+    c["board/pages/index.html lists every BOARD_GROUPS pair, SITE_SPLITS applied, SITE_ONLY, and no other"] = (
         shown <= subs | cards and subs <= shown and {g for g, s in SITE_SPLITS if not s} <= {g for g, _ in cards})
     prs = {"fix-1": "o/r#7", "fix-2": "https://gitlab.example.org/o/r/-/merge_requests/9"}
-    def fold(state, pr, *done, **kw):
-        board = "fix-1" if pr else "fix-3"
-        return fix_fold(board, [dict({"repo": "o/r"}, **kw, **({"done": True} if d else {})) for d in done], prs, {board: state} if state else {})
-    c["every stage of the board has a state, every state a fold, entries open"] = {
-        (stage, pr): fold(st, pr, False) for stage, st in STAGE_STATES.items() for pr in (True, False)} == {
-        **{(x, pr): "open" if pr else "wip" for x in ("investigating", "fix-proposed", "in-review", "rework", "green") for pr in (True, False)},
-        **{(x, pr): "open" for x in ("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change")
-           for pr in (True, False)},
-        **{(x, pr): f for x, f in (("on-hold", "hold"), ("maintainer-hold", "hold"), ("merged", "merged-open"), ("already-fixed", "release"),
-                                   ("already-open", "already-open"),
-                                   ("dropped", "release")) for pr in (True, False)},
-        ("rejected", True): "closed", ("rejected", False): "release"}
-    c["entries done: a finished record has no action left"] = [
-        fold(st, pr, True) for st in ("merged", "already-fixed", "dropped", "closed") for pr in (True, False)] == [
-        "merged", "merged", "already-fixed", "already-fixed", "closed", "closed", "closed", "closed"]
-    c["one entry still open keeps the record out of the finished folds"] = [fold(st, True, True, False) for st in ("merged", "dropped")] == [
-        "merged-open", "release"]
-    c["the snapshot lags: merged once its own pull request fixed every entry"] = [
-        fold("open", True, True, fixed_pr=7), fold("", True, True, fixed_pr=7), fold("open", True, True, False, fixed_pr=7),
-        fold("open", True, True, fixed_pr=8), fold("open", True, True, fixed_pr=7, fixed_url="")] == ["merged", "merged", "open", "open", "open"]
-    c["every fold is reachable"] = {fold(st, pr, d) for st in ("", *STAGE_STATES.values()) for pr in (True, False) for d in (True, False)} == set(FIX_FOLDS)
+    def place(state, pr, **kw):
+        """Where an open entry goes: its fold when it is on its record's card, else its group's second name, or its first alone."""
+        b = "fix-1" if pr else "fix-3"
+        states = {b: state} if state else {}
+        group, _, more = site_place(dict({"group": ["board", ""], "board": b, "repo": "o/r", "status": "triaged"}, **kw), prs, states)
+        return fix_fold(b, [more], prs, states) if group == ["board", ""] else group[1] or group[0]
+    before = ("investigating", "fix-proposed", "in-review", "rework", "green")
+    opened = ("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change")
+    c["an open entry, by the stage of its record: with a pull request of ours, without"] = {
+        stage: (place(st, True), place(st, False)) for stage, st in STAGE_STATES.items()} == {
+        **{x: ("open", "wip") for x in before}, **{x: ("open", "open") for x in opened}, "maintainer-hold": ("draft", "draft"),
+        "on-hold": ("open", "inconclusive"), "already-open": ("open-elsewhere", "open-elsewhere"), "merged": ("merged", "merged"),
+        **{x: ("closed", "analyzed") for x in ("rejected", "dropped", "already-fixed")}}
+    c["every fold is reachable"] = {place(st, pr) for st in ("", *STAGE_STATES.values()) for pr in (True, False)} & set(FIX_FOLDS) == set(FIX_FOLDS)
+    c["a record that ended with no pull request: what to do with it"] = [
+        site_place({"group": ["board", ""], "board": "fix-3"}, prs, {"fix-3": st})[2] for st in ("closed", "dropped", "already-fixed")] == [
+        {"ended": "release"}, {"ended": "release"}, {"ended": "close"}]
+    c["the snapshot lags: an entry its pull request fixed makes it merged"] = [
+        fix_fold("fix-1", rows, prs, {"fix-1": "open"}) for rows in ([{"done": True}, {}], [{}])] == ["merged", "open"]
+    c["a draft: a maintainer's by its stage, ours by its field, only while open"] = [
+        fix_state({"stage": x, "draft": d}) for x, d in (("maintainer-hold", ""), ("created", True), ("created", False), ("created", "true"),
+                                                        ("green", True), ("merged", True))] == ["draft", "draft", "open", "open", "wip", "merged"]
+    c["someone else's pull request: a public address only"] = [pr_ref(x) for x in (
+        "https://github.com/o/r/pull/7", "https://github.com/o/r/pull/7/", "https://gitlab.example.org/o/r/-/merge_requests/9",
+        "https://claude" + ".ai/x", "see o/r", None)] == ["o/r#7", "o/r#7", "https://gitlab.example.org/o/r/-/merge_requests/9", "", "", ""]
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html"), encoding="utf-8") as f:
         stages = re.search(r"const STAGES = \[([^\]]*)\]", f.read())
     c["STAGE_STATES holds the board page's stages"] = set(re.findall(r"'([^']+)'", stages.group(1))) == set(STAGE_STATES)
-    c["no state read: the pull request decides"] = [fold("", pr, False) for pr in (True, False)] == ["open", "wip"]
+    c["no state read: the pull request decides"] = [place("", pr) for pr in (True, False)] == ["open", "wip"]
 
-    def fixed(states=None, **kw):
-        return site_group({"group": ["others", "fixed"], "repo": "o/r", **kw}, prs, states or {})[1]
-    done = {"fix-1": "merged", "fix-2": "merged"}
-    c["fixed here: by the pull request, whatever the record"] = [
-        fixed(fixed_pr=7), fixed(done, fixed_pr=8, board="fix-1"), fixed(fixed_pr=7, repo="x/y"), fixed(fixed_pr=7, repo="O/R")] == [
-        "fixed-here", "fixed-elsewhere", "fixed-elsewhere", "fixed-here"]
-    c["fixed here: by the record when there is no number, or an issue's"] = [
-        fixed(done, fixed_pr=0, board="fix-1"), fixed(fixed_pr=0, board="fix-1"), fixed(done, fixed_pr=7, fixed_url="", board="fix-2"),
-        fixed(done, fixed_pr=7, fixed_url="")] == ["fixed-here", "fixed-elsewhere", "fixed-here", "fixed-elsewhere"]
-    c["other groups stay"] = site_group({"group": ["ci", "fix"], "board": "fix-1"}, prs, done) == ["ci", "fix"]
+    def fixed(states=None, status="fixed", **kw):
+        group, board, more = site_place({"group": ["others", "fixed" if status == "fixed" else "ruled"], "status": status, "repo": "o/r", **kw},
+                                        prs, states or {})
+        return board if group == ["board", ""] and more == {"done": True} else group[1]
+    done, commit = {"fix-1": "merged", "fix-2": "merged"}, "https://github.com/o/r/commit/abc"
+    c["fixed by one of ours: on the card of that pull request, whatever its own record"] = [
+        fixed(fixed_pr=7), fixed(fixed_pr=7, repo="O/R"), fixed({"fix-3": "closed"}, fixed_pr=7, board="fix-3"),
+        site_place({"group": ["others", "fixed"], "repo": "o/r", "fixed_pr": 7, "board": "fix-1-82"}, {**prs, "fix-1-82": "o/r#7"}, {})[1]] == [
+        "fix-1", "fix-1", "fix-1", "fix-1-82"]
+    c["fixed by someone else, whatever its record: a number, another repository's, a commit alone"] = [
+        fixed(done, fixed_pr=8, board="fix-1"), fixed(fixed_pr=7, repo="x/y"), fixed(done, fixed_commit=commit, board="fix-1")] == ["fixed-elsewhere"] * 3
+    c["what fixed it is not known, or is a GitLab issue: a merged record is taken for it"] = [
+        fixed(states, board=b, **kw) for states, b, kw in (
+            (done, "fix-1", {"fixed_pr": 0}), ({}, "fix-1", {}), (done, "fix-2", {"fixed_pr": 7, "fixed_url": ""}), (done, "", {"fixed_pr": 7, "fixed_url": ""}),
+            ({"fix-2": "open"}, "fix-2", {"fixed_pr": 7, "fixed_url": "https://x"}),
+            (done, "fix-2", {"fixed_commit": "https://gitlab.example.org/o/r/-/commit/abc"}))] == [
+        "fix-1", "fixed-elsewhere", "fix-2", "fixed-elsewhere", "fixed-elsewhere", "fix-2"]
+    c["ruled out: wontfix follows a recorded fix, not-flaky never"] = [fixed(done, st, board="fix-1", **kw) for st, kw in (
+        ("wontfix", {"fixed_pr": 8}), ("wontfix", {"fixed_pr": 7}), ("wontfix", {"fixed_commit": commit}), ("wontfix", {}),
+        ("not-flaky", {"fixed_pr": 8}), ("not-flaky", {}))] == ["fixed-elsewhere", "fix-1", "fixed-elsewhere", "ruled", "ruled", "ruled"]
+    c["other groups stay"] = [site_place({"group": list(g), "board": "fix-1", "status": "x"}, prs, done) for g in (
+        ("ci", "fix"), ("regressed", "again"), ("analyzed", ""))] == [(["ci", "fix"], "fix-1", {}), (["regressed", "again"], "fix-1", {}),
+                                                                       (["analyzed", ""], "fix-1", {})]
     return c
 
 
 def selftest_site_fix_cards():
     """site_fix_cards on merged rows of two directories of one repository and one of another: {check: passed}."""
     def row(test, group, board="", dir="a", repo="o/r", **kw):
-        return dict({"test": test, "sig": "s", "group": group, "board": board, "dir": dir, "repo": repo, "occurrences": 2,
+        return dict({"test": test, "sig": "s", "group": group, "board": board, "dir": dir, "repo": repo, "occurrences": 2, "status": "fixed",
                      "last_seen": "2026-11-0" + str(len(test)), "branches": ["main"], "class": "flaky", "cause": ""}, **kw)
+
+    def card(cid, board, group, *tests, **kw):
+        return {"id": cid, "dir": "a", "board": board, "group": group, "members": [f"{t}#s" for t in tests], "title": cid, "failures": 2,
+                "last_seen": "x", "prompt": "", **kw}
     fixed, ruled, held = ["others", "fixed"], ["others", "ruled"], ["board", ""]
     merged = {"candidates.json": [
-        row("T1", held, "fix-1"), row("T2", held, "fix-9", cause="ci"), row("T3", ["regressed", "open"], "fix-2"), row("T4", ["analyzed", ""], cause="z")],
+        row("T1", held, "fix-1"), row("T2", held, "fix-9", cause="ci"), row("T3", ["regressed", "open"], "fix-2"), row("T4", ["analyzed", ""], cause="z"),
+        row("T5", held, "fix-5"), row("T6", held, "fix-6"), row("T7", held, "fix-7"), row("T8", held, "fix-8")],
         "others.json": [
-        row("F1", fixed, "fix-1", occurrences=5, branches=["main", "x"]), row("F2", fixed, "fix-2", "b", cause="c2", dirs=["b", "a"], fixed_pr=7),
-        row("F3", ruled, "fix-2", "a"), row("F4", fixed), row("F5", fixed, "ci-1"), row("F6", fixed, "fix-2", "c", "x/y"),
-        row("F7", fixed, "fix-3", "a", cause="gone"), row("F8", fixed, "fix-4", cause="c4")],
+        row("F1", fixed, "fix-1", occurrences=5, branches=["main", "x"], fixed_pr=1), row("F2", fixed, "fix-3", "b", cause="c2", dirs=["b", "a"], fixed_pr=2),
+        row("F3", ruled, "fix-2", status="not-flaky"), row("F4", fixed), row("F5", fixed, "ci-1", fixed_pr=5), row("F6", fixed, "fix-2", "c", "x/y"),
+        row("F7", fixed, "fix-2", fixed_pr=9), row("F8", fixed, "fix-4", cause="c4")],
         "groups.json": [
-        {"id": "a/c1", "dir": "a", "board": "fix-1", "group": held, "members": ["T1#s"], "title": "one", "failures": 2, "last_seen": "x", "prompt": ""},
-        {"id": "a/fix-9", "dir": "a", "board": "fix-9", "group": held, "members": ["T2#s"], "title": "", "failures": 2, "last_seen": "x", "prompt": ""},
-        {"id": "a/z", "dir": "a", "board": "", "group": ["analyzed", ""], "members": ["T4#s"], "title": "z", "failures": 2, "last_seen": "x", "prompt": "p"},
-        {"id": "a/e", "dir": "a", "board": "ci-1", "group": ["ci", "fix"], "members": [], "title": "e", "failures": 1, "last_seen": "x", "prompt": ""}]}
+        card("a/c1", "fix-1", held, "T1"), card("a/fix-9", "fix-9", held, "T2"), card("a/fix-5", "fix-5", held, "T5"), card("a/fix-6", "fix-6", held, "T6"),
+        card("a/fix-7", "fix-7", held, "T7"), card("a/fix-8", "fix-8", held, "T8"),
+        card("a/z", "", ["analyzed", ""], "T4", prompt="p"), card("a/e", "ci-1", ["ci", "fix"])]}
     before = json.dumps(merged, sort_keys=True)
     causes = {"a": {"c2": {"board": "fix-2", "title": "two", "mechanism": "m", "evidence": ["e"]}, "c4": {"title": "four"}}, "b": {}, "c": {}}
-    got = site_fix_cards(merged, causes, {"fix-2": "o/r#7"}, {"fix-1": "merged", "fix-2": "open", "fix-3": "closed", "fix-4": "already-fixed"})
+    got = site_fix_cards(merged, causes, {"fix-1": "o/r#1", "fix-2": "o/r#2", "ci-1": "o/r#5", "fix-8": "o/r#8"}, {
+        "fix-1": "merged", "fix-2": "merged", "fix-4": "merged", "fix-5": "hold", "fix-6": "already-open", "fix-7": "dropped", "fix-8": "closed"})
     rows = {r["test"]: r for n in ("candidates.json", "others.json") for r in got[n]}
     cards = {g["id"]: g for g in got["groups.json"]}
     one, two = cards.get("a/c1", {}), cards.get("a/c2", {})
-    where = [(g.get("dirs") or [g["dir"]], m) for g in got["groups.json"] for m in g["members"] if g["group"][0] == "board"]
+    where = [(g.get("dirs") or [g["dir"]], m, g["group"]) for g in got["groups.json"] for m in g["members"]]
     c = {
         "the merged rows are not changed": json.dumps(merged, sort_keys=True) == before,
         "no row lost": sorted(rows) == sorted(r["test"] for n in ("candidates.json", "others.json") for r in merged[n]),
-        "every board row is in one card, found by its directory": all(
-            sum(f"{t}#s" == m and r["dir"] in ds for ds, m in where) == 1 for t, r in rows.items() if r["group"][0] == "board"),
-        "a card takes its fixed entries, their failures and branches": (
+        "every row of a card group is in one card of its group, found by its directory": all(
+            sum(f"{t}#s" == m and r["dir"] in ds and g == r["group"] for ds, m, g in where) == (r["group"][0] in ("board", "analyzed"))
+            for t, r in rows.items()),
+        "a card takes the entries its pull request fixed, their failures and branches": (
             one.get("members"), one.get("entries"), one.get("open_tests"), one.get("failures"), one.get("branches"), one.get("group"), one.get("title")) == (
-            ["F1#s", "T1#s"], 2, 1, 7, ["main", "x"], ["board", "merged-open"], "one"),
-        "a record with no open entry gets a card, texts from its cause in another directory": (
-            two.get("members"), two.get("open_tests"), two.get("dir"), two.get("dirs"), two.get("title"), two.get("mechanism"), two.get("evidence")) == (
-            ["F2#s", "F3#s"], 0, "a", ["a", "b"], "two", "m", ["e"]),
+            ["F1#s", "T1#s"], 2, 1, 7, ["main", "x"], ["board", "merged"], "a/c1"),
+        "another record's entry, a card of its own, texts from the cause in another directory": (
+            two.get("members"), two.get("board"), two.get("dir"), two.get("dirs"), two.get("title"), two.get("mechanism"), two.get("evidence")) == (
+            ["F2#s"], "fix-2", "a", ["a", "b"], "two", "m", ["e"]) and rows["F2"]["board"] == "fix-2",
         "one record, two repositories: two cards": cards.get("c/fix-2", {}).get("members") == ["F6#s"],
-        "no cause: no title": cards.get("a/fix-3", {}).get("title") == "",
+        "no cause: no title": cards.get("c/fix-2", {}).get("title") == "",
         "the one cause its entries name": cards.get("a/c4", {}).get("title") == "four",
-        "rows and card share the fold": [rows[t]["group"][1] for t in ("T1", "F1", "F2", "F7", "F8", "T2")] == [
-            "merged-open", "merged-open", "merged", "closed", "already-fixed", "wip"],
-        "fixed or ruled entries are marked": [t for t in sorted(rows) if rows[t].get("done")] == ["F1", "F2", "F3", "F6", "F7", "F8"],
-        "regressed, no record, a CI card's record: stay where they were": [rows[t]["group"] for t in ("T3", "T4", "F4", "F5")] == [
-            ["regressed", "open"], ["analyzed", ""], fixed, fixed],
-        "the other cards stay": [cards[i] for i in ("a/z", "a/e")] == merged["groups.json"][2:]}
+        "each row's place": {t: "/".join(r["group"]) for t, r in rows.items()} == {
+            "T1": "board/merged", "T2": "board/wip", "T3": "regressed/open", "T4": "analyzed/", "T5": "triaged/inconclusive",
+            "T6": "others/open-elsewhere", "T7": "analyzed/", "T8": "board/closed", "F1": "board/merged", "F2": "board/merged",
+            "F3": "others/ruled", "F4": "others/fixed-elsewhere", "F5": "others/fixed-here", "F6": "board/merged", "F7": "others/fixed-elsewhere",
+            "F8": "board/merged"},
+        "marks": [t for t in sorted(rows) if rows[t].get("done")] == ["F1", "F2", "F6", "F8"] and [t for t in rows if rows[t].get("hold")] == ["T5"],
+        "ended with no pull request: its card in To fix, no prompt, what to do": (
+            cards["a/fix-7"]["group"], cards["a/fix-7"]["ended"], cards["a/fix-7"]["prompt"]) == (["analyzed", ""], "release", ""),
+        "no card left for an entry shown as a row": not {"a/fix-5", "a/fix-6"} & set(cards),
+        "the other cards stay": [cards[i] for i in ("a/z", "a/e")] == merged["groups.json"][-2:]}
     return c
 
 
@@ -9314,11 +9394,11 @@ def selftest_pages():
             c["no fix-states.json: no date, the pull request decides"] = (
                 got["groups"]["meta"].get("states_read_on"), [r["group"] for r in got["groups"]["rows"]]) == ("", [["board", "open"]])
             states = os.path.join(here, "fix-states.json")
-            jdump(states, {"read_on": "2026-12-24", "states": {"fix-1": "hold"}})
+            jdump(states, {"read_on": "2026-12-24", "states": {"fix-1": "draft"}})
             build()
             g = jload(os.path.join(out, "data", "groups.json"))
             c["the state read from the board, and its day"] = (g["meta"]["states_read_on"], [r["group"] for r in g["rows"]]) == (
-                "2026-12-24", [["board", "hold"]])
+                "2026-12-24", [["board", "draft"]])
             jdump(states, {"read_on": "2026-12-24", "states": {"fix-1": "on-hold"}})
             c["a board stage, not a state, stops it"] = "fix-1" in build("site2")
             os.remove(states)
@@ -9821,19 +9901,28 @@ def selftest_release(a, here, bare, git, ids):
         with open(path, "w", encoding="utf-8") as f:
             f.write(x)
         return said(write_fix_states, records=path)
+
+    def full(stages):
+        return json.dumps({i: x if isinstance(x, dict) else {"stage": x} for i, x in stages.items()})
     board = {**{i: "merged" for i in show("pull-requests.json")}, "zz-1": "dropped", "zz-3": "already-open", "zz-9": "dropped"}
     lines = "\n".join(["a notice", *(json.dumps({"id": i, "data": {"stage": x, "note": "n"}}) for i, x in board.items())])
     c["states written, coarse, every record"] = states(lines) == (
         f"fix-states: {len(board)} records written", ["ended (dropped), entries still open: zz-9 (1)"]) and show("fix-states.json")[
         "states"] == dict(sorted(board.items()))
-    c["a stage before the pull request is wip"] = states(json.dumps({**board, "zz-3": "green"}))[0].endswith("written") and show(
+    some = next(iter(show("pull-requests.json")))
+    line, notes = states(full({**board, some: {"stage": "created", "draft": True}, "zz-3": {
+        "stage": "already-open", "other_pr_url": "https://github.com/p/q/pull/4"}, "zz-9": {"stage": "created", "other_pr_url": "https://github.com/p/q/pull/5"}}))
+    x = show("fix-states.json")
+    c["a draft, someone else's open pull request, a record whose pull request has no line"] = (
+        x["states"][some], x["theirs"], [n.split(":")[1] for n in notes]) == ("draft", {"zz-3": "p/q#4"}, [" zz-9 (created)"])
+    c["a stage before the pull request is wip"] = states(full({**board, "zz-3": "green"}))[0].endswith("written") and show(
         "fix-states.json")["states"]["zz-3"] == "wip"
-    states(json.dumps(board))
+    states(full(board))
     tip = git(bare, "rev-parse", "main")
-    c["same states, same day: no commit"] = states(json.dumps(board))[0] == "fix-states: up to date" and git(bare, "rev-parse", "main") == tip
+    c["same states, same day: no commit"] = states(full(board))[0] == "fix-states: up to date" and git(bare, "rev-parse", "main") == tip
     c["states refused"] = [w for w, r in (
-        ("zz-1 missing", states(json.dumps({k: v for k, v in board.items() if k != "zz-1"}))), ("zz-1 (lost)", states(json.dumps(
-            {**board, "zz-1": "lost"}))), ("no board record", states("nothing"))) if r[0] != "exit" or w not in r[1][0]] == []
+        ("zz-1 missing", states(full({k: v for k, v in board.items() if k != "zz-1"}))), ("zz-1 (lost)", states(full(
+            {**board, "zz-1": "lost"}))), ("no board record", states("nothing")), ("no board record", states(json.dumps(board)))) if r[0] != "exit" or w not in r[1][0]] == []
     c.update(holds_checks(here, bare, git, said))
     git(a, "pull", "-q", "--no-rebase", "origin", "main")
     git(a, "rm", "-rq", "flaky-scan/rel", "flaky-scan/heir", "flaky-scan/fix-states.json")

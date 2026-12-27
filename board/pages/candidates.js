@@ -131,12 +131,15 @@
   };
   const where = (el, x, m) => { repoChip(el, m.repoFor(x)); el.title = 'Scanned in ' + dirsOf(x).join(' + '); };
   // The pull request once it is open, the record's id before.
+  const prLink = (a, ref) => {
+    const pr = /^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(str(ref));
+    const mr = /^https:\/\/[\w.-]+\/([\w./-]+)\/-\/merge_requests\/(\d+)$/.exec(str(ref)); // a GitLab merge request
+    if (mr) link(a, mr[0], `${mr[1]}!${mr[2]}`);
+    else if (pr) link(a, `https://github.com/${pr[1]}/pull/${pr[2]}`, pr[0]);
+    return Boolean(mr || pr);
+  };
   const fixChip = (slot, x) => {
-    const pr = /^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(str(x.pr));
-    const mr = /^https:\/\/[\w.-]+\/([\w./-]+)\/-\/merge_requests\/(\d+)$/.exec(str(x.pr)); // a GitLab merge request
-    if (mr) link(slot('pr'), mr[0], `${mr[1]}!${mr[2]}`);
-    else if (pr) link(slot('pr'), `https://github.com/${pr[1]}/pull/${pr[2]}`, pr[0]);
-    else if (x.board) { const b = slot('board'); b.hidden = false; b.textContent = x.board; b.title = 'Fix record with no pull request'; }
+    if (!prLink(slot('pr'), x.pr) && x.board) { const b = slot('board'); b.hidden = false; b.textContent = x.board; b.title = 'Fix record'; }
   };
   const message = (r) => str((list(r.jobs).find((j) => str(j.excerpt).trim()) || {}).excerpt).trim();
 
@@ -149,13 +152,15 @@
     where(slot('where'), r, m);
     branches(slot('branches'), r);
     fixChip(slot, r);
-    if (num(r.fixed_pr) && okRepo(r.repo) && r.pr !== `${r.repo}#${r.fixed_pr}`) {
-      const a = slot('fixedpr'); a.hidden = false;
+    slot('hold').hidden = !r.hold;
+    if (okRepo(r.repo) && (num(r.fixed_pr) ? r.pr !== `${r.repo}#${r.fixed_pr}` : https(r.fixed_commit))) {
+      const a = slot('fixedpr'); slot('fixedby').hidden = false;
       // `fixed_url` is there for a GitLab project only; empty, the number has no address.
-      const url = 'fixed_url' in r ? r.fixed_url : `https://github.com/${r.repo}/pull/${num(r.fixed_pr)}`;
-      if (https(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      slot('prnum').textContent = '#' + num(r.fixed_pr);
+      const url = !num(r.fixed_pr) ? r.fixed_commit : 'fixed_url' in r ? r.fixed_url : `https://github.com/${r.repo}/pull/${num(r.fixed_pr)}`;
+      const text = num(r.fixed_pr) ? `${r.repo}#${num(r.fixed_pr)}` : `${r.repo}@${url.split('/').pop().slice(0, 10)}`;
+      if (https(url)) link(a, url, text); else a.textContent = text;
     }
+    if (prLink(slot('theirpr'), r.other_pr)) slot('theirs').hidden = false;
     slot('last').textContent = str(r.last_seen);
     if (r.first_seen && r.first_seen !== r.last_seen) { slot('firstwrap').hidden = false; slot('first').textContent = r.first_seen; }
     slot('state').textContent = [r.class, r.status].filter(Boolean).join(' · ') + (r.inherited ? ` (decided in ${r.inherited})` : '');
@@ -220,6 +225,7 @@
     refText(slot('mech'), str(c.mechanism));
     const [g, state] = c.group, ty = slot('type');
     if (g === 'ci' && CI_STATES[state]) { ty.hidden = false; [ty.textContent, ty.dataset.tone] = CI_STATES[state]; }
+    else if (c.ended) { ty.hidden = false; ty.textContent = `Record to ${c.ended}`; ty.dataset.tone = 'warn'; }
     else if (c.type === 'state-leak') { ty.hidden = false; ty.textContent = 'State leak'; ty.dataset.tone = 'info'; }
     // The body is built when the card is first opened.
     let filled = false;

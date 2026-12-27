@@ -15,11 +15,25 @@ The scanner decides the group, not the page (`board_group` in `flaky-scan/flaky_
 - Regressed: Failed again after the fix (status `regressed`), A branch the fix does not reach (status `fixed`, still a candidate).
 - To analyze: Flaky signature, Unknown, CI failure with no card (an open CI entry with no cause), Flaky with no cause (a verdict older than `annotate`'s rule that a flaky verdict names its cause).
 - CI environment: one card per cause of CI entries (class `infra` or kind `fatal`), fixed outside the tests, with its actionable verdict; no fixer prompt. Cards with no verdict, or failing again after a "no", come first.
-- Triaged, open waits: Watch for a repeat (status `triaged`, class `unknown`; it expires after 90 days with no failure before the scan's end).
-- With a fix record: one card per board record (the cause's record, else the entry's own), from its claim to its end, over all its entries, fixed and ruled-out ones included ("n of m tests open" while they differ, open ones first). In folds by the state of the fix (section 3): WIP, PR Opened, Already open upstream (someone else's pull request), On hold, Merged, tests still open, To release (ended with no merged pull request, entries still open), then the finished ones: PR Merged, Already fixed upstream, Closed. A record no scanned entry names has no card. `pages` builds these cards (`site_fix_cards`) for the site alone: the backlog, `next` and the gate see the open entries only.
-- Others: Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (the pull request that fixed the entry is in `pull-requests.json`; an entry shown here has no record: name it with `annotate --board`), Fixed elsewhere, Unattributed.
+- Triaged, open waits: Watch for a repeat (status `triaged`, class `unknown`; it expires after 90 days with no failure before the scan's end), and the entries of a record on hold with no pull request, labelled "On hold", which do not expire.
+- With a fix record: one card per pull request of ours, or per fix being written, in folds by the status of the pull request (section 3): WIP (none yet), Draft, Opened, Merged, Closed. A card holds the entries its pull request fixed or is to fix, open ones first ("n of m tests open" while they differ).
+- Others: Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (only what a record with a CI environment card fixed), Fixed elsewhere (by someone else's pull request or commit, linked when the entry records it), Open elsewhere (someone else's pull request is open: stage `already-open`), Unattributed.
 - Group not listed (open, shown only when needed): records whose group the page does not know; a warning names the group. Add it to `board/pages/index.html`.
 - Scans: per state dir, what waits for a triage (`flaky_scan.py pipe`) and the last day scanned.
+
+**An entry follows the change that fixed it** (`site_place`, for the site alone: the backlog, `next` and the gate do not read it):
+
+| entry | place |
+|---|---|
+| fixed by a pull request of `pull-requests.json` | the card of that pull request, Merged, whatever record the entry names |
+| fixed by another number, or on GitHub by a commit with no number | Fixed elsewhere |
+| fixed, what fixed it not recorded, or a GitLab issue's number | its record's card when the record is merged, else Fixed elsewhere |
+| `wontfix` | as if fixed when a fix is recorded, else Ruled not flaky |
+| `not-flaky` | Ruled not flaky |
+| open, its record has a pull request | its card |
+| open, no pull request, record on hold | Watch for a repeat |
+| open, no pull request, record ended | To fix, its card labelled "Record to release" (`already-fixed`: "Record to close"), with no fixer prompt |
+| open, record `already-open` | Open elsewhere |
 
 In To analyze and Others, rows that fail with the same message (numbers apart) are folded together.
 
@@ -65,22 +79,23 @@ A static GitHub Pages site, built from the scan results committed in the analysi
 
 It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json`, `fix-states.json` or `site.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.
 
-**What it shows of a fix.** The pull request once it is open, else the board id, and the fold its state gives; never the board stage itself, a summary or a note. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}` (on GitLab, the merge request's address), which whoever writes `pr_url` on the board also updates. It holds no state, and only our pull requests: someone else's (`other_pr_url` on the board) never goes there. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
+**What it shows of a fix.** The pull request once it is open, else the board id, and the fold its state gives; never the board stage itself, a summary or a note. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}` (on GitLab, the merge request's address), which whoever writes `pr_url` on the board also updates. It holds no state, and only our pull requests: someone else's (`other_pr_url` on the board) never goes there. A pull request of ours with no line there passes for someone else's once merged: `fix-states` names the records in that case. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
 
-**The state of a fix.** `flaky-scan/fix-states.json`, `{"read_on": day, "states": {"<board id>": state}}`, a snapshot of the board that `flaky_scan.py fix-states` writes (`/flaky-kb-board-refresh` runs it); never edit it, and read the status on the board. The page gives its day: between two refreshes the site lags behind the board.
+**The state of a fix.** `flaky-scan/fix-states.json`, `{"read_on": day, "states": {"<board id>": state}, "theirs": {"<board id>": pull request}}`, a snapshot of the board that `flaky_scan.py fix-states` writes (`/flaky-kb-board-refresh` runs it); never edit it, and read the status on the board. The page gives its day: between two refreshes the site lags behind the board.
 
-| state | board stages | fold |
-|---|---|---|
-| `wip` | `investigating`, `fix-proposed`, `in-review`, `rework`, `green` | WIP; PR Opened once `pull-requests.json` has the record |
-| `open` | `created`, `ci-failed`, `waiting-for-review`, `commented`, `commented-action`, `requested-change` | PR Opened |
-| `already-open` | the same | Already open upstream |
-| `hold` | `on-hold`, `maintainer-hold` | On hold |
-| `merged` | `merged` | PR Merged; Merged, tests still open while an entry is open |
-| `closed` | `rejected` | Closed; To release with no pull request while an entry is open |
-| `already-fixed` | the same | Already fixed upstream; To release while an entry is open |
-| `dropped` | the same | Closed; To release while an entry is open |
+| state | board stages | with a pull request of ours | without |
+|---|---|---|---|
+| `wip` | `investigating`, `fix-proposed`, `in-review`, `rework`, `green` | Opened | WIP |
+| `draft` | `maintainer-hold`; the `open` ones when the record has `draft: true` | Draft | Draft |
+| `open` | `created`, `ci-failed`, `waiting-for-review`, `commented`, `commented-action`, `requested-change` | Opened | Opened |
+| `hold` | `on-hold` | Opened | Watch for a repeat |
+| `merged` | the same | Merged | Merged |
+| `closed`, `dropped`, `already-fixed` | `rejected`, `dropped`, `already-fixed` | Closed | To fix |
+| `already-open` | the same | Open elsewhere | Open elsewhere |
 
-A record the file does not hold counts as `wip`. One whose entries are all done, one of them fixed by its own pull request, is in PR Merged whatever the file says: the snapshot lags. A new stage goes in `STAGE_STATES` (the selftest compares it with the board page's list).
+The table is for entries still open. `theirs` holds the `other_pr_url` of the `already-open` records, public pull request addresses only.
+
+A record the file does not hold counts as `wip`. One whose pull request fixed an entry is in Merged whatever the file says: the snapshot lags. A new stage goes in `STAGE_STATES` (the selftest compares it with the board page's list).
 
 **The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS`, or part of one (`SITE_SPLITS`), goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
 
@@ -147,6 +162,7 @@ One record per fix, `data/flaky/fixes/<id>`, `<id>` = the stack's prefix (`KNOWL
   - `already-fixed` (darker purple than `merged`, *collapsed*; user rule, 2026-12-08): step 0 Triage found the failures predate an upstream fix (or one by another contributor), or the board refresh found that the pull request of an `already-open` record was merged; no PR of ours. Final. A failure left only on a branch the user chose not to fix stays `rejected`. Examples: `KNOWLEDGE.md` "This analysis".
   - `already-open` (darker purple, *collapsed*; user rule, 2026-12-25): someone else's pull request, `other_pr_url`, is open for these tests, or is a draft our fixer validated (`FIXER-CASES.md`). Nobody here works on them; the claim stays, so no other fixer can take them. The board refresh follows that pull request.
   - `maintainer-hold` (grey, *collapsed*): a maintainer converted the PR back to draft to put it on hold.
+  - A draft of ours has no stage of its own: the field `draft: true`, which the board refresh writes from GitHub, for the site (section 3); the board does not show it.
   - `on-hold` (*collapsed*): parked on our side (no mechanism yet, or waiting on something else).
   - `rejected` (*collapsed*).
   - `dropped` (grey, *collapsed*; user rule, 2026-12-02): the user decided not to open the PR because the explanation or the resolution isn't good enough. Also the end of an `already-open` record whose pull request was closed without a merge or went back to draft. Final for the record, and the fix branch is kept; its cause is released for another try (user rule, 2026-12-24; `FIXER.md`, Fixer protocol step 8). Examples: `KNOWLEDGE.md` "This analysis".

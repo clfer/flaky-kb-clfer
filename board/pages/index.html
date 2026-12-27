@@ -35,7 +35,7 @@
 </main>
 <template id="cd-groups-tpl"><div class="cd-groups">
         <details class="cd-g" data-g="analyzed" data-cards open>
-          <summary><span class="cd-gl">To fix</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Causes with no fix record yet, most failures first; open one for its fixer prompt.</span></summary>
+          <summary><span class="cd-gl">To fix</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Causes nobody is fixing, most failures first; open one for its fixer prompt.</span></summary>
           <div data-cards></div>
           <details class="cd-one">
             <summary><span class="cd-gl">Failed once</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span><span class="cd-hint">A fix needs a second failure, a known pattern or a sibling fix.</span></summary>
@@ -79,51 +79,35 @@
         <details class="cd-g" data-g="triaged">
           <summary><span class="cd-gl">Triaged</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Open waits: a triage looked, nothing to fix in the test until they change.</span></summary>
           <details class="cd-sub" data-g="triaged" data-s="inconclusive" open>
-            <summary><span class="cd-gl">Watch for a repeat</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">No cause found; a new failure reopens it. Expires after 90 days without one.</span></summary>
+            <summary><span class="cd-gl">Watch for a repeat</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">No cause found, or a fix on hold: nothing to do until a new failure. Expires after 90 days without one, except on hold.</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
         </details>
         <details class="cd-g" data-g="board" data-cards>
-          <summary><span class="cd-gl">With a fix record</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The fixes recorded for these tests, by where they stand<span data-states hidden> on <span data-states-on></span></span>. The pull request is linked once it is open.</span></summary>
+          <summary><span class="cd-gl">With a fix record</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Tests with a fix of this analysis, by the status of its pull request<span data-states hidden> on <span data-states-on></span></span>. Tests that another change fixed are in Others.</span></summary>
           <details class="cd-sub" data-g="board" data-s="wip">
             <summary><span class="cd-gl">WIP</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">No pull request yet: the fix is being written, reviewed, or waits to be opened.</span></summary>
             <div data-cards></div>
           </details>
+          <details class="cd-sub" data-g="board" data-s="draft">
+            <summary><span class="cd-gl">Draft</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request is a draft: ours is not ready yet, or a maintainer put it on hold.</span></summary>
+            <div data-cards></div>
+          </details>
           <details class="cd-sub" data-g="board" data-s="open">
-            <summary><span class="cd-gl">PR Opened</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request is open upstream.</span></summary>
-            <div data-cards></div>
-          </details>
-          <details class="cd-sub" data-g="board" data-s="already-open">
-            <summary><span class="cd-gl">Already open upstream</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Someone else has a pull request for it: nobody here works on it while it is open.</span></summary>
-            <div data-cards></div>
-          </details>
-          <details class="cd-sub" data-g="board" data-s="hold">
-            <summary><span class="cd-gl">On hold</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Nothing moves for now: parked here, or put on hold by a maintainer.</span></summary>
-            <div data-cards></div>
-          </details>
-          <details class="cd-sub" data-g="board" data-s="merged-open">
-            <summary><span class="cd-gl">Merged, tests still open</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request is merged, but some of these tests are not marked fixed.</span></summary>
-            <div data-cards></div>
-          </details>
-          <details class="cd-sub" data-g="board" data-s="release">
-            <summary><span class="cd-gl">To release</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Ended with no merged pull request, and some of these tests are still open: rule them out, or release the record so that someone else can try.</span></summary>
+            <summary><span class="cd-gl">Opened</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request is open upstream.</span></summary>
             <div data-cards></div>
           </details>
           <details class="cd-sub" data-g="board" data-s="merged">
-            <summary><span class="cd-gl">PR Merged</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Done: the fix is merged and every test is marked fixed or ruled out.</span></summary>
-            <div data-cards></div>
-          </details>
-          <details class="cd-sub" data-g="board" data-s="already-fixed">
-            <summary><span class="cd-gl">Already fixed upstream</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Done: a change made outside this record had already fixed them.</span></summary>
+            <summary><span class="cd-gl">Merged</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request is merged. A test it did not fix shows as open on its card.</span></summary>
             <div data-cards></div>
           </details>
           <details class="cd-sub" data-g="board" data-s="closed">
-            <summary><span class="cd-gl">Closed</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Ended without a merge: the pull request was closed, or the fix was given up before one was opened.</span></summary>
+            <summary><span class="cd-gl">Closed</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request was closed without a merge, and nothing else fixed these tests. They go back to To fix once the record is released.</span></summary>
             <div data-cards></div>
           </details>
         </details>
         <details class="cd-g" data-g="others">
-          <summary><span class="cd-gl">Others</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets, and no fix record: real bugs, ruled out, expired watches, already fixed, unattributed.</span></summary>
+          <summary><span class="cd-gl">Others</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets: real bugs, ruled out, expired watches, fixed or being fixed by someone else, unattributed.</span></summary>
           <details class="cd-sub" data-g="others" data-s="realsig">
             <summary><span class="cd-gl">Real bug signature</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The failure comes from the code under test, not from a flaky test. Loaded when opened.</span></summary>
             <ul class="cd-list" data-rows data-lazy="realsig"></ul>
@@ -141,7 +125,11 @@
             <ul class="cd-list" data-rows></ul>
           </details>
           <details class="cd-sub" data-g="others" data-s="fixed-elsewhere">
-            <summary><span class="cd-gl">Fixed elsewhere</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">By someone else's change.</span></summary>
+            <summary><span class="cd-gl">Fixed elsewhere</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">By someone else's change, linked when it is known.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="others" data-s="open-elsewhere">
+            <summary><span class="cd-gl">Open elsewhere</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Someone else has a pull request open for them: nobody here works on them meanwhile.</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
           <details class="cd-sub" data-g="others" data-s="unattributed">
@@ -155,7 +143,7 @@
         </details>
     </div></template>
 <template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-occ cd-n" data-slot="failures"><b data-n>—</b><small><span data-one hidden>failure</span><span data-many>failures</span></small></span><span class="cd-sum"><span class="cd-head"><a class="cd-chip" data-slot="pr" hidden></a><span class="cd-chip" data-slot="board" hidden></span><span class="cd-pill" data-slot="type" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="runswrap" hidden><span data-slot="runs"></span> · </span><span data-slot="brwrap" hidden><span data-slot="branches"></span> · </span><span data-slot="entries"></span> · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="verdictwrap" hidden><h4>Verdict</h4><p data-slot="verdict"></p></div><div data-slot="ticketwrap" hidden><h4>Ticket</h4><p data-slot="ticket"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="cd-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
-<template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="cd-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="cd-chip" data-slot="where"></span><span data-slot="branches" hidden></span><a class="cd-chip" data-slot="pr" hidden></a><span class="cd-chip" data-slot="board" hidden></span><a class="cd-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span class="cd-chip" data-slot="suggested" hidden></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
+<template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="cd-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="cd-chip" data-slot="where"></span><span data-slot="branches" hidden></span><a class="cd-chip" data-slot="pr" hidden></a><span class="cd-chip" data-slot="board" hidden></span><span data-slot="hold" hidden class="cd-pill" data-tone="muted">On hold</span><span data-slot="fixedby" hidden>fixed by <a class="cd-chip" data-slot="fixedpr"></a></span><span data-slot="theirs" hidden>open: <a class="cd-chip" data-slot="theirpr"></a></span><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span class="cd-chip" data-slot="suggested" hidden></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
 <template id="cd-msg-tpl"><li><details class="cd-msg"><summary><span class="cd-count"><b data-slot="tests"></b> tests · <b data-slot="failures"></b> failures</span> <span class="cd-msgt" data-slot="message"></span></summary><ul class="cd-list" data-slot="rows"></ul></details></li></template>
 </body>
 </html>
