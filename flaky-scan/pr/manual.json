@@ -6014,6 +6014,12 @@
   "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: product race in Filesystem::remove(): before #67778 it renamed a dir to .!<3 chars> (2 random bytes, 65536 names) and first deleted any existing dir of that name, i.e. another process's in-flight removal in the shared %TEMP%; that process's FilesystemIterator then hit a vanished path. Already fixed upstream by #67778 (0519801c2: mkdir-reserved tmp dir, never deletes an existing one; 8.1 via bc79e1c34, 8.2 via e6396e820, 11-02). All 3 failing runs (09-08..10-16) predate it.",
   "status": "fixed"
  },
+ "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testCopyRetriesAfterAPartialWrite#b5cbe36a": {
+  "classification_override": "real",
+  "notes": "2026-12-27: triage 2026-12-27: a test of its own pull request (symfony/symfony#70333), failed on PHP 8.6 and 8.7",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testDumpFileFollowsRelativeSymlinkWithRelativePath#371a3cea": {
   "classification_override": "real",
   "notes": "2026-12-22: re-scan triage 2026-12-22: caused by the PR's own change: #69823",
@@ -6365,6 +6371,8 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDestruct#2a89d83a": {
+  "cause": "httpclient-destruct-4s-bound",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-10-21",
@@ -6384,8 +6392,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix; Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
-  "status": "wontfix"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix; Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted, as in flaky-scan/symfony: 15 failures of the two tests from 12-11 to 12-27",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDnsError#1b853d25": {
   "cause": "httpclient-amp-lowdeps-uncaught-dns",
@@ -7444,6 +7453,7 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCalls#6a3b58e7": {
   "cause": "httpclient-timeout-stream-margin",
   "classification_override": "flaky",
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: flaky: the answer (1 s) was read before the timeout (0.5 s) on Windows x86; the pull request changes Tui only.",
   "owner": "scan-triage",
   "status": "triaged"
@@ -7560,6 +7570,8 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testDestruct#2a89d83a": {
+  "cause": "httpclient-destruct-4s-bound",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-10-21",
@@ -7579,8 +7591,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/wontfix; Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
-  "status": "wontfix"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/wontfix; Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted, as in flaky-scan/symfony: 15 failures of the two tests from 12-11 to 12-27",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "classification_override": "unknown",
@@ -8692,6 +8705,7 @@
  "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryDelayLongerThanTimeout#854d9dfa": {
   "cause": "httpclient-retry-delay-server-stall",
   "classification_override": "flaky",
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: flaky: the test server stalled longer than 0.5 s on Windows x86; the pull request does not touch HttpClient (by its branch name).",
   "owner": "scan-triage",
   "status": "triaged"
@@ -8828,6 +8842,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\NativeFileSessionHandlerTest::testConstructSavePath#7cca2ed5": {
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
   "owner": "scan-triage",
   "status": "wontfix"
@@ -8854,6 +8869,33 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\NullSessionHandlerTest::testSession#7cca2ed5": {
+  "links": [
+   {
+    "date": "2020-04-17",
+    "matched": "testSession",
+    "number": 36485,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Fixed broken master build"
+   },
+   {
+    "date": "2018-03-08",
+    "matched": "testSession",
+    "number": 26462,
+    "pr": false,
+    "state": "closed",
+    "title": "Session lost after multiple refresh"
+   },
+   {
+    "date": "2011-03-02",
+    "matched": "testSession",
+    "number": 149,
+    "pr": true,
+    "state": "closed",
+    "title": "Assets url fix"
+   }
+  ],
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
   "owner": "scan-triage",
   "status": "wontfix"
@@ -9081,6 +9123,49 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Proxy\\SessionHandlerProxyTest::testRead#7cca2ed5": {
+  "links": [
+   {
+    "date": "2015-10-19",
+    "matched": "testRead",
+    "number": 16287,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpFoundation] Check Mongo effective connection before starting tests"
+   },
+   {
+    "date": "2015-05-14",
+    "matched": "testRead",
+    "number": 14632,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpFoundation] Fix volatile MongoDbSessionHandlerTest::testRead()"
+   },
+   {
+    "date": "2012-04-19",
+    "matched": "testRead",
+    "number": 4013,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpFoundation][Session] Add mongodb session storage"
+   },
+   {
+    "date": "2011-10-15",
+    "matched": "testRead",
+    "number": 2398,
+    "pr": false,
+    "state": "closed",
+    "title": "failing APC tests"
+   },
+   {
+    "date": "2011-03-29",
+    "matched": "testRead",
+    "number": 430,
+    "pr": true,
+    "state": "closed",
+    "title": "[Validator] APC cache"
+   }
+  ],
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
   "owner": "scan-triage",
   "status": "wontfix"
@@ -10301,6 +10386,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Mailer\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsPartOfSchemeToPackageMap#7cca2ed5": {
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5).",
   "owner": "scan-triage",
   "status": "wontfix"
@@ -10522,6 +10608,7 @@
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAConsumingTransportPublishesWhileTheBrokerPushesDeliveries#55b7212b": {
   "cause": "messenger-amqp-prefetch-batch-1ms",
   "classification_override": "flaky",
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
   "owner": "scan-triage",
   "status": "triaged"
@@ -10529,6 +10616,7 @@
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItConsumesMessagesWithAPrefetchCount#b779733e": {
   "cause": "messenger-amqp-prefetch-batch-1ms",
   "classification_override": "flaky",
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
   "owner": "scan-triage",
   "status": "triaged"
@@ -10553,6 +10641,7 @@
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItSendsABatchOfMessagesAndWaitsForTheirConfirmsOnce#b779733e": {
   "cause": "messenger-amqp-prefetch-batch-1ms",
   "classification_override": "flaky",
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
   "owner": "scan-triage",
   "status": "triaged"
@@ -10560,6 +10649,7 @@
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItSendsAndReceivesMessagesThroughDefaultExchange#b779733e": {
   "cause": "messenger-amqp-prefetch-batch-1ms",
   "classification_override": "flaky",
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
   "owner": "scan-triage",
   "status": "triaged"
@@ -12090,6 +12180,17 @@
    "merged_at": "2026-12-24T16:49:45Z",
    "pr": 70173
   },
+  "links": [
+   {
+    "date": "2026-12-24",
+    "matched": "testOutputAfterSignalInterruptsWait",
+    "number": 70173,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Fix `wait()` throwing when the process dies from a signal sent before the latest one"
+   }
+  ],
+  "links_searched": "2026-12-27",
   "notes": "triage 2026-12-27: flaky: the process died of the SIGTERM sent before the SIGKILL; the pull request changes the Serializer only. Fixed upstream by #70173 (7.4), which the failing commit does not hold.",
   "owner": "scan-triage",
   "status": "fixed"

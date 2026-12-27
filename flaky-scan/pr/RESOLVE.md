@@ -510,3 +510,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 161104892077 | phcorp:tui-editor-keep-column | unit (8.4) | [52101998380](https://github.com/symfony/symfony/actions/runs/52101998380) | **full log** | - | gh api ok |  |
 | 161118362696 | andreybolonin:fix/chain-disabled-apcu | unit (8.6) | [52106181161](https://github.com/symfony/symfony/actions/runs/52106181161) | **full log** | - | gh api ok |  |
 | 161150349578 | aghaSeyed:fix_serializer_ignored_attributes_perf | unit (8.4, high-deps) | [52116229163](https://github.com/symfony/symfony/actions/runs/52116229163) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/FrameworkBundle^ |
+| 161274437013 | skybleak333:cache-reset-tag-aware-pools | unit (8.6) | [52154974034](https://github.com/symfony/symfony/actions/runs/52154974034) | **full log** | - | gh api ok |  |
