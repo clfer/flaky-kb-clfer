@@ -333,7 +333,11 @@
   "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\PreservedPartNamesTest::testLeadingSlashIsRemoved@ribbon in the root#548e45a3": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: a defect on Windows, met by a data set added the same day (60e35c603). Writer/Xlsx.php:427 takes the root for '.' or '/', and dirname('/customUI.xml') is '\\' on Windows, so the rels part gets another name (read in the code, not reproduced). Upstream commented the data set out in 2d052d515; the defect is still there. Jobs 160990869642 and 160992351015.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\Streaming\\StreamingLimitsTest::testInvalidWidthsLeaveExistingWidthsUnchanged@NaN#dbca7b0c": {
   "classification_override": "real",
