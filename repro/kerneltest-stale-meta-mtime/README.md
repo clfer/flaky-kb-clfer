@@ -33,7 +33,7 @@ The injection counts the writes of the process: run one data set at a time. Resu
 | `inject-after.patch`, data set "a different container" | 0/5 | 0/5 |
 
 ## Fix and verification
-Branch `fix-kerneltest-stale-meta-mtime`: the same lines as on 8.2 (symfony/symfony#69271). The mtime of `.meta` is read before the concurrent build and set to that value + 1. 8.1 has the old line and gets the change by the merge up. No assertion is removed, weakened or moved.
+Branch `fix-kerneltest-stale-meta-mtime`: a backport of symfony/symfony#69271 (8.2), whose author, JoppeDC, is the author of the commit. The mtime of `.meta` is read before the concurrent build and set to that value + 1. 8.1 has the old line and gets the change by the merge up. No assertion is removed, weakened or moved.
 - Mutation: `Kernel.php` without `|| $cache->isFresh()` after the lock: the fixed test fails.
 - HttpKernel suite with the 7.4 packages: green, 1826 tests. With the high-deps packages of 2026-12-27: one failure, `RegisterControllerArgumentLocatorsPassTest::testTaggedIteratorAndTaggedLocatorAttributes`, the same with the old test; it is in the `legacy` group, which the CI job excludes, and the suite is green without that group.
 
