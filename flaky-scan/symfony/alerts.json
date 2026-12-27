@@ -1,0 +1,12 @@
+{
+ "a58af640": {
+  "by": "scan-triage",
+  "on": "2026-12-27",
+  "runs": [
+   35840186783,
+   35840763583,
+   35862429971
+  ],
+  "why": "A break, not a flake: PHP 8.6 dev forbade setting CURLOPT_WRITEFUNCTION from the write callback. Fixed by symfony/symfony#66233; the green runs that follow hold the fix (7e608840b, 4d9ba466b, 5a0148bc7)."
+ }
+}

@@ -41,17 +41,17 @@ Three changes that go together:
 - Done when: the difference is exactly that, and the other 21 directories are identical.
 
 ### Step 3. Alerts for mass failures that may be flaky
-`classify` writes `out/mass.json`, over all records, left-out runs included. An alert is a question for the triage, never a verdict: a dependency released in between also turns a run green.
+`classify` writes `out/alerts.json`, over all records, left-out runs included. An alert is a question for the triage, never a verdict: a dependency released in between also turns a run green.
 
 | Trigger | Today |
 |---|---|
 | A job of the mass failure is in a run that passed on a re-run | 5 signatures, `oci8` among them; 3 have rulings or a cause on entries |
-| Every run with the signature sits between two green runs of its branch and workflow | 12 signatures, 2 of them with entries filed real and not ruled: mongodb-odm `213558d8` (580 entries, one run; two sibling entries are already ruled a lost server) and symfony `a58af640` |
-| Any left-out run that passed on a re-run, whatever its messages (one test with 215 data sets is no mass failure) | none after step 2 |
+| Every run with the signature is on a maintained branch, between two green runs of its workflow. On other branches (9 signatures) it was only a commit that the next one mended | 3 signatures, 2 of them with entries filed real and not ruled: mongodb-odm `213558d8` (580 entries, one run; two sibling entries are already ruled a lost server) and symfony `a58af640` |
 
-- **Closing an alert:** by signature, with a reason and a date, in a committed file of the directory. An alert stays open until it is closed there: rulings on some of its entries do not close it.
+- A third trigger, any left-out run that passed on a re-run, is not needed since step 2: such a run is no longer left out, and its entries go to the triage by themselves.
+- **Closing an alert:** by signature, with a reason and a date, in a committed file of the directory. An alert stays open until it is closed there, or every entry of its signature has a ruling or a cause; a closed one opens again when it happens in another run.
 - **A reader:** `pipe` counts the open alerts, and `/flaky-scan` no longer skips a repository that has some.
-- **What it still misses:** a transient failure with no re-run and no later run on its branch (codeigniter4 `a6f3613c`, a lost SQL Server connection, 81 entries); fewer than 20 methods; a message that differs from test to test. On GitHub, a re-run counts only when the whole run went green.
+- **What it still misses:** a transient failure with no re-run on a branch that is not maintained, or with no later run yet (codeigniter4 `a6f3613c`, a lost SQL Server connection, 81 entries); fewer than 20 methods; a message that differs from test to test. On GitHub, a re-run counts only when the whole run went green.
 - Done when: it lists the signatures above and no others, a closed alert stays closed after a new `classify`, and `out/backlog.json` is identical.
 
 ## Not proposed
@@ -72,5 +72,5 @@ For whoever takes over: read this section, then the first step not marked done. 
 |---|---|
 | 1. One row per message | done 2026-12-27. 12,103 rows became 1,392 (1,300 messages, 11,421 tests, the same failures); every other file of the site identical. In a browser, the 19 sections of Others listed what their headline says, for all repositories, symfony, predis and CodeIgniter |
 | 2. Environment that failed | done 2026-12-27. codeigniter4 1,896 -> 852 entries: 1,045 real and unruled ones became `INFRA setup-php could not install oci8` (3 failures, cause `setup-php-oci8-install`, its card waits for the user's verdict). The rule is anchored so that a ruled entry whose message quotes the same text stays: hence 852, not 851. 9 ruled entries there and 200 fixed ones in phpmyadmin changed their automatic class only; the 21 other directories are identical |
-| 3. Alerts | not started |
+| 3. Alerts | done 2026-12-27. 7 alerts: 4 already ruled, 3 closed the same day from what is on file (a dead MongoDB server, a cURL break mended upstream, a runner glitch). The 23 backlogs are identical. `alerts` command, `pipe`, both skills, README |
 | Port to `clfer/flaky-kb` | not part of this work: on the user's yes, once the trial has run (`KNOWLEDGE.md` key **Trials**) |

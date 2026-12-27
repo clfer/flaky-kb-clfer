@@ -1,0 +1,10 @@
+{
+ "213558d8": {
+  "by": "scan-triage",
+  "on": "2026-12-27",
+  "runs": [
+   46615397977
+  ],
+  "why": "Known: the Atlas Local server stopped answering for about a minute in run 46615397977, cause atlas-local-server-lost (wontfix), on two of these entries."
+ }
+}

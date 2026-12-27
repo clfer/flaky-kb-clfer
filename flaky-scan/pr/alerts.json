@@ -1,0 +1,10 @@
+{
+ "208314a1": {
+  "by": "scan-triage",
+  "on": "2026-12-27",
+  "runs": [
+   33749597426
+  ],
+  "why": "The mass failure is one job (100629849874): the runner printed 'Failed loading Zend extension xdebug.so' in every PHP child; its entries are ruled one by one. The other entries of this message are other problems."
+ }
+}
