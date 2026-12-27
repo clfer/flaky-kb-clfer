@@ -29,6 +29,7 @@ rebuild-check        ──► stdout                        is out/backlog.json
 pages                ──► <out>/index.html, data/*.json   the public Candidates site, from the committed scans (no --dir; `board/README.md` section 3)
 all [--repo] = parse + classify + report + candidates
 scan-report [--base REV] ──► stdout  the Totals, Checks and Outcome of a SCAN-<date>.md against a commit, each count with a second one
+scan-all --out DIR   ──► every state directory     `scan` and `scan-report` of all of them, several at a time, nothing committed ("Scan of every directory" below; no --dir)
 scan --until D [--repo] = collect, collect --all-runs, collect --reruns, all, resolve --full-logs, all, link --quick, all; writes only `until` and `scanned_at` into scan.json
 ```
 
@@ -400,6 +401,18 @@ Prints one line. The board is private and out of its reach: reserve the number t
 The commit (`[A] <dir>: <id> claims <what>`, unsigned, the identity of git's config or environment, one file) is built on the `main` just fetched from `origin`, not in the checkout. So it works from any branch, publishes no other commit, and touches no uncommitted file; a cause that is not on `main` yet has to be pushed first. A rejected push starts again from the new `main`, check included, 5 attempts at most. Then the checkout's branch is fast-forwarded to `main`; when it cannot be (commits of its own, a file being edited) the line says `checkout not updated` and why, the checkout is left as it is, and the claim holds: `git pull --no-rebase origin main` when you need it there. `out/` is not rebuilt.
 
 A reopened entry (fixed, failing again) keeps its old record, so `claim` answers `already taken`: release that record first ("Releasing" below).
+
+## Scan of every directory
+```bash
+python3 flaky-scan/flaky_scan.py scan-all --out <directory> [--parallel 4] [--until 2026-12-25] [--dirs symfony pr]   # no --dir
+```
+For a session that triages next: `scan --extract` to today (UTC), then `scan-report`, of every state directory but those on hold, the `"nightly": false` ones included. It commits nothing.
+- **Lanes:** `--parallel` repositories at a time, 6 at most since each scan parses on its own core. The directories of one repository follow each other, the one others inherit their decisions from first. The largest repository starts first.
+- **Clones:** a clone next to the main checkout, whose remote `upstream` (or any other) is the repository, is fetched once and passed as `--repo`.
+- **`--out`**, outside the checkout, a new one for each round: `<dir>.scan.log`, `<dir>.scan-report.out`, and `done`, one line per finished directory. The same command on the same `--out` skips what `done` lists, so it goes on after a cut or a failure. The reports compare with the commit of the first start: a finished directory can be committed while the others run.
+- **Cache:** in a linked worktree, the log caches start empty, and a scan needs none. Each finished directory's cache then goes to the main checkout, newer files only.
+- **Output:** a status block every 30 s (`--quiet`: none), one line of figures per finished directory. Exit code 1 when a directory failed; it keeps its partial files, and those after it in its lane wait for the next start.
+- **Left out, and named:** a directory never scanned (no `until`), which needs `scan --since` of its own.
 
 ## Nightly scan
 ```bash

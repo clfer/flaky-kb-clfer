@@ -15,7 +15,7 @@ Three phases per repository, each skippable: **scan** (a script downloads and cl
 |---|---|
 | nothing | no scan: triage, then analysis, of the data on `main`, which the nightly scan keeps fresh |
 | `--scan` | a fresh scan first |
-| `--parallel`, `--parallel N` | with `--scan`: N scans at a time, 4 by default, 6 at most ("Scans in parallel"). The rest still goes one repository after the other |
+| `--parallel`, `--parallel N` | with `--scan`: N scans at a time, 4 by default, 6 at most ("Scan", step 3). The rest still goes one repository after the other |
 | `--skip-triage` | no triage: the analysis takes only the entries already ruled flaky with no cause; say how many unsorted ones it leaves |
 | `--skip-analyse`, `--skip-analysis` | no analysis |
 | `--all` | every followed repository, those of `"nightly": false` included, those on hold not; no name with it |
@@ -47,16 +47,13 @@ Finish one before the next: a session cut short leaves whole phases on `main`, a
 
 ### Scan (`--scan`)
 1. **New repository:** its `scan.json` as in `discovery/README.md` section 3.1, steps 1 and 2, but written in `flaky-scan/<name>/`, `<name>` the repository's name in lowercase; options: `flaky-scan/README.md`, "scan.json options to decide". No `stack` key until it has one. First window: the 90 days before today (`--since`).
-2. In the background, output to a file: `python3 flaky-scan/flaky_scan.py --dir flaky-scan/<dir> scan --until <yesterday, UTC; today when the directory is already there> --extract`, with `--repo <clone>` when a clone of the upstream is next to the analysis checkout (`git fetch` it first). Tell the user the size of a first scan before it starts: psalm's took 9,200 logs.
-3. `scan-report` to a file: a `DISAGREE` is explained before the figures are used. Write `SCAN-<date>.md` in the form of the directory's last one, or of another directory's.
-4. Commit the scan files, `SCAN-<date>.md` and, for a new repository, `scan.json`. Then bring the analysis checkout's cache up to date: `rsync -a --update flaky-scan/<dir>/cache/ <analysis checkout>/flaky-scan/<dir>/cache/`. Not `--ignore-existing`, which keeps an outdated `cache/parse/` after a change of the parser. Never copy that cache into the worktree: a scan needs none of it, and would read every old log again.
-
-### Scans in parallel (`--parallel N`)
-1. `git fetch` each clone once, before anything starts. Then the command of step 2 above for every repository, in one background queue of N lanes (`xargs -P N`), a log and a `scan-report` file per directory, and one line in a progress file when a directory is done. The directories of one repository share a lane, the one the others take their decisions from (`inherit_decisions_from`) first; the largest repositories start first.
-2. Take the repositories as they finish, one at a time: `SCAN-<date>.md`, triage, analysis, commit, push, board. A scan writes in its own directory only, so commit by directory, never `git add` of everything.
-3. Write no verdict in a directory before its `scan-report` has ended: the report's `rebuild-check` would see a difference that is only the triage.
-4. **GitHub quota:** 5,000 calls an hour for the whole account, every lane and session included. Read `gh api rate_limit` before the queue starts and before any loop of calls. A failed run with no row that was already in that state in the last commit is not looked up again. When the quota is spent the scans wait for the reset by themselves: say so, and do meanwhile what needs no call.
-5. No subagent, unless the user asks for one: a daily scan leaves few entries to rule.
+2. **First scan of a repository:** alone, in the background: `python3 flaky-scan/flaky_scan.py --dir flaky-scan/<dir> scan --since <day> --until <yesterday, UTC> --extract`, with `--repo <clone>` when a clone of the upstream is next to the analysis checkout (`git fetch` it first), then `scan-report` to a file. Tell the user the size before it starts: psalm's took 9,200 logs.
+3. **Every other scan, one repository or all:** `python3 flaky-scan/flaky_scan.py scan-all --out <new directory outside the checkout> [--parallel N] [--dirs <dir> …]`, in the background, its output left visible: it shows the progress. Without `--parallel`, give it `--parallel 1`. It fetches the clones, scans, writes the reports and brings the analysis checkout's cache up to date; it commits nothing (`flaky-scan/README.md`, "Scan of every directory"). Cut or failed: the same command goes on. Never copy a cache into the worktree: a scan needs none, and would read every old log again.
+4. Take the directories as their `done` line comes, one repository at a time. No verdict in a directory before that line: its report would see a difference that is only the triage.
+5. `<out>/<dir>.scan-report.out`: a `DISAGREE` is explained before the figures are used. Write `SCAN-<date>.md` in the form of the directory's last one, or of another directory's.
+6. Commit the directory's scan files, `SCAN-<date>.md` and, for a new repository, `scan.json`: by directory, never `git add` of everything.
+7. **GitHub quota:** 5,000 calls an hour for the whole account, every lane and session included. Read `gh api rate_limit` before any loop of calls. A failed run with no row that was already in that state in the last commit is not looked up again. When the quota is spent the scans wait for the reset by themselves: say so, and do meanwhile what needs no call.
+8. No subagent, unless the user asks for one: a daily scan leaves few entries to rule.
 
 ### Triage
 What: the entries of class `unknown` and status `new` that the candidates list (`to_classify`), those `regressed`, and the open alerts (`flaky_scan.py --dir flaky-scan/<dir> alerts`). None of the three: skip to the analysis.

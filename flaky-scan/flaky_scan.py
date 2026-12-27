@@ -32,6 +32,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   all          parse + classify + report + candidates
   next         the causes to fix next, spread over the stacks (/flaky-next), or the start prompt of one
   nightly      `scan` of every state directory, one commit on origin's main (the scheduled workflow)
+  scan-all     `scan` and `scan-report` of every state directory, several at a time, nothing committed (a local session)
   trials       method changes tried here ([T] commits) and not ported to the method yet
   rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
                  --from-cache: failures.jsonl and runs.jsonl == what today's parser gives from the cached logs?
@@ -1986,8 +1987,12 @@ def cmd_parse(args):
     attributed = {r["job_id"] for r in out if r["kind"] != "unattributed"}
     out = [r for r in out if r["kind"] != "unattributed" or r["job_id"] not in attributed]
     listing = load_allruns(args)
+    sigs = {}  # a failure of many jobs is one record per job: 968,448 records for 5,225 messages in one directory
     for r in out:
-        r["sig"] = sig_of(r["kind"], r.get("excerpt", ""))
+        what = (r["kind"], r.get("excerpt", ""))
+        if what not in sigs:
+            sigs[what] = sig_of(*what)
+        r["sig"] = sigs[what]
         r.pop("raw", None)  # the matched log line; dropped 2026-12-03 (unused, 8 of pr's 47 MB)
         r.update(with_listing({k: r[k] for k in RUN_FIELDS if k in r}, listing.get(r["run_id"])))
     out.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
@@ -5660,6 +5665,211 @@ def cmd_next(args):
                       "setup": [{k: c[k] for k in ("cause", "repo", "failures", "title")} for c in setup]}, indent=1, ensure_ascii=False))
 
 
+# ---------------------------------------------------------------- scan-all
+SCAN_ALL_EVERY = 30  # seconds between two status blocks
+SCAN_ALL_MAX = 6  # scans at a time: each one parses on its own core
+
+
+def main_checkout(top):
+    """The repository's main checkout, `top` itself when it is no linked worktree."""
+    first = claim_git(top, "worktree", "list", "--porcelain").stdout.split("\n")[0]
+    return first[len("worktree "):] if first.startswith("worktree ") else top
+
+
+def clones_beside(top):
+    """{owner/repo in lowercase: (path, remote)} of the clones next to `top`: any remote counts, `upstream` first.
+    A linked worktree (.git is a file) is not a clone of its own."""
+    out = {}
+    parent = os.path.dirname(os.path.realpath(top))
+    for path in (os.path.join(parent, n) for n in sorted(os.listdir(parent))):
+        if not os.path.isdir(os.path.join(path, ".git")):
+            continue
+        # the addresses as written: `git remote -v` gives them after the url.<base>.insteadOf rules
+        rows = claim_git(path, "config", "--get-regexp", r"^remote\..*\.url$").stdout.split("\n")
+        for key, url in (r.split(" ", 1) for r in rows if " " in r):
+            remote = key[len("remote."):-len(".url")]
+            m = re.search(r"[:/]([^/:]+/[^/:]+?)(?:\.git)?/?$", url)
+            if m and (m[1].lower() not in out or remote == "upstream" != out[m[1].lower()][1]):
+                out[m[1].lower()] = (path, remote)
+    return out
+
+
+def copy_newer(src, dst):
+    """Copy the files of `src` that `dst` lacks or holds older, each in one move; how many. Never an older over a newer."""
+    import shutil
+    n = 0
+    for root, _, files in os.walk(src):
+        to = os.path.join(dst, os.path.relpath(root, src))
+        os.makedirs(to, exist_ok=True)
+        for f in files:
+            a, b = os.path.join(root, f), os.path.join(to, f)
+            if os.path.exists(b) and os.stat(b).st_mtime_ns >= os.stat(a).st_mtime_ns:
+                continue
+            fd, tmp = tempfile.mkstemp(dir=to, prefix=".copy-")
+            os.close(fd)
+            shutil.copy2(a, tmp)
+            os.replace(tmp, b)
+            n += 1
+    return n
+
+
+def scan_lanes(dirs):
+    """The state directories grouped by repository, the largest group first (its scan ends last). In a group, one that
+    takes its decisions from another (inherit_decisions_from) comes after it."""
+    groups = {}
+    for d in dirs:
+        scan = jload(os.path.join(d, "scan.json"), {}) or {}
+        groups.setdefault((scan.get("repo") or d).lower(), []).append((bool(scan.get("inherit_decisions_from")), d))
+
+    def size(group):
+        files = (os.path.join(d, "failures.jsonl") for _, d in group)
+        return sum(os.path.getsize(f) for f in files if os.path.exists(f))
+    return [[d for _, d in sorted(g)] for g in sorted(groups.values(), key=lambda g: (-size(g), g[0][1]))]
+
+
+def report_figures(text):
+    """A scan-report in one line: what was added, and the failed runs it does not explain."""
+    def added(label):
+        m = re.search(rf"^- `?{re.escape(label)}`?: .*?added (\d+)", text, re.M)
+        return m[1] if m else "?"
+    odd = re.search(r"DISAGREE: (\d+) runs", text)
+    other = len(re.findall(r"DISAGREE", text)) - bool(odd)
+    return (f"+{added('runs.jsonl')} runs, +{added('Failure records')} failure records, +{added('Backlog')} entries"
+            + (f", {odd[1]} runs to explain" if odd else "") + (f", {other} other DISAGREE" if other else ""))
+
+
+def last_line(path):
+    """The last line of a log, "" when there is none yet."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(max(0, os.path.getsize(path) - 2000))
+            lines = f.read().decode("utf-8", "replace").strip().split("\n")
+        return lines[-1][:110]
+    except OSError:
+        return ""
+
+
+def cmd_scan_all(args, here=None, run=None):
+    """`scan --extract`, then `scan-report`, of every state directory but those on hold (`"nightly": false` ones included),
+    --parallel repositories at a time. Commits nothing: the triage comes first.
+    The clones next to the main checkout are fetched once and passed as --repo. scan-report compares with the commit of the
+    start, so a directory can be committed while the others run. In a linked worktree, the caches go to the main checkout.
+    --out holds a log and a report per directory, and `done`: the same command again takes up what is not in it."""
+    import concurrent.futures as cf
+    import datetime as dt
+    here = here or os.path.dirname(os.path.abspath(__file__))
+    if not 1 <= args.parallel <= SCAN_ALL_MAX:
+        sys.exit(f"scan-all: --parallel goes from 1 to {SCAN_ALL_MAX}")
+    until = args.until or dt.datetime.now(dt.timezone.utc).date().isoformat()
+
+    def run_(d, name, *cmd):
+        with open(os.path.join(args.out, f"{name}.{cmd[0]}.log"), "w", encoding="utf-8") as err, \
+             open(os.path.join(args.out, f"{name}.{cmd[0]}.out"), "w", encoding="utf-8") as out:
+            return subprocess.run([sys.executable, os.path.abspath(__file__), "--dir", d, *cmd], stdout=out, stderr=err).returncode
+    todo, held, first, known = {}, [], [], set()
+    for d in tracked_state_dirs(here):
+        scan, name = jload(os.path.join(d, "scan.json"), {}) or {}, os.path.basename(d)
+        known.add(name)
+        if args.dirs and name not in args.dirs:
+            continue
+        if scan.get("on_hold") and not args.dirs:
+            held.append(name)
+        elif not scan.get("until"):
+            first.append(name)
+        else:
+            todo[d] = (scan.get("repo") or "", max(until, scan["until"]))
+    if set(args.dirs or ()) - known:
+        sys.exit(f"scan-all: no such state directory: {', '.join(sorted(set(args.dirs) - known))}")
+    top, base = (claim_git(here, "rev-parse", x).stdout.strip() for x in ("--show-toplevel", "HEAD"))
+    os.makedirs(args.out, exist_ok=True)
+    done_file, start_file = os.path.join(args.out, "done"), os.path.join(args.out, "base")
+    if os.path.exists(start_file):  # taken up again: the scans already there are compared with the first start
+        with open(start_file, encoding="utf-8") as f:
+            base, was = f.read().split()
+        if was != until:
+            sys.exit(f"scan-all: {args.out} holds the scans to {was}, not {until}: --until {was} goes on with them, another --out starts anew")
+    else:
+        with open(start_file, "w", encoding="utf-8") as f:
+            f.write(f"{base} {until}\n")
+    before = set()
+    if os.path.exists(done_file):
+        with open(done_file, encoding="utf-8") as f:
+            before = {l.split(":")[0] for l in f if l.strip()}
+    main = main_checkout(top)
+    clones = clones_beside(main)
+    lanes = scan_lanes([d for d in todo if os.path.basename(d) not in before])
+    names = [os.path.basename(d) for lane in lanes for d in lane]
+    for label, some in (("On hold, not scanned", held), ("Never scanned, scan it alone with --since", first),
+                        ("Done before", sorted(before & {os.path.basename(d) for d in todo}))):
+        if some:
+            print(f"{label}: {', '.join(some)}", flush=True)
+    if run is None:
+        left = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.core.remaining"], capture_output=True, text=True)
+        print(f"GitHub calls left this hour: {left.stdout.strip() or 'unknown'}", flush=True)
+    print(f"{len(names)} directories to {until}, {args.parallel} at a time, logs in {args.out}", flush=True)
+    run = run or run_
+    now, bad, lock, t0 = {}, [], threading.Lock(), time.time()
+
+    def fetch(repo):
+        path, remote = clones[repo]
+        r = claim_git(path, "fetch", "-q", remote)
+        if r.returncode:
+            print(f"warning: {path}: git fetch {remote} failed, used as it is: {' '.join(r.stderr.split())[:200]}", flush=True)
+
+    def one(d):
+        name, (repo, to), start = os.path.basename(d), todo[d], time.time()
+        clone = clones.get(repo.lower())
+        for cmd in (["scan", "--until", to, "--extract", *(["--repo", clone[0]] if clone else [])],
+                    ["scan-report", "--base", base]):
+            now[name] = cmd[0]
+            if run(d, name, *cmd):
+                with lock:
+                    bad.append(name)
+                    print(f"FAILED {name}: {cmd[0]}: {last_line(os.path.join(args.out, f'{name}.{cmd[0]}.log'))}", flush=True)
+                return False
+        if os.path.realpath(main) != os.path.realpath(top) and os.path.isdir(os.path.join(d, "cache")):
+            copy_newer(os.path.join(d, "cache"), os.path.join(main, os.path.relpath(d, top), "cache"))
+        with open(os.path.join(args.out, f"{name}.scan-report.out"), encoding="utf-8") as f:
+            line = f"{name}: {report_figures(f.read())}, {time.time() - start:.0f} s"
+        with lock:
+            with open(done_file, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+            print(f"done {line}", flush=True)
+        return True
+
+    def lane(dirs):
+        try:
+            for d in dirs:
+                try:
+                    if not one(d):  # the next one of the lane reads the decisions of this one
+                        skipped = [os.path.basename(x) for x in dirs[dirs.index(d) + 1:]]
+                        with lock:
+                            bad.extend(skipped)
+                        break
+                finally:
+                    now.pop(os.path.basename(d), None)
+        except Exception as e:
+            with lock:
+                bad.append(os.path.basename(d))
+                print(f"FAILED {os.path.basename(d)}: {type(e).__name__}: {e}", flush=True)
+    with cf.ThreadPoolExecutor(args.parallel) as pool:
+        list(pool.map(fetch, sorted({todo[d][0].lower() for l in lanes for d in l} & set(clones))))
+        left = {pool.submit(lane, l) for l in lanes}
+        while left:
+            _, left = cf.wait(left, timeout=SCAN_ALL_EVERY)
+            if left and not args.quiet:
+                with lock:
+                    print(f"-- {(time.time() - t0) / 60:.0f} min, {len(lanes) - len(left)} of {len(lanes)} repositories done", flush=True)
+                    for n, step in sorted(now.items()):
+                        print(f"   {n}, {step}: {last_line(os.path.join(args.out, f'{n}.{step}.log'))}", flush=True)
+    search = os.path.join(here, ".cache", "search")
+    if os.path.realpath(main) != os.path.realpath(top) and os.path.isdir(search):
+        copy_newer(search, os.path.join(main, os.path.relpath(search, top)))
+    print(f"{len(names) - len(set(bad))} of {len(names)} directories scanned in {(time.time() - t0) / 60:.0f} min"
+          + (f"; not done: {', '.join(sorted(set(bad)))}. The same command takes them up again" if bad else ""), flush=True)
+    return 1 if bad else 0
+
+
 # ---------------------------------------------------------------- nightly
 SCAN_FILES = ("scan.json", "runs.jsonl", "allruns.jsonl", "failures.jsonl", "manual.json", "resolve.json", "RESOLVE.md")
 
@@ -8376,6 +8586,7 @@ def cmd_selftest(args):
              "trials": selftest_trials,
              "worktrees": selftest_worktrees,
              "nightly": selftest_nightly,
+             "scan-all": selftest_scan_all,
              "next": selftest_next}
     # Each group sets module globals of its own, so each runs in a process of its own; the slowest first.
     from concurrent.futures import ProcessPoolExecutor
@@ -9203,6 +9414,109 @@ def selftest_next():
     c["prompt: nothing left to fill, a brace of the text kept"] = all(
         not re.search(r"\{(?!slug\})\w+\}", x) and "m {slug}" in x for x in (free, held))
     return {f"next: {k}": v for k, v in c.items()}
+
+
+def selftest_scan_all():
+    """`scan-all` in a linked worktree of a throwaway repository, its scans faked: {check: passed}."""
+    import contextlib
+    import io
+    c, old = {}, dict(os.environ)
+    for k in [k for k in os.environ if k.startswith("GIT_")]:
+        os.environ.pop(k, None)
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            main, wt = os.path.join(fx, "kb"), os.path.join(fx, "kb", ".wt", "scan")
+
+            def git(d, *g):
+                return subprocess.run(["git", "-C", d, *g], capture_output=True, text=True, check=True).stdout.strip()
+
+            def put(path, text, at=None):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(text)
+                if at:
+                    os.utime(path, (at, at))
+
+            def read(*path):
+                with open(os.path.join(*path), encoding="utf-8") as fh:
+                    return fh.read()
+            for d in ("kb", "up", "two-fork"):
+                subprocess.run(["git", "init", "-q", "-b", "main", os.path.join(fx, d)], check=True)
+                for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
+                    git(os.path.join(fx, d), "config", k, v)
+            git(os.path.join(fx, "up"), "commit", "-q", "--allow-empty", "-m", "upstream")
+            clone = os.path.join(fx, "two-fork")
+            git(clone, "remote", "add", "origin", "https://example.org/me/two-fork")
+            git(clone, "remote", "add", "upstream", "https://example.org/O/Two.git")
+            git(clone, "config", f"url.{os.path.join(fx, 'up')}.insteadOf", "https://example.org/O/Two.git")
+            for name, repo, size, extra in (
+                    ("child", "o/one", 5, ', "until": "2026-12-01", "inherit_decisions_from": "one"'),
+                    ("one", "o/one", 5, ', "until": "2026-12-01"'), ("two", "o/two", 900, ', "until": "2026-12-09", "nightly": false'),
+                    ("held", "o/held", 1, ', "until": "2026-12-01", "on_hold": "2026-12-01"'), ("fresh", "o/fresh", 1, "")):
+                put(os.path.join(main, "flaky-scan", name, "scan.json"), '{"repo": "%s"%s}\n' % (repo, extra))
+                put(os.path.join(main, "flaky-scan", name, "failures.jsonl"), "x" * size)
+            put(os.path.join(main, ".gitignore"), "cache/\n.cache/\n.wt/\n")
+            git(main, "add", "-A")
+            git(main, "commit", "-q", "-m", "start")
+            git(main, "worktree", "add", "-q", "--detach", wt)
+            put(os.path.join(main, "flaky-scan", "one", "cache", "parse", "1.json"), "old", 1000)
+            put(os.path.join(main, "flaky-scan", "one", "cache", "logs", "2"), "newer", 4000)
+            base = git(main, "rev-parse", "HEAD")
+            here, out, calls, fail = os.path.join(wt, "flaky-scan"), os.path.join(fx, "out"), [], set()
+
+            def run(d, name, *cmd):
+                calls.append((name, *cmd))
+                put(os.path.join(out, f"{name}.{cmd[0]}.log"), "first\nlast words\n")
+                if cmd[0] == "scan":
+                    put(os.path.join(d, "cache", "parse", "1.json"), "new", 2000)
+                    put(os.path.join(d, "cache", "logs", "2"), "older", 3000)
+                else:
+                    put(os.path.join(out, f"{name}.scan-report.out"), "- `runs.jsonl`: 4 -> 7 rows, added 3, lost 0\n"
+                        "- Failure records: 1 -> 3, added 2, lost 0.\n- Backlog: 9 -> 10, added 1 {'real': 1}\n"
+                        "- a..b: 2 days differ (DISAGREE: 5 runs not explained)\n")
+                return int((name, cmd[0]) in fail)
+
+            def scan_all(**kw):
+                del calls[:]
+                ns = argparse.Namespace(**{"until": "2026-12-05", "parallel": 1, "dirs": None, "out": out, "quiet": True, **kw})
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    try:
+                        code = cmd_scan_all(ns, here, run)
+                    except SystemExit as e:
+                        code = str(e)
+                return code, said.getvalue()
+            fail.add(("one", "scan"))
+            code, said = scan_all()
+            c["largest repository first, a failed scan stops its lane: exit 1, named, with the log's last line"] = (
+                code == 1 and [x[:2] for x in calls] == [("two", "scan"), ("two", "scan-report"), ("one", "scan")]
+                and "FAILED one: scan: last words" in said and "not done: child, one" in said)
+            c["on hold and never scanned: left out, and said"] = "On hold, not scanned: held" in said and "--since: fresh" in said
+            c["the clone next to the main checkout is fetched, and is --repo"] = (
+                calls[0][-2:] == ("--repo", clone) and git(clone, "log", "-1", "--format=%s", "upstream/main") == "upstream"
+                and "--repo" not in calls[2])
+            c["a directory scanned further by hand is not scanned back"] = calls[0][3] == "2026-12-09" and calls[2][3] == "2026-12-05"
+            c["one line of figures"] = "done two: +3 runs, +2 failure records, +1 entries, 5 runs to explain, 0 s" in said
+            fail.clear()
+            git(wt, "commit", "-q", "--allow-empty", "-m", "a directory committed meanwhile")
+            code, said = scan_all()
+            c["the same command takes up what is left, the one others inherit from first"] = code == 0 and [x[0] for x in calls] == [
+                "one", "one", "child", "child"] and "Done before: two" in said
+            c["the reports compare with the commit of the first start"] = {x[3] for x in calls if x[1] == "scan-report"} == {base}
+            c["newer cache files go to the main checkout, older ones do not"] = (
+                read(main, "flaky-scan", "one", "cache", "parse", "1.json") == "new"
+                and read(main, "flaky-scan", "one", "cache", "logs", "2") == "newer")
+            c["nothing committed nor changed in git"] = git(wt, "status", "--porcelain") == ""
+            c["another --until in the same --out is refused"] = "--out" in str(scan_all(until="2026-12-06")[0]) and not calls
+            fresh = os.path.join(fx, "out2")
+            code, said = scan_all(dirs=["held"], out=fresh) if not os.makedirs(fresh) else None
+            c["on hold, but named: scanned"] = {x[0] for x in calls} == {"held"}
+            c["an unknown name, or too many lanes: refused"] = "nope" in str(scan_all(dirs=["nope"], out=fresh)[0]) and (
+                "--parallel" in str(scan_all(parallel=7)[0])) and not calls
+    finally:
+        os.environ.clear()
+        os.environ.update(old)
+    return {f"scan-all: {k}": v for k, v in c.items()}
 
 
 def selftest_nightly():
@@ -10819,6 +11133,11 @@ def main():
     ni.add_argument("--minutes", type=int, default=300, help="start no scan after that long (default 300)")
     ni.add_argument("--dirs", nargs="+", metavar="NAME", help="only these state directories")
     ni.add_argument("--push", action="store_true", help="commit the scans and push them to origin's main")
+    sa = sub.add_parser("scan-all", help="scan and scan-report every state directory not on hold, several at a time; commits nothing (no --dir)")
+    sa.add_argument("--out", required=True, help="directory of the logs and reports, outside the checkout; the same one again takes up a cut run")
+    sa.add_argument("--parallel", type=int, default=4, help=f"repositories at a time (default 4, {SCAN_ALL_MAX} at most)")
+    sa.add_argument("--until", help="YYYY-MM-DD (inclusive), default today, UTC")
+    sa.add_argument("--dirs", nargs="+", metavar="NAME", help="only these state directories, on hold or not")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
@@ -10854,6 +11173,8 @@ def main():
         return cmd_next(args)
     if args.cmd == "nightly":
         sys.exit(cmd_nightly(args))
+    if args.cmd == "scan-all":
+        sys.exit(cmd_scan_all(args))
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")
