@@ -307,3 +307,236 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 160857640001 | clfer:fix-waitajax-page-load | Selenium (CreateDropDatabase) | [52024906853](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52024906853) | **full log** | - | gh api ok |  |
 | 160857640008 | clfer:fix-waitajax-page-load | Selenium (SqlQuery) | [52024906853](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52024906853) | **full log** | - | gh api ok |  |
 | 160857640015 | clfer:fix-waitajax-page-load | Selenium (Triggers) | [52024906853](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52024906853) | **full log** | - | gh api ok |  |
+| 160873997539 | liviuconcioiu:release | Test on PHP 8.3 (+ ext-dbase) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997851 | liviuconcioiu:release | Test on PHP 83 (i386) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997864 | liviuconcioiu:release | Test on PHP 83 (arm/v7) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997891 | liviuconcioiu:release | Test on PHP 83 (s390x) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997892 | liviuconcioiu:release | Test on PHP 8.3 (Windows) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997899 | liviuconcioiu:release | Test on PHP 83 (ppc64le) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997971 | liviuconcioiu:release | Test on PHP 8.4 with PHPUnit 13 | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997972 | liviuconcioiu:release | Test on PHP 83 (arm64/v8) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873997994 | liviuconcioiu:release | Test on PHP 8.5, locked | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873998007 | liviuconcioiu:release | Test on PHP 83 (amd64) | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160873998015 | liviuconcioiu:release | Test on PHP 8.3 with PHPUnit 12 | [52030027828](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027828) | **full log** | - | gh api ok |  |
+| 160874055735 | liviuconcioiu:release | Selenium (Table/Insert) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055750 | liviuconcioiu:release | Selenium (Export) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055762 | liviuconcioiu:release | Selenium (Import) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055768 | liviuconcioiu:release | Selenium (Table/Browse) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055774 | liviuconcioiu:release | Selenium (Xss) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055775 | liviuconcioiu:release | Selenium (Table/Structure) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055778 | liviuconcioiu:release | Selenium (Login) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055783 | liviuconcioiu:release | Selenium (Events/Events) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055785 | liviuconcioiu:release | Selenium (Table/Create) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055787 | liviuconcioiu:release | Selenium (Database/Procedures) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055797 | liviuconcioiu:release | Selenium (ChangePassword) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055805 | liviuconcioiu:release | Selenium (CreateDropDatabase) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055813 | liviuconcioiu:release | Selenium (Triggers) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055823 | liviuconcioiu:release | Selenium (CreateRemoveUser) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055836 | liviuconcioiu:release | Selenium (Table/Operations) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055837 | liviuconcioiu:release | Selenium (ServerSettings) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055845 | liviuconcioiu:release | Selenium (Database/Structure) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055848 | liviuconcioiu:release | Selenium (Normalization) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055852 | liviuconcioiu:release | Selenium (Database/Operations) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055891 | liviuconcioiu:release | Selenium (Tracking) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160874055912 | liviuconcioiu:release | Selenium (SqlQuery) | [52030027791](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52030027791) | **full log** | - | gh api ok |  |
+| 160950689582 | clfer:fix-km-po-format-master | Selenium (ServerSettings) | [52053741252](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52053741252) | **full log** | - | gh api ok | ERRORS! |
+| 161085377585 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 7.2 (+ ext-recode) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377768 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8.2 with PHPUnit 11 | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377795 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8.6 | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377812 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 7.2 (Windows) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377833 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8.0 (+ psr7-laminas/laminas-diactoros:^2) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377847 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8 (amd64) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377851 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 7.2 (+ psr7-guzzlehttp/psr7) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377861 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8.3 with PHPUnit 12 | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377885 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 7.2 (+ psr7-nyholm/psr7) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377897 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 7.2 (+ psr7-slim/psr7) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377902 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8.4 with PHPUnit 13 | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377926 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8 (arm32v7) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377946 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8 (s390x) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377950 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8 (arm64v8) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377970 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8.1 with PHPUnit 10 | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085377999 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8 (arm32v6) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085378056 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8 (ppc64le) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085378132 | mraiess:fix/skip-ignored-insert-validation-16144 | Test on PHP 8 (i386) | [52027922002](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027922002) | **full log** | - | gh api ok |  |
+| 161085696442 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Table/Browse) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696468 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Table/Insert) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696485 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Table/Create) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696486 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (CreateRemoveUser) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696497 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Table/Structure) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696499 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (ServerSettings) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696506 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Normalization) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696522 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Database/Operations) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696532 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Export) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696537 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Table/Operations) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696538 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Tracking) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696539 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Database/Triggers) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696554 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Xss) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696556 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Login) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696565 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (ChangePassword) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696581 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Import) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696585 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (CreateDropDatabase) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696615 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Database/QueryByExample) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696616 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Database/Events) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696619 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Database/Procedures) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696633 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (SqlQuery) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161085696642 | mraiess:fix/skip-ignored-insert-validation-16144 | Selenium (Database/Structure) | [52027921994](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52027921994) | **full log** | - | gh api ok |  |
+| 161087175244 | master | Test on PHP 8.3 (Windows) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175456 | master | Test on PHP 8.4 with PHPUnit 13 | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175466 | master | Test on PHP 83 (amd64) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175472 | master | Test on PHP 8.3 with PHPUnit 12 | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175497 | master | Test on PHP 8.3 (+ ext-dbase) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175505 | master | Test on PHP 83 (arm/v7) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175510 | master | Test on PHP 83 (s390x) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175530 | master | Test on PHP 8.6, locked | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175580 | master | Test on PHP 83 (arm64/v8) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175602 | master | Test on PHP 83 (i386) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087175663 | master | Test on PHP 83 (ppc64le) | [52096477701](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477701) | **full log** | - | gh api ok |  |
+| 161087279359 | master | Selenium (Table/Browse) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279366 | master | Selenium (Table/Operations) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279368 | master | Selenium (Login) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279377 | master | Selenium (Table/Structure) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279378 | master | Selenium (ChangePassword) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279383 | master | Selenium (Import) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279404 | master | Selenium (Table/Insert) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279410 | master | Selenium (Export) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279426 | master | Selenium (Table/Create) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279505 | master | Selenium (CreateDropDatabase) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279515 | master | Selenium (Triggers) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279521 | master | Selenium (SqlQuery) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279530 | master | Selenium (Xss) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279550 | master | Selenium (Events/Events) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279555 | master | Selenium (Database/Operations) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279570 | master | Selenium (Database/Structure) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279574 | master | Selenium (Tracking) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279582 | master | Selenium (ServerSettings) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279583 | master | Selenium (Database/Procedures) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279588 | master | Selenium (Normalization) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161087279623 | master | Selenium (CreateRemoveUser) | [52096477678](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52096477678) | **full log** | - | gh api ok |  |
+| 161113092554 | master | Test on PHP 8.3 (Windows) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113092737 | master | Test on PHP 8.3 (+ ext-dbase) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113092779 | master | Test on PHP 83 (arm64/v8) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113092809 | master | Test on PHP 83 (amd64) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113092837 | master | Test on PHP 83 (arm/v7) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113092869 | master | Test on PHP 8.4 with PHPUnit 13 | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113092944 | master | Test on PHP 83 (i386) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113092997 | master | Test on PHP 8.4, locked | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113093005 | master | Test on PHP 8.3 with PHPUnit 12 | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113093010 | master | Test on PHP 83 (s390x) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113093035 | master | Test on PHP 83 (ppc64le) | [52104543967](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543967) | **full log** | - | gh api ok |  |
+| 161113186735 | master | Selenium (Normalization) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186754 | master | Selenium (Table/Browse) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186774 | master | Selenium (Export) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186775 | master | Selenium (Import) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186777 | master | Selenium (Table/Insert) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186788 | master | Selenium (Database/Procedures) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186790 | master | Selenium (ChangePassword) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186793 | master | Selenium (Table/Create) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186798 | master | Selenium (ServerSettings) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186803 | master | Selenium (Login) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186806 | master | Selenium (Table/Operations) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186808 | master | Selenium (Table/Structure) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186810 | master | Selenium (Tracking) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186856 | master | Selenium (CreateRemoveUser) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186859 | master | Selenium (Events/Events) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186919 | master | Selenium (CreateDropDatabase) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186926 | master | Selenium (Xss) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186929 | master | Selenium (Triggers) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186953 | master | Selenium (SqlQuery) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113186991 | master | Selenium (Database/Operations) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161113187073 | master | Selenium (Database/Structure) | [52104543890](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52104543890) | **full log** | - | gh api ok |  |
+| 161135945549 | master | Test on PHP 8.4 with PHPUnit 13 | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945763 | master | Test on PHP 8.3 (Windows) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945791 | master | Test on PHP 83 (arm64/v8) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945816 | master | Test on PHP 83 (amd64) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945819 | master | Test on PHP 83 (arm/v7) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945837 | master | Test on PHP 83 (i386) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945867 | master | Test on PHP 8.3, highest | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945889 | master | Test on PHP 8.3 with PHPUnit 12 | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945894 | master | Test on PHP 8.3 (+ ext-dbase) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135945942 | master | Test on PHP 83 (s390x) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161135946144 | master | Test on PHP 83 (ppc64le) | [52111688869](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688869) | **full log** | - | gh api ok |  |
+| 161136059422 | master | Selenium (Events/Events) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059432 | master | Selenium (Login) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059444 | master | Selenium (Table/Insert) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059450 | master | Selenium (Table/Browse) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059454 | master | Selenium (ServerSettings) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059455 | master | Selenium (Tracking) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059462 | master | Selenium (SqlQuery) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059463 | master | Selenium (Import) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059474 | master | Selenium (Table/Structure) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059488 | master | Selenium (Database/Operations) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059506 | master | Selenium (Table/Operations) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059511 | master | Selenium (CreateDropDatabase) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059519 | master | Selenium (Normalization) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059521 | master | Selenium (Database/Structure) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059531 | master | Selenium (Xss) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059542 | master | Selenium (Export) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059545 | master | Selenium (Database/Procedures) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059563 | master | Selenium (CreateRemoveUser) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059581 | master | Selenium (Table/Create) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059586 | master | Selenium (ChangePassword) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161136059613 | master | Selenium (Triggers) | [52111688903](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52111688903) | **full log** | - | gh api ok |  |
+| 161140454075 | clfer:contributing-weblate | Test on PHP 8.3 with PHPUnit 12 | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454224 | clfer:contributing-weblate | Test on PHP 83 (amd64) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454249 | clfer:contributing-weblate | Test on PHP 8.3 (Windows) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454256 | clfer:contributing-weblate | Test on PHP 83 (s390x) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454274 | clfer:contributing-weblate | Test on PHP 8.3 (+ ext-dbase) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454282 | clfer:contributing-weblate | Test on PHP 8.4 with PHPUnit 13 | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454296 | clfer:contributing-weblate | Test on PHP 83 (arm64/v8) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454301 | clfer:contributing-weblate | Test on PHP 83 (i386) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454338 | clfer:contributing-weblate | Test on PHP 83 (ppc64le) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454456 | clfer:contributing-weblate | Test on PHP 83 (arm/v7) | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140454559 | clfer:contributing-weblate | Test on PHP 8.5, locked | [52113113739](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113739) | **full log** | - | gh api ok |  |
+| 161140572479 | clfer:contributing-weblate | Selenium (Table/Browse) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572499 | clfer:contributing-weblate | Selenium (Events/Events) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572502 | clfer:contributing-weblate | Selenium (ServerSettings) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572524 | clfer:contributing-weblate | Selenium (Import) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572532 | clfer:contributing-weblate | Selenium (Table/Create) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572533 | clfer:contributing-weblate | Selenium (ChangePassword) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572543 | clfer:contributing-weblate | Selenium (Normalization) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572544 | clfer:contributing-weblate | Selenium (Tracking) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572547 | clfer:contributing-weblate | Selenium (Database/Operations) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572553 | clfer:contributing-weblate | Selenium (Table/Operations) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572570 | clfer:contributing-weblate | Selenium (Table/Insert) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572585 | clfer:contributing-weblate | Selenium (Login) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572587 | clfer:contributing-weblate | Selenium (Export) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572601 | clfer:contributing-weblate | Selenium (Table/Structure) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572603 | clfer:contributing-weblate | Selenium (Database/Structure) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572607 | clfer:contributing-weblate | Selenium (Triggers) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572620 | clfer:contributing-weblate | Selenium (Xss) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572629 | clfer:contributing-weblate | Selenium (CreateRemoveUser) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572674 | clfer:contributing-weblate | Selenium (CreateDropDatabase) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572686 | clfer:contributing-weblate | Selenium (Database/Procedures) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161140572705 | clfer:contributing-weblate | Selenium (SqlQuery) | [52113113651](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52113113651) | **full log** | - | gh api ok |  |
+| 161159751144 | rowan-m:fix-recaptcha-verify-types | Test on PHP 83 (arm64/v8) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751342 | rowan-m:fix-recaptcha-verify-types | Test on PHP 8.3 (+ ext-dbase) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751353 | rowan-m:fix-recaptcha-verify-types | Test on PHP 83 (s390x) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751375 | rowan-m:fix-recaptcha-verify-types | Test on PHP 83 (arm/v7) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751381 | rowan-m:fix-recaptcha-verify-types | Test on PHP 8.4 with PHPUnit 13 | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751386 | rowan-m:fix-recaptcha-verify-types | Test on PHP 83 (amd64) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751400 | rowan-m:fix-recaptcha-verify-types | Test on PHP 8.3 (Windows) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751413 | rowan-m:fix-recaptcha-verify-types | Test on PHP 83 (ppc64le) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751421 | rowan-m:fix-recaptcha-verify-types | Test on PHP 8.3 with PHPUnit 12 | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751423 | rowan-m:fix-recaptcha-verify-types | Test on PHP 83 (i386) | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159751602 | rowan-m:fix-recaptcha-verify-types | Test on PHP 8.4, highest | [52119154087](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119154087) | **full log** | - | gh api ok |  |
+| 161159849958 | rowan-m:fix-recaptcha-verify-types | Selenium (Login) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159849968 | rowan-m:fix-recaptcha-verify-types | Selenium (Table/Insert) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159849995 | rowan-m:fix-recaptcha-verify-types | Selenium (Tracking) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850002 | rowan-m:fix-recaptcha-verify-types | Selenium (Table/Operations) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850022 | rowan-m:fix-recaptcha-verify-types | Selenium (ChangePassword) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850025 | rowan-m:fix-recaptcha-verify-types | Selenium (Table/Create) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850026 | rowan-m:fix-recaptcha-verify-types | Selenium (Table/Browse) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850027 | rowan-m:fix-recaptcha-verify-types | Selenium (Import) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850029 | rowan-m:fix-recaptcha-verify-types | Selenium (Events/Events) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850039 | rowan-m:fix-recaptcha-verify-types | Selenium (ServerSettings) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850040 | rowan-m:fix-recaptcha-verify-types | Selenium (Normalization) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850050 | rowan-m:fix-recaptcha-verify-types | Selenium (Table/Structure) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850056 | rowan-m:fix-recaptcha-verify-types | Selenium (Export) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850124 | rowan-m:fix-recaptcha-verify-types | Selenium (SqlQuery) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850130 | rowan-m:fix-recaptcha-verify-types | Selenium (Triggers) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850137 | rowan-m:fix-recaptcha-verify-types | Selenium (Database/Structure) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850164 | rowan-m:fix-recaptcha-verify-types | Selenium (CreateDropDatabase) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850176 | rowan-m:fix-recaptcha-verify-types | Selenium (Database/Procedures) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850180 | rowan-m:fix-recaptcha-verify-types | Selenium (Xss) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850190 | rowan-m:fix-recaptcha-verify-types | Selenium (CreateRemoveUser) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
+| 161159850221 | rowan-m:fix-recaptcha-verify-types | Selenium (Database/Operations) | [52119153889](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52119153889) | **full log** | - | gh api ok |  |
