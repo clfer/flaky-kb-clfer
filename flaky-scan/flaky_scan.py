@@ -2638,14 +2638,20 @@ def known_breakages(recs, scan, passed):
     whose excerpt matches it, so that an environment that fails a thousand tests gives one entry; `job` and `branch` are
     optional. Without: a job that names no test, both required. `"kind"`: "breakage" (the default, class real: fails every
     time, never a job that an attempt passed) or "infra" (class infra: an environment that fails now and then, jobs that
-    passed on a re-run included). failures.jsonl keeps the record as parsed, so a rule removed gives it back."""
+    passed on a re-run included). `"since"`, `"until"` (days, inclusive, of the run): a break that was mended, so that the same
+    message later is not taken for it. failures.jsonl keeps the record as parsed, so a rule removed gives it back."""
     rules = scan.get("known_breakages") or []
     kinds = {"breakage": "BREAKAGE", "infra": "INFRA"}
     bad = sorted({str(b["kind"]) for b in rules if b.get("kind", "breakage") not in kinds})
     if bad:
         raise SystemExit(f"scan.json known_breakages: unknown kind {', '.join(bad)}: {' or '.join(kinds)}")
+    days = [str(b[k]) for b in rules for k in ("since", "until") if k in b]
+    if not all(re.fullmatch(r"\d{4}-\d\d-\d\d", d) for d in days):
+        raise SystemExit(f"scan.json known_breakages: since and until are days, YYYY-MM-DD: {', '.join(days)}")
 
     def explains(b, r):
+        if ("since" in b or "until" in b) and not b.get("since", "") <= (r.get("date") or "")[:10] <= b.get("until", "9"):
+            return False
         if b.get("message"):
             if r["kind"] != "test" or not re.search(b["message"], r.get("excerpt") or ""):
                 return False
@@ -9176,6 +9182,14 @@ def selftest_broken_runs():
             c["the run it explains is no longer broken"] = [r["run_id"] for r in br["runs"]] == [5, 11]
             bl, br = classify_with(known_breakages=[dict(rule, message="bang")])
             c["another message is not taken"] = set("ABC") <= set(bl) and bl["B"]["key"] == "B::t"
+            day = [r["date"] for r in map(json.loads, open(os.path.join(sd, "runs.jsonl"), encoding="utf-8")) if r["run_id"] == 1][0]
+            c["since and until: the day itself is in, the days around are not"] = [classify_with(known_breakages=[dict(rule, **k)])[0]["B"]["key"]
+                for k in ({"since": day, "until": day}, {"since": "2099-01-01"}, {"until": "2000-01-01"})] == ["BREAKAGE no ext", "B::t", "B::t"]
+            try:
+                classify_with(known_breakages=[dict(rule, until="soon")])
+                c["a limit that is not a day stops it"] = False
+            except SystemExit:
+                c["a limit that is not a day stops it"] = True
             # run 1 went green on a re-run: never broken, taken by an infra rule only
             jdump(os.path.join(sd, "manual.json"), {})
             with open(os.path.join(sd, "runs.jsonl"), encoding="utf-8") as f:
