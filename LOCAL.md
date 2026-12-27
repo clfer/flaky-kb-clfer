@@ -45,7 +45,7 @@ authenticated `gh`.
     record's `kb_worktree`. The analysis checkout itself (`<kb>`, read by fork
     worktrees and reviewers) stays on `main`, with no session's commits; nobody works on a long-lived shared branch.
     `out/` is git-ignored, so run `flaky_scan.py --dir flaky-scan/<dir> all` in the worktree before reading candidates.
-- **The fixer pushes its own work** (user rule, 2026-12-17; never a force-push without the user's yes):
+- **The fixer pushes its own work** (user rule, 2026-12-17; force-push: `KNOWLEDGE.md` key **Force-push**):
   - **KB commits go straight to `main`, landed by their author**, not handed to a merger: the author knows what its
     change means, a merger would have to rediscover it, and KB commits are small. `claim` pushes the claim itself
     (`FIXER.md` step 1); the rest goes at the end (step 8):
