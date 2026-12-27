@@ -39,4 +39,4 @@ Branch `fix-kerneltest-stale-meta-mtime`: a backport of symfony/symfony#69271 (8
 
 ## Links
 - Pattern row (`targets/symfony/PATTERNS.md`): `The waiting kernel should not rebuild the container that the concurrent process just rebuilt.`
-- PR: not opened yet
+- PR: [symfony/symfony#70310](https://github.com/symfony/symfony/pull/70310), merged into 7.4 on 2026-12-27
