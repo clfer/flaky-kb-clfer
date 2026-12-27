@@ -29,6 +29,8 @@ The PHP images have no gettext:
 | the fix, with the placeholder of another Khmer translation removed | `msgfmt` fails: the check still works |
 
 ## Fix and verification
+**Outcome (2026-12-27): do not repeat this fix as a pull request.** phpmyadmin/phpmyadmin#20744 and #20745 were closed: translations are changed on Weblate, where a maintainer corrected the entries (e78b265e4b on `QA_5_2`, 231366aba3 on `master`). Rule: `targets/phpmyadmin/CHECKLIST.md`. What the two pull requests did:
+
 Put `fuzzy` back on the two entries and keep the texts. Users see the two strings in English, as before. A maintainer marked 20 Tamil entries (48d84d5cdc, 2025-01-27) and one Uyghur entry (a2e0282658, through Weblate, 2026-11-03) as fuzzy after format errors, both on `QA_5_2`. Unit suite on PHP 8.4 with the compiled translations: 3348 tests, no failure, 57 skipped. Independent review: GREEN on 08a72e96f5.
 
 ## `master` (pma-07-master)
@@ -49,4 +51,4 @@ The PHP 7.2, build-release and analyse-php jobs of `QA_5_2` already failed befor
 
 ## Links
 - Pattern row: `targets/phpmyadmin/PATTERNS.md`, `a format specification for argument 1 doesn't exist in 'msgstr'`
-- PR: phpmyadmin/phpmyadmin#20744 (`QA_5_2`); `master` not opened yet
+- PRs, both closed: phpmyadmin/phpmyadmin#20744 (`QA_5_2`), phpmyadmin/phpmyadmin#20745 (`master`)
