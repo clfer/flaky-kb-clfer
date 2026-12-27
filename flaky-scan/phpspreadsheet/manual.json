@@ -1,5 +1,6 @@
 {
  "FATAL Cannot redeclare PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx::load2() on line 624#9d93d9bc": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-27",
@@ -10,7 +11,10 @@
     "title": "Xlsx Reader: fix the fatal error on master"
    }
   ],
-  "links_searched": "2026-12-27"
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: a bad merge of the security fixes on master (40e6dfdf9, 2026-12-26) declared load2() twice; corrected by c9e5eafed two hours later. The pull request run had merged that master.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\Web\\ServerTest::testAll#571d370c": {
   "cause": "pss-webserver-test-no-readiness",

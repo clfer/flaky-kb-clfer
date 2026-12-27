@@ -3622,6 +3622,11 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "FATAL During class fetch: Uncaught ParseError: syntax error, unexpected '|', expecting#26d0aa0d": {
+  "notes": "triage 2026-12-27: not flaky: the pull request backport-20004 has a union type in src/Utility/CookieCryptTrait.php:151, which PHP 7.4 cannot parse: the 4 jobs on PHP 7.4 of run 51895253433.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "FATAL During inheritance of Cake\\ORM\\Locator\\LocatorInterface, while autoloading Cake\\#5f963904": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
