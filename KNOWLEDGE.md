@@ -111,5 +111,5 @@ Pitfalls:
   - The review page is private when published: the reader of the PR can open it only once the user has shared it publicly. Say so with the link while `review_read` is not `public`.
   - The last line is the user's statement: it holds because the user reads the PR and its page before opening it.
   - Two records that share a page (fix-46 and fix-46-82) link the same page. No `review_url`: leave out the "Full analysis" line.
-  - Exceptions, where the stack's checklist wins: **laravel** (the link has no body, the user writes it) and **symfony/ux** (no credit to AI tools in a PR body): no footer.
+  - Exceptions, where the stack's checklist wins: **laravel** (the link has no body, the user writes it), **symfony/ux** (no credit to AI tools in a PR body) and **symfony/symfony** (no credit to AI tools anywhere, since 2026-12-26): no footer.
   - PRs already open are not edited to add or change this footer.
