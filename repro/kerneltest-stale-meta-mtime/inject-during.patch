@@ -1,0 +1,10 @@
+--- a/ResourceCheckerConfigCache.php
++++ b/ResourceCheckerConfigCache.php
+@@ -110,6 +110,7 @@
+         $mode = 0o666;
+         $umask = umask();
+         $filesystem = new Filesystem();
++        static $n = 0; if (2 === ++$n) { usleep((int) (1e6 * (1.02 - fmod(microtime(true), 1)))); }
+         $filesystem->dumpFile($this->file, $content);
+         try {
+             $filesystem->chmod($this->file, $mode, $umask);
