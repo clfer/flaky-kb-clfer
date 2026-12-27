@@ -16,8 +16,8 @@ The scanner decides the group, not the page (`board_group` in `flaky-scan/flaky_
 - To analyze: Flaky signature, Unknown, CI failure with no card (an open CI entry with no cause), Flaky with no cause (a verdict older than `annotate`'s rule that a flaky verdict names its cause).
 - CI environment: one card per cause of CI entries (class `infra` or kind `fatal`), fixed outside the tests, with its actionable verdict; no fixer prompt. Cards with no verdict, or failing again after a "no", come first.
 - Triaged, open waits: Watch for a repeat (status `triaged`, class `unknown`; it expires after 90 days with no failure before the scan's end).
-- With a fix record: one card per board record (the cause's record, else the entry's own), in folds by the state of the fix (section 3): WIP, PR Opened, Already open upstream (someone else's pull request), On hold, PR Merged (merged, entries not marked fixed yet), PR Closed, To release (ended with no pull request, entries still open).
-- Others: Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (the pull request that fixed the entry is in `pull-requests.json`; with no such number, or a GitLab issue's, its record is merged), Fixed elsewhere, Unattributed.
+- With a fix record: one card per board record (the cause's record, else the entry's own), from its claim to its end, over all its entries, fixed and ruled-out ones included ("n of m tests open" while they differ, open ones first). In folds by the state of the fix (section 3): WIP, PR Opened, Already open upstream (someone else's pull request), On hold, Merged, tests still open, To release (ended with no merged pull request, entries still open), then the finished ones: PR Merged, Already fixed upstream, Closed. A record no scanned entry names has no card. `pages` builds these cards (`site_fix_cards`) for the site alone: the backlog, `next` and the gate see the open entries only.
+- Others: Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (the pull request that fixed the entry is in `pull-requests.json`; an entry shown here has no record: name it with `annotate --board`), Fixed elsewhere, Unattributed.
 - Group not listed (open, shown only when needed): records whose group the page does not know; a warning names the group. Add it to `board/pages/index.html`.
 - Scans: per state dir, what waits for a triage (`flaky_scan.py pipe`) and the last day scanned.
 
@@ -75,11 +75,12 @@ It stops, with nothing written, when a scan directory has an uncommitted change,
 | `open` | `created`, `ci-failed`, `waiting-for-review`, `commented`, `commented-action`, `requested-change` | PR Opened |
 | `already-open` | the same | Already open upstream |
 | `hold` | `on-hold`, `maintainer-hold` | On hold |
-| `merged` | `merged` | PR Merged |
-| `closed` | `rejected` | PR Closed; To release with no pull request |
-| `already-fixed`, `dropped` | the same | To release |
+| `merged` | `merged` | PR Merged; Merged, tests still open while an entry is open |
+| `closed` | `rejected` | Closed; To release with no pull request while an entry is open |
+| `already-fixed` | the same | Already fixed upstream; To release while an entry is open |
+| `dropped` | the same | Closed; To release while an entry is open |
 
-A record the file does not hold counts as `wip`. A new stage goes in `STAGE_STATES` (the selftest compares it with the board page's list).
+A record the file does not hold counts as `wip`. One whose entries are all done, one of them fixed by its own pull request, is in PR Merged whatever the file says: the snapshot lags. A new stage goes in `STAGE_STATES` (the selftest compares it with the board page's list).
 
 **The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS`, or part of one (`SITE_SPLITS`), goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
 

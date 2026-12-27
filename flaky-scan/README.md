@@ -338,7 +338,7 @@ python3 flaky_scan.py --dir pr annotate --accept-suggested T --owner <who> [--ma
 
 A watch is an entry with status `triaged`, class `unknown` and no board record. It expires when none of its failures, out-of-scope branches apart, falls in the `WATCH_DAYS` (90) days before scan.json `until` (the end of the scan, so a rebuild on another day files it the same way; no `until`, no expiry): it then leaves the candidates. GitHub keeps job logs about that long (`PROTOCOL.md` section 0, log retention). `candidate_scopes` and `board_group` share these rules, so no fixer target sits in Others and the fixed entries a fix does not reach are the only candidates of status `fixed`.
 
-This table is the matching order. The site shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, With a fix record (`board`), Others. It shows two pairs in parts (`SITE_SPLITS`, told apart by `pages`): `board` by the state of the fix, `others` / `fixed` by who fixed it. Only To fix is open by default (`board/README.md` section 1).
+This table is the matching order. The site shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, With a fix record (`board`), Others. It shows two pairs in parts (`SITE_SPLITS`, told apart by `pages`): `board` by the state of the fix, `others` / `fixed` by who fixed it. On the site, an entry of rows 3 and 5 that has a board record shows on that record's card, not in Others (`site_fix_cards`, `board/README.md` section 1); the files here keep it in Others. Only To fix is open by default (`board/README.md` section 1).
 
 The site's page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and, `SITE_SPLITS` applied, against `board/pages/index.html`. A record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen.
 
@@ -497,7 +497,7 @@ python3 flaky-scan/flaky_scan.py close fix-12 --log-file targets/symfony/FIXES.m
 
 `--also` takes any entry of the record or of the fix's other records, whatever its status, and refuses one that failed after the merge day on a branch in scope (a false alarm, a run started from an older commit: `annotate` by hand). `--with <id>` names the fix's other records when the repository does not yet.
 
-An entry set to `wontfix` or `not-flaky` keeps its record and leaves its card: the site shows it under Others, Ruled not flaky. A new failure on a commit that has the fix makes the entry `regressed` at the next `classify --repo <clone>`, not without a clone.
+An entry set to `wontfix` or `not-flaky` keeps its record and stays on its card on the site, as an entry that is done. A new failure on a commit that has the fix makes the entry `regressed` at the next `classify --repo <clone>`, not without a clone.
 
 ## Releasing
 ```bash

@@ -84,7 +84,7 @@
           </details>
         </details>
         <details class="cd-g" data-g="board" data-cards>
-          <summary><span class="cd-gl">With a fix record</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">A fix is recorded for these, by where it stands<span data-states hidden> on <span data-states-on></span></span>. Its pull request is linked once it is open.</span></summary>
+          <summary><span class="cd-gl">With a fix record</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Every fix this analysis recorded, by where it stands<span data-states hidden> on <span data-states-on></span></span>. Its pull request is linked once it is open.</span></summary>
           <details class="cd-sub" data-g="board" data-s="wip">
             <summary><span class="cd-gl">WIP</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">No pull request yet: the fix is being written, reviewed, or waits to be opened.</span></summary>
             <div data-cards></div>
@@ -101,21 +101,29 @@
             <summary><span class="cd-gl">On hold</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Nothing moves for now: parked here, or put on hold by a maintainer.</span></summary>
             <div data-cards></div>
           </details>
-          <details class="cd-sub" data-g="board" data-s="merged">
-            <summary><span class="cd-gl">PR Merged</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Merged fixes of this analysis whose tests are not marked fixed yet; they then move to Others.</span></summary>
-            <div data-cards></div>
-          </details>
-          <details class="cd-sub" data-g="board" data-s="closed">
-            <summary><span class="cd-gl">PR Closed</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request was closed without a merge.</span></summary>
+          <details class="cd-sub" data-g="board" data-s="merged-open">
+            <summary><span class="cd-gl">Merged, tests still open</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request is merged, but some of these tests are not marked fixed.</span></summary>
             <div data-cards></div>
           </details>
           <details class="cd-sub" data-g="board" data-s="release">
-            <summary><span class="cd-gl">To release</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Ended with no pull request, and these tests are still open: rule them out, or release the record so that someone else can try.</span></summary>
+            <summary><span class="cd-gl">To release</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Ended with no merged pull request, and some of these tests are still open: rule them out, or release the record so that someone else can try.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="merged">
+            <summary><span class="cd-gl">PR Merged</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Done: the fix is merged and every test is marked fixed or ruled out.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="already-fixed">
+            <summary><span class="cd-gl">Already fixed upstream</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Done: a change made outside this record had already fixed them.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="closed">
+            <summary><span class="cd-gl">Closed</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Ended without a merge: the pull request was closed, or the fix was given up before one was opened.</span></summary>
             <div data-cards></div>
           </details>
         </details>
         <details class="cd-g" data-g="others">
-          <summary><span class="cd-gl">Others</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets: real bugs, ruled out, expired watches, already fixed, unattributed.</span></summary>
+          <summary><span class="cd-gl">Others</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets, and no fix record: real bugs, ruled out, expired watches, already fixed, unattributed.</span></summary>
           <details class="cd-sub" data-g="others" data-s="realsig">
             <summary><span class="cd-gl">Real bug signature</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The failure comes from the code under test, not from a flaky test. Loaded when opened.</span></summary>
             <ul class="cd-list" data-rows data-lazy="realsig"></ul>

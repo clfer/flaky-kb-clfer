@@ -209,7 +209,9 @@
     const first = members.length ? recOf(members[0]) : null;
     slot('title').textContent = str(c.title) || (first ? first.test.split('::').pop() : id);
     setN(slot('failures'), num(c.failures));
-    slot('entries').textContent = `${num(c.entries)} test${num(c.entries) === 1 ? '' : 's'}`;
+    // `open_tests`: on the card of a fix record, whose tests can be part open, part done.
+    const nTests = num(c.entries), open = num(c.open_tests);
+    slot('entries').textContent = `${open && open < nTests ? `${open} of ` : ''}${nTests} test${nTests === 1 ? '' : 's'}${open && open < nTests ? ' open' : ''}`;
     slot('last').textContent = str(c.last_seen);
     where(slot('where'), c, m);
     if (branches(slot('branches'), c)) show('brwrap');
@@ -233,7 +235,7 @@
       const ticket = str(c.ticket).trim();
       if (ticket && ticket !== 'none') { show('ticketwrap'); if (https(ticket)) slot('ticket').append(newLink(ticket, ticket)); else refText(slot('ticket'), ticket); }
       if (str(c.prompt).trim()) { show('promptwrap'); slot('prompt').textContent = c.prompt; slot('copy').onclick = () => copy(slot('copy'), c.prompt); }
-      const pairs = members.map((k) => [k, recOf(k)]).sort((a, b) => (a[1] && b[1] ? byFailures(a[1], b[1]) : a[1] ? -1 : b[1] ? 1 : 0));
+      const pairs = members.map((k) => [k, recOf(k)]).sort((a, b) => (a[1] && b[1] ? (a[1].done ? 1 : 0) - (b[1].done ? 1 : 0) || byFailures(a[1], b[1]) : a[1] ? -1 : b[1] ? 1 : 0));
       for (const [k, r] of pairs) {
         if (r) { slot('members').append(rowEl(r, m)); continue; }
         const li = document.createElement('li'); li.className = 'cd-row cd-test'; li.textContent = k; slot('members').append(li);
