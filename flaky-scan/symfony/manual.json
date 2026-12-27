@@ -3218,6 +3218,8 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDestruct#2a89d83a": {
+  "cause": "httpclient-destruct-4s-bound",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-10-21",
@@ -3236,9 +3238,9 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
-  "owner": "scan",
-  "status": "wontfix"
+  "notes": "Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted: its reason (no recurrence after #68211) no longer holds, 15 failures of the two tests from 12-11 to 12-27",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed#2a89d83a": {
   "board": "fix-36",
@@ -4274,6 +4276,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testDestruct#2a89d83a": {
+  "cause": "httpclient-destruct-4s-bound",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-10-21",
@@ -4292,9 +4296,9 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
-  "owner": "scan",
-  "status": "wontfix"
+  "notes": "Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted: its reason (no recurrence after #68211) no longer holds, 15 failures of the two tests from 12-11 to 12-27",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",

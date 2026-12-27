@@ -166,6 +166,22 @@
   "ticket": "",
   "title": "CurlHttpClientTest::testTimeoutOnDestruct: four 0.25 s timeouts under a 1.0 s bound on Windows x86"
  },
+ "httpclient-destruct-4s-bound": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "71 failures, 2026-09-10 to 2026-12-27, all in x86 / minimal-exts / lowest-php: AmpHttpClientTest 65 (21 on push, 44 on pull requests), AsyncDecoratorTraitTest 6 (2 and 4); 4.06 to 13.71 s measured",
+   "last ones: jobs 161277805304 (7.4, e67d2abc73, 2026-12-27: 4.38 s), 160800423116 (8.3, 2026-12-26: 4.47 s), 159952346617 (pull request, 2026-12-25: 5.13 s)",
+   "after #68211 (2026-11-16) and #70071 (2026-12-23), neither of which touches this test; the bound is still on 7.4 and 8.2 on 2026-12-27"
+  ],
+  "fix_idea": "Raise the upper bound well above the stalls seen (30 s): the endpoint streams without end, so a client that waited for the whole body would still fail. Check first that this is all the bound guards.",
+  "mechanism": "Likely: read, not reproduced. HttpClientTestCase::testDestruct (line 959) requests /timeout-long, which sleeps 1 s before it answers and then streams without end, drops the client and expects between 1 and 4 s. In the job x86 / minimal-exts / lowest-php the HttpClient suite runs next to up to 12 parallel suites, so the php -S server or the test process gets no CPU for more than the 3 s left. Server stalls up to 4.1 s were measured for httpclient-testserver-restart-race, test process stalls for httpclient-amp-windows-loop-stalls; which of the two counts here is not known.",
+  "ticket": "",
+  "title": "testDestruct (Amp and AsyncDecorator): 4 s upper bound on a stalled Windows x86 runner"
+ },
  "httpclient-guzzle-delay-lower-bound": {
   "actionable": "",
   "actionable_by": "",
@@ -325,14 +341,20 @@
   "title": "KernelTest::testStaleContainerIsReused... is a second-boundary mtime race"
  },
  "keymgmt-datacollector-memory-ceiling": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
   "board": "",
   "evidence": [
    "job 114224257289 sha 95d134f48 (8.2): delta 73192 >= 65536",
    "PR run 3190b469: 72680",
-   "src/Symfony/Component/KeyManagement/Tests/DataCollector/KeyManagementDataCollectorTest.php l.86-97"
+   "src/Symfony/Component/KeyManagement/Tests/DataCollector/KeyManagementDataCollectorTest.php l.86-97",
+   "jobs 161270593878 (8.3, ed3ee59dbd) and 161270597584 (8.2, b307e1265f), 2026-12-27: 74136 both times, on Linux (unit 8.4, high-deps) for the first time, in two merges of one push"
   ],
   "fix_idea": "Run gc_collect_cycles() before $before and before the final measure, and/or raise the ceiling to ~1 MiB (a row per call is multiple MiB for 20000 calls).",
   "mechanism": "The delta of memory_get_usage() over 20000 encrypts includes heap/GC state not held by the collector; 73192 and 72680 bytes seen on green-code commits",
+  "ticket": "",
   "title": "KeyManagementDataCollectorTest asserts a 64 KiB ceiling on a memory_get_usage delta"
  },
  "keymgmt-kmip-deadline-race": {

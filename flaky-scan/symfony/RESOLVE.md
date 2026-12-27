@@ -229,3 +229,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 161045535069 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52083512402](https://github.com/symfony/symfony/actions/runs/52083512402) | **full log** | - | gh api ok |  |
 | 161056648668 | 7.4 | unit (8.2) | [52086998566](https://github.com/symfony/symfony/actions/runs/52086998566) | **full log** | - | gh api ok |  |
 | 161149022065 | 7.4 | unit (8.7) | [52115801078](https://github.com/symfony/symfony/actions/runs/52115801078) | **full log** | - | gh api ok |  |
+| 161290841870 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52160119931](https://github.com/symfony/symfony/actions/runs/52160119931) | **full log** | - | gh api ok |  |
