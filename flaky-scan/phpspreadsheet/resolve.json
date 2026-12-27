@@ -1063,5 +1063,121 @@
   "run_id": 51993590484,
   "source": "full log",
   "workflow": "main.yml"
+ },
+ {
+  "branch": "master",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 160868844030,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52028435637,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "jinwovo:fix/5279-ceiling-floor-multiples",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 160944197948,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52051753383,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "master",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 160949609338,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52053436783,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "master",
+  "fetch": "gh api ok",
+  "job": "coverage",
+  "job_id": 160949609364,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx::load2() in /home/runner/work/PhpSpreadsheet/PhpSpreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php on line 624"
+  ],
+  "log_host": null,
+  "run_id": 52053436783,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "skybleak333:date-format-12-hour",
+  "fetch": "gh api ok",
+  "job": "coverage",
+  "job_id": 160965523179,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx::load2() in /home/runner/work/PhpSpreadsheet/PhpSpreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php on line 624"
+  ],
+  "log_host": null,
+  "run_id": 52058410713,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "skybleak333:date-format-12-hour",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 160965523411,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52058410713,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "pawell67:fix/5292-move-print-titles",
+  "fetch": "gh api ok",
+  "job": "coverage",
+  "job_id": 160976133303,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx::load2() in /home/runner/work/PhpSpreadsheet/PhpSpreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php on line 624"
+  ],
+  "log_host": null,
+  "run_id": 52061740503,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "pawell67:fix/5292-move-print-titles",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 160976133397,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52061740503,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "master",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 160990869269,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52066392445,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "jinwovo:fix/5279-ceiling-floor-multiples",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 160992350776,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52066853595,
+  "source": "full log",
+  "workflow": "main.yml"
  }
 ]
