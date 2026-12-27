@@ -22,5 +22,5 @@ Docs moved in 2026: `contributing/code/pull_requests.html`, `patches.html` and `
 ## User rules
 Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `FIXER.md` steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
 - Compare link: `https://github.com/symfony/symfony/compare/<base>...clfer:symfony-fork:<branch>?expand=1&title=…&body=…`. Open it with "Create pull request", not as a draft.
-- Force-pushing a PR branch is allowed by Symfony's rework flow. No amphp contribution guide exists.
+- Symfony's rework flow accepts a force-push on a PR branch; when we may do it: `KNOWLEDGE.md` key **Force-push**. No amphp contribution guide exists.
 - A session sourced from symfony/symfony reaches `create_pull_request`, but GitHub answers **403 "Resource not accessible by integration"**: the Claude GitHub App isn't installed there (2026-11-21). Don't retry.
