@@ -10,6 +10,7 @@ Rare cases are in `FIXER-CASES.md`, read when they arise: **someone else's pull 
    `gh api -X GET search/issues -f q='repo:<upstream> is:pull-request <testName>'`
    and the same with `is:issue`; for a cause, once per test method of its members. Also run `git log upstream/<branch> -S'<testName>'` to find a past fix.
 3. **Pick the base branch**: the lowest maintained branch where the test exists and failed; `scan.json` `base_branch` and the stack's checklist decide. A target's branch rules: `KNOWLEDGE.md` key **Conventions**.
+3a. **Check where the file is maintained,** before the worktree, and again when the fix reaches a new file. Signs that it is elsewhere: a "generated" or `X-Generator` header, a translation platform's config file (`.weblate`, `crowdin.yml`), a history made of bot or sync commits, a README that sends contributors to another tool or repository. Then the fix goes there: give the user that route first, with its link and who can do it, and make no branch or pull request unless they choose that instead and the checklist does not rule it out. A maintainer's direct commit to such a file is no precedent for a pull request of ours.
 4. **Create a worktree per fix** from the base branch: `git worktree add ../<name> upstream/<base>`, install the dependencies, then `git checkout -b fix-<slug> upstream/<base>`.
 5. **Fix and verify** with the stack's test command, run through the analysis's test runner (`KNOWLEDGE.md` "This analysis"; commands: key **Test runs** and the checklist):
    - Run the test alone.

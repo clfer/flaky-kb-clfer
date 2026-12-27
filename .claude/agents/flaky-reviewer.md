@@ -57,6 +57,8 @@ commit messages.
    key **Test runs** for that repository.
 7. **Rules.** The checklist and the commit rules of `FIXER.md` (base branch, author, unsigned,
    trailers) are met; where the checklist differs from that section, the checklist wins.
+   Each changed file is maintained in this repository, not generated or synced from elsewhere (`FIXER.md`, Workflow
+   step 3a): otherwise `CHANGES-NEEDED`, naming where it is maintained.
 8. **Fallback.** Only when the last commit adds `transient-on-windows` (`FIXER-CASES.md`, "Windows-load
    fallback"): run checks 2 and 5 on the commit before it (`<branch>~1`, in a second detached worktree or by checking
    it out in yours), which is the real fix; then check that the last commit reverts it exactly (`git diff
