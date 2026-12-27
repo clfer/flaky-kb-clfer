@@ -28,6 +28,13 @@
   "pr_commit_identity": "branch",
   "same_commit_rule": "majority"
  },
+ "known_breakages": [
+  {
+   "message": "^CodeIgniter.Exceptions.CriticalError: The required PHP extension \"oci8\" is not loaded",
+   "label": "setup-php could not install oci8",
+   "kind": "infra"
+  }
+ ],
  "since": "2026-09-20",
  "until": "2026-12-27",
  "scanned_at": "2026-12-27T14:24:30Z"

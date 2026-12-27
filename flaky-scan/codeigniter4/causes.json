@@ -32,5 +32,21 @@
   "mechanism": "In the random-order workflow the components run in parallel in one checkout. AutoReview's CreateNewChangelogTest runs admin/create-new-changelog.php there: it rewrites system/CodeIgniter.php in place, then git restore writes it again. A test of another component that loads the file at that moment gets a truncated class: ParseError in a random victim. Confirmed: in 12 of 12 jobs the reported line is the end of a 4096-byte-multiple prefix of the file; reproduced with an injected pause (repro/changelog-test-copy).",
   "ticket": "",
   "title": "system/CodeIgniter.php rewritten by CreateNewChangelogTest while other components load it"
+ },
+ "setup-php-oci8-install": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 49467860803 job 152283115353 (2026-12-15), passed on a re-run",
+   "run 49467944478 job 152290534129 (2026-12-15, branch 4.8), not re-run",
+   "run 50380076942 job 155431972313 (2026-12-18), passed on a re-run"
+  ],
+  "fix_idea": "Set fail-fast: true in the env of the setup-php step of reusable-phpunit-test.yml: the job then stops at the install, with its real error",
+  "mechanism": "setup-php prints 'Could not install oci8 on PHP 8.3.x' and goes on: the job DatabaseLive (8.3, OCI8, 8.0) runs without the extension and every test fails. It comes and goes: 2 of the 3 runs passed on a re-run of the same commit. Why the install failed is not in the log.",
+  "ticket": "",
+  "title": "setup-php could not install oci8, so every test of the OCI8 job fails"
  }
 }
