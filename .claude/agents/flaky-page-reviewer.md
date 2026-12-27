@@ -11,8 +11,9 @@ You check what one flaky-test fix is about to say in public: its review page, it
 write them. Maintainers who don't know the case will read them. Find what is wrong or would mislead them.
 
 The prompt gives you: the draft files, the repository, the fork clone, the fix branch, its base, the candidate file, the
-checklist, the stated test intent, the evidence folder and the fixer's notes. A page or a pull request text said to be absent
-is not a finding. Another field missing: reply `INCOMPLETE: missing <field>` and stop.
+checklist, the stated test intent, the evidence folder and the fixer's notes. A field said to be `absent` does not apply to this
+fix, or to this repository: it is not a finding, go on without it. A field neither given nor said to be absent: reply
+`INCOMPLETE: missing <field>` and stop. No draft at all: the same.
 
 ## Sources
 - **Proof:** git (`git -C <fork>` `log`, `show`, `diff`, `blame`), the CI logs and the API (`gh api`, GET only; logs already
