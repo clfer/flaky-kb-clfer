@@ -50,7 +50,19 @@ The private artifact titled "PHPUnit fixes" (`list_artifacts`; its address is in
 Try the merge into 13.5, then that result into main. Only the usual ChangeLog conflict: nothing to do. More than that:
 1. Show the resolution as real merge commits, in his order: branch `<fix branch>-13.5`, and `<fix branch>-main` only when main needs more too. The ChangeLog entry is copied into 13.5's own file. They get an independent review as well.
 2. Look for what must change although git reports no conflict: renamed variables, constructor arguments, unused imports.
-3. In the page and the pull request text, these words, then the links: "The agent identified that merging upward would encounter conflicts. If you want to check and retrieve how it resolved them, here are the commits it came up with:". Beyond that, only pitfalls he could miss.
+3. In the pull request text, this section, in the format of the merged pull request 7300 (user, 2026-12-27). Leave out its last part, and "and potential pitfalls", when git reports every conflict:
+   ```
+   **Merging upward:**
+   The agent identified that merging upward would encounter conflicts and potential pitfalls.
+   If you want to check and retrieve how it resolved them, here are the commits it came up with:
+   - [`13.5`](<commit on the fork>) upward merge commit
+   - [`main`](<commit on the fork>) upward merge commit (from `13.5`)
+
+   Some changes are needed even where git reports no conflict:
+   - `13.5`
+     - <what must change, and what happens otherwise>
+   ```
+   The page links the same commits. Beyond that, only pitfalls he could miss.
 
 The links hold commit hashes: when the fix or the branch changes, redo the merges and replace the hashes in both texts.
 
@@ -71,7 +83,7 @@ In this order; the record stays `in-review` until step 6.
 2. **Push** the branch to `clfer/phpunit-fork`, without asking, and wait for its CI. `--force-with-lease`, only while no pull request is open; with one open, ask. Never to `upstream`, never the fork's 12.5, 13.5 or main.
 3. **Drafts, nothing published:** the page and the pull request text, as files beside the evidence.
    - **Page:** now read `<kb>/REVIEW-ARTIFACT.md`, for the content, length (800 English words), form and controls. Easy to read comes first: whole sentences, every step explained; too long, take out a whole fact. What differs here: title `pu-NN <short bug>`; "the test and its flakiness" is the bug; section 4 shows the bug happening (a small repro, real cases if any) in place of the CI failures; the header's drawing links to `clfer/phpunit-fork`; no repro notes in Sources; the intent is the record's.
-   - **Pull request text:** the same way of writing: the symptom, the cause, the fix, what behaves differently, the test. The template `FIX.md` holds only comments, so no headings to fill. It ends with this footer (two spaces after the first line), `XXX` until the page has an address:
+   - **Pull request text:** short (user, 2026-12-27, after symfony's guidelines): a few plain sentences on what changes and why, a small example when it helps, no headings, no list of the checks that were run. A change of behaviour that the maintainer must know about stays in the text; CI results, side details and what was not tested are on the page only. Then "Merging up" (section 4) when it applies. The template `FIX.md` holds only comments, so nothing to fill in. It ends with this footer (two spaces after the first line), `XXX` until the page has an address:
      ```
      🤖 Generated with Claude Code: <what it did, e.g. it found the bug, reproduced it, and wrote the fix, the test and the first version of this text>.  
      Full analysis [artifact](https://claude.ai/artifact/XXX)
