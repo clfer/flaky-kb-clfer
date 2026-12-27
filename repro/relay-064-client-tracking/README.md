@@ -19,3 +19,8 @@ Commit 1beb909e. ACL: `+info` and `+client|tracking` granted, and the refusal mu
 - Mutations: `+ft.create` granted from the start fails both ACL tests; a wrong value sent by CLIENT SETINFO fails the CLIENT test.
 - Whole suites, PHP 8.0, Redis 8.12.0: only pub/sub (3) and, without Relay, SSL (4) tests fail, which need a setup not run locally. php-cs-fixer and PHPStan clean on both files.
 - Left as it is: in both ACL tests nothing runs after the first expected exception, so the grants that follow are never checked.
+
+## Outcome
+Fixed upstream by predis/predis#1832, merged 2026-12-26, before our fix was reviewed or pushed; commit 1beb909e stays local.
+- CLIENT: the same fix as ours. ACL: the two tests leave the Relay suite (`relay-incompatible`), and the grants after the first refusal are now checked, which ours left out.
+- CI on `main`, Relay jobs PHP 8.0 and 8.6 with Redis 8.2 and 8.12: the three tests fail in run 51997340643 (without it), all green in run 52001430857 (its merge commit).
