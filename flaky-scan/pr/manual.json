@@ -5668,6 +5668,12 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own new test: Windows line endings differ (jobs 123768627018, 141049621142) on 2 commits; green at cefe75cbdd"
  },
+ "Symfony\\Component\\Console\\Tests\\Helper\\TableTest::testWidthOfTableCellWithGraphemes#9388e36c": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test, on the low-deps job; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Console\\Tests\\Messenger\\RunCommandMessageHandlerTest::testIsolatedCommandKilledOnTimeoutDoesNotRunToCompletion#9388e36c": {
   "classification_override": "flaky",
   "links": [
@@ -6006,6 +6012,12 @@
   "classification_override": "real",
   "notes": "2026-12-22: re-scan triage 2026-12-22: caused by the PR's own change: #69823",
   "owner": "symfony-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testDumpFileRejectsCircularSymlinks#c8b3d8b1": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: Windows creates no circular link; its next commit checks for that.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testDumpFileWithZlibScheme#b99449d4": {
@@ -7423,6 +7435,13 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: contract test tagged transient-on-windows by 192982a39 (10-04); 8 hits, last 09-14",
   "status": "wontfix"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCalls#6a3b58e7": {
+  "cause": "httpclient-timeout-stream-margin",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: the answer (1 s) was read before the timeout (0.5 s) on Windows x86; the pull request changes Tui only.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#06f63396": {
   "links": [
    {
@@ -8651,6 +8670,12 @@
  "Symfony\\Component\\HttpClient\\Tests\\QueueingHttpClientIntegrationTest::testProxy#db241162": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: queueing PR own: testProxy fails on Windows on 342bcc5, c243c3b and 944fb88 (Invalid address: localhost), green on 18dd557"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\Response\\NdjsonStreamTest::testInvalidRecordReportsPhysicalLineNumber#5bf4736f": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: PHP 8.6 and 8.7 add the position to the JSON error message; fails there each time.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryActuallyRetriesWithAsyncDecorator#b6c18cf2": {
   "classification_override": "real",
@@ -10564,6 +10589,12 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: haraldpdl PR own new DoctrineIntegrationTest on 0db5829; next commit 7279edc only edits that test and is green (job 136495005144)"
  },
+ "Symfony\\Component\\Messenger\\Bridge\\Doctrine\\Tests\\Transport\\DoctrinePostgreSqlKeepaliveIntegrationTest::testKeepaliveInterruptingASendCommitLeavesTheSendIntact#4cefbeea": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: keepalive now renews delivered messages only and the test used one not delivered; its next commit corrects the test.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\ConnectionTest::testAckRemovesInflightId#527d83b5": {
   "fixed_by": {
    "commits": {
@@ -11692,6 +11723,12 @@
   "owner": "symfony-triage",
   "status": "fixed"
  },
+ "Symfony\\Component\\Mime\\Tests\\RawMessageTest::testStalledStreamIsNotTreatedAsEndOfMessage#3ba0caf2": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: it opens a socket pair of a kind Windows refuses; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Notifier\\Bridge\\Jira\\Tests\\JiraTransportTest::testSendAttachmentWithErrorResponseThrowsTransportException#55ffd726": {
   "classification_override": "real",
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69311 adds the Jira bridge; its attachment tests need a MIME guesser and the x86 minimal-exts job has no php_fileinfo (Mime LogicException instead of TransportException); jobs 151147374706, 151150984502",
@@ -12036,6 +12073,20 @@
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testOutputAfterSignalInterruptsWait#0a0865b1": {
+  "cause": "process-stop-two-signals-race",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c7c8b6bf90e"
+   },
+   "merged_at": "2026-12-24T16:49:45Z",
+   "pr": 70173
+  },
+  "notes": "triage 2026-12-27: flaky: the process died of the SIGTERM sent before the SIGKILL; the pull request changes the Serializer only. Fixed upstream by #70173 (7.4), which the failing commit does not hold.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testPTYCommand#972074b4": {
   "board": "fix-32",
@@ -12673,6 +12724,12 @@
  "Symfony\\Component\\Serializer\\Tests\\Normalizer\\AbstractObjectNormalizerTest::testDenormalizeEmptyCollectionDecodedFromXmlWithLegacyTypes#71539239": {
   "classification_override": "real",
   "notes": "full analysis 2026-12-24: not flaky: the PR (#69965, merged) adds the test; its first version fails in low-deps, with an older PropertyInfo (run 51214802871 job 158190056888); the next commits pass. Low-deps cause inferred from the job.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Serializer\\Tests\\Normalizer\\DataUriNormalizerTest::testNormalizePreservesFileBytesWithLineFlags#2c73a0a2": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: it needs the fileinfo extension, absent from the minimal-exts job; green on its last commit.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
@@ -14042,6 +14099,18 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
   "status": "not-flaky"
  },
+ "src/Symfony/Component/Filesystem/Tests/FilesystemTest.php:2071#ef058b6f": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: Windows creates no circular link; its next commit checks for that.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Filesystem/Tests/FilesystemTest.php:2072#ef058b6f": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: Windows creates no circular link; its next commit checks for that.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Symfony/Component/HttpClient/Response/StreamWrapper.php:188#504d2e5f": {
   "cause": "httpclient-amp-backpressure-release-idle",
   "fixed_by": {
@@ -14107,6 +14176,12 @@
   "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
   "owner": "scan-triage",
   "status": "triaged"
+ },
+ "src/Symfony/Component/Mime/Tests/RawMessageTest.php:81#889a2a9e": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: it opens a socket pair of a kind Windows refuses; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "src/Symfony/Component/Process/Tests/ProcessTest.php:220#6977aa20": {
   "cause": "windows-tempfile-held-after-create",
