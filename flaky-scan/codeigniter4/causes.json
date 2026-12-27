@@ -42,7 +42,7 @@
   "evidence": [
    "run 49467860803 job 152283115353 (2026-12-15), passed on a re-run",
    "run 49467944478 job 152290534129 (2026-12-15, branch 4.8), not re-run",
-   "run 50380076942 job 155431972313 (2026-12-18), passed on a re-run; its setup step took 5 minutes, against 15 to 92 seconds in later runs",
+   "run 50380076942 job 155431972313 (2026-12-18), passed on a re-run; its setup step took 5 minutes, against 14 to 92 seconds in later runs",
    "all three: setup-php 2.40.0, PHP 8.3; its commit 24b037ecc (Retry incomplete downloads and reject truncated extension sources) is in 2.41.0",
    "read 2026-12-27: develop has 2.41.0 since 2026-12-21, 4.8 still 2.40.0; no failure since, but 3 in three months is too rare for a week to prove anything"
   ],
