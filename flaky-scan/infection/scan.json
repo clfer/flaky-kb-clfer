@@ -1,4 +1,5 @@
 {
+ "stack": "infection",
  "note": "infection/infection first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. Workflows that run its own tests: tests.yaml, e2e-tests.yaml, benchmarks.yaml (its Tests job). Left out: mt.yaml (no failed run), mt-annotations.yaml (a mutation-score gate on the lines of the pull request), autoreview.yaml (lint and static analysis). Parsers step and ci_error stay off: every e2e job prints composer `requirements could not be resolved` errors that its step ignores (`|| true`).",
  "repo": "infection/infection",
  "workflows": [

@@ -47,6 +47,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `predis` | predis/predis | `main` | `predis-fork` | `pd-NN` | `predis` |
 | `sentry-php` (single fixes) | getsentry/sentry-php | `master` | `sentry-php-fork` | `sen-NN` | `sentry-php` |
 | `paratest` (single fixes) | paratestphp/paratest | `7.x` | `paratest-fork` | `pt-NN` | `paratest` |
+| `infection` | infection/infection | `master` | `infection-fork` | `inf-NN` | `infection` |
 
 - Every record carries `repo`, and `fork_repo` (`clfer/<fork>`) once it has a fix branch: the board has no default for either.
 - `pr/` and `ai/` belong to the symfony stack (user decision 2026-12-03). The Repos tab's document of symfony/symfony covers `symfony` and `pr` (`pipe --all` merges them, each date is the older one); symfony/ai has its own, with the stack `symfony` (user decision 2026-12-24). `flaky-scan/symfony/cache/` holds the old root cache.
@@ -111,5 +112,5 @@ Pitfalls:
   - The review page is private when published: the reader of the PR can open it only once the user has shared it publicly. Say so with the link while `review_read` is not `public`.
   - The last line is the user's statement: it holds because the user reads the PR and its page before opening it.
   - Two records that share a page (fix-46 and fix-46-82) link the same page. No `review_url`: leave out the "Full analysis" line.
-  - Exceptions, where the stack's checklist wins: **laravel** (the link has no body, the user writes it), **symfony/ux** (no credit to AI tools in a PR body) and **symfony/symfony** (no credit to AI tools anywhere, since 2026-12-26): no footer.
+  - Exceptions, where the stack's checklist wins: **laravel** (the link has no body, the user writes it), **symfony/ux** (no credit to AI tools in a PR body), **symfony/symfony** (no credit to AI tools anywhere, since 2026-12-26) and **infection** (the same, its CI refuses it): no footer.
   - PRs already open are not edited to add or change this footer.

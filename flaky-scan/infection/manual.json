@@ -42,11 +42,12 @@
   "status": "fixed"
  },
  "/home/runner/work/infection/infection/src/TestFramework/PhpUnit/Config/XmlConfigurationManipulator.php:332#d7d43365": {
+  "board": "inf-01",
   "cause": "e2e-phpunit-schema-download",
   "classification_override": "flaky",
-  "notes": "2026-12-26: triage 2026-12-26: schema.phpunit.de did not answer.",
+  "notes": "2026-12-26: triage 2026-12-26: schema.phpunit.de did not answer.\n2026-12-27: inf-01: reproduced with schema.phpunit.de unreachable; fix: the fixture declares the schema that simple-phpunit installs",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "D:/a/infection/infection/tests/phpunit/EngineTest.php:209#257499eb": {
   "classification_override": "real",
@@ -2775,6 +2776,7 @@
   "status": "not-flaky"
  },
  "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@SymfonyBridge#0ab46dd2": {
+  "board": "inf-01",
   "cause": "e2e-phpunit-schema-download",
   "classification_override": "flaky",
   "links": [
@@ -2828,9 +2830,9 @@
    }
   ],
   "links_searched": "2026-12-26",
-  "notes": "2026-12-26: triage 2026-12-26: the occurrence of 2026-12-17 (job 154676686381): schema.phpunit.de answered 503. The one of 2026-11-28 (job 140995441124) is a bug of its branch: unknown service AgentGuidanceReporterBuilder.",
+  "notes": "2026-12-26: triage 2026-12-26: the occurrence of 2026-12-17 (job 154676686381): schema.phpunit.de answered 503. The one of 2026-11-28 (job 140995441124) is a bug of its branch: unknown service AgentGuidanceReporterBuilder.\n2026-12-27: inf-01: reproduced with schema.phpunit.de unreachable; fix: the fixture declares the schema that simple-phpunit installs",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@SymfonyBridge#b2778a41": {
   "classification_override": "real",
@@ -3626,11 +3628,12 @@
   "status": "triaged"
  },
  "STEP e2e SymfonyBridge#80437a44": {
+  "board": "inf-01",
   "cause": "e2e-phpunit-schema-download",
   "classification_override": "flaky",
-  "notes": "2026-12-26: triage 2026-12-26: schema.phpunit.de did not answer.",
+  "notes": "2026-12-26: triage 2026-12-26: schema.phpunit.de did not answer.\n2026-12-27: inf-01: reproduced with schema.phpunit.de unreachable; fix: the fixture declares the schema that simple-phpunit installs",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "STEP e2e TimeoutSkipped#80437a44": {
   "cause": "e2e-mutant-timeout-slow-runner",
