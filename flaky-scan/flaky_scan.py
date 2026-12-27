@@ -4897,7 +4897,7 @@ def board_row(r):
 
 def board_merge(dirs):
     """The out/candidates files of the state dirs, merged into one set (merge_across_dirs), and the others/realsig
-    records apart, as each dir lists them (not merged): ({file name: rows}, [real bug records]). Each record and card
+    records apart, their copies merged among themselves: ({file name: rows}, [real bug records]). Each record and card
     gets `dir`, the directory's name; a card's `id` becomes `<dir>/<id>`."""
     merged, real = {n: [] for n in BOARD_FILES}, []
     for d in dirs:
@@ -4918,16 +4918,49 @@ def board_merge(dirs):
                 merged[n].append(r)
     names = [os.path.basename(os.path.normpath(d)) for d in dirs]
     sources = {(jload(os.path.join(d, "scan.json"), {}) or {}).get("inherit_decisions_from") or "" for d in dirs} - {""}
+    real = merge_across_dirs({"candidates.json": [], "others.json": real, "groups.json": []}, names, sources)["others.json"]
     return merge_across_dirs(merged, names, sources), real
 
 
-def realsig_counts(rows):
-    """{(dir, repo): number of real bug records}, dirs in the order of the rows."""
-    n = {}
+def by_message(real):
+    """realsig.json's rows: the real bug records (board_merge) of one repository that fail with the same message, numbers
+    apart, as one row {repo, message, msg, entries, occurrences, last_seen, tests}, most failures first. One broken
+    environment can fail a thousand tests: it is one row. `msg` numbers the messages, the same for every repository, so
+    that the page joins the rows of all of them. `tests`: the records, trimmed, latest job only, without what the row says
+    (`repo`, `group`, and the job's excerpt when it is the row's message)."""
+    def latest(r):
+        return (r.get("jobs") or [])[:1]
+    def said(r):
+        return next((str(j.get("excerpt") or "").strip() for j in latest(r)), "")
+    groups = {}
+    for r in real:
+        groups.setdefault((r.get("repo") or "", re.sub(r"[0-9]+", "0", said(r))), []).append(r)
+    number = {k: i for i, k in enumerate(sorted({k for _, k in groups}))}
+    rows = []
+    for (repo, key), recs in groups.items():
+        recs = sorted(recs, key=lambda r: (-int(r.get("occurrences") or 0), r["test"], r["sig"]))
+        message, tests = said(recs[0]), []
+        for r in recs:
+            jobs = [{k: v for k, v in j.items() if k != "excerpt" or str(v or "").strip() != message} for j in latest(r)]
+            tests.append({k: v for k, v in dict(board_row(r), jobs=jobs).items() if k not in ("repo", "group") and v not in ("", 0, [])})
+        rows.append({"repo": repo, "message": message, "msg": number[key], "entries": len(recs),
+                     "occurrences": sum(int(r.get("occurrences") or 0) for r in recs),
+                     "last_seen": max(r.get("last_seen") or "" for r in recs), "tests": tests})
+    return sorted(rows, key=lambda r: (-r["occurrences"], r["repo"], r["msg"]))
+
+
+def realsig_counts(rows, real):
+    """others.json's `meta` for the real bug records, whose file the page loads only when their section opens: `realsig`
+    records, `realsig_messages` (a message of two repositories counts once), and both per repository, with its directories."""
+    dirs = {}
+    for r in real:
+        dirs.setdefault(r.get("repo") or "", set()).update(r.get("dirs") or [r["dir"]])
+    per = {}
     for r in rows:
-        k = (r["dir"], r.get("repo") or "")
-        n[k] = n.get(k, 0) + 1
-    return n
+        x = per.setdefault(r["repo"], {"repo": r["repo"], "dirs": sorted(dirs[r["repo"]]), "messages": 0, "entries": 0})
+        x["messages"] += 1
+        x["entries"] += r["entries"]
+    return {"realsig": len(real), "realsig_messages": len({r["msg"] for r in rows}), "realsig_by_repo": [per[k] for k in sorted(per)]}
 
 
 PR_REF = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$"  # owner/repo#123, or the address of a GitLab merge request
@@ -5096,8 +5129,8 @@ def tracked_state_dirs(here):
 
 def cmd_pages(args, here=None):
     """The Candidates site in --out: the page (board/pages/) and, under data/, candidates.json, others.json, groups.json
-    ({"meta": {...}, "rows": [...]}, the merged rows of board_merge), realsig.json (the real bug records, trimmed, latest job only) and
-    pipe.json (the `pipe` counts per directory). Built from the tracked state directories not on hold; none may have an uncommitted
+    ({"meta": {...}, "rows": [...]}, the merged rows of board_merge), realsig.json (the real bug records, one row per repository and message:
+    by_message) and pipe.json (the `pipe` counts per directory). Built from the tracked state directories not on hold; none may have an uncommitted
     change; manual.json is never written. Nothing is written when a text matches PRIVATE_TEXT."""
     here = here or os.path.dirname(os.path.abspath(__file__))
     page_dir = os.path.join(here, "..", "board", "pages")
@@ -5141,11 +5174,9 @@ def cmd_pages(args, here=None):
                 r["pr"] = prs[r["board"]]
         data[n] = {"meta": dict(meta, records=len(rows)), "rows": rows}
     data["groups.json"]["meta"]["states_read_on"] = fixes["read_on"]
-    data["others.json"]["meta"].update(realsig=len(real), realsig_by_dir=[
-        {"dir": k[0], "repo": k[1], "entries": v} for k, v in realsig_counts(real).items()])
-    data["realsig.json"] = {"meta": dict(meta, records=len(real)),
-                            "rows": [{k: v for k, v in dict(board_row(r), jobs=(r.get("jobs") or [])[:1]).items()
-                                      if v not in ("", 0, [])} for r in real]}
+    rows = by_message(real)
+    data["others.json"]["meta"].update(realsig_counts(rows, real))
+    data["realsig.json"] = {"meta": dict(meta, records=len(rows)), "rows": rows}
     data["pipe.json"] = {"meta": dict(meta, records=len(pipe)), "rows": pipe}
     page = {}
     for n in PAGE_FILES:
@@ -6951,6 +6982,17 @@ def cmd_selftest(args):
                             ("groups.json", [{"id": "fix-1", "members": [f"{name}::t#s"], "branches": ["b"]}])):
                 write_records(os.path.join(fx, name, "out", "candidates", n), recs)
         bm, bm_real = board_merge([os.path.join(fx, "one"), os.path.join(fx, "two")])
+        # by_message: A::t is in both directories of o/r, its message with other numbers; o/q fails with it too
+        def rb(test, excerpt, n, day, repo="o/r"):
+            return {"repo": repo, "test": test, "sig": "s", "group": ["others", "realsig"], "occurrences": n, "last_seen": day,
+                    "status": "new", "board": "", "branches": [f"b{n}"], "jobs": [{"excerpt": excerpt, "date": day, "url": f"u{n}"}, {"url": "old"}]}
+        for name, recs in (("push", [rb("A::t", "no ext 8.3", 2, "2026-01-01"), rb("B::t", "no ext 8.4", 5, "2026-01-02"), rb("C::t", "", 1, "2026-01-03")]),
+                           ("prs", [rb("A::t", "no ext 8.6", 4, "2026-01-04")]), ("q", [rb("Z::t", "no ext 9.1", 1, "2026-01-05", "o/q")])):
+            os.makedirs(os.path.join(fx, name, "out", "candidates"))
+            for n in BOARD_FILES:
+                write_records(os.path.join(fx, name, "out", "candidates", n), recs if n == "others.json" else [])
+        mm_real = board_merge([os.path.join(fx, n) for n in ("push", "prs", "q")])[1]
+        mm = by_message(mm_real)
         os.makedirs(os.path.join(fx, "three"))
         try:
             board_merge([os.path.join(fx, "three")])
@@ -6968,7 +7010,20 @@ def cmd_selftest(args):
                                          for r in bm_rows[n]] == [1, 1, 1, 1, None, None, None, None],
         "real bug records apart": len(bm_real) == 2 and not any(
             r.get("group") == ["others", "realsig"] for r in bm["others.json"]),
-        "real bug records counted per dir and repo": realsig_counts(bm_real) == {("one", "a/one"): 2},
+        "real bug records counted per repo": realsig_counts(by_message(bm_real), bm_real)["realsig_by_repo"] == [
+            {"repo": "a/one", "dirs": ["one"], "messages": 1, "entries": 2}],
+        "one row per repository and message, most failures first": [
+            (r["repo"], r["message"], r["entries"], r["occurrences"], r["last_seen"], [t["test"] for t in r["tests"]]) for r in mm] == [
+            ("o/r", "no ext 8.6", 2, 11, "2026-01-04", ["A::t", "B::t"]), ("o/q", "no ext 9.1", 1, 1, "2026-01-05", ["Z::t"]),
+            ("o/r", "", 1, 1, "2026-01-03", ["C::t"])],
+        "copies of one test in two directories are one": mm[0]["tests"][0] == {
+            "test": "A::t", "sig": "s", "occurrences": 6, "last_seen": "2026-01-04", "status": "new", "dir": "push",
+            "dirs": ["push", "prs"], "branch_count": 2, "jobs": [{"date": "2026-01-04", "url": "u4"}]},
+        "a test keeps its own message when it differs": mm[0]["tests"][1]["jobs"][0].get("excerpt") == "no ext 8.4",
+        "a message has one number in every repository, and counts once": mm[0]["msg"] == mm[1]["msg"] != mm[2]["msg"] and realsig_counts(
+            mm, mm_real) == {"realsig": 4, "realsig_messages": 2, "realsig_by_repo": [
+                {"repo": "o/q", "dirs": ["q"], "messages": 1, "entries": 1},
+                {"repo": "o/r", "dirs": ["prs", "push"], "messages": 2, "entries": 3}]},
         "missing files name the dir and the all command": "three" in bm_missing and " all`" in bm_missing,
     }
     cases = dict(cases, board_files=None)
@@ -9389,12 +9444,12 @@ def selftest_pages():
                 git("commit", "-qam", "resumed")
             c["manual.json is not rewritten"] = open(manual, encoding="utf-8").read() == before
             c["meta: plain values, no repository outside Actions"] = (
-                got["others"]["meta"].get("commit"), got["others"]["meta"].get("realsig"), got["others"]["meta"].get("realsig_by_dir"),
-                got["others"]["meta"].get("repository")) == (commit, 1, [{"dir": "one", "repo": "o/r", "entries": 1}], "")
+                got["others"]["meta"].get("commit"), got["others"]["meta"].get("realsig"), got["others"]["meta"].get("realsig_by_repo"),
+                got["others"]["meta"].get("repository")) == (commit, 1, [{"repo": "o/r", "dirs": ["one"], "messages": 1, "entries": 1}], "")
             c["the pull request on the row and on the card"] = [
                 x.get("pr") for n in ("candidates", "groups") for x in got[n]["rows"]] == ["o/r#7", "o/r#7"]
-            c["real bug records apart, trimmed"] = ([r["test"] for r in got["realsig"]["rows"]] == ["R::t"] and not any(
-                k in r for r in got["realsig"]["rows"] for k in (*BOARD_DROPPED, "board")) and got["others"]["rows"] == [])
+            c["real bug records apart, trimmed"] = ([t["test"] for r in got["realsig"]["rows"] for t in r["tests"]] == ["R::t"] and not any(
+                k in t for r in got["realsig"]["rows"] for t in r["tests"] for k in (*BOARD_DROPPED, "board")) and got["others"]["rows"] == [])
             def text(n):
                 with open(os.path.join(out, n), encoding="utf-8") as f:
                     return f.read()

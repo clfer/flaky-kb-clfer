@@ -17,7 +17,7 @@ The scanner decides the group, not the page (`board_group` in `flaky-scan/flaky_
 - CI environment: one card per cause of CI entries (class `infra` or kind `fatal`), fixed outside the tests, with its actionable verdict; no fixer prompt. Cards with no verdict, or failing again after a "no", come first.
 - Triaged, open waits: Watch for a repeat (status `triaged`, class `unknown`; it expires after 90 days with no failure before the scan's end), and the entries of a record on hold with no pull request, labelled "On hold", which do not expire.
 - With a fix record: one card per pull request of ours, or per fix being written, in folds by the status of the pull request (section 3): WIP (none yet), Draft, Opened, Merged, Closed. A card holds the entries its pull request fixed or is to fix, open ones first ("n of m tests open" while they differ).
-- Others: Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (only what a record with a CI environment card fixed), Fixed elsewhere (by someone else's pull request or commit, linked when the entry records it), Open elsewhere (someone else's pull request is open: stage `already-open`), Unattributed.
+- Others, counted in messages, then in tests (one broken environment can fail a thousand tests with one message; numbers in it do not count): Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (only what a record with a CI environment card fixed), Fixed elsewhere (by someone else's pull request or commit, linked when the entry records it), Open elsewhere (someone else's pull request is open: stage `already-open`), Unattributed.
 - Group not listed (open, shown only when needed): records whose group the page does not know; a warning names the group. Add it to `board/pages/index.html`.
 - Scans: per state dir, what waits for a triage (`flaky_scan.py pipe`) and the last day scanned.
 
@@ -74,7 +74,7 @@ A static GitHub Pages site, built from the scan results committed in the analysi
 
 **Build.** `python3 flaky-scan/flaky_scan.py pages --out <dir>` classifies each scan directory git tracks, without writing its `manual.json`, then writes the page (`board/pages/`) and `data/`:
 - `candidates.json`, `others.json`, `groups.json`: the merged rows of section 1, as `{"meta": {...}, "rows": [...]}`;
-- `realsig.json`: the real bug signatures, one job each, loaded when their section is opened;
+- `realsig.json`: the real bug signatures, one row per repository and message with its tests inside, one job each (`by_message`), loaded when their section is opened; `others.json`'s `meta` holds their counts;
 - `pipe.json`: what waits for a triage in each directory (`flaky_scan.py pipe`).
 
 It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json`, `fix-states.json` or `site.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.

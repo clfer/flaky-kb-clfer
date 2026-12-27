@@ -63,7 +63,9 @@
     return d;
   };
   let realsig = null; // the promise of realsig.json, asked for once
-  const loadRealsig = () => { realsig = realsig || load('realsig').then((d) => d.rows).catch((e) => { realsig = null; throw e; }); return realsig; };
+  // Its rows are one per repository and message: the tests of each, with what the row says for all of them.
+  const testsOf = (g) => list(g.tests).map((t) => ({ ...t, repo: g.repo, msg: g.msg, jobs: list(t.jobs).map((j) => ({ excerpt: g.message, ...j })) }));
+  const loadRealsig = () => { realsig = realsig || load('realsig').then((d) => d.rows.flatMap(testsOf)).catch((e) => { realsig = null; throw e; }); return realsig; };
 
   const byFailures = (a, b) => (num(b.occurrences) - num(a.occurrences)) || str(b.last_seen).localeCompare(str(a.last_seen));
   const CI_STATES = { torule: ['Needs a verdict', 'warn'], repeat: ['Failed again after a no', 'bad'], fix: ['Actionable', 'ok'], parked: ['Parked', 'muted'] };
@@ -78,15 +80,15 @@
     // Card groups the page shows in folds, one per subgroup.
     const folded = new Set([...known].map((k) => k.split('/')[0]).filter((g) => cardG.has(g)));
     const recs = new Map(), repoOf = new Map(), repos = new Map(), unlisted = new Map();
-    const all = [...cand.rows, ...oth.rows], real = list(oth.meta.realsig_by_dir);
+    const all = [...cand.rows, ...oth.rows], real = list(oth.meta.realsig_by_repo);
     for (const r of all) {
       // A signature seen in several scan directories of one repository is one record, found from each of them.
       for (const d of dirsOf(r)) { recs.set(d + '\n' + r.test + '#' + r.sig, r); if (!repoOf.has(d)) repoOf.set(d, str(r.repo)); }
     }
-    for (const x of real) if (!repoOf.has(x.dir)) repoOf.set(x.dir, str(x.repo));
+    for (const x of real) for (const d of list(x.dirs)) if (!repoOf.has(d)) repoOf.set(d, str(x.repo));
     // Cards carry no repository: theirs is the one of their directories.
     const repoFor = (x) => (okRepo(x.repo) ? x.repo : dirsOf(x).map((d) => repoOf.get(d)).find(Boolean) || '');
-    const of = (x) => { const k = repoFor(x); if (!repos.has(k)) repos.set(k, { buckets: new Map(), cards: new Map(), realsig: 0 }); return repos.get(k); };
+    const of = (x) => { const k = repoFor(x); if (!repos.has(k)) repos.set(k, { buckets: new Map(), cards: new Map(), realsig: 0, realsigMsgs: 0 }); return repos.get(k); };
     const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
     for (const r of all) {
       const [g, s] = [str(list(r.group)[0]), str(list(r.group)[1])];
@@ -99,14 +101,15 @@
       const [g, s] = [str(list(c.group)[0]), str(list(c.group)[1])], k = folded.has(g) ? g + '/' + s : g;
       if (cardG.has(g) && (k === g || known.has(k))) push(of(c).cards, g, c); else unlisted.set('card ' + k, (unlisted.get('card ' + k) || 0) + 1);
     }
-    for (const x of real) of(x).realsig += num(x.entries);
-    return { recs, repoFor, repos, cardG, unlisted };
+    for (const x of real) { const r = of({ repo: x.repo, dirs: x.dirs }); r.realsig += num(x.entries); r.realsigMsgs += num(x.messages); }
+    return { recs, repoFor, repos, cardG, unlisted, realsigMsgs: num(oth.meta.realsig_messages) };
   };
   // The lists of the repositories shown, as one set, most failures first.
   const shownLists = (m, repo) => {
-    const out = { buckets: new Map(), cards: new Map(), realsig: 0 };
+    const out = { buckets: new Map(), cards: new Map(), realsig: 0, realsigMsgs: 0 };
     const add = (to, from) => { for (const [k, l] of from) to.set(k, (to.get(k) || []).concat(l)); };
-    for (const [k, rm] of m.repos) if (!repo || k === repo) { add(out.buckets, rm.buckets); add(out.cards, rm.cards); out.realsig += rm.realsig; }
+    for (const [k, rm] of m.repos) if (!repo || k === repo) { add(out.buckets, rm.buckets); add(out.cards, rm.cards); out.realsig += rm.realsig; out.realsigMsgs += rm.realsigMsgs; }
+    if (!repo) out.realsigMsgs = m.realsigMsgs; // a message of two repositories is one
     for (const l of out.buckets.values()) l.sort(byFailures);
     for (const l of out.cards.values()) l.sort(byCard);
     return out;
@@ -118,6 +121,15 @@
     if (s) return (rm.buckets.get(g + '/' + s) || []).length;
     let n = g === 'others' ? rm.realsig : 0;
     for (const [k, l] of rm.buckets) if (k.startsWith(g + '/')) n += l.length;
+    return n;
+  };
+
+  // The messages of a section of rows, as its list folds them (byMessage); a group: the sum of its sections.
+  const messagesOf = (rm, g, s) => {
+    if (g === 'others' && s === 'realsig') return rm.realsigMsgs;
+    if (s) return new Set((rm.buckets.get(g + '/' + s) || []).map(msgKey)).size;
+    let n = g === 'others' ? rm.realsigMsgs : 0;
+    for (const k of rm.buckets.keys()) if (k.startsWith(g + '/')) n += messagesOf(rm, g, k.slice(g.length + 1));
     return n;
   };
 
@@ -142,6 +154,8 @@
     if (!prLink(slot('pr'), x.pr) && x.board) { const b = slot('board'); b.hidden = false; b.textContent = x.board; b.title = 'Fix record'; }
   };
   const message = (r) => str((list(r.jobs).find((j) => str(j.excerpt).trim()) || {}).excerpt).trim();
+  // What makes two messages the same: the scan's number for it (real bug signatures), else its text, numbers apart.
+  const msgKey = (r) => ('msg' in r ? r.msg : message(r).replace(/\d+/g, '0'));
 
   const rowEl = (r, m) => {
     const [li, slot] = clone('cd-row-tpl');
@@ -271,7 +285,7 @@
   // Rows that fail with the same message (numbers apart) fold together, most failures first; a message of one row stays a row.
   const byMessage = (rows, m) => {
     const by = new Map();
-    for (const r of rows) { const k = message(r).replace(/\d+/g, '0'); if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
+    for (const r of rows) { const k = msgKey(r); if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
     const sum = (l) => l.reduce((t, r) => t + num(r.occurrences), 0);
     return [...by.values()].map((l) => [sum(l), l]).sort((a, b) => b[0] - a[0]).map(([n, l]) => () => {
       if (l.length === 1) return rowEl(l[0], m);
@@ -295,7 +309,7 @@
       const { g, s } = d.dataset, n = countOf(m, rm, g, s), cards = cardsOf(rm, g, s);
       d.hidden = !n;
       keep(d, g + '|' + (s || ''));
-      d.querySelectorAll(':scope > summary .cd-n').forEach((box) => setN(box, box.dataset.nOf === 'entries' ? cards.reduce((t, c) => t + num(c.entries), 0) : n));
+      d.querySelectorAll(':scope > summary .cd-n').forEach((box) => setN(box, box.dataset.nOf === 'entries' ? cards.reduce((t, c) => t + num(c.entries), 0) : box.dataset.nOf === 'messages' ? messagesOf(rm, g, s) : n));
       // Causes that failed once go to the group's fold, when it has one.
       const fold = d.querySelector(':scope > details.cd-one'), once = fold ? cards.filter((c) => num(c.failures) < 2) : [];
       const put = (box, l) => { let done = false; fills.push(() => { if (done || !allOpen(box.closest('details'))) return; done = true; box.append(...l.map((c) => cardEl(c, m))); }); };
