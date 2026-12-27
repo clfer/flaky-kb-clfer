@@ -6,5 +6,24 @@
    33749597426
   ],
   "why": "The mass failure is one job (100629849874): the runner printed 'Failed loading Zend extension xdebug.so' in every PHP child; its entries are ruled one by one. The other entries of this message are other problems."
+ },
+ "cf53fd32": {
+  "by": "scan-triage",
+  "on": "2026-12-27",
+  "runs": [
+   41084431288,
+   41354222675,
+   48311388598,
+   48373939889,
+   48411867369,
+   48411877113,
+   48412073687,
+   48412654777,
+   48412663601,
+   48415225017,
+   48416457010,
+   48419439277
+  ],
+  "why": "A dependency break, not a flake: the high-deps job of every 7.4 pull request run of 2026-12-09 failed the same way, as the pushes did; the green re-run (48419439277) came once it cleared. Read in the triage of 2026-12-10, in the notes of its 197 entries."
  }
 }

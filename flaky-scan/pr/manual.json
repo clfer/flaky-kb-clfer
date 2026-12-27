@@ -4175,6 +4175,12 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\LogoutTest::testCookieClearingOnLogoutWithoutTarget#3985500b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: dependency break of 2026-12-09, not flaky: only unit (8.4, high-deps), on 14 branches within hours, a method the installed security-http did not have yet; the green re-run (48412677805, 23:04Z) came once it cleared. Same day and job as #cf53fd32.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\LogoutTest::testCsrfTokensAreClearedOnLogout#cf53fd32": {
   "classification_override": "real",
   "links": [
