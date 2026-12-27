@@ -100,7 +100,7 @@
       if (cardG.has(g) && (k === g || known.has(k))) push(of(c).cards, g, c); else unlisted.set('card ' + k, (unlisted.get('card ' + k) || 0) + 1);
     }
     for (const x of real) of(x).realsig += num(x.entries);
-    return { recs, repoFor, repos, cardG, unlisted, statesOn: str(grp.meta.states_read_on) };
+    return { recs, repoFor, repos, cardG, unlisted };
   };
   // The lists of the repositories shown, as one set, most failures first.
   const shownLists = (m, repo) => {
@@ -320,7 +320,6 @@
         });
       });
     });
-    root.querySelectorAll('[data-states]').forEach((x) => { x.hidden = !m.statesOn; x.querySelector('[data-states-on]').textContent = m.statesOn; });
     const fill = () => fills.forEach((f) => f());
     root.querySelectorAll('details.cd-g, details.cd-sub, details.cd-one').forEach((d) => d.addEventListener('toggle', fill));
     fill();

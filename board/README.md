@@ -81,7 +81,7 @@ It stops, with nothing written, when a scan directory has an uncommitted change,
 
 **What it shows of a fix.** The pull request once it is open, else the board id, and the fold its state gives; never the board stage itself, a summary or a note. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}` (on GitLab, the merge request's address), which whoever writes `pr_url` on the board also updates. It holds no state, and only our pull requests: someone else's (`other_pr_url` on the board) never goes there. A pull request of ours with no line there passes for someone else's once merged: `fix-states` names the records in that case. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
 
-**The state of a fix.** `flaky-scan/fix-states.json`, `{"read_on": day, "states": {"<board id>": state}, "theirs": {"<board id>": pull request}}`, a snapshot of the board that `flaky_scan.py fix-states` writes (`/flaky-kb-board-refresh` runs it); never edit it, and read the status on the board. The page gives its day: between two refreshes the site lags behind the board.
+**The state of a fix.** `flaky-scan/fix-states.json`, `{"read_on": day, "states": {"<board id>": state}, "theirs": {"<board id>": pull request}}`, a snapshot of the board that `flaky_scan.py fix-states` writes (`/flaky-kb-board-refresh` runs it); never edit it, and read the status on the board. Between two refreshes the site lags behind the board.
 
 | state | board stages | with a pull request of ours | without |
 |---|---|---|---|
