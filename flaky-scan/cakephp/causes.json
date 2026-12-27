@@ -69,8 +69,9 @@
   "actionable_why": "",
   "board": "",
   "evidence": [
-   "3 runs, 4 jobs on 2 branches, 2026-10-13..2026-12-21",
-   "first run 38336244018 job 115096856692, last run 50851630183 job 156949909181"
+   "4 runs, 5 jobs on 3 branches, 2026-10-13..2026-12-26",
+   "first run 38336244018 job 115096856692, last run 51895253433 job 160445808092",
+   "2026-12-27: QueryTest::testUnion on 4.x (pgsql): a distinct UNION and a UNION ALL compared row by row, rows 3 and 4 swapped"
   ],
   "fix_idea": "Add an order to the query or its contain (sort), or sort before comparing",
   "mechanism": "The query has no ORDER BY and the test compares the rows, or the contained rows, by position. PostgreSQL gave them in another order. Every failure is in a pgsql job. Read in the logs and the code, not reproduced.",

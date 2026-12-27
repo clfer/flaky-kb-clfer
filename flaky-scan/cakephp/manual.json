@@ -444,50 +444,102 @@
   "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testCompileQuery#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectDiscardsConnectionOnFailedSetup@mysql init#dcc4aaa1": {
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectDiscardsConnectionOnFailedSetup@postgres init#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectDiscardsConnectionOnFailedSetup@postgres schema#dcc4aaa1": {
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectDiscardsConnectionOnFailedSetup@sqlite init#dcc4aaa1": {
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectDiscardsConnectionOnFailedSetup@sqlserver init#dcc4aaa1": {
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectDiscardsConnectionOnFailedSetup@sqlserver settings#dcc4aaa1": {
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectRetry#dcc4aaa1": {
+  "classification_override": "real",
   "links_searched": "2026-12-27",
-  "suggested": {
-   "evidence": "tests/TestCase/Database/DriverTest.php changed by every failing commit since its merge-base: a0e10a8e72 (merge-base 46a179f216 with 5.x)",
-   "rule": "T",
-   "verified": [
-    "a0e10a8e72"
-   ]
-  }
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testConstructor#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testConstructorException#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testDestructor#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testDisableQueryLogging#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testExecuteWithBinding#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testGetLoggerDefault#dcc4aaa1": {
+  "classification_override": "real",
   "links_searched": "2026-12-27",
-  "suggested": {
-   "evidence": "tests/TestCase/Database/DriverTest.php changed by every failing commit since its merge-base: a0e10a8e72 (merge-base 46a179f216 with 5.x)",
-   "rule": "T",
-   "verified": [
-    "a0e10a8e72"
-   ]
-  }
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testNewTableSchema#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testSchemaValue@2#dcc4aaa1": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2021-05-26",
@@ -498,10 +550,17 @@
     "title": "PHP 8.1: Incompatible PDO return types"
    }
   ],
-  "links_searched": "2026-12-27"
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testSetLogger#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "classification_override": "real",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: not flaky: fallout of testConnectDiscardsConnectionOnFailedSetup, whose data sets give no database name, which the 6.x drivers require. That test fails with 'Missing \"database\" name to connect to.', the 'queries' log config stays set up, and the next test in random order fails in setUp(). 6.x was broken by the merge e0db430e92 on 2026-12-26, repaired the same day by 074c740c01 and 39285c6b95. Read in job 160539356886, where the two errors alternate; that tearDown() stops before Log::drop() is inferred.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpression#151d0129": {
   "classification_override": "real",
@@ -546,7 +605,12 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTest::testUnion#ccf814b8": {
-  "links_searched": "2026-12-27"
+  "cause": "pgsql-rows-without-order-by",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-27",
+  "notes": "triage 2026-12-27: flaky: the test runs the same UNION twice, first distinct, then UNION ALL, and compares the rows by position (QueryTest.php:2618 on 4.x) with no ORDER BY; in the pgsql job row 3 and row 4 are swapped. The pull request (backport-20004) touches only EncryptedCookieMiddlewareTest in its failing commit.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTests\\CommonTableExpressionQueryTest::testWithInDeleteQuery#ed55efc2": {
   "classification_override": "real",
@@ -3030,6 +3094,7 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaTest::testDescribeTable#cafbcdb4": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-07-29",
@@ -3049,13 +3114,9 @@
    }
   ],
   "links_searched": "2026-12-27",
-  "suggested": {
-   "evidence": "tests/TestCase/Database/Schema/MysqlSchemaTest.php changed by every failing commit since its merge-base: bc376a38a5 (merge-base 29795bd89c with 4.x)",
-   "rule": "T",
-   "verified": [
-    "bc376a38a5"
-   ]
-  }
+  "notes": "triage 2026-12-27: not flaky: the pull request that repairs the 4.x MariaDB job, red on every run since 2026-12-09, changes this test file.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaTest::testDescribeTable#d22e39be": {
   "classification_override": "real",
