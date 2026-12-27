@@ -30,7 +30,7 @@
   <div id="groups"></div>
   <details class="cd-g" id="scans" hidden>
     <summary><span class="cd-gl">Scans</span> <span class="cd-count"><b id="scans-n"></b> tests to triage</span><span class="cd-hint">What waits for a triage in each scan directory, and the last day its scan covers. Tests that failed on too few branches to be candidates are not counted.</span></summary>
-    <div class="cd-scroll"><table><thead><tr><th>Repository</th><th class="cd-num">To triage</th><th class="cd-num">Candidates</th><th>Scanned until</th><th>Directory</th></tr></thead><tbody id="scans-rows"></tbody></table></div>
+    <div class="cd-scroll"><table><thead><tr><th>Repository</th><th class="cd-num">To triage</th><th class="cd-num">Candidates</th><th class="cd-num" title="Mass failures that may be flaky">Alerts</th><th>Scanned until</th><th>Directory</th></tr></thead><tbody id="scans-rows"></tbody></table></div>
   </details>
 </main>
 <template id="cd-groups-tpl"><div class="cd-groups">

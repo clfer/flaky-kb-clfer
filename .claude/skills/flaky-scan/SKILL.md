@@ -69,9 +69,9 @@ What: the entries of class `unknown` and status `new` that the candidates list (
    - Cannot be told from one failure: `--status triaged --append-notes 'watch: …'`, class `unknown`.
 4. **Alerts,** one mass failure each (`flaky-scan/README.md`, "Mass failures that may be flaky"): read the extract of one failing job, its setup steps included, and what changed between the runs.
    - An environment that comes and goes: a `known_breakages` rule of kind `infra` in `scan.json`, then `annotate` its one entry with the cause of its CI card.
-   - A flaky cause in the tests or the product: rule its entries, as in step 3.
-   - A break that a commit or a dependency mended, or a problem already on file: `alerts --close <sig> --by scan-triage --why '…'`, naming the commit, the pull request or the cause.
-5. `all`, then commit `manual.json`, `causes.json`, `alerts.json` and `scan.json`. `to_classify` and `alerts` are 0, or the reply says why not.
+   - A flaky cause in the tests or the product: `--override flaky` on its entries, as in step 3; the analysis names the cause.
+   - A break that a commit or a dependency mended, or a problem already on file. Ruling its entries `not-flaky` does not close the alert: `alerts --close <sig> --by scan-triage --why '…'`, naming the commit, the pull request or the cause.
+5. `all`, then commit what changed among `manual.json`, `causes.json`, `alerts.json` and `scan.json`. `to_classify` and `alerts` are 0, or the reply says why not.
 
 ### Analysis
 What: the entries ruled flaky with no cause (`candidates`). None: skip to the board.

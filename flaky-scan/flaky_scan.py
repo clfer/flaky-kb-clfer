@@ -293,13 +293,15 @@ def on_gitlab():
     return bool(GITLAB)
 
 
-def passed_ids(ledger):
-    """What `passed_on_rerun` looks up, from the runs.jsonl rows: the runs that ended green after a re-run (GitHub), or
+def passed_ids(ledger, listed):
+    """What `passed_on_rerun` looks up, from the runs.jsonl rows and the allruns.jsonl ones (`listed`): the runs that ended
+    green after a re-run (GitHub; a run re-run after its failure was read keeps that failure in runs.jsonl, the listing
+    knows better), or
     the failed jobs whose last attempt passed (GitLab, `passed_on_retry_job_ids`: one job is retried alone, so the run's
     end says nothing about it: a retried test can pass in a pipeline that failed elsewhere)."""
     if on_gitlab():
         return {j for r in ledger.values() for j in r.get("passed_on_retry_job_ids") or []}
-    return {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
+    return {rid for rid, r in ledger.items() if "success" in (r.get("conclusion"), (listed.get(rid) or {}).get("conclusion"))}
 
 
 def passed_on_rerun(o, passed):
@@ -2083,7 +2085,7 @@ def mass_alerts(recs, ledger, allruns, maintained):
         two green runs of its workflow and branch. On another branch, the next commit mended what the last one broke.
     A question for the triage, never a verdict: a dependency released in between turns a run green too. `recs`: every test
     record, those of runs left out as broken included, without what known_breakages explains."""
-    passed, methods, by_sig = passed_ids(ledger), {}, {}
+    passed, methods, by_sig = passed_ids(ledger, allruns), {}, {}
     for r in recs:
         if r["kind"] == "test":
             methods.setdefault((entry_id(r).rsplit("#", 1)[1], r["job_id"]), set()).add(method_of(r["key"]))
@@ -2095,7 +2097,8 @@ def mass_alerts(recs, ledger, allruns, maintained):
         if r["kind"] == "test" and (sig, r["job_id"]) in mass:
             by_sig.setdefault(sig, []).append(r)
     seq = {}
-    for r in allruns.values():
+    unlisted = [{**r, "created_at": f"{r.get('date') or ''}T00:00:00Z"} for rid, r in ledger.items() if rid not in allruns]
+    for r in [*allruns.values(), *unlisted]:  # a failed run that was read but that the listing lacks still stands there
         if r.get("conclusion") in ("success", "failure"):
             seq.setdefault((r.get("workflow"), r.get("branch")), []).append((r.get("created_at") or "", r["run_id"], r["conclusion"]))
     beside = {}
@@ -2117,13 +2120,15 @@ def mass_alerts(recs, ledger, allruns, maintained):
 
 def alert_states(args):
     """The mass_alerts of the last classify (out/alerts.json), each with its `state`: `closed`, by the triage (alerts.json:
-    signature -> {why, by, on, runs}) and no other run since; `ruled`, every entry of the signature has a ruling or a
-    cause; else `open`. A closed one opens again when it happens in a run its closing did not know."""
+    signature -> {why, by, on, runs}) and no other run since; `ruled`, every entry of the signature is accepted as flaky
+    or infrastructure (a cause, or that override); else `open`. A closed one opens again when it happens in a run its
+    closing did not know. The other rulings (not-flaky, real, fixed, a watch) never close an alert: they were made on the
+    runs of their day, and a green re-run since may prove them wrong."""
     ensure_out(args)
     done, ruled = jload(p(args, "alerts.json"), {}) or {}, {}
     for e in (jload(outp(args, "backlog.json"), {}) or {}).values():
         if e["kind"] == "test":
-            ruled.setdefault(e["sig"], []).append(e.get("status", "new") != "new" or bool(e.get("cause") or e.get("classification_override")))
+            ruled.setdefault(e["sig"], []).append(bool(e.get("cause")) or e.get("classification_override") in TEST_CLASSES + ("infra",))
     out = []
     for a in jload(outp(args, "alerts.json"), []) or []:
         closed = a["sig"] in done and set(a["runs"]) <= set(done[a["sig"]]["runs"])
@@ -2478,8 +2483,8 @@ class RunContext:
         self.neutral = set(neutral)
         ledger = load_ledger(args)
         allruns = load_allruns(args)
-        self.green_after_rerun = {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
-        self.passed = passed_ids(ledger)
+        self.passed = passed_ids(ledger, allruns)
+        self.green_after_rerun = {rid for rid, r in ledger.items() if r.get("conclusion") == "success"} if on_gitlab() else self.passed
         self.passed_variants = {(r.get("sha"), r.get("workflow")) for rid, r in allruns.items()
                                 if r.get("conclusion") == "success" and rid not in ledger} if on_gitlab() else set()
         self.unsure_jobs = {}  # run_id -> job names stopped by a non-test failure (fatal, timeout, unattributed...)
@@ -2627,23 +2632,44 @@ def known_breakages(recs, scan, passed):
     return out
 
 
+def covered_decisions(before, after, manual):
+    """{key of a known breakage: ids it covers that have a decision in manual.json}: rulings and causes that no entry shows any
+    more. `before`, `after`: the records without and with known_breakages, in the same order."""
+    left, hidden = {entry_id(r) for r in after}, {}
+    for r, k in zip(before, after):
+        i = entry_id(r)
+        if k["kind"] in ("breakage", "infra") and k["key"] != r["key"] and i not in left and has_decision(manual.get(i, {})):
+            hidden.setdefault(k["key"], set()).add(i)
+    return hidden
+
+
 def cmd_classify(args):
     """failures.jsonl + manual.json -> out/backlog.json (+ manual.json: regressed status). No previous backlog is read."""
     recs = load_failures(args)
     manual = jload(p(args, "manual.json"), {}) or {}
     git = Git(args.repo) if getattr(args, "repo", None) else None
     scan = jload(p(args, "scan.json"), {}) or {}
-    passed = passed_ids(load_ledger(args))
-    recs = known_breakages(recs, scan, passed) if scan.get("known_breakages") else recs
+    passed = passed_ids(load_ledger(args), load_allruns(args))
+    hidden = {}
+    if scan.get("known_breakages"):
+        parsed, recs = recs, known_breakages(recs, scan, passed)
+        hidden = covered_decisions(parsed, recs, manual)
+        for key, ids in sorted(hidden.items()):
+            print(f"warning: the known breakage `{key}` covers {len(ids)} entries that have a decision (kept in manual.json, "
+                  f"shown nowhere): {', '.join(sorted(ids)[:3])}", file=sys.stderr)
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     limit = int(scan.get("broken_run_max_entries", BROKEN_RUN_MAX_ENTRIES) or 0)
     broken = broken_runs(recs, limit, maintained, passed)
-    groups, left_out = {}, set()
+    groups, left_out, n_left = {}, set(), 0
+    infra = {f"INFRA {b['label']}" for b in scan.get("known_breakages") or [] if b.get("kind") == "infra"}
     for r in recs:
-        if r["run_id"] in broken:
+        # of a run left out, what does not come from its breakage stays: a job that passed on its own retry (GitLab), and
+        # the environment's failures that a rule names
+        if r["run_id"] in broken and not passed_on_rerun(r, passed) and r["key"] not in infra:
             left_out.add(entry_id(r))
+            n_left += 1
         else:
             groups.setdefault(entry_id(r), []).append(r)
     left_out -= set(groups)  # entries that failed in broken runs only
@@ -2689,7 +2715,7 @@ def cmd_classify(args):
         if kept:
             entry["suggest_check"] = kept
         backlog[eid] = entry
-    orphans = sorted(set(manual) - set(backlog) - left_out)
+    orphans = sorted(set(manual) - set(backlog) - left_out - set().union(*hidden.values()))
     if orphans:
         print(f"warning: {len(orphans)} manual.json ids have no failures.jsonl record (kept in manual.json): "
               f"{', '.join(orphans[:5])}", file=sys.stderr)
@@ -2704,7 +2730,7 @@ def cmd_classify(args):
             runs.setdefault(r["run_id"], {"run_id": r["run_id"], "branch": r.get("branch") or "", "event": r.get("event") or "",
                                           "date": r.get("date") or "", "entries": broken[r["run_id"]]})
     jdump(outp(args, "broken_runs.json"), {"limit": limit, "entries_left_out": len(left_out),
-                                           "records_left_out": sum(r["run_id"] in broken for r in recs),
+                                           "records_left_out": n_left,
                                            "runs": [runs[rid] for rid in sorted(runs)]})
     if not keep:  # no STAMP for an unsaved manual.json: the next reader classifies again and saves it
         write_stamp(args)
@@ -4551,7 +4577,7 @@ def candidate_items(args, backlog, scan):
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
-    noise = single_branch_noise(items, passed_ids(load_ledger(args)),
+    noise = single_branch_noise(items, passed_ids(load_ledger(args), load_allruns(args)),
                                 min_br, maintained)
     return items, noise, min_br
 
@@ -5394,7 +5420,7 @@ def pipe_counts(args):
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
-    noise = single_branch_noise(items, passed_ids(load_ledger(args)),
+    noise = single_branch_noise(items, passed_ids(load_ledger(args), load_allruns(args)),
                                 int(scan.get("candidate_min_branches") or 0), maintained)
     listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise}
     n = {"to_classify": 0, "candidates": 0, "alerts": sum(a["state"] == "open" for a in alert_states(args))}
@@ -8668,67 +8694,125 @@ def selftest_clear_fix():
 
 
 def selftest_mass_alerts():
-    """mass_alerts, their states and `alerts --close`: {check: passed}. 20 tests a job unless said. Signatures: R in a run that
-    passed on a re-run; B between two green runs of main; P the same on a fork's branch; S on main with a red run next;
-    F 19 tests only; D one test, 20 data sets; K explained by a known breakage, in a run that passed on a re-run."""
+    """mass_alerts, their states, `alerts` and the runs left out around them: {check: passed}. A letter is a signature, 20
+    tests a job (F 19; D one test, 20 data sets; X 150 tests, which break a run). Alerts: R green after a re-run once, and
+    failed for good in the broken run 2; G re-run green after its failure was read; B between two green runs of main, runs
+    of another branch, another workflow and a cancelled one beside it. None: A once between green runs, once not; S red
+    next; Q red before; U after a failed run that only runs.jsonl knows; P on a fork's branch; F; D; K, which a rule
+    explains. Then a GitLab pipeline, where a job is retried alone."""
     global REPO
     import contextlib
     import io
-    c, repo, cfg = {}, REPO, dict(CFG)
-    runs = {1: ("x:a", "success", "R"), 10: ("main", "success", ""), 11: ("main", "failure", "BF"), 12: ("main", "success", ""),
-            13: ("main", "failure", "S"), 14: ("main", "failure", ""), 20: ("x:p", "success", ""), 21: ("x:p", "failure", "P"),
-            22: ("x:p", "success", ""), 30: ("x:d", "success", "D"), 40: ("x:k", "success", "K")}
-    text = {k: f"problem {k}{k}" for k in "RBPSFDK"}
+    c, repo, cfg, saved = {}, REPO, dict(CFG), dict(_GITLAB)
+    text = {k: f"problem {k}{k}" for k in "RGBASQUPFDKX"}
+    sig = {k: sig_of("test", v) for k, v in text.items()}
+    name = {v: k for k, v in sig.items()}
+    def run(rid, branch, concl, sigs="", at="", **kw):  # `read`: the conclusion in runs.jsonl; `listed`: in allruns.jsonl
+        return dict({"rid": rid, "branch": branch, "concl": concl, "sigs": sigs, "at": at or f"2026-11-10T{rid:02}:00:00Z",
+                     "wf": "u.yml", "read": concl, "listed": True, "jobs": {rid * 10: sigs}, "retried": []}, **kw)
+    runs = [run(1, "x:a", "success", "R"), run(2, "x:b", "failure", "RX"), run(3, "x:g", "success", "G", read="failure"),
+            run(10, "main", "success"), run(41, "x:z", "failure", at="2026-11-10T10:10:00Z"),
+            run(42, "main", "failure", at="2026-11-10T10:20:00Z", wf="v.yml"), run(43, "main", "cancelled", at="2026-11-10T10:30:00Z"),
+            run(11, "main", "failure", "BFA"), run(12, "main", "success"), run(13, "main", "failure", "SA"), run(14, "main", "failure"),
+            run(15, "main", "failure", "Q"), run(16, "main", "success"), run(20, "x:p", "success"), run(21, "x:p", "failure", "P"),
+            run(22, "x:p", "success"), run(30, "x:d", "success", "D"), run(40, "x:k", "success", "K", at="2026-11-10T23:00:00Z"),
+            run(50, "main", "failure", "F", at="2026-11-12T00:00:00Z", listed=False), run(51, "main", "failure", "U", at="2026-11-12T05:00:00Z"),
+            run(52, "main", "success", at="2026-11-12T06:00:00Z")]
+    rules = [{"message": "problem KK", "label": "k", "kind": "infra"}]
     try:
-        with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()):
+        with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()) as err:
             ns = argparse.Namespace(dir=sd, repo=None, kb=None, strict=False, full=True, parse_cache=False)
-            jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "maintained_branches": ["main"],
-                                                  "known_breakages": [{"message": "problem KK", "label": "k", "kind": "infra"}]})
-            def write(more=()):
-                with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f, \
-                        open(os.path.join(sd, "allruns.jsonl"), "w", encoding="utf-8") as fa, \
-                        open(os.path.join(sd, "failures.jsonl"), "w", encoding="utf-8") as ff:
-                    for rid, (branch, concl, sigs) in {**runs, **dict(more)}.items():
-                        row = {"run_id": rid, "branch": branch, "workflow": "u.yml", "sha": f"s{rid}", "date": "2026-11-10",
-                               "conclusion": concl, "event": "push"}
-                        fa.write(json.dumps(dict(row, created_at=f"2026-11-10T{rid:02}:00:00Z", run_attempt=1 + (concl == "success" and bool(sigs)))) + "\n")
-                        if not sigs:
-                            continue
-                        f.write(json.dumps(dict(row, failed_job_ids=[rid * 10], parsed_job_ids=[rid * 10])) + "\n")
-                        for s in sigs:
-                            for i in range(19 if s == "F" else 20):
-                                ff.write(json.dumps(dict(row, job_id=rid * 10, job="Unit", kind="test", section="failure", excerpt=text[s],
-                                                         key=f"{s}::t@{i}" if s == "D" else f"{s}{i % 2}::t{i}", component=None)) + "\n")
+            def write(runs, **scan):
+                jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20", "maintained_branches": ["main"],
+                                                      "broken_run_max_entries": 100, "known_breakages": rules, **scan})
+                rows = {"runs.jsonl": [], "allruns.jsonl": [], "failures.jsonl": []}
+                for r in runs:
+                    row = {"run_id": r["rid"], "branch": r["branch"], "workflow": r["wf"], "sha": f"s{r['rid']}", "date": r["at"][:10],
+                           "conclusion": r["concl"], "event": "push"}
+                    if r["listed"]:
+                        rows["allruns.jsonl"].append(dict(row, created_at=r["at"], run_attempt=1))
+                    if not r["sigs"]:
+                        continue
+                    ids = sorted(r["jobs"])
+                    rows["runs.jsonl"].append(dict(row, conclusion=r["read"], failed_job_ids=ids, parsed_job_ids=ids,
+                                                   **({"passed_on_retry_job_ids": r["retried"]} if r["retried"] else {})))
+                    rows["failures.jsonl"] += [
+                        dict(row, job_id=j, job=f"Unit {j}", kind="test", section="failure", excerpt=text[s], component=None,
+                             key=f"{s}::t@{i}" if s == "D" else f"{s}{i % 2}::t{i}")
+                        for j, sigs in r["jobs"].items() for s in sigs for i in range({"F": 19, "X": 150}.get(s, 20))]
+                for n, x in rows.items():
+                    with open(os.path.join(sd, n), "w", encoding="utf-8") as f:
+                        f.writelines(json.dumps(r) + "\n" for r in x)
                 load_repo_config(ns)
                 cmd_parse(ns)
                 cmd_classify(ns)
-            sig = {k: sig_of("test", v) for k, v in text.items()}
-            name = {v: k for k, v in sig.items()}
+                return {name[a["sig"]]: a for a in jload(os.path.join(sd, "out", "alerts.json"))}
             def states():
                 return {name[a["sig"]]: a["state"] for a in alert_states(ns)}
-            write()
-            got = {name[a["sig"]]: a for a in jload(os.path.join(sd, "out", "alerts.json"))}
-            c["a green re-run, or a maintained branch green before and after"] = {k: a["why"] for k, a in got.items()} == {
-                "R": ["rerun"], "B": ["between"]}
-            c["what an alert says"] = {k: got["B"][k] for k in ("message", "tests", "runs", "branches", "last_seen")} == {
-                "message": text["B"], "tests": 20, "runs": [11], "branches": ["main"], "last_seen": "2026-11-10"}
-            c["open, and counted"] = states() == {"R": "open", "B": "open"} and pipe_counts(ns)["alerts"] == 2
+            def rule(s, n=20, **m):
+                jdump(os.path.join(sd, "manual.json"), {f"{s}{i % 2}::t{i}#{sig[s]}": m for i in range(n)})
+                return states()[s]
+            def listing(**k):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    cmd_alerts(argparse.Namespace(**{**vars(ns), "all": False, "close": None, "why": None, "by": None, **k}))
+                return [name[ln.split(" | ")[0]] for ln in out.getvalue().splitlines()]
             def close(**k):
                 try:
-                    cmd_alerts(argparse.Namespace(**{**vars(ns), "all": False, "close": sig["B"], "why": "a dead server", "by": "me", **k}))
+                    listing(**{"close": sig["B"], "why": "a dead server", "by": "me", **k})
                     return True
                 except SystemExit:
                     return False
+            got = write(runs)
+            broken = [r["run_id"] for r in jload(os.path.join(sd, "out", "broken_runs.json"))["runs"]]
+            c["a green re-run, even after the failure was read, or main green before and after"] = {k: a["why"] for k, a in got.items()} == {
+                "R": ["rerun"], "G": ["rerun"], "B": ["between"]}
+            c["the runs left out as broken count"] = (broken, got["R"]["runs"]) == ([2], [1, 2])
+            c["what an alert says"] = {k: got["B"][k] for k in ("message", "tests", "runs", "branches", "last_seen")} == {
+                "message": text["B"], "tests": 20, "runs": [11], "branches": ["main"], "last_seen": "2026-11-10"}
+            c["open, and counted"] = states() == dict.fromkeys("RGB", "open") and pipe_counts(ns)["alerts"] == 3
+            c["counted per repository"] = repo_pipes([sd])["o/r"]["alerts"] == 3
             c["closing needs a reason, a name and an alert"] = not (close(why=" ") or close(by=None) or close(close="0000"))
-            c["closed"] = close() and states() == {"R": "open", "B": "closed"} and pipe_counts(ns)["alerts"] == 1
-            write({15: ("main", "success", ""), 16: ("main", "failure", "B"), 17: ("main", "success", "")}.items())
+            c["closed"] = close() and states() == {"R": "open", "G": "open", "B": "closed"} and pipe_counts(ns)["alerts"] == 2
+            c["`alerts` lists the open ones, --all every one"] = (sorted(listing()), sorted(listing(all=True))) == (["G", "R"], ["B", "G", "R"])
+            write(runs + [run(17, "main", "failure", "B"), run(18, "main", "success")])
             c["open again in a new run"] = states()["B"] == "open"
-            jdump(os.path.join(sd, "manual.json"), {f"R{i % 2}::t{i}#{sig['R']}": {"status": "not-flaky"} for i in range(19)})
-            c["rulings on some entries leave it open"] = states()["R"] == "open"
-            jdump(os.path.join(sd, "manual.json"), {f"R{i % 2}::t{i}#{sig['R']}": {"status": "not-flaky"} for i in range(20)})
-            c["rulings on all of them do not"] = states()["R"] == "ruled"
+            c["a ruling of its day leaves it open"] = [rule("R", **m) for m in (
+                {"status": "not-flaky"}, {"status": "triaged"}, {"classification_override": "real"},
+                {"status": "fixed", "fixed_by": {"pr": 1}})] == ["open"] * 4
+            c["a cause, or a class that says it comes and goes, does not"] = [rule("R", **m) for m in (
+                {"cause": "c"}, {"classification_override": "flaky"}, {"classification_override": "infra"})] == ["ruled"] * 3
+            c["a cause on some of its entries leaves it open"] = rule("R", 19, cause="c") == "open"
+            bl = jload(outp(ns, "backlog.json"))
+            jdump(outp(ns, "backlog.json"), {k: e for k, e in bl.items() if e["sig"] != sig["R"]})
+            c["no entry of it in the backlog: open"] = states()["R"] == "open"
+            jdump(os.path.join(sd, "manual.json"), {})
+            c["a run re-run green after its failure was read is not left out"] = (
+                write([run(3, "x:g", "success", "GX", read="failure")]), jload(outp(ns, "broken_runs.json"))["runs"])[1] == []
+            # a rule over entries that have a decision
+            rule_ids = [f"R{i % 2}::t{i}#{sig['R']}" for i in range(20)]
+            jdump(os.path.join(sd, "manual.json"), {i: {"cause": "c"} for i in rule_ids})
+            err.truncate(0)
+            write(runs, known_breakages=[{"message": "problem RR", "label": "r", "kind": "infra"}])
+            c["the decisions a rule covers are named, not called orphans"] = (
+                "`INFRA r` covers 20 entries that have a decision" in err.getvalue() and "no failures.jsonl record" not in err.getvalue())
+            c["a rule keeps its failures of a run left out"] = [o["run_id"] for o in jload(outp(ns, "backlog.json"))[
+                f"INFRA r#{sig_of('infra', '')}"]["occurrences"]] == [1, 2]
+            jdump(os.path.join(sd, "manual.json"), {})
+            # GitLab: job 51 failed, then passed on its own retry; job 52 broke the pipeline
+            gl = {"gitlab": {"host": "gl.example.org"}, "repo": "g/p"}
+            pipeline = [run(5, "!5", "failure", "RX", jobs={51: "R", 52: "X"}, retried=[51])]
+            got = write(pipeline, **gl)
+            left = jload(outp(ns, "broken_runs.json"))
+            c["GitLab: a broken pipeline keeps the job that passed on its retry"] = (
+                [r["run_id"] for r in left["runs"]], left["records_left_out"], got["R"]["why"], states()["R"],
+                {e["key"][0] for e in jload(outp(ns, "backlog.json")).values()}) == ([5], 150, ["rerun"], "open", {"R"})
+            write(pipeline, known_breakages=[{"message": "problem RR", "label": "r", "kind": "infra"}], **gl)
+            c["GitLab: its infra rule gives one entry there"] = [e["key"] for e in jload(outp(ns, "backlog.json")).values()] == ["INFRA r"]
     finally:
         REPO = repo
+        _GITLAB.clear()
+        _GITLAB.update(saved)
         apply_parser_config(cfg)
     return c
 

@@ -346,7 +346,7 @@
     $('scans-rows').replaceChildren(...rows.map((x) => {
       const tr = document.createElement('tr');
       tr.insertCell().append(repoChip(document.createElement('span'), str(x.repo)));
-      [num(x.to_classify), num(x.candidates), str(x.until) || '—', x.dir].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i < 2) td.className = 'cd-num'; });
+      [num(x.to_classify), num(x.candidates), num(x.alerts), str(x.until) || '—', x.dir].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i < 3) td.className = 'cd-num'; });
       return tr;
     }));
   };

@@ -19,7 +19,7 @@ The scanner decides the group, not the page (`board_group` in `flaky-scan/flaky_
 - With a fix record: one card per pull request of ours, or per fix being written, in folds by the status of the pull request (section 3): WIP (none yet), Draft, Opened, Merged, Closed. A card holds the entries its pull request fixed or is to fix, open ones first ("n of m tests open" while they differ).
 - Others, counted in messages, then in tests (one broken environment can fail a thousand tests with one message; numbers in it do not count): Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (only what a record with a CI environment card fixed), Fixed elsewhere (by someone else's pull request or commit, linked when the entry records it), Open elsewhere (someone else's pull request is open: stage `already-open`), Unattributed.
 - Group not listed (open, shown only when needed): records whose group the page does not know; a warning names the group. Add it to `board/pages/index.html`.
-- Scans: per state dir, what waits for a triage (`flaky_scan.py pipe`) and the last day scanned.
+- Scans: per state dir, what waits for a triage (`flaky_scan.py pipe`: entries to classify, flaky ones with no cause, open alerts of mass failures) and the last day scanned.
 
 **An entry follows the change that fixed it** (`site_place`, for the site alone: the backlog, `next` and the gate do not read it):
 
