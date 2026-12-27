@@ -42,10 +42,12 @@
   "evidence": [
    "run 49467860803 job 152283115353 (2026-12-15), passed on a re-run",
    "run 49467944478 job 152290534129 (2026-12-15, branch 4.8), not re-run",
-   "run 50380076942 job 155431972313 (2026-12-18), passed on a re-run"
+   "run 50380076942 job 155431972313 (2026-12-18), passed on a re-run; its setup step took 5 minutes, against 15 to 92 seconds in later runs",
+   "all three: setup-php 2.40.0, PHP 8.3; its commit 24b037ecc (Retry incomplete downloads and reject truncated extension sources) is in 2.41.0",
+   "read 2026-12-27: develop has 2.41.0 since 2026-12-21, 4.8 still 2.40.0; no failure since, but 3 in three months is too rare for a week to prove anything"
   ],
-  "fix_idea": "Set fail-fast: true in the env of the setup-php step of reusable-phpunit-test.yml: the job then stops at the install, with its real error",
-  "mechanism": "setup-php prints 'Could not install oci8 on PHP 8.3.x' and goes on: the job DatabaseLive (8.3, OCI8, 8.0) runs without the extension and every test fails. It comes and goes: 2 of the 3 runs passed on a re-run of the same commit. Why the install failed is not in the log.",
+  "fix_idea": "Done on develop: setup-php 2.41.0 (codeigniter4/CodeIgniter4#10965). If it fails again with 2.41.0: fail-fast: true on the setup-php step, so that the job stops at the install and shows its error",
+  "mechanism": "Likely: a download that failed or came cut short. For PHP 8.3, setup-php builds oci8 from the php-src archive of GitHub; up to 2.40.0 it neither tried again nor checked the archive, hid the error and went on. The job DatabaseLive (8.3, OCI8, 8.0) then ran without the extension and every test failed. The log holds no error of the install, so the download itself is inferred.",
   "ticket": "",
   "title": "setup-php could not install oci8, so every test of the OCI8 job fails"
  }
