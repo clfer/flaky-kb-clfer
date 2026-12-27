@@ -48,7 +48,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "inf-01",
   "evidence": [
    "5 jobs of 5 runs, 2026-12-17..19: 154403214262 (no status), 154676675457 (504), 154676623531 (522), 154676686381 (503, through E2ETest), 155886380257 (522, master); 154676623531 green after a re-run of its run.",
    "Still on master 2026-12-25: SymfonyBridge and SymfonyFlex are the two e2e directories whose phpunit.xml names that site. No failure of SymfonyFlex in the window."
