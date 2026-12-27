@@ -1491,10 +1491,52 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "PHPStan\\Command\\ErrorFormatter\\BaselineNeonErrorFormatterIntegrationTest::testRunUnixFileWithWindowsBaseline#baed1669": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Command\\ErrorFormatter\\BaselineNeonErrorFormatterIntegrationTest::testRunWindowsFileWithUnixBaseline#baed1669": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "PHPStan\\Command\\Neon2Attributes\\Neon2AttributesMigratorTest::testSymlinkedDirectory#be21c1e0": {
   "classification_override": "real",
   "links_searched": "2026-12-19",
   "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6920 merged 2026-11-03; 4 job(s) on 2 commit(s), one branch (run 41537158642 job 125591807048). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Command\\ResultCacheInfoCommandTest::testChangedFileIsCountedAsFileToAnalyse#82da6549": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Command\\ResultCacheInfoCommandTest::testChangedLevelInvalidatesResultCache#82da6549": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Command\\ResultCacheInfoCommandTest::testHumanReadableOutput#82da6549": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Command\\ResultCacheInfoCommandTest::testResultCacheIsUsedAfterAnalysis#82da6549": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Command\\ResultCacheInfoCommandTest::testWarmAnalysisDoesNotRewriteUnchangedResultCache#82da6549": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
@@ -1689,6 +1731,18 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "PHPStan\\Parallel\\ParallelAnalyserIntegrationTest::testRun#10f03272": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Parallel\\SpawnedProcessTest::testStartupTimeoutTerminatesWorker#1a38998e": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it uses SIGTERM, which PHP on Windows does not define, so the workers and commands of these tests stop; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "PHPStan\\Reflection\\BetterReflection\\SourceLocator\\OptimizedDirectorySourceLocatorFactoryTest::testUnchangedFileIsTrustedByItsSignature#0961b3f9": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -1712,6 +1766,12 @@
   "notes": "2026-12-23: scan triage 2026-12-23: fixed by #7194 (the clock of a new file lags time() by a few ms)",
   "owner": "scan-triage",
   "status": "fixed"
+ },
+ "PHPStan\\Reflection\\ConstantToFunctionParameterMapTest::testMapIsValid#3a631cb5": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it changes how BetterReflectionProvider reads enums on PHP 8.0, the only version that fails; gone on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Arrays\\NonexistentOffsetInArrayDimFetchRuleTest::testArrayDimFetchAfterArrayKeyFirstOrLast#a020bd8c": {
   "classification_override": "real",
@@ -1973,6 +2033,12 @@
   ],
   "links_searched": "2026-12-19",
   "notes": "full analysis 2026-12-24: not flaky: the PR changes this test file; PR #6496 merged 2026-09-22; 4 job(s) on 2 commit(s), one branch (run 35633731362 job 106445911842). Inferred from the diff at the failing commit and the message.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "PHPStan\\Rules\\Properties\\TypesAssignedToPropertiesRuleTest::testBug12688#3a631cb5": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it changes how BetterReflectionProvider reads enums on PHP 8.0, the only version that fails; gone on its last commit.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
