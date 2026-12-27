@@ -1,6 +1,6 @@
 # Mass failures: one row per message, and lose no flake
 
-Plan of 2026-12-27, second version, after an independent review; the user approved building it on 2026-12-27, without asking at each step. **Where it stands: "Progress" at the end.** A **mass failure** is one problem that fails many tests of a job with the same message: an extension that did not install, a syntax error, a dead database.
+Plan of 2026-12-27, second version, after an independent review; built the same day, with the user's approval. **Where it stands: "Progress" at the end.** A **mass failure** is one problem that fails many tests of a job with the same message: an extension that did not install, a syntax error, a dead database.
 
 ## Goal
 1. The Candidates site holds and counts one row per message, not one per test that failed with it.
@@ -62,11 +62,12 @@ Three changes that go together:
 In this order, one `[T] mass: ...` commit per step here, ported later; the data of step 2 in an `[A]` commit. This file belongs to the analysis, not to the method. Every step passes the selftest and `rebuild-check` before its push.
 
 ## Progress
-For whoever takes over: read this section, then the first step not marked done. Update it in the commit that ends a step, and before any pause.
+The three steps are built, on `main` and on the site. Nothing is unfinished, no branch or worktree holds anything.
 
-- **Where:** worktree `.claude/worktrees/mass`, branch `claude/mass`, landed on `main` step by step (`git pull --no-rebase origin main && git push origin HEAD:main`, `LOCAL.md` section 3). Unfinished work is committed on that branch with a `WIP` message, squashed before it lands.
-- **Baseline to compare with:** `out/backlog.json` of the 23 directories, made by `classify` from the commit before the step, in a scratch directory. The files are derived, so any commit gives them back.
-- **Ask the user only for:** a verdict that would change outside what step 2 expects, a deletion, anything public outside this repository and its site.
+What is left, none of it started:
+- **User:** the verdict of the CI card `setup-php-oci8-install` (codeigniter4), `cause --actionable yes|no`.
+- **Next scans:** the first `/flaky-scan` that meets an alert says whether the skill's step 4 is clear. Count the uses of the trial from then (`KNOWLEDGE.md` key **Trials**).
+- **Possible, not planned:** an `infra` rule for the MongoDB Atlas Local outage would turn its 580 "real" entries into one, but two of them are ruled on a cause of flaky tests, which a CI entry cannot join.
 
 | Step | State |
 |---|---|
