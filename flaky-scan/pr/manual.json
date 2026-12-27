@@ -937,20 +937,41 @@
  "Symfony/Bundle/SecurityBundle/Tests/Functional/AccessTokenTest#c57b3c8c": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: Filesystem::remove of the kernel cache dir fails on a container file just written (still held), 4 hits on 4 PRs 10-02..10-25 (jobs 110808082893, 115725645010, 121171197569, 120782059978)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "6.4": "23cf114355f"
+   },
+   "merged_at": "2026-11-02T08:15:31Z",
+   "pr": 67778
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: Filesystem::remove of the kernel cache dir fails on a container file just written (still held), 4 hits on 4 PRs 10-02..10-25 (jobs 110808082893, 115725645010, 121171197569, 120782059978)\n2026-12-27: fixed upstream by #67778, not fix-48: two removals took the same temporary name in Filesystem::remove(); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony/Bundle/SecurityBundle/Tests/Functional/AuthenticatorTest#c57b3c8c": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: Filesystem::remove of the kernel cache dir fails on a container file just written (still held), 4 hits on 4 PRs 10-02..10-25 (jobs 110808082893, 115725645010, 121171197569, 120782059978)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "6.4": "23cf114355f"
+   },
+   "merged_at": "2026-11-02T08:15:31Z",
+   "pr": 67778
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: Filesystem::remove of the kernel cache dir fails on a container file just written (still held), 4 hits on 4 PRs 10-02..10-25 (jobs 110808082893, 115725645010, 121171197569, 120782059978)\n2026-12-27: fixed upstream by #67778, not fix-48: two removals took the same temporary name in Filesystem::remove(); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony/Bundle/SecurityBundle/Tests/Functional/SecurityTest#3889718d": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: FilesystemIterator on a profiler subdir of the cache dir being removed (pending delete), job 121752849440",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "6.4": "23cf114355f"
+   },
+   "merged_at": "2026-11-02T08:15:31Z",
+   "pr": 67778
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: FilesystemIterator on a profiler subdir of the cache dir being removed (pending delete), job 121752849440\n2026-12-27: fixed upstream by #67778, not fix-48: two removals took the same temporary name in Filesystem::remove(); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Form\\EntityExistsTypeGuesserTest::testChoicesAreTheDistinctValuesOfTheField#6a134398": {
   "classification_override": "real",
@@ -6136,9 +6157,16 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#ebd4e8b5": {
   "cause": "httpclient-amp-backpressure-release-idle",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "456835f3426"
+   },
+   "merged_at": "2026-12-23T20:44:10Z",
+   "pr": 70072
+  },
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: HttpClient Amp backpressure timing on Windows x86 (job 145608305769); same family as sig 854d9dfa, fix-36 #68672 open; unrelated to the PR diff",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: HttpClient Amp backpressure timing on Windows x86 (job 145608305769); same family as sig 854d9dfa, fix-36 #68672 open; unrelated to the PR diff\n2026-12-27: covered by fix-55-82 (2 s limit raised to 30 s); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureWhileOtherFibersRun#263da791": {
   "fixed_by": {
@@ -6337,6 +6365,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testEndOfResponseIsNotDelayed#2a89d83a": {
   "cause": "httpclient-amp-windows-loop-stalls",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -6348,8 +6383,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-28; watch after #68672",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-28; watch after #68672\n2026-12-27: covered by fix-41 (tagged transient-on-windows); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed#2a89d83a": {
   "board": "fix-36",
@@ -6545,8 +6580,7 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testMaxDuration#2a89d83a": {
-  "cause": "httpclient-amp-windows-loop-stalls",
-  "classification_override": "flaky",
+  "classification_override": "unknown",
   "links": [
    {
     "date": "2022-09-12",
@@ -6558,7 +6592,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-10-19; watch after #68672\n2026-12-10: analysis 2 2026-12-10: Single hit, PR 'kernel-shutdown-gc-threshold' (unrelated), Windows x86: max_duration 0.1 s stream returned only after 10.3 s; same Amp Windows loop-stall family (inherited test not tagged transient-on-windows).",
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-10-19; watch after #68672\n2026-12-10: analysis 2 2026-12-10: Single hit, PR 'kernel-shutdown-gc-threshold' (unrelated), Windows x86: max_duration 0.1 s stream returned only after 10.3 s; same Amp Windows loop-stall family (inherited test not tagged transient-on-windows).\n2026-12-27: left out of fix-41: its one failure is of 2026-10-19 and the tag is not on this test; watch for a repeat",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBlockingStream#9388e36c": {
@@ -7073,6 +7107,13 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#4d1d6988": {
   "cause": "httpclient-released-contracts-margin",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "092240262d0"
+   },
+   "merged_at": "2026-12-24T16:14:31Z",
+   "pr": 70169
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -7124,9 +7165,9 @@
    }
   ],
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: low-deps, not a restart race; see the cause",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: the test server refuses or drops the connection right after TestHttpServer::start() saw it ready (Amp v4 low-deps: connection refused on 8067/8077); mechanism unconfirmed\n2026-12-23: fix-55: low-deps, not a restart race; see the cause\n2026-12-27: covered by fix-58 (skipped when the installed test server lacks the slower route); every failure is on a commit without it",
   "owner": "symfony-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "links": [
@@ -11375,9 +11416,16 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#81f84ab5": {
   "cause": "mime-pgp-gpg-corrupted-protection",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: \"gpg: signing failed: Corrupted protection\", job 151741797941 (8.3, 12-14, unit 8.4 low-deps) log l.5811, PgpSigner.php:54",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: \"gpg: signing failed: Corrupted protection\", job 151741797941 (8.3, 12-14, unit 8.4 low-deps) log l.5811, PgpSigner.php:54\n2026-12-27: covered by fix-34 (batch import of the key); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "board": "fix-34",
@@ -11388,9 +11436,16 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#0c347085": {
   "cause": "mime-pgp-gpg-corrupted-protection",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-22",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: gpg --decrypt \"Corrupted protection\", job 150115478386 (8.3, 12-11, Windows x86) log l.2938, PgpTestingProcess.php:105 via :82",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: gpg --decrypt \"Corrupted protection\", job 150115478386 (8.3, 12-11, Windows x86) log l.2938, PgpTestingProcess.php:105 via :82\n2026-12-27: covered by fix-34 (batch import of the key); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#6b41b967": {
   "board": "fix-34",
@@ -13889,8 +13944,15 @@
  },
  "src/Symfony/Component/HttpClient/Response/StreamWrapper.php:188#504d2e5f": {
   "cause": "httpclient-amp-backpressure-release-idle",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: job 145608305769 (8.2, 12-05): stray Idle timeout on :8067/body from StreamWrapper.php:188 in the job where testBackpressureReleasesAResponseWhenAnotherResponseIsSelected failed",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "456835f3426"
+   },
+   "merged_at": "2026-12-23T20:44:10Z",
+   "pr": 70072
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: job 145608305769 (8.2, 12-05): stray Idle timeout on :8067/body from StreamWrapper.php:188 in the job where testBackpressureReleasesAResponseWhenAnotherResponseIsSelected failed\n2026-12-27: covered by fix-55-82 (2 s limit raised to 30 s); every failure is on a commit without it",
+  "status": "fixed"
  },
  "src/Symfony/Component/HttpClient/Tests/HttpClientTraitTest.php:162#dbe703fd": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: watch: fopen(): SSL: Connection reset by peer on Linux deps jobs 101475769406 (09-06) and 106195174460 (09-21), 8.2; external TLS fetch likely, line not checked at SHA",
@@ -13942,32 +14004,67 @@
  "src/Symfony/Component/Process/Tests/ProcessTest.php:220#6977aa20": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: unlink(...\\Temp\\sf_9804.tmp): Resource temporarily unavailable, job 112681226456 (8.1, 10-07, Windows x86 minimal-exts)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "6.4": "b76f5632a82"
+   },
+   "merged_at": "2026-10-07T05:26:39Z",
+   "pr": 66668
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: unlink(...\\Temp\\sf_9804.tmp): Resource temporarily unavailable, job 112681226456 (8.1, 10-07, Windows x86 minimal-exts)\n2026-12-27: fixed upstream by #66668, not fix-48: the marker is unlinked after the child stopped; every failure is on a commit without it",
+  "status": "fixed"
  },
  "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:547#845f17da": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "21898d2638a"
+   },
+   "merged_at": "2026-12-05T07:18:55Z",
+   "pr": 68748
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run\n2026-12-27: fixed by fix-35, not fix-48: the 8.2 merge-up of #68748 replaced tempnam() + unlink() + mkdir() in this test; every failure is on a commit without it",
+  "status": "fixed"
  },
  "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:548#845f17da": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "21898d2638a"
+   },
+   "merged_at": "2026-12-05T07:18:55Z",
+   "pr": 68748
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run\n2026-12-27: fixed by fix-35, not fix-48: the 8.2 merge-up of #68748 replaced tempnam() + unlink() + mkdir() in this test; every failure is on a commit without it",
+  "status": "fixed"
  },
  "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:573#be21c1e0": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "21898d2638a"
+   },
+   "merged_at": "2026-12-05T07:18:55Z",
+   "pr": 68748
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run\n2026-12-27: fixed by fix-35, not fix-48: the 8.2 merge-up of #68748 replaced tempnam() + unlink() + mkdir() in this test; every failure is on a commit without it",
+  "status": "fixed"
  },
  "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:574#0190a969": {
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "21898d2638a"
+   },
+   "merged_at": "2026-12-05T07:18:55Z",
+   "pr": 68748
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run\n2026-12-27: fixed by fix-35, not fix-48: the 8.2 merge-up of #68748 replaced tempnam() + unlink() + mkdir() in this test; every failure is on a commit without it",
+  "status": "fixed"
  },
  "src/Symfony/Component/Runtime/Tests/phpt/application.phpt#208314a1": {
   "classification_override": "infra",

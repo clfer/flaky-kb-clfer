@@ -1597,9 +1597,9 @@
   "notes": "2026-12-10: re-scan triage 2026-12-10: same low-deps 8.3 run and verdict as testAssertQueuedMessageCountRejectsAnUnknownMessageClass"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown#b779733e": {
-  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "unknown",
   "links_searched": "2026-12-09",
-  "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail\n2026-12-10: analysis 2026-12-10 no cause: single run, MockClock test, mechanism unknown, no repeat\n2026-12-10: analysis 2 2026-12-10 watch: Test added by #66843 (2026-10-12 13:38); failed once at 13:46 on low-deps only (second run after ensureKernelShutdown got 0 items), never again. Decides: run it on 8.2 low-deps (prefer-lowest) at 0fb88c43; fails every time means real.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; low-deps run 5 min after #66843 installed symfony/scheduler split 65868d8 without the kernel.test_state tag on cache.scheduler, so the pool survived ensureKernelShutdown\n2026-12-22: not covered by fix-53: #66843 was in a push of its own 3 min earlier, plain split lag",
+  "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail\n2026-12-10: analysis 2026-12-10 no cause: single run, MockClock test, mechanism unknown, no repeat\n2026-12-10: analysis 2 2026-12-10 watch: Test added by #66843 (2026-10-12 13:38); failed once at 13:46 on low-deps only (second run after ensureKernelShutdown got 0 items), never again. Decides: run it on 8.2 low-deps (prefer-lowest) at 0fb88c43; fails every time means real.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; low-deps run 5 min after #66843 installed symfony/scheduler split 65868d8 without the kernel.test_state tag on cache.scheduler, so the pool survived ensureKernelShutdown\n2026-12-22: not covered by fix-53: #66843 was in a push of its own 3 min earlier, plain split lag\n2026-12-27: left out of fix-53: the sibling package lagged in the split of another branch or of an earlier push, which later pushes clear; no fix is proportionate, watch for a repeat",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#17fe69cd": {
@@ -1724,10 +1724,9 @@
   "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAllowIfDeniedOnTheScopesItsChecksRequire#5c86c8b0": {
-  "cause": "deps-job-sibling-split-lag",
-  "classification_override": "flaky",
+  "classification_override": "unknown",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split\n2026-12-27: left out of fix-53: the sibling package lagged in the split of another branch or of an earlier push, which later pushes clear; no fix is proportionate, watch for a repeat",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -3427,6 +3426,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testMaxConnectDurationPreservesAsync#55c4d9ee": {
   "cause": "httpclient-amp-windows-loop-stalls",
+  "fixed_by": {
+   "commits": {
+    "8.1": "70459cbde6c"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-11-13",
@@ -3437,9 +3443,9 @@
     "title": "[HttpClient] Let the test suite run on another port so that several runs can work in parallel"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: 2026-12-10 fix-41 step 0-1: DNS fallback refuted (0/6 failing logs carry the amphp/dns warning; amphp/dns v2 loads the Windows config once, async). Starved test process under windows.yml's concurrent HttpClient + 12-suite layout; CPU contention reproduces the message on Amp v4 and v5. testTimeoutOnInitialize failures returned when #68514 removed #66077's tag (8.x: 7.5% -> ~0% -> 2.5%). 7.4 never fails (open). No deterministic fix; tag route waits for the user.\n2026-12-10: 2026-12-10 fix-41: left out of the 7.4 tag PR (test exists from 8.1 only; 4 hits); same starvation family, watch.",
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: 2026-12-10 fix-41 step 0-1: DNS fallback refuted (0/6 failing logs carry the amphp/dns warning; amphp/dns v2 loads the Windows config once, async). Starved test process under windows.yml's concurrent HttpClient + 12-suite layout; CPU contention reproduces the message on Amp v4 and v5. testTimeoutOnInitialize failures returned when #68514 removed #66077's tag (8.x: 7.5% -> ~0% -> 2.5%). 7.4 never fails (open). No deterministic fix; tag route waits for the user.\n2026-12-10: 2026-12-10 fix-41: left out of the 7.4 tag PR (test exists from 8.1 only; 4 hits); same starvation family, watch.\n2026-12-27: covered by fix-41 (tagged transient-on-windows); every failure is on a commit without it",
   "owner": "fix-41",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBlockingStream#9388e36c": {
   "links": [
@@ -5315,10 +5321,9 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testRequestPayloadWithManyInvalidItemsReportsTheFirstErrors#b779733e": {
-  "cause": "deps-job-sibling-split-lag",
-  "classification_override": "flaky",
+  "classification_override": "unknown",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split\n2026-12-27: left out of fix-53: the sibling package lagged in the split of another branch or of an earlier push, which later pushes clear; no fix is proportionate, watch for a repeat",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -5549,10 +5554,9 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\HttpCacheTest::testQueryWithMorePairsThanMaxInputVarsIsNotStoredForAnotherQuery#9388e36c": {
-  "cause": "deps-job-sibling-split-lag",
-  "classification_override": "flaky",
+  "classification_override": "unknown",
   "links_searched": "2026-12-22",
-  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
+  "notes": "2026-12-22: re-scan triage 2026-12-22: only low-deps and high-deps jobs, on the pushes of 12-16 05:46Z (08de4ea9e2, 42f2a2a512, 74988c8725, bf1bb24e4e) or 07:49Z (7fc62a03bb); green from 07:44Z on\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split\n2026-12-27: left out of fix-53: the sibling package lagged in the split of another branch or of an earlier push, which later pushes clear; no fix is proportionate, watch for a repeat",
   "owner": "symfony-triage",
   "status": "triaged"
  },
@@ -7693,9 +7697,16 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testBccRecipientKeyIdIsHiddenByDefault#6b41b967": {
   "cause": "mime-pgp-gpg-corrupted-protection",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: gpg \"Corrupted protection\" decrypting with the test key",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: gpg \"Corrupted protection\" decrypting with the test key\n2026-12-27: covered by fix-34 (batch import of the key); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testBccRecipientKeyIdIsHiddenWhenTheMessageWasSignedFirst#0e282aff": {
   "board": "fix-34",
@@ -7777,9 +7788,16 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#6b41b967": {
   "cause": "mime-pgp-gpg-corrupted-protection",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: same gpg \"Corrupted protection\" as testBccRecipientKeyIdIsHiddenByDefault",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: same gpg \"Corrupted protection\" as testBccRecipientKeyIdIsHiddenByDefault\n2026-12-27: covered by fix-34 (batch import of the key); every failure is on a commit without it",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#0e282aff": {
   "board": "fix-34",
@@ -8404,7 +8422,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports#58675804": {
-  "cause": "deps-job-sibling-split-lag",
+  "classification_override": "unknown",
   "links": [
    {
     "date": "2026-11-06",
@@ -8415,7 +8433,7 @@
     "title": "[PropertyInfo] Fix resolving the PHPDoc types of trait methods and of classes using traits"
    }
   ],
-  "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single run, cause unconfirmed\n2026-12-10: analysis 2 2026-12-10 watch: Flaky (attempt 2 green, sha 4ba61fea, high-deps): 'dummy' resolved to DummyInAnotherNamespace at PhpStanExtractorTest:533, test added by #67948 the same hour; mechanism unproven. Decides: loop the test 30x on 8.1 high-deps; a failure points at import caching.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; high-deps run of merge-up 4ba61fea installed symfony/type-info 8.2.x-dev 66ef161, without the TypeContextFactory change of that merge-up\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split",
+  "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single run, cause unconfirmed\n2026-12-10: analysis 2 2026-12-10 watch: Flaky (attempt 2 green, sha 4ba61fea, high-deps): 'dummy' resolved to DummyInAnotherNamespace at PhpStanExtractorTest:533, test added by #67948 the same hour; mechanism unproven. Decides: loop the test 30x on 8.1 high-deps; a failure points at import caching.\n2026-12-16: re-scan triage 2026-12-15: cause deps-job-sibling-split-lag; high-deps run of merge-up 4ba61fea installed symfony/type-info 8.2.x-dev 66ef161, without the TypeContextFactory change of that merge-up\n2026-12-22: not covered by fix-53: the lagging sibling comes from another branch's split\n2026-12-27: left out of fix-53: the sibling package lagged in the split of another branch or of an earlier push, which later pushes clear; no fix is proportionate, watch for a repeat",
   "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#98f162cf": {
