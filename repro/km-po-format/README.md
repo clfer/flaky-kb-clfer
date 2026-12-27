@@ -1,4 +1,4 @@
-# pma-07: CI step `scripts/generate-mo` (`po/km.po`)
+# pma-07, pma-07-master: CI step `scripts/generate-mo` (`po/km.po`)
 
 - Board record: `pma-07` · entry id: none (the scan had not seen these runs) · repository: `phpmyadmin/phpmyadmin` · base branch: `QA_5_2`
 - Not a flaky test: from 2026-12-26, every job that generates the translations stops before its tests. First seen in the checks of phpmyadmin/phpmyadmin#20737, e.g. [PHP 8.1 with PHPUnit 10](https://github.com/phpmyadmin/phpmyadmin/actions/runs/51951815033/job/160625187041):
@@ -31,10 +31,22 @@ The PHP images have no gettext:
 ## Fix and verification
 Put `fuzzy` back on the two entries and keep the texts. Users see the two strings in English, as before. A maintainer marked 20 Tamil entries (48d84d5cdc, 2025-01-27) and one Uyghur entry (a2e0282658, through Weblate, 2026-11-03) as fuzzy after format errors, both on `QA_5_2`. Unit suite on PHP 8.4 with the compiled translations: 3348 tests, no failure, 57 skipped. Independent review: GREEN on 08a72e96f5.
 
-`master` has the same break in `resources/po/km.po` (1433a64502), not fixed by this branch: phpmyadmin/phpmyadmin#20738 and #20739 fail there for that reason.
+## `master` (pma-07-master)
+Same break in `resources/po/km.po`, from 1433a64502; phpmyadmin/phpmyadmin#20738 and #20739 fail there for that reason. The script is `bin/generate-mo`, 97 languages. Same fix, own branch: the two files have different paths, so the merges of `QA_5_2` do not carry it.
+
+| Commit | Result |
+|---|---|
+| 1433a64502^ | exit 0 |
+| `master` at 5ae9073ce2 | exit 1, the CI message (lines 1264 and 1484) |
+| fix-km-po-format-master b3df16f6cb | exit 0 |
+| the fix, with either mark or another Khmer placeholder removed | exit 1 |
+
+Unit suite on PHP 8.4 (`memory_limit=-1`): 5811 tests, no failure, 49 skipped. Independent review: GREEN on b3df16f6cb.
+
+## Still red after the fix on `QA_5_2`
 
 The PHP 7.2, build-release and analyse-php jobs of `QA_5_2` already failed before 5e3cb155fe for other reasons (phpmyadmin/phpmyadmin#20736).
 
 ## Links
 - Pattern row: `targets/phpmyadmin/PATTERNS.md`, `a format specification for argument 1 doesn't exist in 'msgstr'`
-- PR: not opened yet
+- PR: phpmyadmin/phpmyadmin#20744 (`QA_5_2`); `master` not opened yet
