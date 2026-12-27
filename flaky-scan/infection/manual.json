@@ -185,12 +185,6 @@
   "owner": "scan-triage",
   "status": "triaged"
  },
- "Infection/Tests/Git/CommandLineGitIntegrationTest#b3a4a163": {
-  "classification_override": "real",
-  "notes": "2026-12-26: triage 2026-12-26: not a failure: PHPUnit lists the class under \"There was 1 skipped test suite\", a section the scanner does not know. The class is skipped when the clone is too shallow.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
  "Infection\\Tests\\BenchmarkSmokeTest::test_all_the_benchmarks_can_be_executed@MutationGenerator#44aa06c7": {
   "classification_override": "real",
   "links": [
