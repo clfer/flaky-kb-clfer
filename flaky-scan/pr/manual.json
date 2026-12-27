@@ -9702,6 +9702,13 @@
   "board": "fix-63",
   "cause": "lock-expiring-trait-2s-ttl-stall",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "d0e8879faad"
+   },
+   "merged_at": "2026-12-26T14:48:18Z",
+   "pr": 70207
+  },
   "links": [
    {
     "date": "2018-09-05",
@@ -9714,7 +9721,7 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged fix-24; watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c\n2026-12-24: fix-63: the stall is the SQLite file commit (journal and flushes), up to 3.5 s measured on Windows; fix = no flush and in-memory journal in getStore(), repro/lock-expiring-ttl",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration#bcce262e": {
   "board": "fix-24",
@@ -9910,6 +9917,13 @@
   "board": "fix-63",
   "cause": "lock-expiring-trait-2s-ttl-stall",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "d0e8879faad"
+   },
+   "merged_at": "2026-12-26T14:48:18Z",
+   "pr": 70207
+  },
   "links": [
    {
     "date": "2018-09-05",
@@ -9922,7 +9936,7 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: fix-24 (on-hold): Lock store TTL family, testRefreshLock unchanged upstream; watch\n2026-12-10: analysis 2026-12-10: covered by fix-24\n2026-12-24: earlier attempt fix-24, released: testSetExpiration was fixed upstream (6a86df90c, TTL 1 s to 10 s), but testExpiration and testRefreshLock keep a 2 s TTL and failed again after b78cc10dc (2026-11-16) capped the Windows parallelism; that was the condition set to reopen. Idea not tried: larger TTLs, as in 6a86df90c\n2026-12-24: fix-63: the stall is the SQLite file commit (journal and flushes), up to 3.5 s measured on Windows; fix = no flush and in-memory journal in getStore(), repro/lock-expiring-ttl",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
   "board": "fix-24",
