@@ -2513,14 +2513,25 @@ def save_manual(args, backlog):
 
 
 def known_breakages(recs, scan, passed):
-    """The records with the ones scan.json `known_breakages` explains given its key: [{"job": regex, "branch": regex of the
-    whole target branch (the run's own when it has none), "label"}]. Only a job that names no test and that no attempt
-    passed; failures.jsonl keeps the record as parsed, so a rule removed gives the job back."""
+    """The records with the ones scan.json `known_breakages` explains given its key: [{"message": regex, "job": regex,
+    "branch": regex of the whole target branch (the run's own when it has none), "label"}]. With a `message`: a failed test
+    whose excerpt matches it, so that an environment that fails a thousand tests gives one entry; `job` and `branch` are
+    optional. Without: a job that names no test, both required. Never a job that an attempt passed; failures.jsonl keeps
+    the record as parsed, so a rule removed gives it back."""
     rules = scan.get("known_breakages") or []
+
+    def explains(b, r):
+        if b.get("message"):
+            if r["kind"] != "test" or not re.search(b["message"], r.get("excerpt") or ""):
+                return False
+        elif r["kind"] != "unattributed":
+            return False
+        job, branch = (b.get("job", ""), b.get("branch", ".*")) if b.get("message") else (b["job"], b["branch"])
+        return bool(re.search(job, r["job"]) and re.fullmatch(branch, r.get("base") or r.get("branch") or "")
+                    and not passed_on_rerun(r, passed))
     out = []
     for r in recs:
-        hit = next((b for b in rules if r["kind"] == "unattributed" and not passed_on_rerun(r, passed)
-                    and re.search(b["job"], r["job"]) and re.fullmatch(b["branch"], r.get("base") or r.get("branch") or "")), None)
+        hit = next((b for b in rules if explains(b, r)), None)
         out.append({**r, "key": f"BREAKAGE {hit['label']}", "kind": "breakage", "sig": sig_of("breakage", "")} if hit else r)
     return out
 
@@ -8565,6 +8576,14 @@ def selftest_broken_runs():
             c["0 turns it off"] = set("BCJKLMN") <= set(bl) and br["runs"] == []
             bl, br = classify_with()
             c["absent: the default limit"] = br["limit"] == BROKEN_RUN_MAX_ENTRIES and br["runs"] == []
+            rule = {"message": "^boom$", "branch": "x:feat", "label": "no ext"}
+            bl, br = classify_with(broken_run_max_entries=2, known_breakages=[rule])
+            b = bl.get("B", {})  # keyed on the first letter: `BREAKAGE no ext`
+            c["a known breakage by message gives one entry, on its branch only"] = (
+                b.get("key"), b.get("classification"), len(b.get("occurrences", []))) == ("BREAKAGE no ext", "real", 1) and "C" not in bl
+            c["the run it explains is no longer broken"] = [r["run_id"] for r in br["runs"]] == [5, 11]
+            bl, br = classify_with(known_breakages=[dict(rule, message="bang")])
+            c["another message is not taken"] = set("ABC") <= set(bl) and bl["B"]["key"] == "B::t"
     finally:
         REPO = repo
         apply_parser_config(cfg)
