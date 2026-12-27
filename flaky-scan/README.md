@@ -96,6 +96,8 @@ An alert is a question, never a verdict: a dependency released in between, or a 
 
 Not seen: a failure with no re-run on a branch that is not maintained, or with no later run yet; on a maintained branch, one that lasts two runs, or whose neighbour is red for another reason (a break that a later commit mends looks the same); fewer than 20 methods; a message that differs from test to test. On GitHub, a re-run counts when the whole run went green.
 
+**A `wontfix` that keeps failing** is an alert too: a flaky or unsorted test with status `wontfix` and no recorded fix that failed in 3 runs or more on a UTC day after its ruling (`ruled_on` in `manual.json`, set by `annotate`). The ruling may rest on "it did not come back". `alerts` lists it after the mass failures, and `pipe` counts it. Two ways out, both by `annotate`: lift the verdict (`--status triaged --cause …`), or `--status wontfix` once more with a note, which starts the count again from today.
+
 ### Lookups (`seen`)
 ```bash
 python3 flaky_scan.py --dir symfony seen --run 45144322785      # in runs.jsonl? which entries did it produce?

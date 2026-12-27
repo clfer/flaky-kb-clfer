@@ -162,8 +162,9 @@ DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained bra
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
 # Manual fields (set with annotate/link/backfill; stored in manual.json and copied into backlog.json by classify).
-MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_by", "board", "cause")
+MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_by", "board", "cause", "ruled_on")
 MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
+# ruled_on: the UTC day of a `wontfix`, set by annotate, never typed (wontfix_repeats)
 # manual.json (one object per entry id, defaults left out): MANUAL_FIELDS + search links + links_searched (UTC date of
 # the last `link` search of the entry: an entry whose search found nothing is not searched again, `link --refresh`
 # does) + fix_check.regressed_runs of the commit check (it needs an upstream clone to recompute; open_branches and the
@@ -181,7 +182,7 @@ CAUSE_SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
 # never written to this directory's manual.json; an annotate that changes one of them makes them all its own.
 # The sibling's causes.json is read under this directory's (load_causes), so an inherited cause keeps its card.
 DECISION_FIELDS = ("status", "classification_override", "fixed_by", "board", "cause")
-INHERIT_FIELDS = DECISION_FIELDS + ("owner",)
+INHERIT_FIELDS = DECISION_FIELDS + ("owner", "ruled_on")
 # actionable*: the verdict of a CI environment card (`cause --actionable`); actionable_on is set by the command, never typed.
 ACTIONABLE_FIELDS = ("actionable", "actionable_by", "actionable_why", "actionable_on")
 CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket") + ACTIONABLE_FIELDS
@@ -2141,6 +2142,24 @@ def alert_states(args):
     return out
 
 
+WONTFIX_REPEAT_RUNS = 3  # runs after the day of a `wontfix` that ask for a second look at it
+
+
+def wontfix_repeats(backlog):
+    """The flaky or unsorted tests ruled `wontfix` that failed in WONTFIX_REPEAT_RUNS runs or more on a UTC day strictly after
+    `ruled_on`, the most runs first: [{id, ruled_on, runs, last_seen}]. The ruling may say "it does not come back". Not one with
+    a recorded fix (fix_check follows it), nor one with no `ruled_on`."""
+    out = []
+    for eid, e in backlog.items():
+        if (e.get("status") != "wontfix" or not e.get("ruled_on") or e["kind"] != "test" or e.get("fixed_by")
+                or (e.get("classification_override") or e["classification"]) not in LINK_CLASSES):
+            continue
+        since = {o["run_id"]: o["date"][:10] for o in e["occurrences"] if (o.get("date") or "")[:10] > e["ruled_on"]}
+        if len(since) >= WONTFIX_REPEAT_RUNS:
+            out.append({"id": eid, "ruled_on": e["ruled_on"], "runs": sorted(since), "last_seen": max(since.values())})
+    return sorted(out, key=lambda a: (-len(a["runs"]), a["id"]))
+
+
 def cmd_alerts(args):
     """Print the open alerts of the state directory (--all: every one), or close one: --close SIG --why ... --by ..."""
     alerts = alert_states(args)
@@ -2159,7 +2178,13 @@ def cmd_alerts(args):
     for a in shown:
         print(f"{a['sig']} | {a['state']} | {' + '.join(a['why'])} | up to {a['tests']} tests a job | {a['first_seen']}..{a['last_seen']} | "
               f"{len(a['runs'])} runs ({', '.join(map(str, a['runs'][:5]))}) | {', '.join(a['branches'][:3])} | {a['message']}")
-    print(f"alerts: {len(shown)} shown, {sum(a['state'] == 'open' for a in alerts)} open of {len(alerts)}", file=sys.stderr)
+    again = wontfix_repeats(jload(outp(args, "backlog.json"), {}) or {})
+    for a in again:
+        print(f"wontfix | open | {a['id']} | {len(a['runs'])} runs since {a['ruled_on']}, the last on {a['last_seen']} "
+              f"({', '.join(map(str, a['runs'][-3:]))})")
+    print(f"alerts: {len(shown)} shown, {sum(a['state'] == 'open' for a in alerts)} open of {len(alerts)}"
+          + (f"; {len(again)} wontfix that failed again: lift the verdict, or annotate --status wontfix once more" if again else ""),
+          file=sys.stderr)
 
 
 def mass_reason(free, rules, manual=None):
@@ -2662,8 +2687,6 @@ def cmd_classify(args):
         for key, ids in sorted(hidden.items()):
             print(f"warning: the known breakage `{key}` covers {len(ids)} entries that have a decision (kept in manual.json, "
                   f"shown nowhere): {', '.join(sorted(ids)[:3])}", file=sys.stderr)
-    if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
-        CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     limit = int(scan.get("broken_run_max_entries", BROKEN_RUN_MAX_ENTRIES) or 0)
     broken = broken_runs(recs, limit, maintained, passed)
@@ -3457,6 +3480,7 @@ def cmd_annotate(args):
     was = {f: json.dumps(e.get(f), sort_keys=True) for f in INHERIT_FIELDS}
     if args.status:
         e["status"] = args.status
+        e["ruled_on"] = time.strftime("%Y-%m-%d", time.gmtime()) if args.status == "wontfix" else ""
     if args.owner is not None:
         e["owner"] = args.owner
     if args.override is not None:
@@ -5413,7 +5437,7 @@ def all_pipes(dirs, held=False):
 def pipe_counts(args):
     """out/backlog.json -> {to_classify, candidates, alerts, until, scanned_at}: what waits for a triage in this state dir (the site's Scans table;
     the board reads repo_pipes). Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
-    with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed. alerts: the open ones (alert_states)."""
+    with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed. alerts: the open ones (alert_states, wontfix_repeats)."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
     causes = load_causes(args)
@@ -5428,7 +5452,7 @@ def pipe_counts(args):
     noise = single_branch_noise(items, passed_ids(load_ledger(args), load_allruns(args)),
                                 int(scan.get("candidate_min_branches") or 0), maintained)
     listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise}
-    n = {"to_classify": 0, "candidates": 0, "alerts": sum(a["state"] == "open" for a in alert_states(args))}
+    n = {"to_classify": 0, "candidates": 0, "alerts": sum(a["state"] == "open" for a in alert_states(args)) + len(wontfix_repeats(backlog))}
     for eid in listed:
         e = backlog[eid]
         cls, status = e.get("classification_override") or e["classification"], e.get("status", "new")
@@ -8578,6 +8602,7 @@ def cmd_selftest(args):
              "pages": selftest_pages,
              "broken_runs": selftest_broken_runs,
              "mass_alerts": selftest_mass_alerts,
+             "wontfix_repeats": selftest_wontfix_repeats,
              "claim": selftest_claim,
              "close": selftest_close,
              "gitlab": selftest_gitlab,
@@ -9024,6 +9049,63 @@ def selftest_mass_alerts():
         REPO = repo
         _GITLAB.clear()
         _GITLAB.update(saved)
+        apply_parser_config(cfg)
+    return c
+
+
+def selftest_wontfix_repeats():
+    """A `wontfix` that keeps failing is an alert, and classify leaves the parser settings alone: {check: passed}."""
+    global REPO
+    import contextlib
+    import io
+    c, repo, cfg = {}, REPO, dict(CFG)
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    try:
+        with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()) as err:
+            ns = argparse.Namespace(dir=sd, repo=None, kb=None, strict=False, full=True, parse_cache=False)
+            jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20", "maintained_branches": ["dev"]})
+            runs = [(n, f"2026-11-{day:02}") for n, day in enumerate((3, 10, 10, 11, 12, 13), 1)]
+            with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps({"run_id": n, "branch": "dev", "workflow": "u.yml", "sha": f"s{n}", "date": day, "event": "push",
+                                         "conclusion": "failure", "failed_job_ids": [n * 10], "parsed_job_ids": [n * 10]}) + "\n"
+                             for n, day in runs)
+            with open(os.path.join(sd, "failures.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps({"key": "A::t", "kind": "test", "section": "failure", "component": None, "excerpt": "slow",
+                                         "job_id": n * 10, "run_id": n, "job": "Unit", "branch": "dev", "workflow": "u.yml", "sha": f"s{n}",
+                                         "date": day, "event": "push"}) + "\n" for n, day in runs)
+            load_repo_config(ns)
+            before = json.dumps(CFG, sort_keys=True)
+            cmd_parse(ns)
+            cmd_classify(ns)
+            c["maintained_branches is in the parser settings from the load on: the parse cache's key does not change"] = (
+                CFG["maintained_branches_regex"] == "^(dev)$" and json.dumps(CFG, sort_keys=True) == before)
+            eid = f"A::t#{sig_of('test', 'slow')}"
+
+            def rule(**m):
+                jdump(os.path.join(sd, "manual.json"), {eid: {"classification_override": "flaky", "status": "wontfix", **m}})
+                return [(a["id"], a["runs"], a["last_seen"]) for a in wontfix_repeats(jload(outp(ensured(), "backlog.json")))]
+
+            def ensured():
+                ensure_out(ns)
+                return ns
+            c["3 runs on a later day: an alert, counted"] = (rule(ruled_on="2026-11-10"), pipe_counts(ns)["alerts"]) == (
+                [(eid, [4, 5, 6], "2026-11-13")], 1)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                cmd_alerts(argparse.Namespace(**vars(ns), all=False, close=None, why=None, by=None))
+            c["`alerts` lists it, and says what to do"] = eid in out.getvalue() and "lift the verdict" in err.getvalue()
+            c["2 runs, no day, a recorded fix, another status or a real one: none"] = [rule(**m) for m in (
+                {"ruled_on": "2026-11-11"}, {}, {"ruled_on": "2026-11-01", "fixed_by": {"pr": 1}},
+                {"ruled_on": "2026-11-01", "status": "triaged"}, {"ruled_on": "2026-11-01", "classification_override": "real"})] == [[]] * 5
+            rule(ruled_on="2026-11-01")
+
+            def annotate(status):
+                cmd_annotate(argparse.Namespace(**vars(ns), match="A::t", all_sigs=False, status=status, owner=None, override=None, notes=None,
+                                                append_notes=None, board=None, cause=None, fixed_by=None, merged_at=None, fix_commit=None))
+                return jload(os.path.join(sd, "manual.json"))[eid].get("ruled_on")
+            c["ruled once more: today's day, no alert; another status: no day"] = (
+                annotate("wontfix"), pipe_counts(ns)["alerts"], annotate("not-flaky")) == (today, 0, None)
+    finally:
+        REPO = repo
         apply_parser_config(cfg)
     return c
 
@@ -10917,6 +10999,9 @@ def load_repo_config(args):
     GITLAB.clear()
     GITLAB.update(gitlab)
     apply_parser_config(scan.get("parser") or {})
+    if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
+        # here, never later: CFG is part of the parse cache's key, so a value set after a parse makes the next one read every log
+        CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
 
 
 def apply_parser_config(block):

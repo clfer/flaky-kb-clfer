@@ -68,6 +68,7 @@ What: the entries of class `unknown` and status `new` that the candidates list (
    - An environment that comes and goes: a `known_breakages` rule of kind `infra` in `scan.json`, then `annotate` its one entry with the cause of its CI card.
    - A flaky cause in the tests or the product: `--override flaky` on its entries, as in step 3; the analysis names the cause.
    - A break that a commit or a dependency mended, or a problem already on file. Ruling its entries `not-flaky` does not close the alert: `alerts --close <sig> --by scan-triage --why '…'`, naming the commit, the pull request or the cause.
+   - A line `wontfix | open`: a test ruled `wontfix` that keeps failing. Read its note against the new failures: lift the verdict when its reason no longer holds, else `annotate --status wontfix` once more, with a note that says why.
 5. `all`, then commit what changed among `manual.json`, `causes.json`, `alerts.json` and `scan.json`. `to_classify` and `alerts` are 0, or the reply says why not.
 
 ### Analysis
