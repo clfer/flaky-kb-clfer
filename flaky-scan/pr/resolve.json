@@ -5917,5 +5917,152 @@
   "run_id": 51996801742,
   "source": "full log",
   "workflow": "windows.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/doctrine-message-headers",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 160998061284,
+  "lines": [
+   "KO src\\Symfony/Component/Routing"
+  ],
+  "log_host": null,
+  "run_id": 52068634778,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/remove-link-slash",
+  "fetch": "gh api ok",
+  "job": "Integration (8.2)",
+  "job_id": 161006782907,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52071381931,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/native-body-read-failure",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 161019809555,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52075493445,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/lock-retry-lifetime",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 161025043429,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52077142156,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/sqs-case-reserved",
+  "fetch": "gh api ok",
+  "job": "unit (8.5)",
+  "job_id": 161029197529,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52078428622,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/semaphore-redis-expiration",
+  "fetch": "gh api ok",
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 161029271064,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52078453723,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/reservation-long-waits",
+  "fetch": "gh api ok",
+  "job": "unit (8.2)",
+  "job_id": 161039234382,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52081531940,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/throttle-before-dispatch",
+  "fetch": "gh api ok",
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 161043978239,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52083023084,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/http-long-retry-after",
+  "fetch": "gh api ok",
+  "job": "unit (8.2)",
+  "job_id": 161044014142,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52083033992,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/http-long-retry-after",
+  "fetch": "gh api ok",
+  "job": "unit (8.5)",
+  "job_id": 161068780259,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52090767983,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "phcorp:tui-editor-keep-column",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 161104892077,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52101998380,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:fix/chain-disabled-apcu",
+  "fetch": "gh api ok",
+  "job": "unit (8.6)",
+  "job_id": 161118362696,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52106181161,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "aghaSeyed:fix_serializer_ignored_attributes_perf",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 161150349578,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
+  ],
+  "log_host": null,
+  "run_id": 52116229163,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
  }
 ]

@@ -11,6 +11,27 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #65981 (symfony:remove-if-missing, changes DI passes and bundle composer.json) PropertyInfoPass::process declaration fatal on low-deps, single job 102927921322 (2026-09-10), merged same day, never seen elsewhere",
   "status": "not-flaky"
  },
+ "FATAL Out of memory (allocated 2097152 bytes) (tried to allocate 4096 bytes) on line 2#1e9599da": {
+  "links": [
+   {
+    "date": "2012-04-24",
+    "matched": "Out of memory (allocated 2097152 bytes) (tried to allocate 4096 bytes) on line 2 memory",
+    "number": 4096,
+    "pr": true,
+    "state": "closed",
+    "title": "Deprecated error handler"
+   },
+   {
+    "date": "2010-09-01",
+    "matched": "Out of memory (allocated 2097152 bytes) (tried to allocate 4096 bytes) on line 2 memory",
+    "number": 2,
+    "pr": true,
+    "state": "closed",
+    "title": "Renaming \"Entities\" to \"Entity\""
+   }
+  ],
+  "links_searched": "2026-12-27"
+ },
  "FATAL Premature end of PHP process when running Symfony\\Bridge\\PsrHttpMessage\\Tests\\Fu#79f31905": {
   "classification_override": "real",
   "links_searched": "2026-12-15",

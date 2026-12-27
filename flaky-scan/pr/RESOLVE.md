@@ -497,3 +497,16 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 160688867574 | Nyholm:fix/remaining-secret-sensitive-parameters | unit (8.2) | [51972019071](https://github.com/symfony/symfony/actions/runs/51972019071) | **full log** | - | gh api ok |  |
 | 160721801917 | Nyholm:fix/remaining-secret-sensitive-parameters | unit (8.4) | [51982443525](https://github.com/symfony/symfony/actions/runs/51982443525) | **full log** | - | gh api ok |  |
 | 160767443696 | nicolas-grekas:deprecate-bundle-constructor-parameters | x86 / minimal-exts / lowest-php | [51996801742](https://github.com/symfony/symfony/actions/runs/51996801742) | **full log** | - | gh api ok |  |
+| 160998061284 | andreybolonin:fix/doctrine-message-headers | x86 / minimal-exts / lowest-php | [52068634778](https://github.com/symfony/symfony/actions/runs/52068634778) | **full log** | - | gh api ok | KO src\Symfony/Component/Routing |
+| 161006782907 | andreybolonin:fix/remove-link-slash | Integration (8.2) | [52071381931](https://github.com/symfony/symfony/actions/runs/52071381931) | **full log** | - | gh api ok |  |
+| 161019809555 | andreybolonin:fix/native-body-read-failure | unit (8.4, high-deps) | [52075493445](https://github.com/symfony/symfony/actions/runs/52075493445) | **full log** | - | gh api ok |  |
+| 161025043429 | andreybolonin:fix/lock-retry-lifetime | unit (8.4) | [52077142156](https://github.com/symfony/symfony/actions/runs/52077142156) | **full log** | - | gh api ok |  |
+| 161029197529 | andreybolonin:fix/sqs-case-reserved | unit (8.5) | [52078428622](https://github.com/symfony/symfony/actions/runs/52078428622) | **full log** | - | gh api ok |  |
+| 161029271064 | andreybolonin:fix/semaphore-redis-expiration | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52078453723](https://github.com/symfony/symfony/actions/runs/52078453723) | **full log** | - | gh api ok |  |
+| 161039234382 | andreybolonin:fix/reservation-long-waits | unit (8.2) | [52081531940](https://github.com/symfony/symfony/actions/runs/52081531940) | **full log** | - | gh api ok |  |
+| 161043978239 | andreybolonin:fix/throttle-before-dispatch | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52083023084](https://github.com/symfony/symfony/actions/runs/52083023084) | **full log** | - | gh api ok |  |
+| 161044014142 | andreybolonin:fix/http-long-retry-after | unit (8.2) | [52083033992](https://github.com/symfony/symfony/actions/runs/52083033992) | **full log** | - | gh api ok |  |
+| 161068780259 | andreybolonin:fix/http-long-retry-after | unit (8.5) | [52090767983](https://github.com/symfony/symfony/actions/runs/52090767983) | **full log** | - | gh api ok |  |
+| 161104892077 | phcorp:tui-editor-keep-column | unit (8.4) | [52101998380](https://github.com/symfony/symfony/actions/runs/52101998380) | **full log** | - | gh api ok |  |
+| 161118362696 | andreybolonin:fix/chain-disabled-apcu | unit (8.6) | [52106181161](https://github.com/symfony/symfony/actions/runs/52106181161) | **full log** | - | gh api ok |  |
+| 161150349578 | aghaSeyed:fix_serializer_ignored_attributes_perf | unit (8.4, high-deps) | [52116229163](https://github.com/symfony/symfony/actions/runs/52116229163) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/FrameworkBundle^ |
