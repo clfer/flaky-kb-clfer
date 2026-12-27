@@ -450,7 +450,14 @@
   "links_searched": "2026-12-27"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testConnectRetry#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "links_searched": "2026-12-27",
+  "suggested": {
+   "evidence": "tests/TestCase/Database/DriverTest.php changed by every failing commit since its merge-base: a0e10a8e72 (merge-base 46a179f216 with 5.x)",
+   "rule": "T",
+   "verified": [
+    "a0e10a8e72"
+   ]
+  }
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testConstructor#dcc4aaa1": {
   "links_searched": "2026-12-27"
@@ -468,7 +475,14 @@
   "links_searched": "2026-12-27"
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testGetLoggerDefault#dcc4aaa1": {
-  "links_searched": "2026-12-27"
+  "links_searched": "2026-12-27",
+  "suggested": {
+   "evidence": "tests/TestCase/Database/DriverTest.php changed by every failing commit since its merge-base: a0e10a8e72 (merge-base 46a179f216 with 5.x)",
+   "rule": "T",
+   "verified": [
+    "a0e10a8e72"
+   ]
+  }
  },
  "Cake\\Test\\TestCase\\Database\\DriverTest::testNewTableSchema#dcc4aaa1": {
   "links_searched": "2026-12-27"
@@ -3034,7 +3048,14 @@
     "title": "Added TableSchema::TYPE_CHAR to replace fixed-length strings"
    }
   ],
-  "links_searched": "2026-12-27"
+  "links_searched": "2026-12-27",
+  "suggested": {
+   "evidence": "tests/TestCase/Database/Schema/MysqlSchemaTest.php changed by every failing commit since its merge-base: bc376a38a5 (merge-base 29795bd89c with 4.x)",
+   "rule": "T",
+   "verified": [
+    "bc376a38a5"
+   ]
+  }
  },
  "Cake\\Test\\TestCase\\Database\\Schema\\MysqlSchemaTest::testDescribeTable#d22e39be": {
   "classification_override": "real",
