@@ -53,12 +53,30 @@
    "run 51285628980 job 158423737609 (2026-12-23, branch fix/owner-location): OverlayEndToEndTest::testIssuesInDependentFiles, \"A worker stopped without an answer\"",
    "run 51464144140 job 159036882609 (2026-12-23, master, PHP 8.3 6/8): OverlayAnswerEndToEndTest::testIssuesInDependentFiles, the only failure of 5359 tests",
    "run 51597238524 job 159476896469 (2026-12-24, branch atomic-native-type-defaults, PHP 8.2 6/8): OverlayAnswerEndToEndTest::testABuiltinCalledInANamespaceReachesNoDependent, the only failure of 5077 tests, so not PHP 8.3 alone",
-   "four failures in two days on four branches, Linux only; none of the logs holds the STDERR of the dead process"
+   "run 51644163079 job 159633914254 (2026-12-24, vimeo/psalm#17243, PHP 8.2 3/8): OverlayCommandEndToEndTest::testNoCacheIsCreated, \"The analysis stopped without an answer\", the only failure of 5091 tests",
+   "run 51993146058 job 160755816449 (2026-12-26, vimeo/psalm#18565, PHP 8.2 6/8): OverlayAnswerEndToEndTest::testIssuesInDependentFiles, \"A worker stopped without an answer\", the only failure of 5092 tests",
+   "six failures from 2026-12-23 to 2026-12-26 on six branches, Linux only; none of the logs holds the STDERR of the dead process"
   ],
   "fix_idea": "Print the STDERR of the dead process in the failure message, then look for a crash of the worker (JIT or fork), on PHP 8.2 as well as 8.3",
   "mechanism": "Not known: the analysis process or one of its workers stops without an answer (crash or out of memory); the log does not hold its STDERR",
   "ticket": "",
   "title": "Overlay analysis: the process or a worker dies without an answer (PHP 8.2 and 8.3)"
+ },
+ "overlay-watchdog-kills-first": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "triage: run 51511293665 job 159193090558 (2026-12-24, vimeo/psalm#18310, PHP 8.6 3/8): \"The process has been signaled with signal 9\", the only failure of 5114 tests; the pull request changes template types only, and the job passed on its next commit",
+   "read at 253340f014: OverlayExitGuard.php:143 (KILL_DELAY = 1.0), :451-464 (SIGALRM at the deadline, SIGKILL after the delay); OverlayCommandEndToEndTest.php:354 (run()). Same code on master, read 2026-12-27",
+   "inferred: that the SIGKILL came from the watchdog and not from the system (memory)"
+  ],
+  "fix_idea": "Wait with isRunning() as testTheDeadlineStopsAProcessThatWaitsForItsInput does, and accept a killed process or try again; the time limit of the same test (0.75 s) is as tight on a loaded runner.",
+  "mechanism": "Psalm runs with --overlay-timeout=0.25: its watchdog sends SIGALRM at the deadline and SIGKILL 1 s later. Likely, on a loaded runner, the process does not handle SIGALRM within that second, so it is killed without an answer, and Process::run() throws ProcessSignaledException. Inferred from the code, not reproduced.",
+  "ticket": "",
+  "title": "OverlayCommandEndToEndTest::testDeadlineCountsFromTheStart: the watchdog kills Psalm before it writes its timeout answer"
  },
  "pool-late-fork-inherits-event-loop": {
   "actionable": "",
@@ -99,7 +117,8 @@
   "evidence": [
    "MatchTest (5 s): 15 failures on 14 branches, Windows, 2026-11-27..29, passed on re-run; vimeo/psalm#15464 removed the timing",
    "TaintFlowGraphTest (2 s): 2.02 s on PHP 8.6 and 2.15 s on PHP 8.3, two unrelated branches, all peers green; the limit is still on master (tests/TaintFlowGraphTest.php, read 2026-12-15)",
-   "OverlayCommandEndToEndTest::testDeadlineCountsFromTheStart (2 s): 2.09 s on Windows, run 51451061663 job 158992339654 (2026-12-23); vimeo/psalm#18306 raised the limit to 3 s before its merge"
+   "OverlayCommandEndToEndTest::testDeadlineCountsFromTheStart (2 s): 2.09 s on Windows, run 51451061663 job 158992339654 (2026-12-23); vimeo/psalm#18306 raised the limit to 3 s before its merge",
+   "OverlayCommandEndToEndTest::testTheDeadlineStopsAProcessThatWaitsForItsInput, \"restarted\" (4 s): 4.92 s on Linux, PHP 8.2 3/8, run 51573398246 job 159397346389 (2026-12-24, vimeo/psalm#18325, which does not touch the overlays), the only failure of 5132 tests; the limit is still on master (read 2026-12-27)"
   ],
   "fix_idea": "Count the work done (flows visited) instead of timing it, as vimeo/psalm#15464 did for MatchTest",
   "mechanism": "The test asserts that a step takes less than 2 s or 5 s of hrtime; a loaded runner exceeds the limit with correct results",

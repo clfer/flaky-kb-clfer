@@ -1045,6 +1045,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm/Tests/Cache/CacheGcTest#42169630": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: it leaves a junction that Windows cannot unlink; its next commit removes it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm/Tests/EndToEnd/PsalmMcpEndToEndTest#f65bdf95": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -1214,6 +1220,12 @@
    }
   ],
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\ArgTest::testValidCode@conditionalReturnOnAParamAnUnpackedListOfUnknownLengthMayGiveKeepsBothBranches#3e80e716": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: the type of an unpacked argument, on every PHP version; its later commits correct it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\ArgTest::testValidCode@unpackWithoutAlteringArray#263da791": {
   "links": [
@@ -8090,6 +8102,18 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\Config\\ConfigTest::testIgnoreExceptions#86b80296": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: the issue it adds is reported in existing tests; its next commit adapts them.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Config\\ConfigTest::testIgnoreExceptions#d91424d8": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: the issue it adds is reported in existing tests; its next commit adapts them.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\Config\\ConfigTest::testInvalidCustomTaintsOfTheConfig@added to a built-in kind#254db2d4": {
   "links_searched": "2026-12-12"
  },
@@ -8222,6 +8246,12 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\Config\\CreatorTest::testAPluginDoesNotReplaceTheSourceDirectoryGiven#d7ed0975": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: the temp directory's path on Windows; its next commit takes the real path.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\Config\\PluginTest::testAfterFileParsedHookChangesStubFile#569bccd4": {
   "classification_override": "real",
   "notes": "[E] case added by the branch; the next green run edits this test's file: 3597bf7b (alies-dev:alies-dev/after-file-parsed-hook)",
@@ -8286,6 +8316,18 @@
   "classification_override": "real",
   "notes": "[E] case added by the branch; the next green run edits this test's file: 88e12332 (alies-dev:alies-dev/11931-star-projection)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Config\\PluginTest::testParamsProvidersOfAPluginComeBeforePsalmsOwn#c4d45e6c": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests of the provider order; a later commit makes them pass on every PHP version and on Windows.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Config\\PluginTest::testPhpStormMetaComesAfterPsalmsOwnProvidersAndPlugins#1f1eec5c": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests of the provider order; a later commit makes them pass on every PHP version and on Windows.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\Config\\PluginTest::testTaintDatabaseOfPlugin#a7a986e9": {
@@ -9323,6 +9365,36 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\EndToEnd\\FixtureTestingEndToEndTest::testADirectoryWithAFileOfAnotherExtension#58a285f8": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: Windows path separators and links; its next commit corrects them.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\FixtureTestingEndToEndTest::testASelectedFileThatUsesAnotherOne#f8663374": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: Windows path separators and links; its next commit corrects them.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\FixtureTestingEndToEndTest::testExpectationsInATrait#73fb04f7": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: Windows path separators and links; its next commit corrects them.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\FixtureTestingEndToEndTest::testExpectationsThatDoNotHold#9388e36c": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: Windows path separators and the changed message; a later commit corrects them.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\FixtureTestingEndToEndTest::testLinkedDirectoriesInASelection#ef058b6f": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: Windows path separators and links; its next commit corrects them.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\EndToEnd\\OverlayAnswerEndToEndTest::testABuiltinCalledInANamespaceReachesNoDependent#6a35a2c4": {
   "cause": "overlay-process-dies-php83",
   "classification_override": "flaky",
@@ -9336,6 +9408,20 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-25",
   "notes": "triage 2026-12-25: flaky: the analysis process stopped without an answer, the only failure of its job; same message as the other failures of this cause.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayAnswerEndToEndTest::testIssuesInDependentFiles@property set in the parent constructor#e5fc6128": {
+  "cause": "overlay-process-dies-php83",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: a worker stopped without an answer, the only failure of its job; the same test failed on master with the other message of this cause.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayCommandEndToEndTest::testDeadlineCountsFromTheStart#0a0865b1": {
+  "cause": "overlay-watchdog-kills-first",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: killed by signal 9, likely by the watchdog 1 s after the deadline; the pull request does not touch the overlays.",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -9353,6 +9439,20 @@
   "notes": "2026-12-24: full analysis 2026-12-24: the limit of 2 s was already on master and was missed by 0.09 s on Windows; fixed by #18306, which raised it to 3 s. Read in the log and the code.",
   "owner": "scan-triage",
   "status": "fixed"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayCommandEndToEndTest::testNoCacheIsCreated#6a35a2c4": {
+  "cause": "overlay-process-dies-php83",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: the analysis process stopped without an answer, the only failure of its job; same message as the other failures of this cause.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Psalm\\Tests\\EndToEnd\\OverlayCommandEndToEndTest::testTheDeadlineStopsAProcessThatWaitsForItsInput@restarted#2a89d83a": {
+  "cause": "wall-clock-limit-in-test",
+  "classification_override": "flaky",
+  "notes": "triage 2026-12-27: flaky: 4.92 s against a limit of 4 s, on a pull request that does not touch the overlays; the only failure of its job.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Psalm\\Tests\\EndToEnd\\OverlayEndToEndTest::testAFileInAnotherCase#263da791": {
   "classification_override": "real",
@@ -9801,6 +9901,12 @@
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testInitRejectsInvalidArguments@a value of one of several#d636a3db": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: array_any() is called before the polyfills load, on PHP 8.2; its next commit corrects it.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testInvalidMinTypeCoverageIsAnError@above 100#9388e36c": {
@@ -16527,6 +16633,18 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
+ "Psalm\\Tests\\EndToEnd\\TypeReportEndToEndTest::testARunThatCannotWriteTheReportIsRejected@no such directory#9388e36c": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: the type report wrote Windows path separators; a later commit corrects it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\TypeReportEndToEndTest::testTheReportIsTheSameForAnyThreadsCacheAndDirectory#7f76a3e1": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: the type report wrote Windows path separators; a later commit corrects it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\EnumTest::testValidCode@constantOfAVariableEnumClassString#e0e54553": {
   "links": [
    {
@@ -18713,6 +18831,18 @@
    }
   ],
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\FunctionCallTest::testValidCode@builtinConstantsOfTheParameterOrOfTheProject#a79885a7": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: constants that Windows or a PHP version lacks; later commits correct it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\FunctionCallTest::testValidCode@builtinConstantsOfTheParameterOrOfTheProject#bf830692": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own test: constants that Windows or a PHP version lacks; later commits correct it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\FunctionCallTest::testValidCode@callGivenAnObjectIsNotRemembered#d2739af9": {
   "classification_override": "real",
@@ -21175,6 +21305,18 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "Psalm\\Tests\\Loop\\ForeachTest::testInvalidCode@arithmeticInAnInnerLoopOnAVariableAssignedInTheOuterPassIsARange#b1e93f7b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it changes InvalidArgument to ArgumentTypeCoercion for int ranges, on every PHP version; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Loop\\ForeachTest::testInvalidCode@arithmeticOnAVariableThatMayHoldAnEarlierIterationsValueIsARange#b1e93f7b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it changes InvalidArgument to ArgumentTypeCoercion for int ranges, on every PHP version; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\Loop\\ForeachTest::testInvalidCode@foreachReadBeforeAReferenceAssignment#76539abb": {
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 3953cafa (pawell67:fix/14109-reference-to-unset-offset)",
@@ -23170,6 +23312,42 @@
    }
   ],
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\Php84Test::testInvalidCode@getLazyInitializerWithBadType#5082960b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Php84Test::testInvalidCode@initializeLazyObjectWithBadType#5082960b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Php84Test::testInvalidCode@isUninitializedLazyObjectWithBadType#5082960b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Php84Test::testInvalidCode@markLazyObjectAsInitializedWithBadType#5082960b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Php84Test::testInvalidCode@resetAsLazyGhostWithBadType_1#5082960b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Php84Test::testInvalidCode@resetAsLazyProxyWithBadType_1#5082960b": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\Php85Test::testInvalidCode@finfo_close#be190afa": {
   "classification_override": "real",
@@ -25837,6 +26015,12 @@
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/Windows): 737ce857 (danog:interning)",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\StubTest::testPhpStormMetaParsingFile#a249f834": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: a suppression the test holds is no longer needed; its next commit removes it.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\StubTest::testPolyfillOfANativeFunctionKeepsTheNativeSignature#9388e36c": {
@@ -31190,6 +31374,12 @@
   ],
   "links_searched": "2026-12-12"
  },
+ "Psalm\\Tests\\Template\\ClassTemplateContravarianceTest::testInvalidCode@newThroughASinkArgOfAnInvariantTemplateRejectsWhatTheSinkDoesNot#72e618a9": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Psalm\\Tests\\Template\\ClassTemplateContravarianceTest::testValidCode@typeVariableInContravariantParamTakesLowerBound#17450116": {
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 5dc3af23 (orklah:ctor-tvar-leak)",
@@ -31671,6 +31861,18 @@
    }
   ],
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\Template\\ClassTemplateTest::testInvalidCode@restrictTemplateInputWithClassString#c6607413": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\Template\\ClassTemplateTest::testInvalidCode@restrictTemplateInputWithTClassBadInput#c6607413": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\Template\\ClassTemplateTest::testValidCode@bareReceiverKeepsAResolvedStaticArgument#263da791": {
   "links": [
@@ -34137,6 +34339,12 @@
    }
   ],
   "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\Template\\TypeVariableTest::testInvalidCode@valueAddedAfterConstructionMustFitTheConstructorCallback#b3cc82c4": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: another issue type is reported for these templates, on every PHP version.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Psalm\\Tests\\Template\\TypeVariableTest::testValidCode@assertionOnAVariableBoundToItsOwnObject#263da791": {
   "links": [
@@ -40503,6 +40711,24 @@
   "classification_override": "real",
   "notes": "[hand] the branch breaks the case (message read, one job left after cancellations or one PHP version): 13ecaa78 (jirkace:fix/9754-string-offset-non-empty); green after: 3334e1d325 test(reconciler): an isset offset of a scalar property makes it a non-empty string in ValueTest #9754",
   "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\TypeReportTest::testAnonymousClassesOfDifferentFilesAreToldApart#7f76a3e1": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: the type report wrote Windows path separators; a later commit corrects it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\TypeReportTest::testTheReportsOfWorkersAreJoinedWhateverTheirOrder#263da791": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: the type report wrote Windows path separators; a later commit corrects it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\TypeReportTest::testTypesOf@shapesAndIntersections#263da791": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own tests: the type report wrote Windows path separators; a later commit corrects it.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Psalm\\Tests\\UnsuppressibleIssuesTest::testSuppressingTaintedInputStillHidesTheOtherTaints#64062b48": {
