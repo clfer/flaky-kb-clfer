@@ -94,7 +94,7 @@ Its `scan.json` sets `"repo"` (links, search, `collect`) and an optional `"parse
 `data_set_in_key` (key `Class::method@<data set>`), `ignore_key_prefixes` (nested `App\` output of generated apps), `nested_excerpt`, `ci_errors` (`##[error]` annotations of PHPStan/setup steps → `CI-ERROR …`, real unless a flaky pattern matches), extra `infra` / `real_patterns` / `flaky_patterns`, `drop_flaky_patterns` (labels of built-in flaky patterns too generic for this repository's tests), `series_any_job` (a series is keyed on workflow + branch, not on the job, for test suites sharded across jobs whose split moves; a failed run then counts as "the key passed" only when every failed job of that run stopped on test failures), `test_paths`, `component_regex`.
 `collect` takes its default `--workflows` and `--events` from `scan.json`, else the symfony/symfony workflows and `push`.
 Without `repo`/`parser` the symfony/symfony behaviour is unchanged (`all` on this directory gives an empty diff).
-Generic parser fixes: `There were N skipped/incomplete tests:` sections are no longer read as failures; `1) Error` + "The data provider specified for X::m is invalid." is keyed on `X::m`.
+Generic parser fixes: `There were N skipped/incomplete tests:` and `There was 1 skipped test suite:` sections are not read as failures; `1) Error` + "The data provider specified for X::m is invalid." is keyed on `X::m`.
 
 ### scan.json options to decide (read the CI workflow first)
 For a new state directory, settle these before the first `all`:

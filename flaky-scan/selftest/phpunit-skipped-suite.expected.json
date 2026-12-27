@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "Failed asserting that 3 matches expected 4.",
+  "key": "App\\Tests\\CartTest::testTotal",
+  "kind": "test",
+  "section": "failure"
+ }
+]

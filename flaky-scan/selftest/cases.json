@@ -18,6 +18,7 @@
  "maker-skipped": "selftest/configs/maker-bundle",
  "phpunit-data-set": "selftest/configs/maker-bundle",
  "phpunit-notice": "selftest/configs/generic",
+ "phpunit-skipped-suite": "selftest/configs/generic",
  "phpunit-subject-kind": "selftest/configs/symfony",
  "phpunit-symfony": "selftest/configs/symfony",
  "ux-infra-config": "selftest/configs/ux",

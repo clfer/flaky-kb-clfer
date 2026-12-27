@@ -207,8 +207,8 @@ INFRA_KEYS = [
     (r"Error \d{3} downloading packages from jsDelivr|returned for \"https://cdn\.jsdelivr\.net", "INFRA importmap: jsDelivr CDN error"),
 ]
 INFRA = re.compile("|".join(f"(?:{p})" for p, _ in INFRA_KEYS))
-SECTION = re.compile(r"^(?:There (?:was|were) \d+|\d+ tests? triggered \d+(?: PHPUnit| PHP)?) (failures?|errors?|deprecations?|notices?|risky tests?|warnings?|skipped tests?|incomplete tests?):")
-IGNORED_SECTIONS = ("skipped test", "incomplete test")  # PHPUnit -v lists them; they are not failures
+SECTION = re.compile(r"^(?:There (?:was|were) \d+|\d+ tests? triggered \d+(?: PHPUnit| PHP)?) (failures?|errors?|deprecations?|notices?|risky tests?|warnings?|skipped tests?|skipped test suites?|incomplete tests?):")
+IGNORED_SECTIONS = ("skipped test", "skipped test suite", "incomplete test")  # PHPUnit lists them; they are not failures
 # sections that list no test failure: the kind of each of their records, read from `section` in failures.jsonl too
 SECTION_KINDS = {"deprecation": "deprecation", "notice": "notice"}
 DEPRECATION_WORDING = re.compile(r"deprecat|should either be compatible", re.I)
