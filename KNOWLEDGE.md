@@ -114,3 +114,8 @@ Pitfalls:
   - Two records that share a page (fix-46 and fix-46-82) link the same page. No `review_url`: leave out the "Full analysis" line.
   - Exceptions, where the stack's checklist wins: **laravel** (the link has no body, the user writes it), **symfony/ux** (no credit to AI tools in a PR body), **symfony/symfony** (no credit to AI tools anywhere, since 2026-12-26) and **infection** (the same, its CI refuses it): no footer.
   - PRs already open are not edited to add or change this footer.
+
+## PHPUnit bug fixes
+Fixes of PHPUnit itself (records `pu-NN`, fork `clfer/phpunit-fork`) are not flaky-test fixes: they have their own private board, "PHPUnit fixes", their own guide, `phpunit/FIXER.md`, and their own refresh, `/phpunit-board-refresh`. None of the scans, the site or `/flaky-kb-board-refresh` covers them.
+
+They use four method files: `board/pr_status.py`, `board/page_words.py` (through `REVIEW-ARTIFACT.md`), `REVIEW-ARTIFACT.md` and `.claude/agents/flaky-page-reviewer.md`. The guide also repeats, on purpose, what a PHPUnit fixer needs of `FIXER.md` ("Before the pull request", "Page reviewer"), `board/README.md` section 4 and the stages of `board/index.html`, so that it reads one file. A method change that moves one of these files, or changes one of these passages, is checked against `phpunit/FIXER.md`.
