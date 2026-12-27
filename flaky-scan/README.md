@@ -41,6 +41,7 @@ Every command takes `--dir <state dir>` (the dir must hold `scan.json`) unless t
 | `allruns.jsonl` | every completed run of the window, green ones included (`collect --all-runs`): `run_id, workflow, event, branch, sha, created_at, conclusion, run_attempt`. Used to detect series (branch breakages). |
 | `runs.jsonl` | run ledger: `run_id, workflow, event, branch, sha, date, conclusion, failed_job_ids, parsed_job_ids, unattributed_job_ids`. `collect`/`ingest-mcp` skip a run listed here unless `--force`. |
 | `failures.jsonl` | every (failure, job) record, each failure written once. A failure line holds `key, sig, kind, section, component, excerpt` and `jobs`, the ids of the jobs it was read in (the same test with another excerpt or component is another line). A job line holds `job_id, run_id, job`. The record of a failure in a job is those two lines plus `branch, workflow, event, sha, date, base` of the run in `runs.jsonl`, so the two files are committed together; a job with no job line, or a run missing from `runs.jsonl`, stops the command. Records of jobs whose log isn't in your `cache/` are kept, so an agent without the cache never loses history. A line with a key and no `jobs` is a whole record (the layout before 2026-12-14): it is still read, and the next `parse` rewrites the file. A line of section `notice` or `deprecation` is read with that kind whatever its stored `kind` (notices were kind `test` before 2026-12-15), so is a `risky` or `warning` line whose excerpt is one of PHPUnit's remarks on the test's code (`phpunit` parser below; kind `test` before 2026-12-16), and a line of kind `deprecation` outside those sections gets the kind of its subject (`phpunit` parser below; such subjects were all kind `deprecation` before 2026-12-15): no log is re-read. |
+| `alerts.json` | signature → why, who, when and the runs of a closed alert (**Mass failures that may be flaky** below). Written by `alerts --close`. Committed. |
 | `manual.json` | entry id → non-default manual fields (+ `links`, `links_searched`, `regressed_runs`, `suggested`: rule T's result, **Suggested verdicts** below). Written by `annotate`, `claim`, `close`, `release`, `link`, `backfill`, `classify --repo`. Committed. |
 | `causes.json` | cause slug → `title`, `mechanism`, `evidence` (list of lines), `fix_idea`, `board` (the record of its fix, set at Pick; one cause per record at most). Written by `cause`, `claim` and `release`. Committed. |
 | `out/backlog.json` | entries keyed `key#sig` (derived, git-ignored). Manual fields: `status`, `owner`, `notes`, `classification_override`, `fixed_by {pr, merged_at, commits{branch: sha}}`, `board` (board record, e.g. `fix-12`), `cause` (slug of `causes.json`). Computed: `fix_check {open_branches, regressed_runs}`, `suggested` (the suggested verdicts shown, `[{rule, evidence}]`, only when there is one) and `suggest_check` (rule T's result that `manual.json` `suggested` keeps). |
@@ -81,6 +82,16 @@ The limit, measured on 2026-12-16 on the ten state dirs of the analysis that set
 Read the re-runs before choosing: `breakage` on a failure that comes and goes would file a flaky one as real.
 
 `classify` applies it before it looks for broken runs, so a run that only the environment broke comes back with its other failures: check `broken_run_max_entries` again after adding a rule. `failures.jsonl` keeps every record as parsed; remove the rule and the entries are back at the next `classify`. Write a rule only for a message that a test cannot cause by itself, and once the environment is known to be the cause (the setup step of one log).
+
+### Mass failures that may be flaky (`alerts`)
+One problem that fails many tests of a job gives entries that the rules call real, one by one, even when it comes and goes (a server that stops answering). `classify` lists these problems in `out/alerts.json` (`mass_alerts`): a signature that failed 20 test methods or more of a job (data sets folded), and either such a job passed on a re-run (`rerun`), or every run where it happened is on a maintained branch, between two green runs (`between`). The runs left out as broken count too; what a `known_breakages` rule explains does not.
+```bash
+python3 flaky_scan.py --dir symfony alerts            # the open ones; --all: closed and ruled too
+python3 flaky_scan.py --dir symfony alerts --close 3afb12cd --by scan-triage --why '<what it was, and how it is known>'
+```
+An alert is a question, never a verdict: a dependency released in between, or a fix merged, turns a run green too. It is `ruled` when every entry of its signature has a ruling or a cause, `closed` by `--close` (`<dir>/alerts.json`, committed), and opens again in a run its closing did not know. `pipe` counts the open ones (`alerts`). An environment that comes and goes: an `infra` rule (above) and its CI card, and the alert is gone.
+
+Not seen: a failure with no re-run on a branch that is not maintained, or with no later run yet; fewer than 20 methods; a message that differs from test to test. On GitHub, a re-run counts when the whole run went green.
 
 ### Lookups (`seen`)
 ```bash
@@ -274,7 +285,7 @@ python3 flaky-scan/flaky_scan.py pipe --all   # under a minute for 17 directorie
 ```
 | field | value | written by |
 |---|---|---|
-| `pipe` | this repository's line, without `repo` and `dirs`. `scanned_at`, when the last scan ran, is the Scan column; `at`, the last day it covers, is its tooltip, and the column itself while `scanned_at` is missing; `pending` is the number of the Candidates column: causes with no board record that failed twice or more, entries to triage, failures back after a fix | each of the three, and the board refresh |
+| `pipe` | this repository's line, without `repo` and `dirs`. `scanned_at`, when the last scan ran, is the Scan column; `at`, the last day it covers, is its tooltip, and the column itself while `scanned_at` is missing; `alerts`: the open alerts (**Mass failures that may be flaky** above); `pending` is the number of the Candidates column: causes with no board record that failed twice or more, entries to triage, failures back after a fix | each of the three, and the board refresh |
 | `triaged_on` | when the triage was done, UTC, `YYYY-MM-DDTHH:MM:SSZ` from the clock (an older value may be a day alone) | a triage of the open entries only; a scan alone does not move it |
 | `analysed_on` | the same for the full analysis: every open entry read, none left open, reported in `<dir>/ANALYSIS-<day>.md` | a full analysis only |
 | `summary` | one plain sentence, 140 characters at most: which causes are known, what is left. No run id, and no state of a fix or pull request: the Fixes column shows it, and the sentence would lie at the next merge | whoever changes `detail` |

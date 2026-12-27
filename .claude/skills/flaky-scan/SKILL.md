@@ -31,9 +31,9 @@ Settle them in this order, before reading anything else:
 ## Repositories
 First the sync of `flaky-scan/README.md`, "Repositories on hold", in the analysis checkout. A repository on hold is left out of `--all` and of the question below, and named in one line, never with the reason. One the user names is done as any other, and the reply says that it is on hold: its counts come from `pipe --all --held`, here and for its board document.
 
-Followed: the `repo` of each line of `python3 flaky-scan/flaky_scan.py --quiet pipe --all 2>/dev/null` (about 15 s; its `dirs` are the state directories, several for one repository; `to_classify` is what a triage waits for, `candidates` what an analysis waits for).
+Followed: the `repo` of each line of `python3 flaky-scan/flaky_scan.py --quiet pipe --all 2>/dev/null` (about 15 s; its `dirs` are the state directories, several for one repository; `to_classify` and `alerts` are what a triage waits for, `candidates` what an analysis waits for).
 - **A name:** `owner/repo`, or `repo` alone when it is the end of one followed repository only, or the name of one stack or state directory. Several matches: ask which.
-- **No name:** `AskUserQuestion`, `multiSelect`, 4 options a question, 4 questions at most: those with work waiting first (`to_classify` + `candidates`), then the ones scanned longest ago. Description: what waits, last scan. Say that any other can be typed. Nothing ticked: stop.
+- **No name:** `AskUserQuestion`, `multiSelect`, 4 options a question, 4 questions at most: those with work waiting first (`to_classify` + `alerts` + `candidates`), then the ones scanned longest ago. Description: what waits, last scan. Say that any other can be typed. Nothing ticked: stop.
 - **Not followed:** the full `<owner>/<repo>` is required; for a bare name that matches nothing, say so and ask for the full one. Then check that it exists (`gh api repos/<owner>/<repo>`, its `full_name`: a renamed one takes its new name), and **confirm** all the new ones in one `multiSelect` question before anything runs: what each is (description, stars, CI on GitHub Actions or not), and its board document if it has one (status `no` or `excluded`, the user's `decision`). Only the ticked ones go on. They need `--scan`: without it, say that `main` holds no data for them and leave them out.
 
 ## Before the first repository
@@ -59,7 +59,7 @@ Finish one before the next: a session cut short leaves whole phases on `main`, a
 5. No subagent, unless the user asks for one: a daily scan leaves few entries to rule.
 
 ### Triage
-What: the entries of class `unknown` and status `new` that the candidates list (`to_classify`), and those `regressed`. None: skip to the analysis.
+What: the entries of class `unknown` and status `new` that the candidates list (`to_classify`), those `regressed`, and the open alerts (`flaky_scan.py --dir flaky-scan/<dir> alerts`). None of the three: skip to the analysis.
 1. **Material.** The extracts of the failed jobs, never a whole log, `failures.jsonl` or backlog. Without `--scan` they are in the artifacts of the nightly runs since the repository's last triage, all of them (`triaged_on` of its board document): `gh run list --workflow scan.yml --created '>=<day>' --json databaseId,createdAt`, then `gh run download <id> -n scan-logs -D <scratch>/<id>`, read once for all repositories; `<scratch>` is outside the checkout. A job in none of them: `gh api repos/<repo>/actions/jobs/<id>/logs` to a file, then `grep`.
 2. With a clone of the upstream at hand: `all --repo <clone>`, which marks `regressed` what failed again after a fix.
 3. **Verdict,** entry by entry, `seen` first, then the candidate file, the extract, the test, its history upstream: `annotate`, owner `scan-triage`, notes prefixed `triage <date>:`.
@@ -67,7 +67,11 @@ What: the entries of class `unknown` and status `new` that the candidates list (
    - CI environment: its cause, so that its card shows it. The verdict `actionable` is the user's.
    - Flaky: `--override flaky` (or `state-leak`), the evidence in the notes, no status: it is then a `candidate`, which the analysis takes.
    - Cannot be told from one failure: `--status triaged --append-notes 'watch: …'`, class `unknown`.
-4. `all`, then commit `manual.json` and `causes.json`. `to_classify` is 0, or the reply says why not.
+4. **Alerts,** one mass failure each (`flaky-scan/README.md`, "Mass failures that may be flaky"): read the extract of one failing job, its setup steps included, and what changed between the runs.
+   - An environment that comes and goes: a `known_breakages` rule of kind `infra` in `scan.json`, then `annotate` its one entry with the cause of its CI card.
+   - A flaky cause in the tests or the product: rule its entries, as in step 3.
+   - A break that a commit or a dependency mended, or a problem already on file: `alerts --close <sig> --by scan-triage --why '…'`, naming the commit, the pull request or the cause.
+5. `all`, then commit `manual.json`, `causes.json`, `alerts.json` and `scan.json`. `to_classify` and `alerts` are 0, or the reply says why not.
 
 ### Analysis
 What: the entries ruled flaky with no cause (`candidates`). None: skip to the board.
