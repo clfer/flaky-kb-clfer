@@ -1006,6 +1006,7 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: WebDriverCurlException on POST /session/.../url to 127.0.0.1:8001: dusk server/chromedriver connection failure (localhost port). 1 Browser job of a7b0478a (job 102141230695).\n2026-12-10: analysis 2026-12-10 no cause: WebDriverCurlException to 127.0.0.1:8001: dusk server/chromedriver connection failure, infrastructure\n2026-12-10: analysis 2 2026-12-10 wontfix: WebDriverCurlException POST to chromedriver 127.0.0.1 on PR branch, 1 job (a7b0478a); runner/chromedriver connection only, nothing in the test.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportIslands\\BrowserTest::test_wire_island_with_append_mode#09e8c5d1": {
@@ -1044,6 +1045,7 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (7-10 Navigate tests time out together on 4.x 66e16b51/f78cbb25/48d4e1bb), other jobs of the sha green; passed on re-run. Runner/Chrome stall, not code.\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_can_navigate_links_and_use_snapshot_cache_for_first_10_history_items#844dba22": {
@@ -1065,6 +1067,7 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (7-10 Navigate tests time out together on 4.x 66e16b51/f78cbb25/48d4e1bb), other jobs of the sha green; passed on re-run. Runner/Chrome stall, not code.\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_events_from_child_components_still_function_after_navigation#53c9d338": {
@@ -1100,6 +1103,7 @@
    }
   ],
   "notes": "2026-12-10: triage 2026-12-10: Same sha ded1cc70 failed in run 34150975059 and passed in 34151628945 and 34315957665 (1 of 32 jobs failed). Navigate prefetch protected-route timing.\n2026-12-10: analysis 2026-12-10 no cause: single failure on ded1cc70 (1 of 32 jobs), no mechanism identified in the test\n2026-12-10: analysis 2 2026-12-10 wontfix: PR ghabriel25:fix/stale-navigate-prefetch (#10669, closed unmerged); sha ded1cc70e9 failed 1 of 32 jobs, green in runs 34151628945 and 34315957665. Branch gone.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_livewire_before_navigate_event_is_fired_when_click#7e693531": {
@@ -1141,6 +1145,7 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: burst of 9-10 consecutive Navigate tests timing out (\".EE.EEEE.E\") in ONE job only (4.x 76e1b05146, L10/PHP 8.2 Browser 1); other jobs of the same sha green, next commit 90f8b72e86 green, no nav code change. Transient runner/Chrome stall; same pattern 2026-09-07 (66e16b515c). No re-run available.\n2026-12-10: triage 2026-12-10: Navigate burst: 7-10 Navigate tests time out together in the single job Browser 1 L10/PHP8.2 (4.x 66e16b51 / 76e1b051); other jobs of the sha and next commit green. Transient job stall (earlier triage 2026-12-09).\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_navigate_works_with_teleports_targeting_inside_another_persist#a0094edb": {
@@ -1151,6 +1156,7 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: 7 Navigate tests timed out together in the single job L10/PHP 8.2 Browser 1 (4.x 66e16b515c, merge of x-cloak PR); other jobs of the sha green, next 4.x run a807e586cc green. Same burst as 76e1b05146 on 2026-09-15 (job-level stall).\n2026-12-10: triage 2026-12-10: Navigate burst: 7-10 Navigate tests time out together in the single job Browser 1 L10/PHP8.2 (4.x 66e16b51 / 76e1b051); other jobs of the sha and next commit green. Transient job stall (earlier triage 2026-12-09).\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportNavigate\\FragmentBrowserTest::test_fragment_links_support_keyboard_activation_and_repeated_clicks#b5b06d50": {
@@ -1166,6 +1172,7 @@
    }
   ],
   "notes": "2026-12-09: triage 2026-12-09: same burst as test_navigate_is_only_triggered_on_left_click (job 104443529911, 4.x 76e1b05146 L10/PHP 8.2 Browser 1 only; siblings and next commit green). Transient stall, 9 Navigate tests timed out together.\n2026-12-10: triage 2026-12-10: Navigate burst: 7-10 Navigate tests time out together in the single job Browser 1 L10/PHP8.2 (4.x 66e16b51 / 76e1b051); other jobs of the sha and next commit green. Transient job stall (earlier triage 2026-12-09).\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportPageComponents\\UnitTest::test_can_override_optional_props_with_a_configured_anonymous_component_layout#7aa31675": {
@@ -1477,6 +1484,7 @@
  "UNATTRIBUTED 3. Browser 3 - L13.* - PHP 8.4#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x ChromeDriver version download failed (job 104111180082, 4.x).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED 4. Legacy - L12.* - PHP 8.5#40b9188f": {

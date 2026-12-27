@@ -350,6 +350,7 @@
  "UNATTRIBUTED PHP 8.2#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 149408720030, raymondelooff:fix-xls-lowercase-tab-colo).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHP 8.3#40b9188f": {
@@ -361,21 +362,25 @@
  "UNATTRIBUTED PHP 8.4#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 149512436422, gh-readonly-queue/master/pr-5177-5aadaca).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHP 8.5#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 150257531102, HawkForge:value-percent-text).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHP 8.6#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 149427784352, gh-readonly-queue/master/pr-5180-7e85291).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHP nightly#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 4 job(s), read in the job logs: 2x apt install failed on the runner image (job 149415686650, gh-readonly-queue/master/pr-5193-82e8227); 1x composer download from codeload.github.com answered HTTP 429 (job 142771436934, PHPOffice:dependabot/composer/friendsofp); 1x network to github.com failed (job 155418003677, gh-readonly-queue/master/pr-5249-16b1c7f).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHPWin 8.5#40b9188f": {
@@ -387,11 +392,13 @@
  "UNATTRIBUTED PHPWin 8.6#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 1x composer download from codeload.github.com answered HTTP 429 (job 140689865515, HawkForge:fix/if-array-condition); 1x network to github.com failed (job 155418003180, gh-readonly-queue/master/pr-5249-16b1c7f).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHPWin nightly#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 3 job(s), read in the job logs: 2x setup-php could not install PHP or its extensions (job 128698479194, oleibman:issue5087); 1x composer download from codeload.github.com answered HTTP 429 (job 140691737874, HawkForge:fix/if-array-condition).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED coverage#40b9188f": {

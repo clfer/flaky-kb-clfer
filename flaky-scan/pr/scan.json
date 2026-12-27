@@ -6,6 +6,20 @@
  ],
  "inherit_decisions_from": "symfony",
  "note": "symfony/symfony pull_request runs. PR runs are recorded with branch `<fork owner>:<head branch>` (never a maintained branch) and `base` = the PR base branch (pulls?head=); out_of_scope_branches apply to `base`.",
+ "known_breakages": [
+  {
+   "message": "^ParseError: syntax error, unexpected token \"->\"$",
+   "label": "ParseError in the serializer pass (8.2, 2026-10-21)"
+  },
+  {
+   "message": "^Symfony.Component.DependencyInjection.Exception.ServiceNotFoundException: The service \"form.extension\" has a dependency on a non-existent service \"form.type_ext",
+   "label": "form.extension without the HTML sanitizer (8.1, 8.2, 2026-09-09)"
+  },
+  {
+   "message": "^Symfony.Component.DependencyInjection.Exception.ServiceNotFoundException: The service \"serializer\" has a dependency on a non-existent service \"serializer.denormalizer.unwrapping\"",
+   "label": "unfinished split of FrameworkBundle in a pull request (2026-09-09)"
+  }
+ ],
  "out_of_scope_branches": [
   "5.4",
   "6.4"

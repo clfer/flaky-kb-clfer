@@ -528,10 +528,12 @@
  },
  "INFRA composer: corrupted (0-byte) dist download#5e03a58d": {
   "notes": "CI infra: GitHub zipball returned 0 bytes (psr/event-dispatcher, symfony/property-access, psr/log); composer aborts; not a test, nothing to fix in Symfony",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "INFRA composer: packagist network timeout#5e03a58d": {
   "notes": "CI infra: repo.packagist.org port 443 timeout (curl 28) during composer update of Notifier/Bridge/JoliNotif; not a test",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "PHPUNIT-ERROR ?#4042f5e5": {
@@ -2352,6 +2354,7 @@
    }
   ],
   "notes": "2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2)\n2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2); single hit.\n2026-12-10: analysis 2026-12-10 no cause: single hit, Windows delayed directory deletion in tearDown; no repeat\n2026-12-10: analysis 2 2026-12-10 wontfix: Single Windows hit (10-12): tearDown Filesystem::remove rmdir 'Directory not empty' in the system temp dir (delayed deletion / another process). Test code unchanged since, none in 2 months; environment only.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\MapperAwareAssetPackageIntegrationTest::testDefaultAssetPackageIsDecorated#12719404": {
@@ -2638,6 +2641,7 @@
   "links_searched": "2026-12-09",
   "notes": "Windows 5.4: Redis connection refused (service not ready); runner/infra, rejected in the 2026-11-27 scan",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets#c070a267": {
@@ -2710,6 +2714,7 @@
    }
   ],
   "notes": "2026-12-10: triage 2026-12-10: now - before = 1.4999988 < 1.499999 margin: MonotonicClock offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbor runs green (log expired, judged from excerpt and code)\n2026-12-10: triage 2026-12-10: MonotonicClock: now - before = 1.4999988 < 1.499999 margin: offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbour runs green; no upstream fix yet.\n2026-12-10: analysis 2026-12-10 no cause: already fixed upstream by 12ab3ec47 (2026-09-02) and 3478e51d1 (10-12) in MonotonicClockTest\n2026-12-10: analysis 2 2026-12-10 wontfix: already fixed upstream by direct commit 12ab3ec47 (no PR): nothing left to fix. Float/microsecond truncation edge in the test bound (1788354443.009461 vs ...0094612). Fixed upstream by direct commit 12ab3ec47 (2026-09-02, no PR); no hit since.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\Config\\Tests\\Builder\\GeneratedConfigTest::testLegacyConfig#23ef04f1": {
@@ -2813,6 +2818,7 @@
   ],
   "notes": "fixed on 6.4+ by upstream 36a715307f; 5.4-only, out of scope (user rule 2026-11-27); fix-14 rejected",
   "owner": "fix-14",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteGivesUpWhenNothingReadsTheStreamAnymore#0aa27449": {
@@ -3073,6 +3079,7 @@
    }
   ],
   "notes": "marked transient on Windows by #68183 (merged 2026-11-15); confirm no new failure after that date\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c": {
@@ -3215,6 +3222,7 @@
   ],
   "notes": "Rejected: idle timeout, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
   "owner": "scan",
+  "ruled_on": "2026-11-28",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDestruct#2a89d83a": {
@@ -3493,6 +3501,7 @@
    }
   ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test now in transient-on-windows group; gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBufferedGetRequest#854d9dfa": {
@@ -3565,6 +3574,7 @@
    }
   ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 0.1 s margin); gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
@@ -3722,6 +3732,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutIsNotAFatalError#c621145b": {
@@ -3776,6 +3787,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnAccess#06f63396": {
@@ -3851,6 +3863,7 @@
    }
   ],
   "notes": "transient-on-windows sibling of testTimeoutOnDestruct (row AsyncDecoratorTrait timeout-on-destruct); gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
@@ -3905,6 +3918,7 @@
    }
   ],
   "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test (row testTimeoutOnDestruct); gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
@@ -4156,6 +4170,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#06f63396": {
@@ -4178,6 +4193,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#854d9dfa": {
@@ -4200,6 +4216,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: fail\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTrailersAreExposedOnceTheResponseIsComplete#6cd69431": {
@@ -4228,6 +4245,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testWithOptionsKeepsTheQueryOfPreviousCalls#854d9dfa": {
@@ -4368,6 +4386,7 @@
    }
   ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test in transient-on-windows group; gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testNotATimeout#bb44804a": {
@@ -4563,6 +4582,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnAccess#06f63396": {
@@ -4681,6 +4701,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutWithActiveConcurrentStream#06f63396": {
@@ -4703,6 +4724,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testUncheckedTimeoutThrows#06f63396": {
@@ -4717,6 +4739,7 @@
    }
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CachingHttpClientTest::testRevalidationRetainsStoredFreshnessWhen304OmitsCacheDirectives#9388e36c": {
@@ -4839,6 +4862,7 @@
    }
   ],
   "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: analysis 2 2026-12-10 wontfix: \"<1><2>\" instead of \"<1>\": the 500 ms body gap was swallowed by a Windows x86 runner stall (09-11 PR, 09-28 push); Amp/AsyncDecorator siblings are already wontfix transient-on-windows; nothing left to fix in the test.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testOnProgressError#9388e36c": {
@@ -5079,6 +5103,7 @@
    }
   ],
   "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test (Curl); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: two Curl hits 09-25/09-30, none since; no concrete mechanism\n2026-12-10: analysis 2 2026-12-10 wontfix: Curl variant: 4 x 0.25 s timeouts took 1.17 s (bound 1.0 s), 2 hits 09-25/09-30, none since. #68514 only moves the endpoint race, not the bound; Windows stall of the runner, sibling testTimeoutOnDestruct is skipped on Windows (c194e94c5).",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
@@ -5271,6 +5296,7 @@
   "links_searched": "2026-12-25",
   "notes": "triage 2026-12-25: runner memory (Windows x86, PHP 8.2.0: a child php prints \"Cannot initialize heap: [0x000001e7]\"), not a test bug (precedent #7cca2ed5); the child started by shell_exec() returned nothing, so unserialize(null) is false; the same heap line is in the job log",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\CacheWarmer\\CacheWarmerAggregateTest::testWarmupReadsTheDeprecationLogWithoutInstantiatingObjects#f05ef4b9": {
@@ -5429,6 +5455,7 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
+  "ruled_on": "2026-12-22",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
@@ -5465,12 +5492,14 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
+  "ruled_on": "2026-12-22",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testSessionCookieOptions#7cca2ed5": {
   "links_searched": "2026-12-23",
   "notes": "2026-12-23: scan triage 2026-12-23: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-23",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\ValidateRequestListenerTest::testListenerThrowsWhenMainRequestHasInconsistentClientIps#f2f98815": {
@@ -5540,6 +5569,7 @@
    }
   ],
   "notes": "REQUEST_TIME second boundary: ClockMock ineffective for Request::create() in component runs (PHPUnit 9 data providers bind time() before listener registers mock); fix on fix-inline-fragment-renderer-ignore-request-time (6.4)\n2026-12-10: analysis 2026-12-10 no cause: already fixed at 8.2 head (REQUEST_TIME removed in InlineFragmentRendererTest comparison); entry from 6.4 only\n2026-12-10: analysis 2 2026-12-10 wontfix: 6.4-only hit (2026-11-12): REQUEST_TIME second boundary with ClockMock registration gap (PHPUnit 9, KNOWLEDGE 6b); 8.2 head no longer compares it. 6.4 is out of the matrix.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\InlineFragmentRendererTest::testHeadersSetOnTheRequestAreKeptInSubrequest#c28b516e": {
@@ -6518,6 +6548,7 @@
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testKeepaliveExtendsClaim#263da791": {
   "links_searched": "2026-12-09",
   "notes": "claim (redeliver 4 s) expired on slow Windows run; no occurrence after 2026-09-15, current test leaves 2 s slack; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: claim slack widened upstream (2 s); no occurrence after 2026-09-15\n2026-12-10: analysis 2 2026-12-10 wontfix: Windows runner stalls of 2 s or more between get() and keepalive() on a 4 s claim; the test already leaves 2 s slack (a80b3fd04), 4 hits 09-02..09-15, none in 12 weeks. Transient-on-windows policy only, nothing more in the test to fix.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingEndsWhenEachListedMessageIsSentAgain#263da791": {
@@ -7928,13 +7959,15 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
+  "ruled_on": "2026-12-22",
   "status": "wontfix"
  },
  "Symfony\\Component\\Notifier\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsPartOfSchemeToPackageMap#7cca2ed5": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "Windows 6.4: child php \"Can't initialize heap: [0x000001e7]\"; runner memory, same as kernel-loop.phpt; not a test bug",
+  "notes": "Windows 6.4: child php \"Can't initialize heap: [0x000001e7]\"; runner memory, same as kernel-loop.phpt; not a test bug\n2026-12-27: looked at again: 6 more runs since 11-28 (7 in pr), the same runner memory crash, not a test bug",
   "owner": "scan",
+  "ruled_on": "2026-12-27",
   "status": "wontfix"
  },
  "Symfony\\Component\\OptionsResolver\\Tests\\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption#048c620e": {
@@ -8211,6 +8244,7 @@
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1a (TypeInfo-only diff) green on Process; single hit\n2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1 (TypeInfo-only diff) green on Process; single hit.\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10 wontfix: Single Windows 7.4 hit (09-28): child wrote 0 stdout bytes for a 2 KB input; test code unchanged and deterministic, no recurrence in 10 weeks; same 'empty child output' as the Console StreamOutput hit. Runner/child start only.",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking#2a89d83a": {
@@ -8459,6 +8493,7 @@
   ],
   "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target\n2026-12-10: analysis 2 2026-12-10 wontfix: 6.4-only single Windows job (2026-11-10, ClockMock registration hypothesis of PHPUnit 9); #68040 fixed the code on 11-09; 6.4 is out of the matrix, no hit on 7.4+.",
   "owner": "scan",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeOfSeveralTokensIsRefusedUntilTheLatestRetryAfter#6a3b58e7": {
@@ -8474,12 +8509,14 @@
   ],
   "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target\n2026-12-10: analysis 2 2026-12-10 wontfix: Same job and cause as its sibling CompoundLimiterTest test: 6.4-only (2026-11-10), out of the matrix.",
   "owner": "scan",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeOfTheLastTokensTellsTheLatestRetryAfter#6a3b58e7": {
   "links_searched": "2026-12-09",
   "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target\n2026-12-10: analysis 2 2026-12-10 wontfix: Same job and cause as its sibling CompoundLimiterTest test: 6.4-only (2026-11-10), out of the matrix.",
   "owner": "scan",
+  "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
  "Symfony\\Component\\Scheduler\\Tests\\Command\\DebugCommandTest::testExecuteResolvesTheDateWithTheGivenClock#d636a3db": {
@@ -8743,6 +8780,7 @@
   "links_searched": "2026-12-25",
   "notes": "triage 2026-12-25: runner memory (Windows x86, PHP 8.2.0: a child php prints \"Cannot initialize heap: [0x000001e7]\"), not a test bug (precedent #7cca2ed5)",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Symfony\\Component\\Security\\Csrf\\Tests\\TokenStorage\\NativeSessionTokenStorageTest::testGetNonExistingToken#7cca2ed5": {
@@ -8759,6 +8797,7 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
+  "ruled_on": "2026-12-22",
   "status": "wontfix"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\AccessToken\\OAuth2\\OAuth2TokenHandlerTest::testCachesTheMetadataKeysUntilTheirExpiresOnTheClock#94a9872b": {
@@ -8803,6 +8842,7 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-22: re-scan triage 2026-12-22: Windows x86 PHP 8.2.0 \"Can't initialize heap\" in a child process: runner memory, not a test bug (precedent #7cca2ed5)",
   "owner": "symfony-triage",
+  "ruled_on": "2026-12-22",
   "status": "wontfix"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
@@ -9312,6 +9352,7 @@
    }
   ],
   "notes": "5.4 out of scope (user rule 2026-11-27); see analyst note",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "TIMEOUT src/Symfony/Bridge/Monolog#56d3c949": {
@@ -9367,6 +9408,7 @@
   ],
   "notes": "5.4 out of scope (user rule 2026-11-27); see analyst note",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "TIMEOUT src/Symfony/Component/Cache#56d3c949": {
@@ -9484,6 +9526,7 @@
    }
   ],
   "notes": "5.4 out of scope (user rule 2026-11-27); see analyst note",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED Integration (8.2)#40b9188f": {
@@ -9493,71 +9536,85 @@
  "UNATTRIBUTED Integration (8.4)#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2)#40b9188f": {
   "notes": "2026-11-01..10 scan: failing test not visible in the 5000-line tail",
   "owner": "scan",
+  "ruled_on": "2026-11-28",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2, low-deps)#40b9188f": {
   "notes": "2026-11-01..10 scan: failing test not visible in the 5000-line tail",
   "owner": "scan",
+  "ruled_on": "2026-11-28",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.3)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x packagist metadata download failed (HTTP 502 / curl timeout) (job 154659012831, 7.4).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4)#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4, high-deps)#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4, low-deps)#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.5)#40b9188f": {
   "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.\n2026-12-22: re-scan triage 2026-12-22: 12-17: composer HTTP 502 from repo.packagist.org (infra). Record of #67194 (d4ad88ac33f, the failures of 10-19) removed: this entry mixes unrelated causes",
   "owner": "symfony-triage",
+  "ruled_on": "2026-12-22",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.6)#40b9188f": {
   "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.\n2026-12-22: re-scan triage 2026-12-22: 12-17: composer HTTP 502 from repo.packagist.org (infra). Record of #67194 (d4ad88ac33f, the failures of 10-19) removed: this entry mixes unrelated causes",
   "owner": "symfony-triage",
+  "ruled_on": "2026-12-22",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.7)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 6 job(s), read in the job logs: 4x composer cooldown policy withheld a just-released dependency, requirements not resolvable (job 145255465715, 7.4); 2x packagist metadata download failed (HTTP 502 / curl timeout) (job 154658601211, 7.4).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED x86 / minimal-exts / lowest-php#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "src/Symfony/Component/Console/Tests/phpt/single_application/default.phpt#972074b4": {
   "notes": "triage 2026-12-25: runner memory (Windows x86, PHP 8.2.0: a child php prints \"Cannot initialize heap: [0x000001e7]\"), not a test bug (precedent #7cca2ed5); the phpt output is that line instead of Hello World!",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "src/Symfony/Component/HttpClient/Response/StreamWrapper.php:185#71eb4d82": {
@@ -9625,6 +9682,7 @@
   "classification_override": "flaky",
   "notes": "Windows 6.4: child php \"Can't initialize heap: [0x000001e7] Attempt to access invalid address\" - runner memory, not a test bug",
   "owner": "scan",
+  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "src/Symfony/Component/Security/Http/Tests/AccessToken/OAuth2/OAuth2TokenHandlerTest.php:421#5199c302": {
@@ -9660,6 +9718,7 @@
  "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dd_with_single_arg.phpt#972074b4": {
   "notes": "triage 2026-12-27: Windows x86 PHP 8.2.0 \"Can't initialize heap: [0x000001e7]\" in the php child of the phpt test: runner memory, not a test bug (precedent #7cca2ed5). Job 161035009431.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-27",
   "status": "wontfix"
  },
  "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_named_args.phpt#972074b4": {

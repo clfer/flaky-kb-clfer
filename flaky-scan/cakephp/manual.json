@@ -3689,11 +3689,13 @@
  "UNATTRIBUTED testsuite (7.4, mariadb)#40b9188f": {
   "notes": "full analysis 2026-12-24: the job ended while its service containers started, one job (139435456825); CI, nothing to fix in the tests.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED testsuite (8.6, pgsql, highest)#40b9188f": {
   "notes": "full analysis 2026-12-24: segmentation fault of PHP 8.6 (development version) on the php-8.6 branch, one job (108349331284); not a test.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  }
 }

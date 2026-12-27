@@ -305,36 +305,43 @@
  "UNATTRIBUTED Build lowest version#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not download composer (job 146968852941, guzzle:classify-curl-cut-off-responses-8).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Build on Windows (8.0)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x only the step \"Post Checkout code\" failed, after a green test step (job 146216657390, guzzle:fix-curl-tunnel-request-replay-8.).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Build on Windows (8.2)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x only the step \"Post Checkout code\" failed, after a green test step (job 136420540231, allow-ssl-options-8.6).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Build on Windows (8.3)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 1x only the step \"Post Checkout code\" failed, after a green test step (job 117525398235, experiment/phase2-g1-read-timeout); 1x composer could not write a downloaded zip on the runner (job 150885080795, 8.8).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Build on Windows (8.4)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer could not write a downloaded zip on the runner (job 145958722670, fix-stream-handler-content-coding-case-8).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Build on Windows (8.5)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x only the step \"Post Checkout code\" failed, after a green test step (job 149351859376, 8.7).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Build on Windows (8.6)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x only the step \"Post Checkout code\" failed, after a green test step (job 147707334298, guzzle:redact-stream-request-body-in-tra).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  }
 }

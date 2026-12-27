@@ -762,6 +762,7 @@
   ],
   "notes": "already fixed on 3.x by #4108 (usleep(1) between the events, cb495472); failures 2.x only (PHP 8.1), 2.x security-only",
   "owner": "ux-06 fixer",
+  "ruled_on": "2026-11-30",
   "status": "wontfix"
  },
  "Symfony\\UX\\Upload\\Tests\\Bundle\\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled#263da791": {
@@ -929,6 +930,7 @@
  "UNATTRIBUTED UX Upload PHP E2E#40b9188f": {
   "classification_override": "real",
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): other 1; 1 of 1 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
+  "ruled_on": "2026-12-03",
   "status": "wontfix"
  },
  "UNATTRIBUTED browser (1/8)#40b9188f": {
@@ -979,6 +981,7 @@
  "UNATTRIBUTED changes#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x network to github.com failed (job 155420706419, 3.x).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED encore / js-packages#40b9188f": {
@@ -1023,6 +1026,7 @@
  "UNATTRIBUTED php (8.4, 7.4.*, windows-latest)#40b9188f": {
   "classification_override": "infra",
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): download/network 3; 3 of 3 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
+  "ruled_on": "2026-12-03",
   "status": "wontfix"
  },
  "UNATTRIBUTED php (8.4, 8.1.*)#40b9188f": {
@@ -1049,6 +1053,7 @@
  "UNATTRIBUTED php (8.5, 8.1.*, windows-latest)#40b9188f": {
   "classification_override": "real",
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): download/network 3, package KO before PHPUnit output 3; 6 of 6 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
+  "ruled_on": "2026-12-03",
   "status": "wontfix"
  },
  "UNATTRIBUTED php (8.5, stable)#40b9188f": {
@@ -1079,6 +1084,7 @@
  "UNATTRIBUTED test (7.4)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x npm registry answered 502 (job 149141737541, 2.x).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED test (7.4, chrome-latest)#40b9188f": {

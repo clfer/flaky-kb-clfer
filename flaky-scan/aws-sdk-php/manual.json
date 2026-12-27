@@ -117,6 +117,7 @@
  "UNATTRIBUTED PHP 8.1#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x setup-php could not install PHP or its extensions (job 116024256672, master).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  }
 }

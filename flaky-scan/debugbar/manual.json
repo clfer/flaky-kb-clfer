@@ -106,6 +106,7 @@
  "INFRA composer: corrupted dist download (not a zip archive)#5e03a58d": {
   "notes": "full analysis 2026-12-24: one composer dist download that was not a zip (run 38217691728, job 114706179172); CI network, nothing to fix in the tests.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  }
 }

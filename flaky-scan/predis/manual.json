@@ -1032,6 +1032,7 @@
  "UNATTRIBUTED Finish Coverall#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 5 job(s), read in the job logs: 5x a download of the CI tooling (coveralls, cs2pr) failed (HTTP 504 or expired link) (job 129038007784, skybleak333:fluent-transaction-discard).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  }
 }

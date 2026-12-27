@@ -27,6 +27,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\LockTest::testLockDateImmutableThrowsException#39208db5": {
@@ -86,6 +87,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasAutoEmbedding#7a6e3116": {
@@ -122,6 +124,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VersionTest::testVersioningWhenManipulatingEmbedMany#8522a0bb": {
@@ -130,6 +133,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\XmlMappingQueryableEncryptionTest::testCreateAndQueryEncryptedCollection#3b41815c": {
@@ -138,6 +142,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Mapping\\AnnotationDriverTest::testGetClassNamesReturnsOnlyTheAppropriateClasses#8522a0bb": {
@@ -146,6 +151,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Mapping\\ClassMetadataTest::testInvokeLifecycleCallbacksShouldAllowProxyOfExactClass#8522a0bb": {
@@ -154,6 +160,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Mapping\\XmlMappingDriverTest::testLoadMapping#8522a0bb": {
@@ -162,6 +169,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#16b02b55": {
@@ -268,6 +276,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Query\\BuilderTest::testCurrentDateUpdateQuery@1#8522a0bb": {
@@ -276,6 +285,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Query\\BuilderTest::testProxiedExprMethods@pull()#8522a0bb": {
@@ -284,6 +294,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Query\\BuilderTest::testThatAndAcceptsAnotherQuery#8522a0bb": {
@@ -292,6 +303,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Query\\ExprTest::testNearSphereWithGeoJsonPointAndMinDistance#8522a0bb": {
@@ -300,6 +312,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\CreateCommandTest::testClassScopedCreateIncludesSearchIndex#263da791": {
@@ -308,6 +321,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\CreateCommandTest::testClassScopedCreateOrder#263da791": {
@@ -316,6 +330,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\CreateCommandTest::testCollectionOnly#263da791": {
@@ -324,6 +339,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\DropCommandTest::testClassScopedDropIncludesSearchIndex#213558d8": {
@@ -332,6 +348,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testClassScopedUpdateIncludesSearchIndex#213558d8": {
@@ -340,6 +357,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testClassScopedUpdateOrder#263da791": {
@@ -348,6 +366,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testProcessValidator#9137bb4b": {
@@ -356,6 +375,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Tools\\Console\\Command\\Schema\\UpdateCommandTest::testProcessValidators#9137bb4b": {
@@ -364,6 +384,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\UnitOfWorkCommitConsistencyTest::testInsertErrorKeepsFailingInsertions#3b41815c": {
@@ -372,6 +393,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\UnitOfWorkTransactionalCommitConsistencyTest::testTransientUpdateError#3b41815c": {
@@ -380,6 +402,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
  "Doctrine\\Tests\\ODM\\MongoDB\\Pagination\\QueryOffsetPaginatorTest::testThirdPage#8522a0bb": {
@@ -388,6 +411,7 @@
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: failed together with several hundred other tests while the Atlas Local server did not answer.",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-25",
   "status": "wontfix"
  }
 }

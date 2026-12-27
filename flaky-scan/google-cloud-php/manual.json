@@ -1168,6 +1168,7 @@
  "UNATTRIBUTED GAPIC Showcase Conformance Tests#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 12 job(s), read in the job logs: 12x the setup step cache-extensions failed to install the PHP extension dependencies (job 128091724290, googleapis:gax-v2-operation-response).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHP 8.2 Unit Test (no gRPC) (ubuntu-latest)#40b9188f": {

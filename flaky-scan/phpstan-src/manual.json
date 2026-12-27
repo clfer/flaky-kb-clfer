@@ -579,6 +579,7 @@
   "classification_override": "infra",
   "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable from the runner: outside the repository",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-23",
   "status": "wontfix"
  },
  "PHPStan\\Analyser\\AnalyserIntegrationTest::testBug15959#b779733e": {

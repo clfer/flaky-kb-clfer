@@ -787,6 +787,7 @@
  "UNATTRIBUTED CI (7.2, highest, ubuntu-latest, false)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x a composer dist archive arrived corrupt (job 110106634160, main).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED CI (7.2, lowest, ubuntu-latest, false)#40b9188f": {
@@ -809,6 +810,7 @@
  "UNATTRIBUTED CI (7.4, windows-latest, locked, false)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x composer could not write a downloaded zip on the runner (job 141774200155, 2.2).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED CI (8.2, locked, ubuntu-latest, false)#40b9188f": {
@@ -844,6 +846,7 @@
  "UNATTRIBUTED CI#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 8 job(s), read in the job logs: 8x git fetch failed in the 32-bit container (getaddrinfo thread failed to start) (job 129217492058, main).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Composer validation#40b9188f": {

@@ -6042,6 +6042,7 @@
   "classification_override": "infra",
   "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable from the runner: outside the repository",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-23",
   "status": "wontfix"
  },
  "INFRA setup-php could not install oci8#5e03a58d": {
@@ -6060,21 +6061,25 @@
  "UNATTRIBUTED DatabaseLive (8.3, SQLSRV, 8.0) / tests#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 3 job(s), read in the job logs: 2x download of the Microsoft apt key failed (job 134788200725, ddevsr:action-php86); 1x apt install failed on the runner image (job 135579546261, paulbalandan:dothas-empty-wildcard).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED DatabaseLive (8.4, SQLSRV, 8.0) / tests#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 124996293644, gr8man:perf/autoloader-composer-namespac).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED DatabaseLive (8.5, SQLSRV, 8.0) / tests#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x download of the Microsoft apt key failed (job 132044533904, develop).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Others (8.2) / Sanity Tests#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 2 job(s), read in the job logs: 2x apt install failed on the runner image (job 130638833275, ddevsr:action-php86).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Others (8.3) / Sanity Tests#40b9188f": {
@@ -6092,6 +6097,7 @@
  "UNATTRIBUTED Others (8.5) / Sanity Tests#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x apt install failed on the runner image (job 130636001556, ddevsr:laminas-escaper).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED PHP 8.5 - MySQLi#40b9188f": {

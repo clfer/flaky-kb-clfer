@@ -3,6 +3,7 @@
   "classification_override": "infra",
   "notes": "2026-12-23: scan triage 2026-12-23: github.com unreachable from the runners on 2026-12-18 (7 jobs of 3 runs that evening, git fetch): outside the repository",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-23",
   "status": "wontfix"
  },
  "Symfony\\AI\\Agent\\Tests\\Toolbox\\AmpToolExecutorTest::testItSettlesSiblingCallsBeforePropagatingTheToolboxException#263da791": {
@@ -268,21 +269,25 @@
  "UNATTRIBUTED Tests / Integration / Examples / PHP 8.2 / Symfony 7.4.*#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 151445705357, wachterjohannes:mate-1994-delete-plugin).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Tests / Integration / Examples / PHP 8.6#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 156341084931, main).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Tests / Integration / Store / Doctrine#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 156340772609, main).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  },
  "UNATTRIBUTED Tests / Integration / Store / Redis#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x docker image pull failed (job 156340772766, main).",
   "owner": "scan-triage",
+  "ruled_on": "2026-12-24",
   "status": "wontfix"
  }
 }
