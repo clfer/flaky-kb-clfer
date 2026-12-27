@@ -9,15 +9,40 @@
  "known_breakages": [
   {
    "message": "^ParseError: syntax error, unexpected token \"->\"$",
+   "since": "2026-10-21",
+   "until": "2026-10-21",
    "label": "ParseError in the serializer pass (8.2, 2026-10-21)"
   },
   {
    "message": "^Symfony.Component.DependencyInjection.Exception.ServiceNotFoundException: The service \"form.extension\" has a dependency on a non-existent service \"form.type_ext",
+   "since": "2026-09-09",
+   "until": "2026-09-10",
    "label": "form.extension without the HTML sanitizer (8.1, 8.2, 2026-09-09)"
   },
   {
    "message": "^Symfony.Component.DependencyInjection.Exception.ServiceNotFoundException: The service \"serializer\" has a dependency on a non-existent service \"serializer.denormalizer.unwrapping\"",
+   "since": "2026-09-09",
+   "until": "2026-09-09",
    "label": "unfinished split of FrameworkBundle in a pull request (2026-09-09)"
+  },
+  {
+   "message": "^Symfony.Component.DependencyInjection.Exception.RuntimeException: Invalid service \"serializer.denormalizer.uploaded_file\"",
+   "since": "2026-12-10",
+   "until": "2026-12-10",
+   "label": "serializer without UploadedFileDenormalizer (8.1, 8.3, 2026-12-10)"
+  },
+  {
+   "message": "^TypeError: array_merge\\(\\): Argument #1 must be of type array, string given",
+   "since": "2026-09-10",
+   "until": "2026-09-10",
+   "label": "array_merge() of a string during the FrameworkBundle split (2026-09-10)"
+  },
+  {
+   "message": "^LogicException: Booting the kernel before calling ",
+   "branch": "7\\.4",
+   "since": "2026-12-09",
+   "until": "2026-12-09",
+   "label": "kernel left booted by the missing FirewallListener::reset() (7.4, 2026-12-09)"
   }
  ],
  "out_of_scope_branches": [

@@ -1742,7 +1742,9 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testCachePoolInvalidateTagsCommandRegistered#6a3b58e7": {
   "classification_override": "real",
-  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP (symfony:collapse-aliases): low-deps job fails 23 tests on 7c752df and 8f264e7, and 144 in high-deps; ~35 consecutive red commits 09-09..09-10 on the same jobs, green only at 03820fe."
+  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP (symfony:collapse-aliases): low-deps job fails 23 tests on 7c752df and 8f264e7, and 144 in high-deps; ~35 consecutive red commits 09-09..09-10 on the same jobs, green only at 03820fe.\n2026-12-27: triage 2026-12-27: runs 34459688206 and 34460684644 of the FrameworkBundle split, a class not in the installed package: broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testComparisonAndRangeValidatorsUseTheClock#8323438d": {
   "classification_override": "real",
@@ -1909,7 +1911,9 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testCachePoolInvalidateTagsCommandRegistered#6a3b58e7": {
   "classification_override": "real",
-  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP (symfony:collapse-aliases): low-deps job fails 23 tests on 7c752df and 8f264e7, and 144 in high-deps; ~35 consecutive red commits 09-09..09-10 on the same jobs, green only at 03820fe."
+  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP (symfony:collapse-aliases): low-deps job fails 23 tests on 7c752df and 8f264e7, and 144 in high-deps; ~35 consecutive red commits 09-09..09-10 on the same jobs, green only at 03820fe.\n2026-12-27: triage 2026-12-27: runs 34459688206 and 34460684644 of the FrameworkBundle split, a class not in the installed package: broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testComparisonAndRangeValidatorsUseTheClock#8323438d": {
   "classification_override": "real",
@@ -2046,15 +2050,21 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolClearCommandTest::testClearNoOptions#2a39c762": {
   "classification_override": "real",
-  "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on collapse-aliases: Failed asserting that exception of type \"Error\" matches expected exception \"Symfony\\Component\\Console\\Exceptio (job 102814389873)"
+  "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on collapse-aliases: Failed asserting that exception of type \"Error\" matches expected exception \"Symfony\\Component\\Console\\Exceptio (job 102814389873)\n2026-12-27: triage 2026-12-27: runs 34459688206 and 34460684644 of the FrameworkBundle split, a class not in the installed package: broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolClearCommandTest::testClearUnexistingPool#228a2197": {
   "classification_override": "real",
-  "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on collapse-aliases: Failed asserting that exception of type \"Error\" matches expected exception \"Symfony\\Component\\DependencyInject (job 102814389873)"
+  "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on collapse-aliases: Failed asserting that exception of type \"Error\" matches expected exception \"Symfony\\Component\\DependencyInject (job 102814389873)\n2026-12-27: triage 2026-12-27: runs 34459688206 and 34460684644 of the FrameworkBundle split, a class not in the installed package: broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolClearCommandTest::testClearWithoutPoolNames#2a39c762": {
   "classification_override": "real",
-  "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on collapse-aliases: Failed asserting that exception of type \"Error\" matches expected exception \"Symfony\\Component\\Console\\Exceptio (job 102814389873)"
+  "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on collapse-aliases: Failed asserting that exception of type \"Error\" matches expected exception \"Symfony\\Component\\Console\\Exceptio (job 102814389873)\n2026-12-27: triage 2026-12-27: runs 34459688206 and 34460684644 of the FrameworkBundle split, a class not in the installed package: broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#1b29e800": {
   "fixed_by": {
@@ -2395,7 +2405,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ConfigDebugCommandTest::testDumpThrowsExceptionWhenDefaultConfigFallbackIsImpossible#cf306d6a": {
   "classification_override": "real",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: same 5 high-deps PR runs into 8.1 as the SerializerTest ones (DI RuntimeException instead of LogicException): high-deps breakage, not flaky"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: same 5 high-deps PR runs into 8.1 as the SerializerTest ones (DI RuntimeException instead of LogicException): high-deps breakage, not flaky\n2026-12-27: triage 2026-12-27: UploadedFileDenormalizer missing in the high-deps job on 2026-12-10, broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ConfigDebugCommandTest::testDumpWithMarkupAndInvalidUtf8#b018038b": {
   "classification_override": "real",
@@ -2414,7 +2426,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP: low-deps (8.4) only, 5 consecutive commits f8e9064..af1aa35 of component-bundles all fail with the same 7 tests, no green between (green d6dbb1c next day); low-deps installs older released components. Series, not a flake."
+  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP: low-deps (8.4) only, 5 consecutive commits f8e9064..af1aa35 of component-bundles all fail with the same 7 tests, no green between (green d6dbb1c next day); low-deps installs older released components. Series, not a flake.\n2026-12-27: triage 2026-12-27: every time in the low-deps job, on two branches of the FrameworkBundle split: its own change",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ContainerDebugCommandTest::testDescribeServiceWithEnvClosureArguments#f1a21a8d": {
   "classification_override": "real",
@@ -2553,7 +2567,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SerializerTest::testAutowiredNestedNormalizerOfNamedSerializerUsesItsDefaultContextConfigOption#7531f6b1": {
   "classification_override": "real",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky\n2026-12-27: triage 2026-12-27: UploadedFileDenormalizer missing in the high-deps job on 2026-12-10, broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SerializerTest::testAutowiredNestedNormalizerOfNamedSerializerUsesItsDefaultContextConfigOption#9388e36c": {
   "classification_override": "real",
@@ -2588,7 +2604,9 @@
    }
   ],
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky\n2026-12-27: triage 2026-12-27: UploadedFileDenormalizer missing in the high-deps job on 2026-12-10, broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SerializerTest::testNormalizersAndEncodersUseDefaultContextConfigOption#7531f6b1": {
   "classification_override": "real",
@@ -2603,7 +2621,9 @@
    }
   ],
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky\n2026-12-27: triage 2026-12-27: UploadedFileDenormalizer missing in the high-deps job on 2026-12-10, broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SerializerTest::testNormalizersAndEncodersUseDefaultContextConfigOption#75d4b5b9": {
   "classification_override": "real",
@@ -2618,7 +2638,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SerializerTest::testPropertyNormalizerOfNamedSerializerUsesItsDefaultContextConfigOption#7531f6b1": {
   "classification_override": "real",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky\n2026-12-27: triage 2026-12-27: UploadedFileDenormalizer missing in the high-deps job on 2026-12-10, broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SerializerTest::testPropertyNormalizerOfNamedSerializerUsesItsDefaultContextConfigOption#75d4b5b9": {
   "classification_override": "real",
@@ -2637,7 +2659,9 @@
    }
   ],
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit 8.4 high-deps only, 5 PR runs into 8.1 within 1 h on 2026-12-10: class UploadedFileDenormalizer missing from the high-deps HttpKernel; high-deps breakage, not flaky\n2026-12-27: triage 2026-12-27: UploadedFileDenormalizer missing in the high-deps job on 2026-12-10, broken as a whole",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SessionTest::testChangesWithoutSetAreNotSavedWithIsolatedAttributes#cf53fd32": {
   "classification_override": "real",
@@ -2841,7 +2865,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Kernel\\MicroKernelTraitTest::testGetKernelParametersWithBundlesFile#263da791": {
   "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP: low-deps (8.4) only, 5 consecutive commits f8e9064..af1aa35 of component-bundles all fail with the same 7 tests, no green between (green d6dbb1c next day); low-deps installs older released components. Series, not a flake."
+  "notes": "2026-12-10: triage 2026-12-10: PR's own WIP: low-deps (8.4) only, 5 consecutive commits f8e9064..af1aa35 of component-bundles all fail with the same 7 tests, no green between (green d6dbb1c next day); low-deps installs older released components. Series, not a flake.\n2026-12-27: triage 2026-12-27: every time in the low-deps job, on two branches of the FrameworkBundle split: its own change",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Kernel\\MicroKernelTraitTest::testOverriddenDumpContainerCallingParentDumpsBundles#263da791": {
   "classification_override": "real",
