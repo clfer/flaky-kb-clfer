@@ -473,17 +473,31 @@
   "board": "pd-03",
   "cause": "saddex-relay-expired-members",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "4294a2f7761"
+   },
+   "merged_at": "2026-12-26T19:29:32Z",
+   "pr": 1830
+  },
   "links_searched": "2026-12-19",
   "notes": "2026-12-25: pd-03: Relay cache keeps the members until the expiry cycle of Redis deletes them; the test reads with the cache disabled",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\SADDEX_Test::testAddsMembersWithExpiration@with combined modifiers#263da791": {
   "board": "pd-03",
   "cause": "saddex-relay-expired-members",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "4294a2f7761"
+   },
+   "merged_at": "2026-12-26T19:29:32Z",
+   "pr": 1830
+  },
   "links_searched": "2026-12-19",
   "notes": "2026-12-25: pd-03: Relay cache keeps the members until the expiry cycle of Redis deletes them; the test reads with the cache disabled",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Predis\\Command\\Redis\\SELECT_Test::testThrowsExceptionOnUnexpectedDatabaseRange#7659000c": {
   "classification_override": "real",
