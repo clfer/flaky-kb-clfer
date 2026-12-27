@@ -35,6 +35,12 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#2468e14c": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it changes the Ollama messages the recorded example replays; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#33f2c0e9": {
   "classification_override": "real",
   "notes": "2026-12-16: re-scan triage 2026-12-15: only on PR branch vikashmaddi-sarvam:fix/models-dev-versioned-base-url (2026-12-14); the failing example is models-dev/multiple.php, the provider whose base URL the PR changes, so the recorded replay no longer matches",
@@ -59,6 +65,12 @@
    }
   ],
   "notes": "2026-12-09: triage 2026-12-09: PR branch fix/issue-2976-inmemory-hybrid-score changes hybrid RRF scores; replay fixture hybrid-rrf.out not re-recorded (deterministic output diff in job 134036980933)."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#8378e0b5": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: the pull request's own bug: it adds an output line the recorded example lacks; green on its last commit.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#89aa3d0d": {
   "classification_override": "real",
