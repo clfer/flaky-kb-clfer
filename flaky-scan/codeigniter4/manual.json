@@ -3727,6 +3727,12 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "CodeIgniter\\Database\\Live\\PreparedQueryTest::testInsertBinaryData#2ee812ba": {
+  "classification_override": "real",
+  "notes": "triage 2026-12-27: real: PHP 8.6, which the pull request adds to the CI, refuses null bytes in SQLite3::escapeString().",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "CodeIgniter\\Debug\\Inspection\\FramesTest::testFromExceptionUsesTheCapturedTraceByDefault#9388e36c": {
   "classification_override": "real",
   "links_searched": "2026-12-19",
