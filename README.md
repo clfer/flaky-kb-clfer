@@ -16,7 +16,8 @@ written for those sessions; this page is for people.
 1. **Scan.** The scanner reads the failed CI jobs of a project and lists each failure with its error signature.
 2. **Triage.** Failures are classified (flaky, real bug, CI environment, unknown) and grouped by cause.
 3. **Fix.** One cause at a time: explain the mechanism, reproduce it, then write the fix.
-4. **Review.** A separate session that has not seen the fixer's reasoning checks the fix.
+4. **Review.** An independent agent that has not seen the fixer's reasoning checks the fix. A second one checks what is
+   about to be published about it.
 5. **Propose.** The fix goes upstream, following that project's contribution rules.
 6. **Record.** The causes and lessons worth reusing are written down for the next fix.
 
@@ -41,7 +42,7 @@ existing analysis.
 | [board/](board/README.md) | The private status board's page and the public site of candidates to fix |
 | [discovery/](discovery/README.md) | How to choose new projects to follow |
 | [repro/TEMPLATE.md](repro/TEMPLATE.md) | Template for the notes of an investigation |
-| [.claude/](.claude) | The reviewer agent and the board refresh skill |
+| [.claude/](.claude) | The two reviewer agents and the skills |
 
 ## The scanner
 It needs Python 3.9 or later and nothing else to install, except the [GitHub CLI](https://cli.github.com/) (`gh`) to

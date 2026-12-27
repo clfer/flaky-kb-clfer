@@ -70,12 +70,14 @@ CLOUD.md
 LOCAL.md
 PATTERNS.md
 REVIEW-ARTIFACT.md
+.claude/agents/flaky-page-reviewer.md
 .claude/agents/flaky-reviewer.md
 .claude/skills/flaky-kb-board-refresh/
 .claude/skills/flaky-next/
 .claude/skills/flaky-scan/
 board/README.md
 board/index.html
+board/page_words.py
 board/pages/
 board/pr_status.py
 board/worktrees.py

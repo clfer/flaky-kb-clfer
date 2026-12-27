@@ -63,9 +63,10 @@ authenticated `gh`.
   `claude-artifacts` tools (since 2026-12-08), with the action names mapped there.
 - **The local session's account must be an editor of the board** (or its owner). A refused write means it is not:
   stop and ask the user, don't route the write through another session.
-- **Starting another session** (reviewer): `start_session` of the desktop app, not `create_session`; no cloud
+- **Starting another session** (`/flaky-next`): `start_session` of the desktop app, not `create_session`; no cloud
   environment, `add_repo` or `permission_mode` rule of `CLOUD.md` applies. The "Session titles" rule of `PROTOCOL.md`
-  section 0 does: the fixer renames itself once its board record is claimed, and titles its reviewer.
+  section 0 does: the fixer renames itself once its board record is claimed. Its reviewers
+  are subagents (`FIXER.md`, "Reviewer").
 - **Do not apply locally:** all of `CLOUD.md` (environments and their sync, `add_repo` approvals, the session proxy, the
   GitHub connector workarounds), blocked hosts, the CA bundle.
 - **Tool output to a file, then `tail`/`grep` it** (phpunit, composer, docker, CI logs), as in `PROTOCOL.md`

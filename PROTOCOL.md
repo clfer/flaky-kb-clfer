@@ -41,8 +41,9 @@ spend, mostly woken by other sessions' notifications; the state is on the board 
 | morning run | a scheduled task, a fresh session each day | its skill, this file | `/flaky-kb-board-refresh --morning`: stages, closing, diagnoses, cleanup, what needs the user |
 | triage and analysis | the user, `/flaky-scan` | its skill, this file, `flaky-scan/README.md` | new failures sorted, causes written; the repository's board document |
 | picks | the user, `/flaky-next` | its skill | the gate, the record, the claim, one fixer session per ticked cause |
-| fixer | `/flaky-next`, or a prompt copied from the site | this file, `FIXER.md`, `LOCAL.md`, `KNOWLEDGE.md`, its stack's files | one fix, from triage to `green`, its reviewer included; the first fixer of a stack writes its checklist |
-| reviewer | the fixer | `.claude/agents/flaky-reviewer.md` | one independent verdict |
+| fixer | `/flaky-next`, or a prompt copied from the site | this file, `FIXER.md`, `LOCAL.md`, `KNOWLEDGE.md`, its stack's files | one fix, from triage to `green`, its two reviewers included; the first fixer of a stack writes its checklist |
+| reviewer, a subagent | the fixer | `.claude/agents/flaky-reviewer.md` | one independent verdict on the fix |
+| page reviewer, a subagent | the fixer | `.claude/agents/flaky-page-reviewer.md` | one independent check of the review page and the PR text, before they are published |
 | **the user** | | the board | ticks the picks, reads the review page and opens the pull request, answers intent questions and maintainers |
 
 ## 0. Rules for every session
@@ -74,11 +75,9 @@ Status lives on the analysis's private status board, never in git: the artifact 
 
 ### Starting sessions
 - **One side per process (user rule, 2026-12-19):** a process (first check, stack setup, scan, fix) ends on the side where it started, local or cloud, and so does every session it starts. GitHub's own CI (the upstream's runs, a repro workflow on a fork, the nightly scan) belongs to neither side.
-- **Session titles (user rule, 2026-12-16):** the sessions of a fix start with its board id, so the session list shows which fix each one works on:
-  - fixer: `<board id> worker - <short description>`, e.g. `fix-48 worker - RouterTest temp file held on Windows`;
-  - reviewer session: `<board id> review  - <short description>` (two spaces before the dash, to line up with `worker`), e.g. `fix-48 review  - RouterTest temp dir`; a later review of the same record: `<board id> review 2 - …`.
+- **Session titles (user rule, 2026-12-16):** a fixer's title is `<board id> worker - <short description>`, e.g. `fix-48 worker - RouterTest temp file held on Windows`, so the session list shows which fix each one works on. (Reviewers were sessions until 2026-12-27: `<board id> review  - …`.)
 
-  The fixer renames **itself** as soon as its claim is written on the board, by itself or by `/flaky-next` (`FIXER.md` step 1), not before: until then the number can go to another session. If its record id changes later, it renames itself again. Tool: `set_session_title`, with `session_id: "self"` in the desktop app; in a cloud session, with the id `get_session` returns when called without one. The fixer gives the reviewer session its title when it starts it. Under 60 characters in all; the description names the test or component and the symptom, and a reviewer's never the cause or the fix (it must not carry the fixer's reasoning).
+  The fixer renames **itself** as soon as its claim is written on the board, by itself or by `/flaky-next` (`FIXER.md` step 1), not before: until then the number can go to another session. If its record id changes later, it renames itself again. Tool: `set_session_title`, with `session_id: "self"` in the desktop app; in a cloud session, with the id `get_session` returns when called without one. Under 60 characters in all; the description names the test or component and the symptom.
 
 ### Messages and replies (user rules, 2026-11-22 and 2026-11-23)
 A message to a session wakes it for a full turn, which reads its whole context again: an extra wake costs a lot, a repeated sentence almost nothing.
@@ -93,7 +92,7 @@ Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check t
   1. No message to, and no scheduled task into, a session idle for more than 55 min unless it must act now. Scheduled work starts a fresh session each time.
   2. A session that starts others and does not need their result detaches them: their end would wake it.
   3. **Keep tool output out of the context:** send phpunit, composer, Docker and CI log output to a file, then `tail`/`grep` it. Never read a whole `out/BACKLOG.md` or `failures.jsonl`: `flaky_scan.py --dir <dir> seen --key/--run/--job [--occurrences N]` answers from them.
-  4. **Model and effort** (the latest model of each tier): fixer and reviewer: Opus, high (user decision, 2026-11-29: code quality is worth the extra cost). `/flaky-next` too, since a session starts others at its own model and effort or below. Scans, triage, the board refresh: Sonnet, medium (half Opus's rates; fixer and reviewer check its verdicts again). Read-only helpers: Haiku, low; a prompt above 100k costs 5× more on Haiku 5.5.
+  4. **Model and effort** (the latest model of each tier): fixer and reviewer: Opus, high (user decision, 2026-11-29: code quality is worth the extra cost). Page reviewer: Opus, medium (user decision, 2026-12-27). `/flaky-next` too, since a session starts others at its own model and effort or below. Scans, triage, the board refresh: Sonnet, medium (half Opus's rates; fixer and reviewer check its verdicts again). Read-only helpers: Haiku, low; a prompt above 100k costs 5× more on Haiku 5.5.
   5. **Continue or replace a session:** last turn less than 55 min ago: go on in it. Idle for longer: go on under 100k of context (a rewrite costs $0.80 at most), start a new one from the record's `next` above. At 300k: write `next` and stop, every later turn is expensive. Never keep a session warm for nothing; a wait under ~3 h that is certain to end in work (CI due) may use one `send_later` under 55 min.
   6. **Impact check after a vocabulary change (user rule, 2026-12-08).** After changing a shared term or rule (a board stage, an annotate status, a field or file name, a protocol step, an owner), `git grep` the old and new term and add one line to the reply: "N other places use `<term>`: …". Then ask before the full pass (read board records or `manual.json` entries, challenge each place, migrate). Not after record updates, fix-log rows or board refreshes. Why: the grep is cheap; reading records is what costs.
 
