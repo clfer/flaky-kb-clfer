@@ -990,3 +990,7 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 161097065502 | binaryfire:fix/object-type-enum-intersection | Mutation Testing (8.4, ubuntu-latest) | [52098582965](https://github.com/phpstan/phpstan-src/actions/runs/52098582965) | **full log** | - | gh api ok |  |
 | 161154726898 | staabm:enum-obj | Mutation Testing (8.3, ubuntu-latest) | [52116559998](https://github.com/phpstan/phpstan-src/actions/runs/52116559998) | **full log** | - | gh api ok |  |
 | 161154727172 | staabm:enum-obj | Mutation Testing (8.4, ubuntu-latest) | [52116559998](https://github.com/phpstan/phpstan-src/actions/runs/52116559998) | **full log** | - | gh api ok |  |
+| 161190713799 | staabm:enum-obj | Mutation Testing (8.3, ubuntu-latest) | [52127860288](https://github.com/phpstan/phpstan-src/actions/runs/52127860288) | **full log** | - | gh api ok |  |
+| 161190713845 | staabm:enum-obj | Mutation Testing (8.4, ubuntu-latest) | [52127860288](https://github.com/phpstan/phpstan-src/actions/runs/52127860288) | **full log** | - | gh api ok |  |
+| 161219536354 | phpstan:array-shape-key-order-supertype | Mutation Testing (8.4, ubuntu-latest) | [52136829743](https://github.com/phpstan/phpstan-src/actions/runs/52136829743) | **full log** | - | gh api ok |  |
+| 161219536456 | phpstan:array-shape-key-order-supertype | Mutation Testing (8.3, ubuntu-latest) | [52136829743](https://github.com/phpstan/phpstan-src/actions/runs/52136829743) | **full log** | - | gh api ok |  |
