@@ -22,7 +22,8 @@ Expected: before the fix, both fail with the CI message (script 5/5, E2ETest 1/1
 ## Fix and verification
 Fixture only: `noNamespaceSchemaLocation` is `./vendor/bin/.phpunit/phpunit.xsd`. `simple-phpunit` copies the schema of the PHPUnit it installs there; this project has no `vendor/phpunit/phpunit`, which the other scenarios use. The file is identical to the one the site serves.
 - The file exists on the first run: Infection asks `simple-phpunit` for its version, which installs PHPUnit, before it validates. Checked with `vendor/bin/.phpunit` removed.
-- Checked with the bridge 8.2 and 7.4 (the one PHP 8.3 gets). PHP 8.4 only.
+- Checked with the bridge 8.2.1 (what Composer installs today) and 7.4.26 (also allowed by the fixture). PHP 8.4 only, with `bin/infection`, not the PHAR.
+- Independent review: GREEN on cdd8e1548 (2026-12-27); own repro, both mutations, E2ETest, the PHPUnit adapter's tests and the autoreview tests. The commit message alone was reworded since (d4e61ca77).
 - Assertions removed, weakened or moved: none. No longer done: a real download of a schema. A schema given as a URL stays covered by `XmlConfigurationManipulatorTest` (`file://`, since #4044).
 - Mutations, each fails the fixed scenario: `simple-phpunit` no longer looked for in `TestFrameworkFinder`; an attribute the schema does not allow in the fixture (the validation still runs).
 
