@@ -5488,26 +5488,28 @@ def cmd_all(args):
 
 def set_scan_value(path, key, value):
     """Write one top-level string value of scan.json and leave every other byte of the file as it is (a hand-kept
-    layout survives); a missing key is added before the closing brace. Stops when the text and its JSON disagree."""
+    layout survives); a missing key is added before the closing brace. The same key may also be nested
+    (known_breakages has its own `until`). Stops when the value cannot be written without changing another."""
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    want = {**json.loads(text), key: value}
-    rx = re.compile(r'(\n\s*"' + re.escape(key) + r'"\s*:\s*)"[^"\\]*"')
-    hits = rx.findall(text)
-    if len(hits) > 1:
-        sys.exit(f"{path}: {key!r} appears {len(hits)} times: not written")
-    if hits:
-        new = rx.sub(lambda m: m.group(1) + json.dumps(value), text)
-    elif key in json.loads(text):  # on one line, or not a string: adding it would leave two
-        sys.exit(f"{path}: {key!r} is there but not on its own line with a string value: set it by hand")
+    data = json.loads(text)
+    want = {**data, key: value}
+    if key in data:
+        rx = re.compile(r'(\n\s*"' + re.escape(key) + r'"\s*:\s*)"[^"\\]*"')
+        for m in rx.finditer(text):  # nested ones too: the top-level one is the one that gives `want`
+            new = text[:m.start()] + m.group(1) + json.dumps(value) + text[m.end():]
+            if json.loads(new) == want:
+                break
+        else:  # on one line, or not a string: adding it would leave two
+            sys.exit(f"{path}: {key!r} is there but not on its own line with a string value: set it by hand")
     else:
         i = text.rstrip().rfind("}")
         m = re.search(r'\n(\s*)"', text)
         body = text[:i].rstrip()
         new = (body + ("" if body.endswith("{") else ",") + f'\n{m.group(1) if m else " "}"{key}": {json.dumps(value)}\n'
                + text[i:])
-    if json.loads(new) != want:
-        sys.exit(f"{path}: could not set {key!r} without changing other values: not written")
+        if json.loads(new) != want:
+            sys.exit(f"{path}: could not set {key!r} without changing other values: not written")
     with open(path, "w", encoding="utf-8") as f:
         f.write(new)
 
@@ -8306,6 +8308,17 @@ def cmd_selftest(args):
                 pass
             with open(os.path.join(fx, "scan.json"), encoding="utf-8") as f:
                 sc[f"a key the text edit cannot reach is refused, not added twice: {body[:12]!r}"] = f.read() == body
+        nested = '{\n "known_breakages": [\n  {\n   "until": "2026-09-10"\n  }\n ]%s\n}\n'
+        for top, label in ((',\n "until": "2026-11-20"', "changed"), ("", "added")):
+            with open(os.path.join(fx, "scan.json"), "w", encoding="utf-8") as f:
+                f.write(nested % top)
+            set_scan_value(os.path.join(fx, "scan.json"), "until", "2026-11-27")
+            got = jload(os.path.join(fx, "scan.json"))
+            sc[f"a key also nested in known_breakages: the top-level one is {label}"] = (
+                got["until"] == "2026-11-27" and got["known_breakages"] == [{"until": "2026-09-10"}])
+        os.remove(os.path.join(fx, "scan.json"))
+        with open(os.path.join(fx, "scan.json"), "w", encoding="utf-8") as f:
+            f.write("{}\n")
         cmd_resolve(argparse.Namespace(dir=fx, log_urls=None, jobs=None, no_gh=True, refetch=False, parallel=1,
                                        full_logs=True, skip_branches=[]))
         sc["resolve on a new state dir (no failures.jsonl)"] = jload(os.path.join(fx, "resolve.json")) == []
