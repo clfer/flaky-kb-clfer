@@ -1836,6 +1836,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testTagAwarePoolsAreReset#263da791": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-28",
@@ -1854,7 +1855,10 @@
     "title": "[FrameworkBundle] Reset the tag-aware cache pools between requests"
    }
   ],
-  "links_searched": "2026-12-28"
+  "links_searched": "2026-12-28",
+  "notes": "2026-12-28: triage 2026-12-28: breakage of the base branch, not flaky: 8.2/8.3 low-deps and high-deps jobs after 5735bb16632; upstream moved the tests to the components in d7fcbe26db3 (2026-12-28)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testTheSectionPoolsAreRegisteredAlongsideTheirSection#c070a267": {
   "classification_override": "real",
@@ -1971,6 +1975,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testTagAwarePoolsAreReset#263da791": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-28",
@@ -1989,7 +1994,10 @@
     "title": "[FrameworkBundle] Reset the tag-aware cache pools between requests"
    }
   ],
-  "links_searched": "2026-12-28"
+  "links_searched": "2026-12-28",
+  "notes": "2026-12-28: triage 2026-12-28: breakage of the base branch, not flaky: 8.2/8.3 low-deps and high-deps jobs after 5735bb16632; upstream moved the tests to the components in d7fcbe26db3 (2026-12-28)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testTheSectionPoolsAreRegisteredAlongsideTheirSection#c070a267": {
   "classification_override": "real",
@@ -2413,6 +2421,7 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testTagAwarePoolsAreReset#c070a267": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-28",
@@ -2431,7 +2440,10 @@
     "title": "[FrameworkBundle] Reset the tag-aware cache pools between requests"
    }
   ],
-  "links_searched": "2026-12-28"
+  "links_searched": "2026-12-28",
+  "notes": "2026-12-28: triage 2026-12-28: breakage of the base branch, not flaky: 8.2/8.3 low-deps and high-deps jobs after 5735bb16632; upstream moved the tests to the components in d7fcbe26db3 (2026-12-28)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ConfigCacheFreshnessTest::testApplicationCachesRecoverAndSettle#1e5c2f36": {
   "classification_override": "real",
@@ -8322,8 +8334,18 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR test uses CURLAUTH_DIGEST in #[TestWith] without curl ext: Undefined constant on minimal-exts (job 119661890258)"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testFailedBodyReadAbortsUpload#2c2ef527": {
+  "classification_override": "real",
+  "notes": "2026-12-28: triage 2026-12-28: the pull request's own new test (andreybolonin:fix/curl-failed-upload), not flaky",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testFailedBodyReadAbortsUpload#947d9534": {
-  "links_searched": "2026-12-28"
+  "classification_override": "real",
+  "links_searched": "2026-12-28",
+  "notes": "2026-12-28: triage 2026-12-28: breakage of the base branch, not flaky: the test added by 0392094a2b9 asserted a request that recent cURL does not send; fixed upstream by 126e41db36f (2026-12-28)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testNonBlockingStream#9388e36c": {
   "links": [
@@ -10732,7 +10754,10 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending",
-  "status": "fixed"
+  "regressed_runs": [
+   52174850654
+  ],
+  "status": "regressed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAConsumingTransportPublishesWhileTheBrokerPushesDeliveries#55b7212b": {
   "cause": "messenger-amqp-prefetch-batch-1ms",
