@@ -6484,6 +6484,7 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDestruct#2a89d83a": {
+  "board": "fix-67",
   "cause": "httpclient-destruct-4s-bound",
   "classification_override": "flaky",
   "links": [
@@ -6505,9 +6506,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix; Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted, as in flaky-scan/symfony: 15 failures of the two tests from 12-11 to 12-27",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix; Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted, as in flaky-scan/symfony: 15 failures of the two tests from 12-11 to 12-27\n2026-12-28: fix-67: runner stall measured on Windows (Amp 15.13 s and 5.43 s, nothing injected); bound 4 s -> 30 s, branch fix-httpclient-destruct-bound (repro/httpclient-destruct-bound)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDnsError#1b853d25": {
   "cause": "httpclient-amp-lowdeps-uncaught-dns",
@@ -7692,6 +7693,7 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testDestruct#2a89d83a": {
+  "board": "fix-67",
   "cause": "httpclient-destruct-4s-bound",
   "classification_override": "flaky",
   "links": [
@@ -7713,9 +7715,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/wontfix; Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted, as in flaky-scan/symfony: 15 failures of the two tests from 12-11 to 12-27",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/wontfix; Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted, as in flaky-scan/symfony: 15 failures of the two tests from 12-11 to 12-27\n2026-12-28: fix-67: runner stall measured on Windows (Amp 15.13 s and 5.43 s, nothing injected); bound 4 s -> 30 s, branch fix-httpclient-destruct-bound (repro/httpclient-destruct-bound)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "cause": "httpclient-headers-idle-timeout",
