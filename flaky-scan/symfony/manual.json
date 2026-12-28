@@ -4319,7 +4319,11 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
-  "links_searched": "2026-12-28"
+  "cause": "httpclient-headers-idle-timeout",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-28",
+  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",
@@ -5244,9 +5248,10 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
-  "classification_override": "unknown",
+  "cause": "httpclient-headers-idle-timeout",
+  "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: data set #3 (100 Continue reply) got \"HTTP request failed!\" instead of the 0.5 s idle timeout; respond-and-close server likely closed first on a stalled Windows runner; one occurrence",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: data set #3 (100 Continue reply) got \"HTTP request failed!\" instead of the 0.5 s idle timeout; respond-and-close server likely closed first on a stalled Windows runner; one occurrence\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {

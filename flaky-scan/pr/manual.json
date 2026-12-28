@@ -7718,9 +7718,10 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
-  "classification_override": "unknown",
+  "cause": "httpclient-headers-idle-timeout",
+  "classification_override": "flaky",
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: watch, as symfony Native sibling: \"HTTP request failed!\" instead of the idle timeout; jobs 150963515748 (12-13), 151729157927 (12-14), 8.3 Windows x86",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch, as symfony Native sibling: \"HTTP request failed!\" instead of the idle timeout; jobs 150963515748 (12-13), 151729157927 (12-14), 8.3 Windows x86\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#6b46b849": {
@@ -8798,7 +8799,8 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testNoticeWhileSendingTheRequestIsATransportError#9b1a2f9d": {
   "classification_override": "real",
@@ -10753,7 +10755,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending",
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending\n2026-12-28: triage 2026-12-28: back after #68320 (which skips on Windows only): job 161338300930, unit (8.5) on Linux, 8.3 base, PR that changes the Serializer only. Caused by \"Could not start the SQLite child process: database is locked\" while two transports run setup() at once. One hit; mechanism not read further, no new cause",
   "regressed_runs": [
    52174850654
   ],
