@@ -1004,3 +1004,7 @@
 {"branch": "master", "conclusion": "success", "created_at": "2026-12-27T19:50:02Z", "event": "push", "run_attempt": 1, "run_id": 52162364306, "sha": "8586fe4f29", "workflow": "tests.yml"}
 {"branch": "master", "conclusion": "success", "created_at": "2026-12-27T20:20:20Z", "event": "push", "run_attempt": 1, "run_id": 52165999644, "sha": "8e9a38b290", "workflow": "tests.yml"}
 {"branch": "master", "conclusion": "success", "created_at": "2026-12-27T20:20:20Z", "event": "push", "run_attempt": 1, "run_id": 52165999691, "sha": "8e9a38b290", "workflow": "test-selenium.yml"}
+{"base": "QA_5_2", "branch": "mraiess:fix/skip-ignored-insert-validation-16144", "conclusion": "success", "created_at": "2026-12-27T20:35:43Z", "event": "pull_request", "run_attempt": 2, "run_id": 52167849145, "sha": "9df5ea4d8e", "workflow": "test-selenium.yml"}
+{"base": "QA_5_2", "branch": "mraiess:fix/skip-ignored-insert-validation-16144", "conclusion": "success", "created_at": "2026-12-27T20:35:43Z", "event": "pull_request", "run_attempt": 2, "run_id": 52167849167, "sha": "9df5ea4d8e", "workflow": "tests.yml"}
+{"branch": "master", "conclusion": "success", "created_at": "2026-12-27T22:06:10Z", "event": "push", "run_attempt": 1, "run_id": 52178599202, "sha": "b64dae098b", "workflow": "tests.yml"}
+{"branch": "master", "conclusion": "success", "created_at": "2026-12-27T22:06:10Z", "event": "push", "run_attempt": 1, "run_id": 52178599405, "sha": "b64dae098b", "workflow": "test-selenium.yml"}
