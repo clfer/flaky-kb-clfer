@@ -1,0 +1,12 @@
+diff --git a/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php b/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
+index e419e778246..34cd6e86ab5 100644
+--- a/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
++++ b/src/Symfony/Contracts/HttpClient/Test/Fixtures/web/index.php
+@@ -161,6 +161,7 @@ switch (parse_url($vars['REQUEST_URI'], \PHP_URL_PATH)) {
+     case '/timeout-long':
+         ignore_user_abort(false);
+         sleep(1);
++        usleep(3200000);
+         while (true) {
+             echo '<1>';
+             @ob_flush();

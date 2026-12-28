@@ -1,0 +1,13 @@
+diff --git a/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php b/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php
+index c6c13ba2b95..b1eb66e1861 100644
+--- a/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php
++++ b/src/Symfony/Component/HttpClient/Response/TransportResponseTrait.php
+@@ -130,7 +130,7 @@ trait TransportResponseTrait
+     {
+         $this->shouldBuffer = true;
+ 
+-        if ($this->initializer && null === $this->info['error'] && !$this->didTimeout) {
++        if (false) {
+             self::initialize($this);
+             $this->checkStatusCode();
+         }
