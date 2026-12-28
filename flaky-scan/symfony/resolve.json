@@ -2716,5 +2716,86 @@
   "run_id": 52160119931,
   "source": "full log",
   "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 161303476750,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/SecurityBundle"
+  ],
+  "log_host": null,
+  "run_id": 52164063119,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.5)",
+  "job_id": 161307637863,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52165348700,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": "gh api ok",
+  "job": "unit (8.7)",
+  "job_id": 161339873169,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52175331531,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 161367348898,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52183836319,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 161370412149,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Form^"
+  ],
+  "log_host": null,
+  "run_id": 52184770559,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "unit (8.6)",
+  "job_id": 161376347976,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52186610307,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 161382307423,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52188466375,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
  }
 ]

@@ -230,3 +230,10 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 161056648668 | 7.4 | unit (8.2) | [52086998566](https://github.com/symfony/symfony/actions/runs/52086998566) | **full log** | - | gh api ok |  |
 | 161149022065 | 7.4 | unit (8.7) | [52115801078](https://github.com/symfony/symfony/actions/runs/52115801078) | **full log** | - | gh api ok |  |
 | 161290841870 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52160119931](https://github.com/symfony/symfony/actions/runs/52160119931) | **full log** | - | gh api ok |  |
+| 161303476750 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52164063119](https://github.com/symfony/symfony/actions/runs/52164063119) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/SecurityBundle |
+| 161307637863 | 7.4 | unit (8.5) | [52165348700](https://github.com/symfony/symfony/actions/runs/52165348700) | **full log** | - | gh api ok |  |
+| 161339873169 | 8.3 | unit (8.7) | [52175331531](https://github.com/symfony/symfony/actions/runs/52175331531) | **full log** | - | gh api ok |  |
+| 161367348898 | 8.3 | unit (8.4, high-deps) | [52183836319](https://github.com/symfony/symfony/actions/runs/52183836319) | **full log** | - | gh api ok |  |
+| 161370412149 | 8.3 | unit (8.4, high-deps) | [52184770559](https://github.com/symfony/symfony/actions/runs/52184770559) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Form^ |
+| 161376347976 | 8.1 | unit (8.6) | [52186610307](https://github.com/symfony/symfony/actions/runs/52186610307) | **full log** | - | gh api ok |  |
+| 161382307423 | 8.1 | unit (8.4, high-deps) | [52188466375](https://github.com/symfony/symfony/actions/runs/52188466375) | **full log** | - | gh api ok |  |

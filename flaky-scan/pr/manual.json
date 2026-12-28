@@ -1835,6 +1835,27 @@
   "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
   "status": "not-flaky"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testTagAwarePoolsAreReset#263da791": {
+  "links": [
+   {
+    "date": "2026-12-28",
+    "matched": "testTagAwarePoolsAreReset",
+    "number": 70564,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache][FrameworkBundle][HttpClient] Move the tests of the reset tags to the components"
+   },
+   {
+    "date": "2026-12-26",
+    "matched": "testTagAwarePoolsAreReset",
+    "number": 70296,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Reset the tag-aware cache pools between requests"
+   }
+  ],
+  "links_searched": "2026-12-28"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testTheSectionPoolsAreRegisteredAlongsideTheirSection#c070a267": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
@@ -1948,6 +1969,27 @@
   "classification_override": "real",
   "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
   "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testTagAwarePoolsAreReset#263da791": {
+  "links": [
+   {
+    "date": "2026-12-28",
+    "matched": "testTagAwarePoolsAreReset",
+    "number": 70564,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache][FrameworkBundle][HttpClient] Move the tests of the reset tags to the components"
+   },
+   {
+    "date": "2026-12-26",
+    "matched": "testTagAwarePoolsAreReset",
+    "number": 70296,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Reset the tag-aware cache pools between requests"
+   }
+  ],
+  "links_searched": "2026-12-28"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testTheSectionPoolsAreRegisteredAlongsideTheirSection#c070a267": {
   "classification_override": "real",
@@ -2369,6 +2411,27 @@
    }
   ],
   "links_searched": "2026-12-09"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testTagAwarePoolsAreReset#c070a267": {
+  "links": [
+   {
+    "date": "2026-12-28",
+    "matched": "testTagAwarePoolsAreReset",
+    "number": 70564,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache][FrameworkBundle][HttpClient] Move the tests of the reset tags to the components"
+   },
+   {
+    "date": "2026-12-26",
+    "matched": "testTagAwarePoolsAreReset",
+    "number": 70296,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Reset the tag-aware cache pools between requests"
+   }
+  ],
+  "links_searched": "2026-12-28"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ConfigCacheFreshnessTest::testApplicationCachesRecoverAndSettle#1e5c2f36": {
   "classification_override": "real",
@@ -8258,6 +8321,9 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testDigestAuthenticationUsingCurlOptions#d88a6a1c": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR test uses CURLAUTH_DIGEST in #[TestWith] without curl ext: Undefined constant on minimal-exts (job 119661890258)"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testFailedBodyReadAbortsUpload#947d9534": {
+  "links_searched": "2026-12-28"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testNonBlockingStream#9388e36c": {
   "links": [

@@ -4318,6 +4318,9 @@
   "owner": "scan-triage",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
+  "links_searched": "2026-12-28"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",
   "classification_override": "flaky",
