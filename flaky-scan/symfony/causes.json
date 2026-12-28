@@ -171,7 +171,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-67",
   "evidence": [
    "71 failures, 2026-09-10 to 2026-12-27, all in x86 / minimal-exts / lowest-php: AmpHttpClientTest 65 (21 on push, 44 on pull requests), AsyncDecoratorTraitTest 6 (2 and 4); 4.06 to 13.71 s measured",
    "last ones: jobs 161277805304 (7.4, e67d2abc73, 2026-12-27: 4.38 s), 160800423116 (8.3, 2026-12-26: 4.47 s), 159952346617 (pull request, 2026-12-25: 5.13 s)",
