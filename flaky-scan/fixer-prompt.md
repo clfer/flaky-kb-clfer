@@ -2,7 +2,8 @@
 
 `flaky_scan.py candidates` fills the template below the first line for every card of `groups.json` that has a cause,
 no board record and is not a CI environment card (`prompt` field), and the Candidates site shows it with the
-card. Placeholders: `{slug}`, `{title}`, `{mechanism}`, `{fix_idea}`, `{evidence}`, `{members}`, `{entries}`,
+card. Placeholders: `{slug}`, `{title}`, `{mechanism}`, `{confidence}` (after a comma, how
+its author knows the mechanism; empty when they did not say), `{fix_idea}`, `{evidence}`, `{members}`, `{entries}`,
 `{failures}`, `{ticket}` (the cause's `ticket`, `none` when empty), `{repo}`, `{dir}` (the state directory, from the
 repository root), `{type_note}` (on a state-leak card, a space and the sentence below the second line; empty on a
 flaky card), `{pick}` (the text below the third line, or, once `/flaky-next` has claimed the cause for the record `{board}`, the one
@@ -13,7 +14,7 @@ of its own, below the fifth line, with `{lead}`, `{workflow}`, `{branch}`, `{sin
 Act as the fixer of the flaky-test cause `{slug}` of {repo}, in this analysis repository. Read `PROTOCOL.md` and `FIXER.md` first, then follow its Workflow and Fixer protocol.{type_note}
 
 Cause: {title}
-Mechanism (from the triage, to confirm): {mechanism}
+Mechanism (from the triage, to confirm{confidence}): {mechanism}
 Fix idea (from the triage, not checked): {fix_idea}
 Evidence:
 {evidence}
@@ -33,7 +34,7 @@ Pick (FIXER.md step 1), already done by `/flaky-next`: the board record `{board}
 Act as the fixer of a branch that stays red in {repo}, cause `{slug}`, in this analysis repository. It is no flaky test: it fails every time. Read `PROTOCOL.md` and `FIXER.md` first, then follow `FIXER.md`, "Fails every time", which says what differs from its Workflow and Fixer protocol.
 
 Cause: {title}
-Mechanism (from the triage, to confirm): {mechanism}
+Mechanism (from the triage, to confirm{confidence}): {mechanism}
 Fix idea (from the triage, not checked): {fix_idea}
 Evidence:
 {evidence}

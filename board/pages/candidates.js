@@ -246,7 +246,7 @@
       if (num(green.run) && okRepo(c.repo)) slot('redgreen').append(newLink(url, str(green.date))); else slot('redgreen').textContent = 'not in the scan';
     }
     if (prLink(slot('theirpr'), c.other_pr)) show('theirs');
-    refText(slot('mech'), str(c.mechanism));
+    refText(slot('mech'), ({ read: 'Read in the code: ', likely: 'Likely: ', guess: 'A guess: ' }[c.confidence] || '') + str(c.mechanism));
     const [g, state] = c.group, ty = slot('type');
     if (g === 'ci' && CI_STATES[state]) { ty.hidden = false; [ty.textContent, ty.dataset.tone] = CI_STATES[state]; }
     else if (red && g === 'branch' && c.hold) { ty.hidden = false; ty.textContent = 'On hold'; ty.dataset.tone = 'muted'; }

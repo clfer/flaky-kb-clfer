@@ -186,7 +186,10 @@ DECISION_FIELDS = ("status", "classification_override", "fixed_by", "board", "ca
 INHERIT_FIELDS = DECISION_FIELDS + ("owner", "ruled_on")
 # actionable*: the verdict of a CI environment card (`cause --actionable`); actionable_on is set by the command, never typed.
 ACTIONABLE_FIELDS = ("actionable", "actionable_by", "actionable_why", "actionable_on")
-CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket", "lead") + ACTIONABLE_FIELDS
+CAUSE_FIELDS = ("title", "mechanism", "confidence", "evidence", "fix_idea", "board", "ticket", "lead") + ACTIONABLE_FIELDS
+# How the author of a mechanism knows it (`cause --confidence`) -> what the fixer's prompt says of it
+CONFIDENCE = {"read": "read in the code by its author", "likely": "inferred by its author, not read in the code",
+              "guess": "a guess of its author: start from the logs and the code, not from it"}
 # Classes fixed in the test code: a state leak takes a flaky entry's path (candidate file, cause card, fixer gate).
 TEST_CLASSES = ("flaky", "state-leak")
 LINK_CLASSES = TEST_CLASSES + ("unknown",)  # link --classes default: the entries a fixer may take
@@ -3678,6 +3681,66 @@ def cleared_option(args, e):
     return {b: {"until": day, "why": why} if day else None}
 
 
+# `lowest` alone is the dependencies' (`PHP 8.2, lowest`), but for a lowest PHP or browser (`lowest-php`, `chrome-lowest`)
+DEPS_JOB = re.compile(r"\b(?:low|high)(?:est)?[ _-]?dep|(?<!chrome-)(?<!firefox-)\blowest\b(?![ -]php)", re.I)
+EPOCHS = re.compile(r"(?<![\d.])(1\d{9})(?!\d|\.\d).*?(?<![\d.])(1\d{9})(?!\d|\.\d)")  # two timestamps in seconds, in one message
+ON_FILE_NOTE, ON_FILE_NOTES = 500, 6  # characters of a note shown, its end (the latest lines); notes shown at most
+
+
+def same_repo_dirs(args):
+    """This state directory, then those beside it that scan the same repository."""
+    here = os.path.abspath(args.dir)
+    repo = lambda d: ((jload(os.path.join(d, "scan.json"), {}) or {}).get("repo") or DEFAULT_REPO).lower()
+    return [here] + [d for d in sorted(glob.glob(os.path.join(os.path.dirname(here), "*")))
+                     if d != here and os.path.exists(os.path.join(d, "scan.json")) and repo(d) == repo(here)]
+
+
+def on_file(args, entries, slug):
+    """What to compare with the mechanism of cause `slug` before `entries` (backlog entries) join it, as lines: failures in jobs
+    of other dependency versions only; timestamps that are off by whole minutes; the entries of the same test class and signature
+    under another cause or board record (the cause's when the entry has none); the notes on their tests, one text once,
+    ON_FILE_NOTES at most. In every state directory of the repository. It says what is there, never which is right."""
+    tests, sigs = {method_of(e["key"]) for e in entries}, {(class_of(e["key"]), e["sig"]) for e in entries}
+    out, notes, board = [], {}, (load_causes(args).get(slug) or {}).get("board")
+    occ = [o for e in entries for o in e["occurrences"]]
+    if occ and all(DEPS_JOB.search(o.get("job") or "") for o in occ):
+        out.append(f"every failure is in a job with other dependency versions ({', '.join(sorted({o['job'] for o in occ})[:3])}): compare the "
+                   "versions it installed with those of a green job, and read the workflow and its script")
+    off = [abs(int(m[1]) - int(m[2])) for o in occ for m in [EPOCHS.search(o.get("excerpt") or "")] if m]
+    whole = collections.Counter(x for x in off if x and x % 60 == 0)
+    if whole:
+        rest = len(off) - sum(whole.values())
+        out.append(f"timestamps off by exactly {', '.join(f'{s} s ({n} failures)' for s, n in sorted(whole.items()))}, of {len(off)} "
+                   "compared: a slow runner gives no round number (time zone, clock change, rounding?)"
+                   + (f"; the others ({rest}) may be another cause" if rest else ""))
+    for d in same_repo_dirs(args):
+        name, others = os.path.basename(d), {}
+        causes = load_causes(argparse.Namespace(dir=d))
+        for eid, m in sorted((jload(os.path.join(d, "manual.json"), {}) or {}).items()):
+            key, _, sig = eid.rpartition("#")
+            note = " | ".join((m.get("notes") or "").split("\n"))
+            if note and method_of(key) in tests:
+                notes.setdefault(note, []).append(f"{name}, {eid}")
+            cause = m.get("cause") or ""
+            rec = m.get("board") or (causes.get(cause) or {}).get("board") or ""
+            if (cause or rec) and (class_of(key), sig) in sigs and cause != slug and not (board and rec == board):
+                others.setdefault((cause, rec), []).append(key)
+        for (cause, rec), keys in sorted(others.items()):
+            out.append(f"same class and message, {name}: {', '.join(x for x in (cause and f'cause {cause}', rec and f'record {rec}') if x)}, "
+                       f"{len(keys)} entr{'y' if len(keys) == 1 else 'ies'}, e.g. {keys[0]}")
+    for note, ids in list(notes.items())[:ON_FILE_NOTES]:
+        out.append(f"note, {ids[0]}{f' and {len(ids) - 1} more' if len(ids) > 1 else ''}: {'… ' if len(note) > ON_FILE_NOTE else ''}{note[-ON_FILE_NOTE:]}")
+    if len(notes) > ON_FILE_NOTES:
+        out.append(f"{len(notes) - ON_FILE_NOTES} more notes on these tests: manual.json, or `seen --key`")
+    return out
+
+
+def print_on_file(args, entries, slug):
+    lines = on_file(args, entries, slug)
+    if lines:
+        print(f"on file, to compare with the mechanism of {slug}:", *(f"  - {x}" for x in lines), sep="\n", file=sys.stderr)
+
+
 def cmd_annotate(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {})
@@ -3689,10 +3752,13 @@ def cmd_annotate(args):
         sys.exit("annotate: give the regex selecting the entry")
     hits = [k for k in sorted(backlog) if re.search(args.match, k)]
     if len(hits) > 1 and args.all_sigs:
+        joined = []
         for h in hits:
             sub_args = argparse.Namespace(**{**vars(args), "match": "^" + re.escape(h) + "$", "match_flag": None,
-                                             "all_sigs": False})
+                                             "all_sigs": False, "joined": joined})
             cmd_annotate(sub_args)
+        if joined:
+            print_on_file(args, joined, args.cause)
         return
     if len(hits) != 1:
         sys.exit(f"--match must select exactly one entry, got {len(hits)}: {hits[:5]}")
@@ -3783,6 +3849,11 @@ def cmd_annotate(args):
         e["fix_check"] = fix_check(e, None, e.get("fix_check") or {})
     if e.get("inherited_from") and any(json.dumps(e.get(f), sort_keys=True) != v for f, v in was.items()):
         e.pop("inherited_from")  # an own decision: every inherited field is now this directory's
+    if getattr(args, "cause", None):
+        if getattr(args, "joined", None) is None:
+            print_on_file(args, [e], args.cause)
+        else:  # --all-sigs: once, for all of them
+            args.joined.append(e)
     jdump(outp(args, "backlog.json"), backlog)
     save_manual(args, backlog)
     write_stamp(args)
@@ -3803,6 +3874,10 @@ def cmd_cause(args):
     for f in ("title", "mechanism", "fix_idea", "ticket"):
         if getattr(args, f, None) is not None:
             c[f] = getattr(args, f).strip()
+    if getattr(args, "confidence", None) is not None:
+        c["confidence"] = args.confidence
+    elif c.get("mechanism") != (causes.get(args.slug) or {}).get("mechanism"):
+        c["confidence"] = ""  # it was said of the other mechanism
     lead = getattr(args, "lead", None)
     if lead:
         a = next((a for a in alert_states(args) if lead_named(a, lead)), None)
@@ -3848,6 +3923,14 @@ def cmd_cause(args):
         sys.exit(f"cause {args.slug}: a new cause needs --title and --mechanism")
     causes[args.slug] = {f: c.get(f, [] if f == "evidence" else "") for f in CAUSE_FIELDS}
     jdump(p(args, "causes.json"), causes)
+    if args.mechanism is not None:
+        if not c.get("confidence"):
+            print(f"cause {args.slug}: say how the mechanism is known: --confidence {'|'.join(CONFIDENCE)}", file=sys.stderr)
+        if not new:
+            ensure_out(args)
+        members = [e for _, e in sorted((jload(outp(args, "backlog.json"), {}) or {}).items()) if e.get("cause") == args.slug]
+        if members:
+            print_on_file(args, members, args.slug)
     print(f"cause {args.slug}: {'created' if new else 'updated'}"
           f"{' (board ' + causes[args.slug]['board'] + ')' if causes[args.slug]['board'] else ''}"
           f"{' (ticket ' + causes[args.slug]['ticket'] + ')' if causes[args.slug]['ticket'] else ''}"
@@ -4952,6 +5035,7 @@ def card_prompt(card, repo, state_dir, template, type_notes, board=""):
             "evidence": "\n".join(f"- {x}" for x in card["evidence"]) or "- —",
             "members": "\n".join(f"- `{i}`" for i in card["members"]), "entries": str(card["entries"]),
             "failures": str(card["failures"]), "ticket": card["ticket"] or "none", "repo": repo or "", "dir": state_dir,
+            "confidence": f", {CONFIDENCE[card['confidence']]}" if card.get("confidence") in CONFIDENCE else "",
             "type_note": (" " + notes[card["type"]]) if notes.get(card["type"]) else "", "board": board}
     if card["type"] == "branch":
         x, template = card["lead"], notes.get("branch", template)
@@ -4992,7 +5076,7 @@ def cause_groups(records, causes, template, type_notes=None, state_dir=""):
     are members, so a card whose members are all fixed is not written. `type`: `ci`, `state-leak` (a member of class
     state-leak) or `flaky`. `ticket`: the cause's (the analysis's pre-fix gate; a page may hold the fixer prompt back
     until it is set). A CI card carries the cause's ACTIONABLE_FIELDS and its state (ci_state) as subgroup.
-    `prompt` (test cards with no board record): card_prompt, `template` with {slug}, {title}, {mechanism}, {fix_idea},
+    `prompt` (test cards with no board record): card_prompt, `template` with {slug}, {title}, {mechanism}, {confidence}, {fix_idea},
     {evidence}, {members}, {entries}, {failures}, {ticket}, {repo}, {dir}, {pick}, and {type_note}: `type_notes[type]`
     after a space, empty for a type with none."""
     held = {c["board"]: s for s, c in causes.items() if c.get("board")}
@@ -5010,7 +5094,7 @@ def cause_groups(records, causes, template, type_notes=None, state_dir=""):
         typ = "ci" if ci else "state-leak" if any(r.get("class") == "state-leak" for r in members) else "flaky"
         g = {"id": gid, "board": members[0]["board"], "group": ["board" if members[0]["board"] else "analyzed", ""],
              "type": typ,
-             "title": c.get("title", ""), "mechanism": c.get("mechanism", ""), "evidence": c.get("evidence", []),
+             "title": c.get("title", ""), "mechanism": c.get("mechanism", ""), "confidence": c.get("confidence", ""), "evidence": c.get("evidence", []),
              "fix_idea": c.get("fix_idea", ""), "ticket": c.get("ticket", ""), "members": ids, "entries": len(ids),
              "failures": sum(r["occurrences"] for r in members), "last_seen": max(r["last_seen"] for r in members),
              "branches": sorted({b for r in members for b in r["branches"]}, key=lambda b: (branch_version(b), b))}
@@ -5038,7 +5122,7 @@ def lead_cards(leads, causes, template, type_notes, state_dir, taken=()):
         if slug in taken or not (c.get("board") or a["red"]):
             continue
         g = {"id": slug, "board": c.get("board") or "", "group": ["board" if c.get("board") else "branch", ""], "type": "branch", "repo": REPO,
-             **{f: c.get(f, "") for f in ("title", "mechanism", "fix_idea", "ticket")}, "evidence": c.get("evidence") or [],
+             **{f: c.get(f, "") for f in ("title", "mechanism", "confidence", "fix_idea", "ticket")}, "evidence": c.get("evidence") or [],
              "members": a["entries"], "entries": len(a["entries"]), "failures": len(a["runs"]), "last_seen": a["last_seen"], "branches": a["branches"],
              "lead": {"id": a["sig"], "workflow": a["workflow"], "branch": a["branches"][0], "since": a["first_seen"], "last_run": a["last_run"],
                       "last_green": a["last_green"], "runs": len(a["runs"]), "red": a["red"], "brief": f"{state_dir}/out/candidates/{lead_file(a)}"}}
@@ -5077,7 +5161,8 @@ def lead_brief(a, backlog, cause, slug):
              "<!-- generated by flaky_scan.py candidates; do not edit -->", "", "| field | value |", "|---|---|",
              f"| lead | `{md(a['sig'])}` |", f"| workflow, branch | {md(a['workflow'])}, {md(a['branches'][0])} |",
              f"| cause | {f'`{slug}`: ' + md(cause['title']) if slug else '— (to triage: flaky-scan/README.md, Branches that stay red)'} |",
-             *([f"| mechanism (from the triage) | {md(cause.get('mechanism') or '—')} |"] if slug else []),
+             *([f"| mechanism (from the triage) | {md(cause.get('mechanism') or '—')} |",
+                f"| how it is known | {CONFIDENCE.get(cause.get('confidence'), 'not said')} |"] if slug else []),
              f"| board record | {md((cause or {}).get('board')) or '— (not picked)'} |",
              f"| last green run | {run(a['last_green']['run'], a['last_green']['date']) if a['last_green'] else 'none in the scan'} |",
              f"| first red run | {run(a['runs'][0], a['first_seen'])} |", f"| last red run | {run(a['runs'][-1], a['last_seen'])} |",
@@ -5621,7 +5706,7 @@ def site_fix_cards(merged, causes, prs, states, theirs=None):
             c = causes[d][slug] if slug else {}
             g = {"id": f"{d}/{slug or board}", "dir": d, "board": board, "prompt": "",
                  "type": "state-leak" if any(r.get("class") == "state-leak" for r in rows) else "flaky",
-                 **{f: c.get(f, "") for f in ("title", "mechanism", "fix_idea", "ticket")}, "evidence": c.get("evidence", [])}
+                 **{f: c.get(f, "") for f in ("title", "mechanism", "confidence", "fix_idea", "ticket")}, "evidence": c.get("evidence", [])}
             dirs.sort(key=lambda x: x != d)
         fold = ["board", fix_fold(board, rows, prs, states)]
         for r in rows:
@@ -7509,12 +7594,12 @@ def cmd_selftest(args):
             ("a new slug needs a title and a mechanism", cz("new-one", title="T")))}
         cmd_cause(cz("new-one", title=" T ", mechanism="M", evidence=["e1", " ", "e2"], fix_idea="F"))
         no_verdict = {f: "" for f in ACTIONABLE_FIELDS}
-        cause_cmd["creates every field"] = cause_of("new-one") == {"title": "T", "mechanism": "M", "evidence": ["e1", "e2"],
+        cause_cmd["creates every field"] = cause_of("new-one") == {"title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "confidence": "",
                                                                    "fix_idea": "F", "board": "", "ticket": "", "lead": "", **no_verdict}
         cmd_cause(cz("new-one", fix_idea="G", board="ux-03"))
         cause_cmd["an edit keeps the other fields"] = cause_of("new-one") == {
             "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03", "ticket": "", "lead": "",
-            **no_verdict}
+            "confidence": "", **no_verdict}
         cmd_cause(cz("new-one", ticket=" T-7 "))
         cause_cmd["sets the ticket"] = cause_of("new-one")["ticket"] == "T-7" and cause_of("new-one")["board"] == "ux-03"
         cmd_cause(cz("new-one", ticket=""))
@@ -9002,6 +9087,7 @@ def cmd_selftest(args):
              "red_branches": selftest_red_branches,
              "wontfix_repeats": selftest_wontfix_repeats,
              "regressed": selftest_regressed,
+             "on_file": selftest_on_file,
              "claim": selftest_claim,
              "close": selftest_close,
              "gitlab": selftest_gitlab,
@@ -9757,6 +9843,84 @@ def selftest_regressed():
     finally:
         os.environ.clear()
         os.environ.update(old)
+        globals()["REPO"] = repo
+        apply_parser_config(cfg)
+    return c
+
+
+def selftest_on_file():
+    """What `annotate --cause` and `cause --mechanism` show of what is on file, and the confidence of a mechanism: {check: passed}."""
+    import contextlib
+    import io
+    c, repo, cfg = {}, REPO, dict(CFG)
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            for d, r in (("push", "o/r"), ("pr", "O/R"), ("other", "o/s")):
+                jdump(os.path.join(fx, d, "scan.json"), {"repo": r, "until": "2026-11-20"})
+            ns = argparse.Namespace(dir=os.path.join(fx, "pr"), repo=None, kb=None)
+            load_repo_config(ns)
+
+            def entry(key, excerpt, *jobs, sig="s1"):
+                return {"key": key, "sig": sig, "occurrences": [{"job": j, "excerpt": excerpt} for j in jobs]}
+
+            def said(e, slug="new"):
+                return "\n".join(on_file(ns, [e] if isinstance(e, dict) else e, slug))
+            jdump(os.path.join(fx, "pr", "manual.json"), {"A\\B::t@x#s1": {"notes": "own"}, "A\\B::other#s1": {"cause": "old", "notes": "not this test"},
+                                                          "A\\C::t#s1": {"cause": "old"}, "A\\B::u#s2": {"cause": "old"}})
+            jdump(os.path.join(fx, "push", "manual.json"), {"A\\B::t#s9": {"notes": "x" * 600 + "end"}, "A\\B::v#s1": {"board": "fix-3"}})
+            jdump(os.path.join(fx, "other", "manual.json"), {"A\\B::t#s1": {"notes": "another repository"}})
+            jdump(os.path.join(fx, "pr", "causes.json"), {"mine": {"board": "fix-3"}, "old": {}})
+            got = said(entry("A\\B::t", "boom", "unit (8.4)", "unit (8.4, low-deps)"))
+            c["notes of the test: any data set, message or directory of the repository, the end of a long one"] = (
+                "note, pr, A\\B::t@x#s1: own" in got and "note, push, A\\B::t#s9: … x" in got and got.count("note, ") == 2 and got.endswith("end"))
+            c["same class and message under another cause or record, not another class or message"] = (
+                "pr: cause old, 1 entry, e.g. A\\B::other" in got and "push: record fix-3, 1 entry, e.g. A\\B::v" in got)
+            c["not under the same cause, nor the record that holds it"] = (
+                "cause old" not in said(entry("A\\B::t", "x", "u"), "old") and "fix-3" not in said(entry("A\\B::t", "x", "u"), "mine"))
+            jdump(os.path.join(fx, "other", "causes.json"), {"held": {"board": "fix-8"}})
+            jdump(os.path.join(fx, "other", "manual.json"), {**{f"N::t@{i}#s1": {"notes": f"n{i // 2}", "cause": "held"} for i in range(40)}})
+            there = on_file(argparse.Namespace(dir=os.path.join(fx, "other")), [entry("N::t", "x", "u")], "new")
+            c["one text once, a few notes, and the record that the cause holds"] = (
+                sum(x.startswith("note, ") for x in there), "and 1 more: n0" in there[1], there[-1][:13], "cause held, record fix-8, 40 entries" in there[0]) == (
+                ON_FILE_NOTES, True, "14 more notes", True)
+            c["dependency jobs only when all are"] = "other dependency versions" not in got and all(
+                "other dependency versions" in said(entry("Z::t", "boom", *j)) for j in (
+                    ("unit (8.4, low-deps)", "unit (8.4, high-deps)"), ("PHP 8.2 - prefer-lowest",), ("Lowest dependencies",), ("php (8.4, lowest)",)))
+            c["a lowest PHP or browser is no dependency job"] = said(entry("Z::t", "boom", "x86 / minimal-exts / lowest-php")) + said(
+                entry("Z::t", "boom", "e2e (chrome-lowest)")) == ""
+            off = lambda a, b: entry("Z::t", f"Failed asserting that {a} matches expected {b}.", "u")
+            c["timestamps off by whole minutes, the others counted apart"] = (
+                "exactly 3600 s (2 failures), of 3 compared" in said([off(1793514789, 1793511189), off(1793511189, 1793514789), off(1793137177, 1793137173)])
+                and "the others (1)" in said([off(1793514789, 1793511189), off(1793137177, 1793137173)]))
+            c["no remark on a few seconds, nor on other numbers"] = said([off(1793137177, 1793137173), off(7200, 3600), off("1793514789.5", 1793511189)]) == ""
+
+            # ---- the commands: they print, never refuse; the confidence follows its mechanism
+            def cause(**kw):
+                with contextlib.redirect_stderr(io.StringIO()) as err:
+                    cmd_cause(argparse.Namespace(**{**vars(ns), **dict.fromkeys(("title", "mechanism", "evidence", "fix_idea", "board", "ticket",
+                                                                                 "actionable", "by", "why", "lead", "confidence")), "slug": "c1", **kw}))
+                return jload(os.path.join(fx, "pr", "causes.json"))["c1"]["confidence"], err.getvalue()
+            first = cause(title="T", mechanism="M")
+            c["a mechanism with no confidence is asked for one"] = first[0] == "" and "--confidence read|likely|guess" in first[1]
+            c["set, kept by an edit, dropped with its mechanism"] = [cause(**kw)[0] for kw in (
+                {"confidence": "likely"}, {"fix_idea": "F"}, {"mechanism": "M"}, {"mechanism": "N"}, {"mechanism": "O", "confidence": "read"})] == [
+                "likely", "likely", "likely", "", "read"]
+            card = {"id": "c1", "title": "T", "mechanism": "N", "fix_idea": "", "evidence": [], "members": [], "entries": 1, "failures": 2, "ticket": "",
+                    "type": "flaky"}
+            template, notes = fixer_template()
+            prompt = lambda **kw: card_prompt(dict(card, **kw), "o/r", "d", template, notes)
+            c["the fixer's prompt says it"] = "to confirm, a guess of its author" in prompt(confidence="guess") and "to confirm): N" in prompt()
+            row = {"run_id": 1, "branch": "me:x", "workflow": "u.yml", "event": "pull_request", "sha": "s", "date": "2026-11-10"}
+            with open(os.path.join(fx, "pr", "runs.jsonl"), "w", encoding="utf-8") as f:
+                f.write(json.dumps(row) + "\n")
+            write_failures(ns, [dict(row, job_id=10, job="low-deps", key="A\\B::t", kind="test", section="failure", excerpt="boom", component=None,
+                                     sig=sig_of("test", "boom"))])
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                cmd_annotate(argparse.Namespace(**vars(ns), **dict.fromkeys(("owner", "notes", "append_notes", "board", "fixed_by", "merged_at", "fix_commit")),
+                                                match="B::t#", all_sigs=False, status="triaged", override="flaky", cause="c1"))
+            c["annotate --cause prints it, and does its work"] = "note, pr, " in err.getvalue() and "cause=c1" in err.getvalue()
+            c["cause --mechanism prints it for its members"] = "every failure is in a job" in cause(mechanism="P", confidence="read")[1]
+    finally:
         globals()["REPO"] = repo
         apply_parser_config(cfg)
     return c
@@ -11853,6 +12017,8 @@ def main():
     ca.add_argument("slug", help="lowercase letters, digits, hyphens; 40 characters at most")
     ca.add_argument("--title")
     ca.add_argument("--mechanism", help="one line: why the tests fail")
+    ca.add_argument("--confidence", choices=[*CONFIDENCE, ""], help="how the mechanism is known: read in the code, likely (inferred), or a "
+                                                                    "guess; a new mechanism without it has none; '' clears it")
     ca.add_argument("--evidence", action="append", help="one evidence line (repeatable; replaces the list)")
     ca.add_argument("--fix-idea")
     ca.add_argument("--board", help="board record of the fix, e.g. fix-12 or ux-03 (set at Pick); '' removes it")

@@ -78,7 +78,7 @@ What: the entries of class `unknown` and status `new` that the candidates list (
 ### Analysis
 What: the entries ruled flaky with no cause (`candidates`). None: skip to the board.
 1. Group those that one mechanism explains, across the directories of the repository; compare with the causes on file first, then with the pattern rows.
-2. For each group: the mechanism, read in the test and the product code at the failing commit (file and line; "likely" when it is inferred), the evidence (runs, days, branches, green after a re-run), a fix idea, and whether upstream has fixed it since (`git log -S`, its pull requests): `--fixed-by` then. `cause`, then `annotate … --status triaged --cause <slug>`.
+2. For each group: the mechanism, read in the test and the product code at the failing commit (file and line; "likely" when it is inferred), the evidence (runs, days, branches, green after a re-run), a fix idea, and whether upstream has fixed it since (`git log -S`, its pull requests): `--fixed-by` then. `cause`, with `--confidence read`, `likely` or `guess`, then `annotate … --status triaged --cause <slug>`. Read what `annotate` prints as on file for the test: a mechanism that contradicts it is changed, or its evidence says why it holds.
 3. Nothing is reproduced here: that is the fixer's work. Say what is inferred.
 4. `ANALYSIS-<date>.md`, in the form of the directory's last one: flaky and not fixed (what `/flaky-next` offers), fixed upstream, CI environment, not flaky, inferred and not read. `all`, `rebuild-check`, commit.
 
