@@ -46,6 +46,7 @@
  "fix-63": "symfony/symfony#70207",
  "fix-64": "symfony/symfony#70208",
  "fix-65": "symfony/symfony#70209",
+ "fix-67": "symfony/symfony#70976",
  "gcp-01": "googleapis/google-cloud-php#9966",
  "gz-01": "guzzle/guzzle#4109",
  "inf-01": "infection/infection#4050",
