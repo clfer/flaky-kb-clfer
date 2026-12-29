@@ -49,6 +49,11 @@ Sections 1, 2, 4, 5, 6 and 7 are on every page; the parts marked *when useful* o
    path links to the folder on `main`, the name to the repository (private repository: the path alone, as text). No
    session ids.
 
+**A branch that stays red** (`FIXER.md`, "Fails every time"): the same sections, with these differences.
+- 1: what the job proves when green, what broke it, what the fix changes. Key figures: red since, red runs, jobs hit, before → after.
+- 4: the last green and the first red run, side by side, and what changed between them (commits, or the versions installed).
+- 6: the job without and with the fix, in place of the mutation check and the injected repro; a real bug has its new test there.
+
 ## Length
 (User decision, 2026-12-27; limit raised from 600 the same day: it led to shortcuts that made pages harder to read.) The aim is
 a page that is easy to read, not a short one.

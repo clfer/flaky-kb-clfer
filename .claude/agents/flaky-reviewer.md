@@ -13,7 +13,9 @@ with the verdict word. When a command is refused, do not work around it: run the
 `INCOMPLETE` with the exact command. The fixer asks the user and resumes you.
 
 The prompt gives you: the fork clone, the fix branch, its base, the candidate file, the board id, the stated test
-intent and the checklist. If one is missing, reply `INCOMPLETE: missing <field>` and stop.
+intent and the checklist. If one is missing, reply `INCOMPLETE: missing <field>` and stop. `Fails every time: yes.` in
+the prompt: a branch that stays red, not a flaky test; the candidate file is then its brief, and checks 2 and 5 are those
+of "Fails every time" below.
 
 ## Your worktree
 
@@ -65,6 +67,20 @@ commit messages.
    <base>...<branch>` shows only group lines), that the test run with `--exclude-group transient-on-windows` executes
    no test, and that the fallback's three conditions are stated with evidence (commit message or board note). When
    the review was asked only for an added fallback commit on a branch already `GREEN`, run this check alone.
+
+## Fails every time
+
+Only when the prompt says so (`FIXER.md`, "Fails every time"). Checks 1, 3, 4, 6, 7 and 8 stay; the mechanism must also explain
+why the last green run passed. In place of 2 and 5:
+
+- **2. Without the fix.** The command of the red job, or the new test when product code is fixed, fails on `<base>` with the
+  message of the brief.
+- **5. With the fix.** The same command passes on `<branch>`. Undo each part of the fix in turn: a part that changes nothing
+  is a finding.
+
+Run both yourself. When only CI can show them, read the two runs of `ci-repro-<slug>` on the fork that the fixer names: check
+that each run's commit is what it says (`git diff` against `<base>` and `<branch>`, the repro's own workflow file aside), that the job
+is the one of the brief, and its log. You still push nothing. Neither run nor read: `INCOMPLETE`, never `GREEN`.
 
 ## Reply
 

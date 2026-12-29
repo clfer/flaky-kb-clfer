@@ -35,7 +35,8 @@ fix, or to this repository: it is not a finding, go on without it. A field neith
 3. **Strength.** Each cause is stated as strongly as its evidence allows: "likely" when only an injected repro shows it
    (`PROTOCOL.md` section 0), `holds` only for what is established, "not checked" for what was not.
 4. **Consistency.** Page, pull request text and commit message say the same thing. The French says what the English says.
-5. **Key points.** Present: the cause, its evidence, the fix, what the test no longer checks, what was not checked.
+5. **Key points.** Present: the cause, its evidence, the fix, what the test no longer checks, what was not checked. A branch
+   that stays red (its candidate file says so): also the last green run, the first red one and what changed between them.
 6. **Other people.** What is said of someone else's pull request, commit or comment is true and courteous.
 7. **Public.** Nothing private: no session id, board address, local path or secret.
 8. **Pull request text.** It follows the checklist. `XXX` in its footer is expected (the page has no address yet), and the

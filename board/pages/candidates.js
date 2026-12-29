@@ -233,12 +233,24 @@
     slot('entries').textContent = `${open && open < nTests ? `${open} of ` : ''}${nTests} test${nTests === 1 ? '' : 's'}${open && open < nTests ? ' open' : ''}`;
     slot('last').textContent = str(c.last_seen);
     where(slot('where'), c, m);
-    if (branches(slot('branches'), c)) show('brwrap');
+    if (c.type !== 'branch' && branches(slot('branches'), c)) show('brwrap');
     const runs = runsOf(members.map(recOf));
     if (runs) { show('runswrap'); slot('runs').textContent = runs; }
+    // A branch that stays red: its card counts red runs, and says since when.
+    const red = c.type === 'branch' && c.lead;
+    if (red) {
+      const green = red.last_green || {}, url = `https://github.com/${str(c.repo)}/actions/runs/${num(green.run)}`;
+      show('redwrap'); show('runword'); slot('failword').hidden = true;
+      slot('redbranch').textContent = str(red.branch); slot('redflow').textContent = str(red.workflow);
+      slot('redsince').textContent = str(red.since); slot('redlast').textContent = str(red.last_run);
+      if (num(green.run) && okRepo(c.repo)) slot('redgreen').append(newLink(url, str(green.date))); else slot('redgreen').textContent = 'not in the scan';
+    }
+    if (prLink(slot('theirpr'), c.other_pr)) show('theirs');
     refText(slot('mech'), str(c.mechanism));
     const [g, state] = c.group, ty = slot('type');
     if (g === 'ci' && CI_STATES[state]) { ty.hidden = false; [ty.textContent, ty.dataset.tone] = CI_STATES[state]; }
+    else if (red && g === 'branch' && c.hold) { ty.hidden = false; ty.textContent = 'On hold'; ty.dataset.tone = 'muted'; }
+    else if (red && g === 'branch' && c.state === 'already-open') { ty.hidden = false; ty.textContent = 'Open elsewhere'; ty.dataset.tone = 'info'; }
     else if (c.ended) { ty.hidden = false; ty.textContent = `Record to ${c.ended}`; ty.dataset.tone = 'warn'; }
     else if (c.type === 'state-leak') { ty.hidden = false; ty.textContent = 'State leak'; ty.dataset.tone = 'info'; }
     // The body is built when the card is first opened.

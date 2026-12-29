@@ -20,7 +20,8 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   resolve      UNATTRIBUTED jobs: tail -> annotations -> full log -> none (RESOLVE.md)
   candidates   out/backlog.json -> out/candidates/*.md + README.md (one brief per open flaky candidate)
   annotate     manual fields -> manual.json (+ out/backlog.json)
-  alerts       mass failures that may be flaky (out/alerts.json, by classify): list, or --close one -> alerts.json
+  alerts       mass failures that may be flaky, maintained branches that stay red (out/alerts.json, by classify): list, or
+               --close one -> alerts.json
   claim        board record of a cause or entry -> causes.json / manual.json of origin's main, committed and pushed
   close        entries of a merged fix -> fixed in every manual.json of origin's main, with its fix-log row
   release      a fix that ended unmerged: its board record off the causes and open entries of origin's main
@@ -185,7 +186,7 @@ DECISION_FIELDS = ("status", "classification_override", "fixed_by", "board", "ca
 INHERIT_FIELDS = DECISION_FIELDS + ("owner", "ruled_on")
 # actionable*: the verdict of a CI environment card (`cause --actionable`); actionable_on is set by the command, never typed.
 ACTIONABLE_FIELDS = ("actionable", "actionable_by", "actionable_why", "actionable_on")
-CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket") + ACTIONABLE_FIELDS
+CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket", "lead") + ACTIONABLE_FIELDS
 # Classes fixed in the test code: a state leak takes a flaky entry's path (candidate file, cause card, fixer gate).
 TEST_CLASSES = ("flaky", "state-leak")
 LINK_CLASSES = TEST_CLASSES + ("unknown",)  # link --classes default: the entries a fixer may take
@@ -2124,19 +2125,112 @@ def mass_alerts(recs, ledger, allruns, maintained):
     return sorted(out, key=lambda a: (a["last_seen"], a["sig"]), reverse=True)
 
 
+RED_DAYS = 7  # a maintained branch that fails the same way for as long is a lead: a break upstream left aside
+RED_AGAIN_DAYS = 14  # a lead closed because someone is on it comes back after as long, when the branch is still red
+LEAD_ID = re.compile(r"(.+@.+)@([0-9]+)")  # <workflow>@<branch>@<run id>
+
+
+def red_series(backlog, ledger, allruns, maintained, skip=()):
+    """What red_leads reads: {(workflow, branch): (its push and schedule runs that ended green or red, oldest first, as
+    (created_at, run id, conclusion), {entry id: indexes of the red runs it failed in})}, maintained branches only
+    (`maintained`, a compiled regex), those of `skip` (scan.json out_of_scope_branches) left out. Entries: class real,
+    without the deprecations and notices, which fail nothing by themselves."""
+    seq, place = {}, {}
+    unlisted = [{**r, "created_at": f"{r.get('date') or ''}T00:00:00Z"} for rid, r in ledger.items() if rid not in allruns]
+    for r in [*allruns.values(), *unlisted]:
+        if (r.get("event") in ("push", "schedule") and r.get("conclusion") in ("success", "failure")
+                and maintained.search(own_head(r.get("branch") or "") or "") and not out_of_scope(skip, r["branch"])):
+            seq.setdefault((r.get("workflow") or "", r["branch"]), []).append((r.get("created_at") or "", r["run_id"], r["conclusion"]))
+    for k, rows in seq.items():
+        rows.sort()
+        place.update({run: (k, i) for i, (_, run, concl) in enumerate(rows) if concl == "failure"})
+    fails = {k: {} for k in seq}
+    for eid, e in sorted(backlog.items()):
+        if ((e.get("classification_override") or e["classification"]) != "real" or e["kind"] in ("deprecation", "notice")
+                or str(e.get("reason") or "").startswith("deprecation")):
+            continue
+        for o in e["occurrences"]:
+            if o["run_id"] in place:
+                k, i = place[o["run_id"]]
+                fails[k].setdefault(eid, set()).add(i)
+    return {k: (rows, fails[k]) for k, rows in seq.items()}
+
+
+def red_lead(backlog, series, k, i, until=""):
+    """The lead of workflow and branch `k` at its run number `i`, or None. An entry's streak is the runs in a row that it failed
+    in, run `i` among them, 2 at least. All of them hold run `i`, so they are one lead: one breakage never gets two fixers.
+    With `until`, the last day scanned, a streak counts only from RED_DAYS on, and when it failed on 2 days or more: two runs
+    a minute apart may be one bad moment of the CI. `also`: the other entries of class real that failed in that run."""
+    import datetime as dt
+    rows, fails = series[k]
+    streaks, also = [], []
+    for eid, at in fails.items():
+        if i not in at:
+            continue
+        lo = hi = i
+        while lo - 1 in at:
+            lo -= 1
+        while hi + 1 in at:
+            hi += 1
+        days = {rows[x][0][:10] for x in range(lo, hi + 1)}
+        old = not until or (len(days) > 1 and min(days) <= str(dt.date.fromisoformat(until) - dt.timedelta(days=RED_DAYS)))
+        (streaks if hi > lo and old else also).append((lo, hi, eid))
+    if not streaks:
+        return None
+    lo, hi = min(x[0] for x in streaks), max(x[1] for x in streaks)
+    ids, runs = [x[2] for x in sorted(streaks)], [run for _, run, _ in rows[lo:hi + 1]]
+    said = list(dict.fromkeys(o["excerpt"][:160] for eid in ids for o in backlog[eid]["occurrences"][-1:]))
+    green = [(at, run) for at, run, concl in rows[:lo] if concl == "success"]
+    return {"type": "red-branch", "sig": f"{k[0]}@{k[1]}@{runs[0]}", "workflow": k[0], "branches": [k[1]], "message": said[0],
+            "messages": said[:5], "entries": ids, "also": sorted(x[2] for x in also), "tests": len(ids), "runs": runs,
+            "first_seen": rows[lo][0][:10], "last_seen": rows[hi][0][:10], "last_run": rows[-1][0][:10],
+            "last_green": {"run": green[-1][1], "date": green[-1][0][:10]} if green else {},
+            "red": hi == len(rows) - 1, "why": ["red-branch"]}
+
+
+def red_leads(backlog, series, until):
+    """The maintained branches that stay red: the red_lead of each workflow and branch at its last run, the last failure first.
+    A question for the triage, like mass_alerts: someone upstream may be on it. No `until`, no lead."""
+    out = [red_lead(backlog, series, k, len(rows) - 1, until) for k, (rows, _) in sorted(series.items())] if until else []
+    return sorted((x for x in out if x), key=lambda a: (a["last_seen"], a["sig"]), reverse=True)
+
+
+def lead_named(a, name):
+    """Does `name` (a cause's `lead`, a closing's key) name the red-branch alert `a`? The run it names is one of the lead's: an
+    older entry that joins the streak moves its first run, not the lead."""
+    m = LEAD_ID.fullmatch(name or "")
+    return bool(m and a.get("type") == "red-branch" and m[1] == f"{a['workflow']}@{a['branches'][0]}" and int(m[2]) in a["runs"])
+
+
+def lead_state(a, causes, done, until):
+    """`ruled` once a cause names the lead (`cause --lead`); `closed` by the triage, for good with `--final`, else for
+    RED_AGAIN_DAYS; else `open`."""
+    import datetime as dt
+    if any(lead_named(a, c.get("lead")) for c in causes.values()):
+        return "ruled"
+    for name, x in done.items():
+        if lead_named(a, name) and (x.get("final") or until < str(dt.date.fromisoformat(x["on"]) + dt.timedelta(days=RED_AGAIN_DAYS))):
+            return "closed"
+    return "open"
+
+
 def alert_states(args):
-    """The mass_alerts of the last classify (out/alerts.json), each with its `state`: `closed`, by the triage (alerts.json:
+    """The mass_alerts and red_leads of the last classify (out/alerts.json), each with its `state`: `closed`, by the triage (alerts.json:
     signature -> {why, by, on, runs}) and no other run since; `ruled`, every entry of the signature is accepted as flaky
     or infrastructure (a cause, or that override); else `open`. A closed one opens again when it happens in a run its
     closing did not know. The other rulings (not-flaky, real, fixed, a watch) never close an alert: they were made on the
-    runs of their day, and a green re-run since may prove them wrong."""
+    runs of their day, and a green re-run since may prove them wrong. A red branch: lead_state."""
     ensure_out(args)
+    causes, until = load_causes(args), (jload(p(args, "scan.json"), {}) or {}).get("until") or ""
     done, ruled = jload(p(args, "alerts.json"), {}) or {}, {}
     for e in (jload(outp(args, "backlog.json"), {}) or {}).values():
         if e["kind"] == "test":
             ruled.setdefault(e["sig"], []).append(bool(e.get("cause")) or e.get("classification_override") in TEST_CLASSES + ("infra",))
     out = []
     for a in jload(outp(args, "alerts.json"), []) or []:
+        if a.get("type") == "red-branch":
+            out.append({**a, "state": lead_state(a, causes, done, until)})
+            continue
         closed = a["sig"] in done and set(a["runs"]) <= set(done[a["sig"]]["runs"])
         out.append({**a, "state": "closed" if closed else "ruled" if all(ruled.get(a["sig"]) or [False]) else "open"})
     return out
@@ -2170,12 +2264,21 @@ def cmd_alerts(args):
         if not (args.why or "").strip() or not (args.by or "").strip():
             sys.exit("alerts --close: needs --why (what it was, and how it is known) and --by")
         done = jload(p(args, "alerts.json"), {}) or {}
-        done[a["sig"]] = {"why": args.why.strip(), "by": args.by.strip(), "on": time.strftime("%Y-%m-%d", time.gmtime()), "runs": a["runs"]}
+        final = getattr(args, "final", False)
+        if final and a.get("type") != "red-branch":
+            sys.exit("alerts --final: only for a branch that stays red; the alert of a mass failure opens again in a new run")
+        done[a["sig"]] = {"why": args.why.strip(), "by": args.by.strip(), "on": time.strftime("%Y-%m-%d", time.gmtime()), "runs": a["runs"],
+                          **({"final": True} if final else {})}
         jdump(p(args, "alerts.json"), done)
         print(f"alert {a['sig']}: closed", file=sys.stderr)
         return
     shown = [a for a in alerts if args.all or a["state"] == "open"]
     for a in shown:
+        if a.get("type") == "red-branch":
+            green = f"last green {a['last_green']['date']} (run {a['last_green']['run']})" if a["last_green"] else "no green run known"
+            print(f"{a['sig']} | {a['state']} | red-branch | {a['tests']} entries | red since {a['first_seen']}, {green}, last run {a['last_run']} | "
+                  f"{len(a['runs'])} runs ({', '.join(map(str, a['runs'][-3:]))}) | {a['message']}")
+            continue
         print(f"{a['sig']} | {a['state']} | {' + '.join(a['why'])} | up to {a['tests']} tests a job | {a['first_seen']}..{a['last_seen']} | "
               f"{len(a['runs'])} runs ({', '.join(map(str, a['runs'][:5]))}) | {', '.join(a['branches'][:3])} | {a['message']}")
     again = wontfix_repeats(jload(outp(args, "backlog.json"), {}) or {})
@@ -2757,7 +2860,9 @@ def cmd_classify(args):
     if not keep:
         save_manual(args, backlog)
     jdump(outp(args, "backlog.json"), backlog)
-    jdump(outp(args, "alerts.json"), mass_alerts(recs, load_ledger(args), load_allruns(args), maintained))
+    ledger, listed_runs = load_ledger(args), load_allruns(args)
+    series = red_series(backlog, ledger, listed_runs, maintained, tuple(scan.get("out_of_scope_branches", [])))
+    jdump(outp(args, "alerts.json"), mass_alerts(recs, ledger, listed_runs, maintained) + red_leads(backlog, series, scan.get("until") or ""))
     runs = {}
     for r in recs:
         if r["run_id"] in broken:
@@ -3507,6 +3612,8 @@ def cmd_annotate(args):
         cls = e.get("classification_override") or e["classification"]
         if args.cause not in causes:
             sys.exit(f"--cause {args.cause}: no such slug in {p(args, 'causes.json')} (create it with `cause`)")
+        if causes[args.cause].get("lead"):
+            sys.exit(f"--cause {args.cause}: the cause of a red branch, which has no entry: its card shows the branch's own")
         status = e.get("status", "new")
         if is_ci(e) and status != "triaged":
             sys.exit(f"--cause: {hits[0]} is a CI entry (class infra or kind fatal) with status {status}; a CI card takes "
@@ -3583,6 +3690,20 @@ def cmd_cause(args):
     for f in ("title", "mechanism", "fix_idea", "ticket"):
         if getattr(args, f, None) is not None:
             c[f] = getattr(args, f).strip()
+    lead = getattr(args, "lead", None)
+    if lead:
+        a = next((a for a in alert_states(args) if lead_named(a, lead)), None)
+        if not a:
+            sys.exit(f"cause --lead {lead!r}: no branch of {args.dir} that stays red has this id (`alerts --all` lists them)")
+        other = sorted(s for s, o in causes.items() if s != args.slug and lead_named(a, o.get("lead")))
+        if other:
+            sys.exit(f"cause --lead {lead}: already the lead of cause {other[0]}")
+        mine = sorted(k for k, o in (jload(outp(args, "backlog.json"), {}) or {}).items() if o.get("cause") == args.slug)
+        if mine:
+            sys.exit(f"cause {args.slug}: it has entries ({mine[0]}); the cause of a red branch has none")
+        lead = a["sig"]
+    if lead is not None:
+        c["lead"] = lead
     if args.evidence is not None:
         c["evidence"] = [x.strip() for x in args.evidence if x.strip()]
     if args.board is not None:
@@ -3595,6 +3716,8 @@ def cmd_cause(args):
     actionable = getattr(args, "actionable", None)
     if (getattr(args, "by", None) is not None or getattr(args, "why", None) is not None) and actionable not in ("yes", "no"):
         sys.exit(f"cause {args.slug}: --by and --why go with --actionable yes|no")
+    if actionable and c.get("lead"):
+        sys.exit(f"cause {args.slug}: --actionable is for CI cards, not for the cause of a red branch")
     if actionable:
         if not ((args.by or "").strip() and (args.why or "").strip()):
             sys.exit(f"cause {args.slug}: --actionable {actionable} needs --by <who> and --why '<text>'")
@@ -4203,6 +4326,9 @@ def write_fix_states(args, here):
                                     for _, holder, status in st["held"].values() if status in OPEN_STATUSES)
         notes[:] = [f"ended ({stages[i]['stage']}), entries still open: {i} ({n})" for i, n in sorted(open_.items())
                     if new["states"].get(i) in ("closed", "already-fixed", "dropped")]
+        notes.extend(f"ended ({stages[c['board']]['stage']}), still holds a red branch's cause: {c['board']} ({d}/{s})"
+                     for d, st in close_states(tracked, read, prefix).items() for s, c in sorted(st["own"].items())
+                     if c.get("lead") and new["states"].get(c.get("board")) in ("closed", "already-fixed", "dropped"))
         notes.extend(f"no line in pull-requests.json: {i} ({stages[i]['stage']}): the site shows its fix as someone else's"
                      for i, x in new["states"].items() if x in ("open", "draft", "merged") and i not in prs)
         if old == new:
@@ -4630,7 +4756,7 @@ BOARD_GROUPS = (("regressed", "again"), ("regressed", "open"), ("board", ""), ("
 # Pairs the site shows in parts, which `pages` tells apart (site_place) once the state directories are merged.
 FIX_FOLDS = ("wip", "draft", "open", "merged", "closed")
 SITE_SPLITS = {("board", ""): FIX_FOLDS, ("others", "fixed"): ("fixed-here", "fixed-elsewhere")}
-SITE_ONLY = {("others", "open-elsewhere")}  # pairs only the site has (site_place)
+SITE_ONLY = {("others", "open-elsewhere"), ("branch", "")}  # pairs no entry has (site_place, lead_cards)
 # Board stage -> the state fix-states.json holds: all the public repository and site know of a stage. An `open` one is `draft`
 # when the record says so (fix_state).
 STAGE_STATES = {
@@ -4679,11 +4805,12 @@ FIXER_PROMPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixer-p
 
 def fixer_template():
     """(template, type notes) of fixer-prompt.md for card_prompt. The file's parts, split by `---` lines: what it
-    documents, the template, the sentence {type_note} takes on a state-leak card, then what {pick} takes in a prompt
-    with no board record and in one whose record and claim are made (`next --prompt --board`)."""
+    documents, the template, the sentence {type_note} takes on a state-leak card, what {pick} takes in a prompt
+    with no board record and in one whose record and claim are made (`next --prompt --board`), then the template of a
+    red branch's card, `branch` in the notes."""
     with open(FIXER_PROMPT, encoding="utf-8") as f:
-        _, template, leak_note, pick, picked = f.read().split("\n---\n", 4)
-    return template, {"state-leak": " ".join(leak_note.split()), "pick": pick.strip(), "picked": picked.strip()}
+        _, template, leak_note, pick, picked, branch = f.read().split("\n---\n", 5)
+    return template, {"state-leak": " ".join(leak_note.split()), "pick": pick.strip(), "picked": picked.strip(), "branch": branch}
 
 
 def card_prompt(card, repo, state_dir, template, type_notes, board=""):
@@ -4694,6 +4821,10 @@ def card_prompt(card, repo, state_dir, template, type_notes, board=""):
             "members": "\n".join(f"- `{i}`" for i in card["members"]), "entries": str(card["entries"]),
             "failures": str(card["failures"]), "ticket": card["ticket"] or "none", "repo": repo or "", "dir": state_dir,
             "type_note": (" " + notes[card["type"]]) if notes.get(card["type"]) else "", "board": board}
+    if card["type"] == "branch":
+        x, template = card["lead"], notes.get("branch", template)
+        vals.update({k: str(x[k]) for k in ("workflow", "branch", "since", "last_run", "runs", "brief")}, lead=x["id"], type_note="",
+                    green=f"{x['last_green']['date']}, run {x['last_green']['run']}" if x["last_green"] else "none in the scan")
 
     def fill(text):
         return re.sub(r"\{(\w+)\}", lambda m: vals.get(m.group(1), m.group(0)), text)
@@ -4758,6 +4889,73 @@ def cause_groups(records, causes, template, type_notes=None, state_dir=""):
         out.append(g)
     sort_cards(out)
     return out
+
+
+def lead_file(a):
+    """The name of a red branch's brief in out/candidates/."""
+    return f"branch--{re.sub(r'[^A-Za-z0-9.]+', '-', a['sig']).strip('-')}.md"
+
+
+def lead_cards(leads, causes, template, type_notes, state_dir, taken=()):
+    """The cards of the red branches, one per cause with a `lead`: type `branch`, group `branch`, or `board` once a record holds
+    the cause. No entry belongs to such a cause: the card shows the lead's own, and `failures` counts its red runs. `leads`: slug ->
+    its lead (lead_of_cause). Green again and no record: no card. `taken`: ids of cards that exist, which stay."""
+    out = []
+    for slug, a in sorted(leads.items()):
+        c = causes[slug]
+        if slug in taken or not (c.get("board") or a["red"]):
+            continue
+        g = {"id": slug, "board": c.get("board") or "", "group": ["board" if c.get("board") else "branch", ""], "type": "branch", "repo": REPO,
+             **{f: c.get(f, "") for f in ("title", "mechanism", "fix_idea", "ticket")}, "evidence": c.get("evidence") or [],
+             "members": a["entries"], "entries": len(a["entries"]), "failures": len(a["runs"]), "last_seen": a["last_seen"], "branches": a["branches"],
+             "lead": {"id": a["sig"], "workflow": a["workflow"], "branch": a["branches"][0], "since": a["first_seen"], "last_run": a["last_run"],
+                      "last_green": a["last_green"], "runs": len(a["runs"]), "red": a["red"], "brief": f"{state_dir}/out/candidates/{lead_file(a)}"}}
+        g["prompt"] = "" if g["board"] else card_prompt(g, REPO, state_dir, template, type_notes)
+        out.append(g)
+    return out
+
+
+def lead_of_cause(backlog, series, name, live=()):
+    """The lead a cause's `lead` names: one of `live` (red_leads), else as it was at its last red run, which holds what joined
+    it on the way; None when the scan no longer has the run."""
+    a = next((a for a in live if lead_named(a, name)), None)
+    if a:
+        return a
+    m = LEAD_ID.fullmatch(name or "")
+    for k, (rows, _) in series.items() if m else ():
+        if f"{k[0]}@{k[1]}" == m[1]:
+            i = next((i for i, x in enumerate(rows) if x[1] == int(m[2])), None)
+            a = None if i is None else red_lead(backlog, series, k, i)
+            last = a and red_lead(backlog, series, k, next(i for i, x in enumerate(rows) if x[1] == a["runs"][-1]))
+            return last if last and lead_named(last, name) else a
+    return None
+
+
+def lead_brief(a, backlog, cause, slug):
+    """The text of a red branch's brief, for the triage, the fixer and the reviewer."""
+    def run(rid, day=""):
+        o = next((o for eid in a["entries"] for o in backlog[eid]["occurrences"] if o["run_id"] == rid), {})
+        return f"[{rid}]({run_url(rid, o.get('project'))})" + (f", {day}" if day else "")
+    jobs = {}
+    for eid in a["entries"]:
+        for o in backlog[eid]["occurrences"]:
+            if o["run_id"] in a["runs"] and o["branch"] == a["branches"][0]:
+                jobs.setdefault((o["run_id"], o["job_id"]), (o, []))[1].append(eid)
+    lines = [f"# {a['branches'][0]} stays red: {md(a['message'][:100])}", "",
+             "<!-- generated by flaky_scan.py candidates; do not edit -->", "", "| field | value |", "|---|---|",
+             f"| lead | `{md(a['sig'])}` |", f"| workflow, branch | {md(a['workflow'])}, {md(a['branches'][0])} |",
+             f"| cause | {f'`{slug}`: ' + md(cause['title']) if slug else '— (to triage: flaky-scan/README.md, Branches that stay red)'} |",
+             f"| board record | {md((cause or {}).get('board')) or '— (not picked)'} |",
+             f"| last green run | {run(a['last_green']['run'], a['last_green']['date']) if a['last_green'] else 'none in the scan'} |",
+             f"| first red run | {run(a['runs'][0], a['first_seen'])} |", f"| last red run | {run(a['runs'][-1], a['last_seen'])} |",
+             f"| still red at the last run scanned ({a['last_run']}) | {'yes' if a['red'] else 'no'} |", "", "## Messages", "",
+             *(f"- `{md(x)}`" for x in a["messages"]), "", f"## Entries ({len(a['entries'])})", "", *(f"- `{md(x)}`" for x in a["entries"])]
+    if a["also"]:
+        lines += ["", f"Failed in the same run, not for as long ({len(a['also'])}): " + ", ".join(f"`{md(x)}`" for x in a["also"][:20])]
+    lines += ["", "## Failed jobs", "", "| run | job | job name | sha | date | entries |", "|---|---|---|---|---|---|"]
+    lines += [f"| [{r}]({run_url(r, o.get('project'))}) | [{j}]({job_url(r, j, o.get('project'))}) | {md(o['job'])} | {o['sha']} | {o['date']} | {len(ids)} |"
+              for (r, j), (o, ids) in sorted(jobs.items())]
+    return "\n".join(lines + ["", "How such a failure is fixed and reviewed: FIXER.md, \"Fails every time\"."]) + "\n"
 
 
 def cmd_candidates(args):
@@ -4858,6 +5056,15 @@ def cmd_candidates(args):
         with open(os.path.join(outdir, fname), "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
         index.append((fname, e, cls, branches, occ))
+    series = red_series(backlog, load_ledger(args), load_allruns(args), re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED), skip)
+    live = red_leads(backlog, series, scan.get("until") or "")
+    leads = {s: a for s, a in ((s, lead_of_cause(backlog, series, c.get("lead"), live)) for s, c in causes.items() if c.get("lead")) if a}
+    for a in [*leads.values(), *live]:
+        if lead_file(a) not in written:
+            slug = next((s for s, x in leads.items() if x is a or lead_named(a, causes[s]["lead"])), "")
+            written.add(lead_file(a))
+            with open(os.path.join(outdir, lead_file(a)), "w", encoding="utf-8") as f:
+                f.write(lead_brief(a, backlog, causes.get(slug), slug))
     for old in sorted(glob.glob(os.path.join(outdir, "*.md"))):
         if os.path.basename(old) not in written and os.path.basename(old) != "README.md":
             os.remove(old)
@@ -4921,8 +5128,10 @@ def cmd_candidates(args):
     others.sort(key=lambda r: (-r["occurrences"], r["test"], r["sig"]))
     write_records(os.path.join(outdir, "others.json"), others)
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    groups = cause_groups(recs + others, causes, *fixer_template(),
-                          state_dir=os.path.relpath(os.path.abspath(args.dir), root).replace(os.sep, "/"))
+    state_dir = os.path.relpath(os.path.abspath(args.dir), root).replace(os.sep, "/")
+    groups = cause_groups(recs + others, causes, *fixer_template(), state_dir=state_dir)
+    groups += lead_cards(leads, causes, *fixer_template(), state_dir, {g["id"] for g in groups})
+    sort_cards(groups)
     write_records(os.path.join(outdir, "groups.json"), groups)
     print(f"candidates: {len(index)} files in {outdir}, {len(noise)} not listed (single branch), "
           f"{len(others)} other backlog entries in others.json, {len(groups)} cards in groups.json", file=sys.stderr)
@@ -5012,7 +5221,7 @@ def merge_across_dirs(files, order, sources):
             for d in r.get("dirs") or [r["dir"]]:
                 repo_of.setdefault(d, r.get("repo") or "")
     def card_key(c):
-        return (repo_of.get(c["dir"], c["dir"]), c.get("board") or "cause:" + c["id"].split("/", 1)[-1])
+        return (c.get("repo") or repo_of.get(c["dir"], c["dir"]), c.get("board") or "cause:" + c["id"].split("/", 1)[-1])
     cards = {}
     for c in files["groups.json"]:
         cards.setdefault(card_key(c), []).append(c)
@@ -5023,6 +5232,9 @@ def merge_across_dirs(files, order, sources):
         if c is not prim:
             continue
         g = dict(c)
+        if c.get("type") == "branch" and len(same) == 1:  # its members are the lead's, not its own: nothing to sum
+            groups.append(g)
+            continue
         members = sorted({x for s_ in same for x in s_.get("members") or []})
         repo = repo_of.get(c["dir"], "")
         found = [merged_of[(repo, *x.rsplit("#", 1))] for x in members if (repo, *x.rsplit("#", 1)) in merged_of]
@@ -5217,14 +5429,27 @@ def fix_fold(board, rows, prs, states):
     return state if state == "draft" else "open" if board in prs or state == "open" else "wip"
 
 
-def site_fix_cards(merged, causes, prs, states):
+def site_lead_card(g, prs, states, theirs):
+    """The card of a red branch that a record holds, where the site shows it, or None: with the other fixes while it has a pull
+    request or is being written, and for good once merged; else among the red branches, saying why, as long as the branch is red."""
+    board, red = g["board"], g["lead"]["red"]
+    state = states.get(board, "")
+    if state != "already-open" and (board in prs or state not in ("hold", "closed", "dropped", "already-fixed")):
+        return dict(g, group=["board", fix_fold(board, [], prs, states)])
+    more = ({"other_pr": theirs[board]} if theirs.get(board) else {}) if state == "already-open" else {"hold": True} if state == "hold" else {
+        "ended": "close" if state == "already-fixed" else "release"}
+    return dict(g, group=["branch", ""], state=state, **more) if red else None
+
+
+def site_fix_cards(merged, causes, prs, states, theirs=None):
     """`merged` (board_merge) as the site shows it: each row where site_place puts it, and one card per repository and board
     record, over all the entries its pull request fixed or is to fix, where the backlog's cards (cause_groups) stop at the open
     ones. For the site only: the choice of the next cause, the gate and the failure counts read `merged` as it is. Every row in
     a card group is a member of one card, whose `dirs` hold the row's, since the page finds a member by its directory.
     `open_tests`: the members not done. A record with a CI card has no other: what it fixed is in others/fixed-here. `causes`:
     directory -> its causes.json; the card's texts are those of the cause that holds the record, else of the one cause its
-    entries name."""
+    entries name. A red branch's card has no row of its own: site_lead_card places it, unless an entry names its record too.
+    `theirs`: record -> someone else's pull request."""
     out, repo_of, recs, ended = {}, {}, {}, {}
     for r in merged["candidates.json"] + merged["others.json"]:
         for d in r.get("dirs") or [r["dir"]]:
@@ -5246,6 +5471,9 @@ def site_fix_cards(merged, causes, prs, states):
     cards = {(repo_of.get(g["dir"], ""), g["board"]): g for g in merged["groups.json"] if g["group"] == ["board", ""]}
     groups = [g for g in merged["groups.json"] if g["group"] != ["board", ""]]
     groups += [dict(cards[k], group=["analyzed", ""], ended=what) for k, what in ended.items()]
+    held = {(r.get("repo") or "", r.get("board")) for n in out for r in out[n] if r.get("board") and r["group"][0] in ("board", "analyzed")}
+    groups += [x for x in (site_lead_card(g, prs, states, theirs or {}) for g in merged["groups.json"]
+                           if g.get("type") == "branch" and g["board"] and (g["repo"], g["board"]) not in held) if x]
     for (repo, board), rows in recs.items():
         dirs = list(dict.fromkeys(d for r in rows for d in r.get("dirs") or [r["dir"]]))
         g = cards.get((repo, board))
@@ -5309,7 +5537,7 @@ def cmd_pages(args, here=None):
         pipe.append({"dir": os.path.basename(d), "repo": REPO, **pipe_counts(a)})
     merged, real = board_merge(dirs)
     merged = site_fix_cards(merged, {os.path.basename(d): jload(os.path.join(d, "causes.json"), {}) or {} for d in dirs},
-                            prs, fixes["states"])
+                            prs, fixes["states"], fixes["theirs"])
     head = subprocess.run(["git", "-C", here, "symbolic-ref", "--short", "-q", "HEAD"], capture_output=True, text=True)
     slug = os.environ.get("GITHUB_REPOSITORY", "")
     meta = {"commit": commit, "branch": head.stdout.strip(), "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -5631,7 +5859,7 @@ def next_cards(dirs, scans, rows, patterns, only=()):
         scan = scans[g["dir"]]
         slug = g.get("id", "").split("/")[-1]
         repo = scan.get("repo") or DEFAULT_REPO
-        if not g["prompt"] or g["board"] or (only and not is_named(scan, only)):
+        if g["type"] == "branch" or not g["prompt"] or g["board"] or (only and not is_named(scan, only)):
             continue
         if scan.get("parked"):  # the user wants no new fix there for now
             out["parked"].append({"cause": f"{g['dir']}/{slug}", "stack": scan.get("stack") or "", "failures": g["failures"],
@@ -5651,6 +5879,18 @@ def next_cards(dirs, scans, rows, patterns, only=()):
     for cards in out.values():
         cards.sort(key=lambda c: (-c["failures"], [-ord(x) for x in c["last_seen"]]))
     return out["eligible"], out["single"], out["setup"], out["parked"]
+
+
+def branch_picks(scans, rows, only=()):
+    """The red branches with a cause and no board record, red for the longest first: never among the picks, where their failures, a
+    whole job each, would push every flake out. `stack` is "" where one has to be set up first."""
+    out = []
+    for g in rows["groups.json"]:
+        scan = scans[g["dir"]]
+        if g["type"] == "branch" and not g["board"] and not scan.get("parked") and (not only or is_named(scan, only)):
+            out.append({"cause": f"{g['dir']}/{g['id'].split('/')[-1]}", "stack": scan.get("stack") or "", "repo": g["repo"], "title": g["title"],
+                        "tests": g["members"][:3], "entries": g["entries"], "ticket": g["ticket"], **g["lead"]})
+    return sorted(out, key=lambda c: (c["since"], c["cause"]))
 
 
 def split_held(scans, only):
@@ -5692,7 +5932,7 @@ def cmd_next(args):
         for c in shown:
             c["open_prs"] = open_prs(c["repo"], c["tests"])
     print(json.dumps({"picks": picks, "alternates": shown[len(picks):], "eligible": len(eligible),
-                      "stacks": len({c["stack"] for c in eligible}), "single": len(single),
+                      "stacks": len({c["stack"] for c in eligible}), "single": len(single), "branch": branch_picks(scans, rows, args.repo or ()),
                       "parked": {c["stack"]: c["why"] for c in parked}, "on_hold": held,
                       "setup": [{k: c[k] for k in ("cause", "repo", "failures", "title")} for c in setup]}, indent=1, ensure_ascii=False))
 
@@ -7132,10 +7372,10 @@ def cmd_selftest(args):
         cmd_cause(cz("new-one", title=" T ", mechanism="M", evidence=["e1", " ", "e2"], fix_idea="F"))
         no_verdict = {f: "" for f in ACTIONABLE_FIELDS}
         cause_cmd["creates every field"] = cause_of("new-one") == {"title": "T", "mechanism": "M", "evidence": ["e1", "e2"],
-                                                                   "fix_idea": "F", "board": "", "ticket": "", **no_verdict}
+                                                                   "fix_idea": "F", "board": "", "ticket": "", "lead": "", **no_verdict}
         cmd_cause(cz("new-one", fix_idea="G", board="ux-03"))
         cause_cmd["an edit keeps the other fields"] = cause_of("new-one") == {
-            "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03", "ticket": "",
+            "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03", "ticket": "", "lead": "",
             **no_verdict}
         cmd_cause(cz("new-one", ticket=" T-7 "))
         cause_cmd["sets the ticket"] = cause_of("new-one")["ticket"] == "T-7" and cause_of("new-one")["board"] == "ux-03"
@@ -8621,6 +8861,7 @@ def cmd_selftest(args):
              "pages": selftest_pages,
              "broken_runs": selftest_broken_runs,
              "mass_alerts": selftest_mass_alerts,
+             "red_branches": selftest_red_branches,
              "wontfix_repeats": selftest_wontfix_repeats,
              "claim": selftest_claim,
              "close": selftest_close,
@@ -9069,6 +9310,160 @@ def selftest_mass_alerts():
         _GITLAB.clear()
         _GITLAB.update(saved)
         apply_parser_config(cfg)
+    return c
+
+
+def selftest_red_branches():
+    """Branches that stay red, from the scan files to the card of the site: {check: passed}. Each branch b<n> is a case, every one scanned
+    to 2026-11-20; a run is (day, failing entries), "" a green one."""
+    global REPO
+    import contextlib
+    import io
+    c, repo, cfg = {}, REPO, dict(CFG)
+    cases = {
+        "b1": [("01", ""), ("10", "A"), ("12", "AB"), ("13", "ABC")],  # the lead: A and B, both over a week; C failed once
+        "b2": [("01", ""), ("14", "A"), ("15", "A")],  # 6 days
+        "b3": [("01", ""), ("10", "A"), ("10", "A")],  # one day only
+        "b4": [("01", ""), ("08", "A"), ("10", "A"), ("12", "")],  # green again
+        "b5": [("01", ""), ("08", "D"), ("10", "D")],  # deprecations only
+        "b6": [("01", ""), ("08", "A"), ("10", "A")],  # out of scope
+        "b7": [("08", "A"), ("09", "B"), ("10", "A")],  # red all along, each time another way
+        "b8": [("08", "F"), ("10", "F")],  # ruled flaky
+        "b9": [("12", "A")],  # one run
+        "x:fork": [("08", "A"), ("10", "A")]}  # not maintained
+    text = {"A": "Call to undefined method X::a()", "B": "Call to undefined method X::b()", "C": "Call to undefined method X::c()",
+            "D": "Using X as a class name is deprecated since 8.5", "F": "Call to undefined method X::f()"}
+    try:
+        with tempfile.TemporaryDirectory() as fx, contextlib.redirect_stderr(io.StringIO()):
+            sd = os.path.join(fx, "flaky-scan", "one")
+            ns = argparse.Namespace(dir=sd, repo=None, kb=None, strict=False, full=True, parse_cache=False)
+            ids = {}
+            def write(cases, until="2026-11-20", drop=()):
+                rows, n = {"runs.jsonl": [], "allruns.jsonl": [], "failures.jsonl": []}, 0
+                for b, runs in cases.items():
+                    for x, (day, sigs) in enumerate(runs):
+                        n += 1
+                        rid = ids.setdefault((b, x), len(ids) + 100)
+                        row = {"run_id": rid, "branch": b, "workflow": "ci.yml", "sha": f"s{rid}", "date": f"2026-11-{day}", "event": "push",
+                               "conclusion": "failure" if sigs else "success"}
+                        rows["allruns.jsonl"].append(dict(row, created_at=f"2026-11-{day}T10:{x:02}:00Z", run_attempt=1))
+                        if sigs:
+                            rows["runs.jsonl"].append(dict(row, failed_job_ids=[rid * 10], parsed_job_ids=[rid * 10]))
+                            rows["failures.jsonl"] += [dict(row, job_id=rid * 10, job="Unit", kind="test", section="failure", excerpt=text[s_],
+                                                            component=None, key=f"T{s_}::t") for s_ in sigs]
+                jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": until, "maintained_branches": [f"b{i}" for i in range(1, 10)],
+                                                      "out_of_scope_branches": ["b6"]})
+                for f_, x in rows.items():
+                    with open(os.path.join(sd, f_), "w", encoding="utf-8") as f:
+                        f.writelines(json.dumps(r) + "\n" for r in x)
+                load_repo_config(ns)
+                cmd_parse(ns)
+                cmd_classify(ns)
+                return {a["branches"][0]: a for a in alert_states(ns) if a.get("type") == "red-branch"}
+            os.makedirs(sd)
+            jdump(os.path.join(sd, "manual.json"), {f"TF::t#{sig_of('test', text['F'])}": {"classification_override": "flaky"}})
+            got = write(cases)
+            a, first = got.get("b1") or {}, ids["b1", 1]
+            c["red for a week, on two days, at the last run: b1 alone"] = sorted(got) == ["b1"]
+            names = [e.split("::")[0] for e in a.get("entries", [])]
+            c["streaks of one branch are one lead, from its first red run"] = (a["sig"], names, a["runs"], a["first_seen"], a["last_seen"]) == (
+                f"ci.yml@b1@{first}", ["TA", "TB"], [ids["b1", i] for i in (1, 2, 3)], "2026-11-10", "2026-11-13")
+            c["what failed for less long is named apart"] = [e.split("::")[0] for e in a["also"]] == ["TC"]
+            c["the last green run before it"] = a["last_green"] == {"run": ids["b1", 0], "date": "2026-11-01"}
+            c["open, and counted"] = a["state"] == "open" and pipe_counts(ns)["alerts"] == 1
+            before = open(outp(ns, "backlog.json"), encoding="utf-8").read()
+
+            def alerts(**k):
+                out = io.StringIO()
+                try:
+                    with contextlib.redirect_stdout(out):
+                        cmd_alerts(argparse.Namespace(**{**vars(ns), "all": False, "close": None, "why": None, "by": None, "final": False, **k}))
+                    return out.getvalue()
+                except SystemExit:
+                    return None
+
+            def cause(slug, **k):
+                try:
+                    cmd_cause(argparse.Namespace(**{**vars(ns), "slug": slug, **dict.fromkeys(("title", "mechanism", "evidence", "fix_idea", "board", "ticket",
+                                                    "actionable", "by", "why", "lead")), **k}))
+                    return True
+                except SystemExit:
+                    return False
+
+            def cards():
+                cmd_candidates(ns)
+                return [g for g in jload(outp(ns, "candidates", "groups.json")) if g["type"] == "branch"]
+            c["the list says since when, and the last green run"] = "red since 2026-11-10, last green 2026-11-01" in alerts()
+            state = lambda: {x["branches"][0]: x["state"] for x in alert_states(ns) if x.get("type") == "red-branch"}["b1"]
+            alerts(close=a["sig"], why="their pull request", by="me")
+            done = jload(os.path.join(sd, "alerts.json"))
+            def closed(on, until, **k):
+                jdump(os.path.join(sd, "alerts.json"), {a["sig"]: dict(done[a["sig"]], on=on, **k)})
+                return lead_state(a, {}, jload(os.path.join(sd, "alerts.json")), until)
+            c["closed for 14 days, or for good"] = [closed("2026-11-20", d, **k) for d, k in (
+                ("2026-11-20", {}), ("2026-12-03", {}), ("2026-12-04", {}), ("2026-12-04", {"final": True}))] == ["closed", "closed", "open", "closed"]
+            os.remove(os.path.join(sd, "alerts.json"))
+            c["no cause: no card, a brief for the triage"] = cards() == [] and os.path.isfile(outp(ns, "candidates", f"branch--ci.yml-b1-{first}.md"))
+            new = {"title": "X::a() is gone", "mechanism": "dep 2.0"}
+            c["a cause names a lead that is there, once"] = [cause(*x[:1], **new, **x[1]) for x in (
+                ("other", {"lead": "ci.yml@b4@1"}), ("dep-gone", {"lead": f"ci.yml@b1@{ids['b1', 2]}"}), ("twice", {"lead": a["sig"]}))] == [False, True, False]
+            c["with a cause: ruled, no longer counted"] = state() == "ruled" and pipe_counts(ns)["alerts"] == 0
+            c["no CI verdict on it"] = not cause("dep-gone", actionable="yes", by="me", why="x")
+            def joined():
+                try:
+                    cmd_annotate(argparse.Namespace(**{**vars(ns), **dict.fromkeys(("owner", "notes", "append_notes", "board", "fixed_by", "merged_at", "fix_commit",
+                        "accept_suggested", "match_flag", "cleared", "why")), "match": "^TA::t#", "status": "triaged", "override": "flaky", "cause": "dep-gone",
+                        "all_sigs": False}))
+                    return True
+                except SystemExit as ex:
+                    return "red branch" not in str(ex)
+            c["no entry joins it"] = not joined()
+            (g,) = cards()
+            c["its card: the lead's entries, red runs counted"] = (g["id"], g["group"], g["entries"], g["failures"], g["repo"], g["lead"]["since"], g["lead"]["red"]) == (
+                "dep-gone", ["branch", ""], 2, 3, "o/r", "2026-11-10", True)
+            c["its prompt: its own template, nothing left to fill"] = ("Fails every time" in g["prompt"] and "never for `annotate`" in g["prompt"]
+                                                                       and f"--dir {g['lead']['brief'].split('/out/')[0]} claim dep-gone" in g["prompt"]
+                                                                       and not re.search(r"\{\w+\}", g["prompt"]))
+            with open(outp(ns, "candidates", os.path.basename(g["lead"]["brief"])), encoding="utf-8") as f:
+                brief = f.read()
+            c["its brief: first red, last green, jobs, cause"] = all(x in brief for x in (
+                f"first red run | [{first}]", f"last green run | [{ids['b1', 0]}]", f"[{first * 10}](", "`dep-gone`: X::a() is gone", "Failed in the same run"))
+            c["the backlog does not move"] = open(outp(ns, "backlog.json"), encoding="utf-8").read() == before
+            merged, real = board_merge([sd])
+            scans = {"one": {"repo": "o/r"}}
+            pick = branch_picks(scans, merged)
+            c["next: in a list of its own, a stack or not"] = (
+                [(x["cause"], x["stack"], x["branch"]) for x in pick] == [("one/dep-gone", "", "b1")] and next_cards(fx, scans, merged, []) == ([], [], [], [])
+                and branch_picks({"one": {"stack": "s"}}, merged)[0]["stack"] == "s" and not branch_picks({"one": {"parked": "later"}}, merged)
+                and not branch_picks(scans, merged, ("x/y",)))
+
+            def site(board="", states=None, prs=None, theirs=None):
+                merged, _ = board_merge([sd])
+                got = site_fix_cards(merged, {"one": load_causes(ns)}, prs or {}, {board: states} if states else {}, theirs)["groups.json"]
+                return ["/".join(x["group"]).rstrip("/") + "".join(f" {k}" for k in ("hold", "ended", "other_pr") if x.get(k)) for x in got]
+            c["site: unclaimed"] = site() == ["branch"]
+            cause("dep-gone", board="fix-7")
+            cards()
+            ours = {"fix-7": "o/r#7"}
+            red = [site("fix-7", st, prs) for st, prs in ((None, None), ("wip", None), ("open", ours), ("draft", ours), ("merged", ours), ("closed", ours),
+                                                          ("dropped", None), ("already-fixed", None), ("hold", None), ("already-open", None))]
+            folds = [["board/wip"], ["board/wip"], ["board/open"], ["board/draft"], ["board/merged"], ["board/closed"]]
+            c["site: one card at each state of its record, while red"] = red == folds + [["branch ended"], ["branch ended"], ["branch hold"], ["branch"]]
+            c["site: someone else's pull request on it"] = site("fix-7", "already-open", None, {"fix-7": "o/r#9"}) == ["branch other_pr"]
+            write(dict(cases, b1=cases["b1"] + [("15", "")]))
+            cards()
+            c["green again: the card still holds what joined on the way"] = [e.split("::")[0] for e in jload(outp(ns, "candidates", "groups.json"))[-1]["members"]] == ["TA", "TB"]
+            c["green again: a merged fix keeps its card, one that ended has none"] = [site("fix-7", st, prs) for st, prs in (
+                ("merged", ours), ("open", ours), ("wip", None), ("dropped", None), ("hold", None))] == [["board/merged"], ["board/open"], ["board/wip"], [], []]
+            cause("dep-gone", board="")
+            c["green again and no record: no card"] = cards() == []
+            moved = dict(a, runs=[90, *a["runs"]], sig="ci.yml@b1@90")  # an older red run, found by a later scan
+            c["the first run moves: the name still holds"] = lead_named(moved, a["sig"]) and not lead_named(dict(moved, branches=["b2"]), a["sig"])
+            c["no last day scanned: no lead"] = write(cases, until="") == {}
+    finally:
+        REPO = repo
+        CFG.clear()
+        CFG.update(cfg)
     return c
 
 
@@ -11147,6 +11542,7 @@ def main():
     ca.add_argument("--evidence", action="append", help="one evidence line (repeatable; replaces the list)")
     ca.add_argument("--fix-idea")
     ca.add_argument("--board", help="board record of the fix, e.g. fix-12 or ux-03 (set at Pick); '' removes it")
+    ca.add_argument("--lead", help="the branch that stays red whose cause this is, its id in `alerts`: <workflow>@<branch>@<run>; '' removes it")
     ca.add_argument("--ticket", help="the ticket that meets the analysis's pre-fix gate (KNOWLEDGE.md \"This analysis\"); "
                                      "'' removes it")
     ca.add_argument("--actionable", choices=["yes", "no", ""],
@@ -11195,9 +11591,10 @@ def main():
     bf.add_argument("--remote", default="origin")
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--refresh", action="store_true")
-    al = sub.add_parser("alerts", help="mass failures that may be flaky: list the open ones, or close one")
+    al = sub.add_parser("alerts", help="mass failures that may be flaky, and maintained branches that stay red: list the open ones, or close one")
     al.add_argument("--all", action="store_true", help="the closed and the ruled ones too")
-    al.add_argument("--close", metavar="SIG", help="close the alert of this signature, with --why and --by")
+    al.add_argument("--close", metavar="SIG", help="close the alert of this signature (a red branch: the lead's id), with --why and --by")
+    al.add_argument("--final", action="store_true", help=f"with --close, a red branch: for good, not for {RED_AGAIN_DAYS} days (a workflow removed or renamed)")
     al.add_argument("--why", help="what it was, and how it is known")
     al.add_argument("--by", help="who closes it, e.g. scan-triage")
     pp = sub.add_parser("pipe", help="print what waits for a triage in --dir as JSON")
