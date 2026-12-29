@@ -2202,11 +2202,19 @@ def lead_named(a, name):
     return bool(m and a.get("type") == "red-branch" and m[1] == f"{a['workflow']}@{a['branches'][0]}" and int(m[2]) in a["runs"])
 
 
+def lead_causes(args):
+    """The causes whose `lead` still answers for a red branch: not those whose record has ended (fix-states.json, beside the state
+    directories). A branch can be broken in two ways at once: red after the fix of one, it needs a cause again."""
+    states = (jload(os.path.join(os.path.dirname(os.path.abspath(args.dir)), "fix-states.json"), {}) or {}).get("states") or {}
+    return {s: c for s, c in load_causes(args).items() if c.get("lead") and states.get(c.get("board")) not in (
+        "merged", "already-fixed", "closed", "dropped")}
+
+
 def lead_state(a, causes, done, until):
-    """`ruled` once a cause names the lead (`cause --lead`); `closed` by the triage, for good with `--final`, else for
+    """`ruled` once a cause of lead_causes names the lead (`cause --lead`); `closed` by the triage, for good with `--final`, else for
     RED_AGAIN_DAYS; else `open`."""
     import datetime as dt
-    if any(lead_named(a, c.get("lead")) for c in causes.values()):
+    if any(lead_named(a, c["lead"]) for c in causes.values()):
         return "ruled"
     for name, x in done.items():
         if lead_named(a, name) and (x.get("final") or until < str(dt.date.fromisoformat(x["on"]) + dt.timedelta(days=RED_AGAIN_DAYS))):
@@ -2221,7 +2229,7 @@ def alert_states(args):
     closing did not know. The other rulings (not-flaky, real, fixed, a watch) never close an alert: they were made on the
     runs of their day, and a green re-run since may prove them wrong. A red branch: lead_state."""
     ensure_out(args)
-    causes, until = load_causes(args), (jload(p(args, "scan.json"), {}) or {}).get("until") or ""
+    causes, until = lead_causes(args), (jload(p(args, "scan.json"), {}) or {}).get("until") or ""
     done, ruled = jload(p(args, "alerts.json"), {}) or {}, {}
     for e in (jload(outp(args, "backlog.json"), {}) or {}).values():
         if e["kind"] == "test":
@@ -3695,7 +3703,7 @@ def cmd_cause(args):
         a = next((a for a in alert_states(args) if lead_named(a, lead)), None)
         if not a:
             sys.exit(f"cause --lead {lead!r}: no branch of {args.dir} that stays red has this id (`alerts --all` lists them)")
-        other = sorted(s for s, o in causes.items() if s != args.slug and lead_named(a, o.get("lead")))
+        other = sorted(s for s, o in lead_causes(args).items() if s != args.slug and lead_named(a, o["lead"]))
         if other:
             sys.exit(f"cause --lead {lead}: already the lead of cause {other[0]}")
         mine = sorted(k for k, o in (jload(outp(args, "backlog.json"), {}) or {}).items() if o.get("cause") == args.slug)
@@ -5061,7 +5069,7 @@ def cmd_candidates(args):
     leads = {s: a for s, a in ((s, lead_of_cause(backlog, series, c.get("lead"), live)) for s, c in causes.items() if c.get("lead")) if a}
     for a in [*leads.values(), *live]:
         if lead_file(a) not in written:
-            slug = next((s for s, x in leads.items() if x is a or lead_named(a, causes[s]["lead"])), "")
+            slug = next((s for s in [*lead_causes(args), *leads] if s in leads and (leads[s] is a or lead_named(a, causes[s]["lead"]))), "")
             written.add(lead_file(a))
             with open(os.path.join(outdir, lead_file(a)), "w", encoding="utf-8") as f:
                 f.write(lead_brief(a, backlog, causes.get(slug), slug))
@@ -9450,6 +9458,16 @@ def selftest_red_branches():
             folds = [["board/wip"], ["board/wip"], ["board/open"], ["board/draft"], ["board/merged"], ["board/closed"]]
             c["site: one card at each state of its record, while red"] = red == folds + [["branch ended"], ["branch ended"], ["branch hold"], ["branch"]]
             c["site: someone else's pull request on it"] = site("fix-7", "already-open", None, {"fix-7": "o/r#9"}) == ["branch other_pr"]
+            older = {"states": {"fix-7": "merged"}}
+            write(cases)
+            jdump(os.path.join(fx, "flaky-scan", "fix-states.json"), older)
+            c["still red once the fix is merged: open again, for another cause"] = (state(), cause("second", **new, lead=a["sig"]), state()) == ("open", True, "ruled")
+            c["then two cards: the merged one, and the new cause's"] = (cards(), sorted(site("fix-7", "merged", ours)))[1] == ["board/merged", "branch"]
+            with open(outp(ns, "candidates", os.path.basename(g["lead"]["brief"])), encoding="utf-8") as f:
+                c["the brief names the cause at work, not the one that ended"] = "| cause | `second`" in f.read()
+            causes = jload(os.path.join(sd, "causes.json"))
+            jdump(os.path.join(sd, "causes.json"), {k: v for k, v in causes.items() if k != "second"})
+            os.remove(os.path.join(fx, "flaky-scan", "fix-states.json"))
             write(dict(cases, b1=cases["b1"] + [("15", "")]))
             cards()
             c["green again: the card still holds what joined on the way"] = [e.split("::")[0] for e in jload(outp(ns, "candidates", "groups.json"))[-1]["members"]] == ["TA", "TB"]

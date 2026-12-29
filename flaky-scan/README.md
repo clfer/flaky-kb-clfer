@@ -108,7 +108,7 @@ python3 flaky_scan.py --dir predis alerts                                       
 python3 flaky_scan.py --dir predis cause relay-php86 --title '…' --mechanism '…' --lead 'tests.yml@main@45228187616'
 python3 flaky_scan.py --dir predis alerts --close 'tests.yml@main@45228187616' --by scan-triage --why '<who is on it>'   # [--final]
 ```
-- **States:** `open`; `ruled` once a cause names it; `closed`, by hand, for 14 days: a pull request may stall, so the lead comes back when the branch is still red. `--final` closes it for good (a workflow removed or renamed).
+- **States:** `open`; `ruled` once a cause names it, until that cause's record ends (`fix-states.json`): a branch can be broken in two ways at once, and one still red after a merged fix needs a second cause; `closed`, by hand, for 14 days: a pull request may stall, so the lead comes back when the branch is still red. `--final` closes it for good (a workflow removed or renamed).
 - **Its cause** has a `lead` and never an entry: `annotate --cause` refuses it, and no verdict of the backlog changes. The entries stay where they are.
 - **Its card,** type `branch`, shows the lead's entries and counts red runs, in the group **Branch fix**. It goes once the branch is green, unless a board record holds the cause.
 - **Its brief,** `out/candidates/branch--<lead>.md`, holds the last green and first red runs, messages, entries and jobs. A lead with no cause has one too, for the triage.
