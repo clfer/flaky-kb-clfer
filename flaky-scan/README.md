@@ -353,7 +353,7 @@ python3 flaky_scan.py --dir pr annotate --accept-suggested T --owner <who> [--ma
 | 2 | status `fixed` and still a candidate: a branch the fix does not reach (`fix_check.open_branches`, out-of-scope branches apart) | `regressed` / `open` | bring the fix to that branch |
 | 3 | status `fixed` | `others` / `fixed` | none |
 | 4 | a CI entry (class `infra`, override included, or kind `fatal`) with a cause that `causes.json` holds | `ci` (card group) | give the card its verdict (`cause --actionable`), or fix the environment |
-| 5 | a board record, its cause's (`causes.json` `board`), else the entry's own; status `not-flaky` or `wontfix`: `others` / `ruled` | `board` | the fix's record on the Flaky tests tab |
+| 5 | a board record, its cause's (`causes.json` `board`), else the entry's own; status `not-flaky` or `wontfix`: `others` / `ruled` | `board` | the fix's record on the Fixes tab |
 | 6 | a cause that `causes.json` holds; status `not-flaky` or `wontfix`: `others` / `ruled` | `analyzed` | start a fixer from the card (its `ticket` first where the analysis has a pre-fix gate) |
 | 7 | a CI entry with status `not-flaky` or `wontfix` | `others` / `ruled` | none: closed by a triage |
 | 8 | a CI entry (any other status) | `todo` / `ci` | attach it to a CI card (`annotate --status triaged --cause`) |
@@ -581,7 +581,7 @@ The query or the command fails, or the session has no board tools: go on with th
 | nightly scan, `next`, `pipe --all` | left out, and named; `pipe --all` gives a line with `on_hold` and no count (`--held` counts it) |
 | Candidates site | nothing of it, not even its name |
 | board refresh, morning run | its records and its document are neither read nor reported; `fix-states` still gets every record, so theirs keep their last state |
-| board page | off the Flaky tests tab, in the section On hold of the Repos tab |
+| board page | off the Fixes tab, in the section On hold of the Repos tab |
 | a command that names the repository, its stack or one of its records | does the work, and says that it is on hold |
 
 **Resumed**, it catches up by itself: the next refresh reads the activity since `pr_checked_at`, the next scan starts from `until`. Logs that expired meanwhile are lost (`PROTOCOL.md` section 0, "Log retention").
