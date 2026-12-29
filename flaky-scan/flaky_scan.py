@@ -2272,18 +2272,27 @@ WONTFIX_REPEAT_RUNS = 3  # runs after the day of a `wontfix` that ask for a seco
 
 
 def wontfix_repeats(backlog):
-    """The flaky or unsorted tests ruled `wontfix` that failed in WONTFIX_REPEAT_RUNS runs or more on a UTC day strictly after
-    `ruled_on`, the most runs first: [{id, ruled_on, runs, last_seen}]. The ruling may say "it does not come back". Not one with
-    a recorded fix (fix_check follows it), nor one with no `ruled_on`."""
+    """The flaky or unsorted tests, the jobs that name no test and the CI environment entries ruled `wontfix` that failed in
+    WONTFIX_REPEAT_RUNS runs or more on a UTC day strictly after `ruled_on`, the most runs first: [{id, ruled_on, runs, last_seen}].
+    The ruling may say "it does not come back", and an entry of kind `unattributed` or `infra` has one signature for ever: it
+    may hold another failure since. Not one with a recorded fix (fix_check follows it), nor one with no `ruled_on`."""
     out = []
     for eid, e in backlog.items():
-        if (e.get("status") != "wontfix" or not e.get("ruled_on") or e["kind"] != "test" or e.get("fixed_by")
-                or (e.get("classification_override") or e["classification"]) not in LINK_CLASSES):
+        if (e.get("status") != "wontfix" or not e.get("ruled_on") or e.get("fixed_by")
+                or e["kind"] not in ("test", "unattributed", "infra")
+                or (e.get("classification_override") or e["classification"]) not in LINK_CLASSES + ("infra",)):
             continue
         since = {o["run_id"]: o["date"][:10] for o in e["occurrences"] if (o.get("date") or "")[:10] > e["ruled_on"]}
         if len(since) >= WONTFIX_REPEAT_RUNS:
             out.append({"id": eid, "ruled_on": e["ruled_on"], "runs": sorted(since), "last_seen": max(since.values())})
     return sorted(out, key=lambda a: (-len(a["runs"]), a["id"]))
+
+
+def new_infra(backlog, skip=()):
+    """Ids of the CI environment entries (class infra) nobody has ruled: no override, status new, no cause, a failure in scope.
+    No candidate file shows them, so `alerts` lists them and `pipe` counts them there."""
+    return sorted(eid for eid, e in backlog.items() if e["classification"] == "infra" and not e.get("classification_override")
+                  and (e.get("status") or "new") == "new" and not e.get("cause") and in_scope(e, skip))
 
 
 def cmd_alerts(args):
@@ -2313,11 +2322,17 @@ def cmd_alerts(args):
             continue
         print(f"{a['sig']} | {a['state']} | {' + '.join(a['why'])} | up to {a['tests']} tests a job | {a['first_seen']}..{a['last_seen']} | "
               f"{len(a['runs'])} runs ({', '.join(map(str, a['runs'][:5]))}) | {', '.join(a['branches'][:3])} | {a['message']}")
-    again = wontfix_repeats(jload(outp(args, "backlog.json"), {}) or {})
+    backlog = jload(outp(args, "backlog.json"), {}) or {}
+    fresh = new_infra(backlog, tuple((jload(p(args, "scan.json"), {}) or {}).get("out_of_scope_branches", [])))
+    for eid in fresh:
+        occ = backlog[eid]["occurrences"]
+        print(f"infra | new | {eid} | {len({o['run_id'] for o in occ})} runs, the last on {max(o.get('date') or '' for o in occ)}")
+    again = wontfix_repeats(backlog)
     for a in again:
         print(f"wontfix | open | {a['id']} | {len(a['runs'])} runs since {a['ruled_on']}, the last on {a['last_seen']} "
               f"({', '.join(map(str, a['runs'][-3:]))})")
     print(f"alerts: {len(shown)} shown, {sum(a['state'] == 'open' for a in alerts)} open of {len(alerts)}"
+          + (f"; {len(fresh)} new CI environment entries: give each its cause, or annotate --status wontfix" if fresh else "")
           + (f"; {len(again)} wontfix that failed again: lift the verdict, or annotate --status wontfix once more" if again else ""),
           file=sys.stderr)
 
@@ -5791,7 +5806,7 @@ def all_pipes(dirs, held=False):
 def pipe_counts(args):
     """out/backlog.json -> {to_classify, candidates, alerts, until, scanned_at}: what waits for a triage in this state dir (the site's Scans table;
     the board reads repo_pipes). Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
-    with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed. alerts: the open ones (alert_states, wontfix_repeats)."""
+    with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed. alerts: the open ones (alert_states, wontfix_repeats, new_infra)."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
     causes = load_causes(args)
@@ -5806,7 +5821,8 @@ def pipe_counts(args):
     noise = single_branch_noise(items, passed_ids(load_ledger(args), load_allruns(args)),
                                 int(scan.get("candidate_min_branches") or 0), maintained)
     listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise}
-    n = {"to_classify": 0, "candidates": 0, "alerts": sum(a["state"] == "open" for a in alert_states(args)) + len(wontfix_repeats(backlog))}
+    n = {"to_classify": 0, "candidates": 0, "alerts": sum(a["state"] == "open" for a in alert_states(args)) + len(wontfix_repeats(backlog))
+         + len(new_infra(backlog, skip))}
     for eid in listed:
         e = backlog[eid]
         cls, status = e.get("classification_override") or e["classification"], e.get("status", "new")
@@ -9375,7 +9391,7 @@ def selftest_mass_alerts():
                 out = io.StringIO()
                 with contextlib.redirect_stdout(out):
                     cmd_alerts(argparse.Namespace(**{**vars(ns), "all": False, "close": None, "why": None, "by": None, **k}))
-                return [name[ln.split(" | ")[0]] for ln in out.getvalue().splitlines()]
+                return [name[ln.split(" | ")[0]] for ln in out.getvalue().splitlines() if not ln.startswith("infra | new | INFRA k#")]
             def close(**k):
                 try:
                     listing(**{"close": sig["B"], "why": "a dead server", "by": "me", **k})
@@ -9389,10 +9405,10 @@ def selftest_mass_alerts():
             c["the runs left out as broken count"] = (broken, got["R"]["runs"]) == ([2], [1, 2])
             c["what an alert says"] = {k: got["B"][k] for k in ("message", "tests", "runs", "branches", "last_seen")} == {
                 "message": text["B"], "tests": 20, "runs": [11], "branches": ["main"], "last_seen": "2026-11-10"}
-            c["open, and counted"] = states() == dict.fromkeys("RGB", "open") and pipe_counts(ns)["alerts"] == 3
-            c["counted per repository"] = repo_pipes([sd])["o/r"]["alerts"] == 3
+            c["open, and counted, with the new entry of the rule"] = states() == dict.fromkeys("RGB", "open") and pipe_counts(ns)["alerts"] == 4
+            c["counted per repository"] = repo_pipes([sd])["o/r"]["alerts"] == 4
             c["closing needs a reason, a name and an alert"] = not (close(why=" ") or close(by=None) or close(close="0000"))
-            c["closed"] = close() and states() == {"R": "open", "G": "open", "B": "closed"} and pipe_counts(ns)["alerts"] == 2
+            c["closed"] = close() and states() == {"R": "open", "G": "open", "B": "closed"} and pipe_counts(ns)["alerts"] == 3
             c["`alerts` lists the open ones, --all every one"] = (sorted(listing()), sorted(listing(all=True))) == (["G", "R"], ["B", "G", "R"])
             write(runs + [run(17, "main", "failure", "B"), run(18, "main", "success")])
             c["open again in a new run"] = states()["B"] == "open"
@@ -9789,6 +9805,25 @@ def selftest_wontfix_repeats():
             c["2 runs, no day, a recorded fix, another status or a real one: none"] = [rule(**m) for m in (
                 {"ruled_on": "2026-11-11"}, {}, {"ruled_on": "2026-11-01", "fixed_by": {"pr": 1}},
                 {"ruled_on": "2026-11-01", "status": "triaged"}, {"ruled_on": "2026-11-01", "classification_override": "real"})] == [[]] * 5
+            c["class infra too, by override"] = len(rule(ruled_on="2026-11-10", classification_override="infra")) == 1
+            rows = load_failures(ns)
+
+            def of_kind(kind, key, **m):  # the same failures as entries of `kind`, ruled `m`
+                write_failures(ns, [{**r, "kind": kind, "key": key, "section": kind, "excerpt": "x", "sig": sig_of(kind, "x")} for r in rows])
+                eid_ = f"{key}#{sig_of(kind, 'x')}"
+                jdump(os.path.join(sd, "manual.json"), {eid_: m} if m else {})
+                e = jload(outp(ensured(), "backlog.json"))
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    cmd_alerts(argparse.Namespace(**vars(ns), all=False, close=None, why=None, by=None))
+                return len(wontfix_repeats(e)), pipe_counts(ns)["alerts"], f"| {eid_} |" in out.getvalue()
+            ruled = {"status": "wontfix", "ruled_on": "2026-11-10"}
+            c["a job that names no test, and an infrastructure entry: the same alert"] = [
+                of_kind(k, key, **ruled) for k, key in (("unattributed", "UNATTRIBUTED Unit"), ("infra", "INFRA x"))] == [(1, 1, True)] * 2
+            c["a new infrastructure entry is counted and listed until it has a verdict"] = [of_kind("infra", "INFRA x", **m) for m in (
+                {}, {"notes": "n"}, {"status": "triaged", "cause": "c"}, {"status": "not-flaky"},
+                {"classification_override": "infra"})] == [(0, 1, True)] * 2 + [(0, 0, False)] * 3
+            c["not a new job that names no test: its group on the site shows it"] = of_kind("unattributed", "UNATTRIBUTED Unit") == (0, 0, False)
+            write_failures(ns, rows)
             rule(ruled_on="2026-11-01")
 
             def annotate(status):

@@ -65,13 +65,14 @@ What: the entries of class `unknown` and status `new` that the candidates list (
    - Flaky: `--override flaky` (or `state-leak`), the evidence in the notes, no status: it is then a `candidate`, which the analysis takes.
    - Cannot be told from one failure: `--status triaged --append-notes 'watch: …'`, class `unknown`.
 4. **Alerts,** one mass failure each (`flaky-scan/README.md`, "Mass failures that may be flaky"): read the extract of one failing job, its setup steps included, and what changed between the runs.
-   - An environment that comes and goes: a `known_breakages` rule of kind `infra` in `scan.json`, then `annotate` its one entry with the cause of its CI card.
+   - An environment that comes and goes: a `known_breakages` rule of kind `infra` in `scan.json`, then `annotate` its one entry with the cause of its CI card. A rule with a `message` reads the failed tests only: for a job that stopped before them (a download, a setup step), name the message in `parser.infra` instead, then `parse`.
    - A flaky cause in the tests or the product: `--override flaky` on its entries, as in step 3; the analysis names the cause.
    - A break that a commit or a dependency mended, or a problem already on file. Ruling its entries `not-flaky` does not close the alert: `alerts --close <sig> --by scan-triage --why '…'`, naming the commit, the pull request or the cause.
    - A line `… | red-branch | …`: a maintained branch red for a week or more (`flaky-scan/README.md`, "Branches that stay red"). Read its brief, `out/candidates/branch--….md`, then GitHub, since the scan may be a day old: the branch's last runs, the pull requests, open and merged, that touch the workflow file, `composer.json` or the failing code, the issues, the last commits.
      - Green again: nothing, the next scan drops it. Someone is on it: `alerts --close '<id>' --by scan-triage --why '<their pull request, by number, or commit>'`. The workflow is gone: the same with `--final`.
      - Nobody: `cause <slug> --title … --mechanism … --evidence … --fix-idea … --lead '<id>'`, the mechanism from what changed between the last green and the first red run. Its card then waits in "Branch fix". No `annotate`.
-   - A line `wontfix | open`: a test ruled `wontfix` that keeps failing. Read its note against the new failures: lift the verdict when its reason no longer holds, else `annotate --status wontfix` once more, with a note that says why.
+   - A line `wontfix | open`: an entry ruled `wontfix` that keeps failing. Read its note against the new failures: lift the verdict when its reason no longer holds, else `annotate --status wontfix` once more, with a note that says why. For an `UNATTRIBUTED` or `INFRA` one, the new failures can be another problem: read the last lines of each log since the ruling, and name a message they share in `parser.infra`.
+   - A line `infra | new`: a CI environment entry nobody has ruled. Its cause, as for the CI environment in step 3.
 5. `all`, then commit what changed among `manual.json`, `causes.json`, `alerts.json` and `scan.json`. `to_classify` and `alerts` are 0, or the reply says why not.
 
 ### Analysis
