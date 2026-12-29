@@ -38,8 +38,9 @@ The private artifact titled "PHPUnit fixes" (`list_artifacts`; its address is in
 - Tests with the change; `./tools/php-cs-fixer check` and `./tools/phpstan` pass; as few breaks of compatibility as possible.
 
 ## 4. The fix
-- **One commit:** fix, regression test and ChangeLog entry. Identity: Clément FERRIER, `6459155+clfer@users.noreply.github.com`, unsigned; no `Claude-Session:` line. No `owner/repo#123`, link to an upstream page or `@name` in the message.
-- **ChangeLog:** `ChangeLog-<base>.md`, under "Fixed" of the version being prepared (`## [12.5.52] - 2026-MM-DD`), a sentence that says the symptom.
+- **One commit:** fix and regression test. Identity: Clément FERRIER, `6459155+clfer@users.noreply.github.com`, unsigned; no `Claude-Session:` line. No `owner/repo#123`, link to an upstream page or `@name` in the message.
+- **ChangeLog:** never modified, in PHPUnit or its libraries: the maintainers do it (contribution guide, 2026-12-28).
+- **Test fixtures:** don't modify an existing one, other tests may use it: create a new one (same guide).
 - **Test:** shown failing before the fix and passing after it. When one expected output changes, look for the others (`git grep` in `tests/end-to-end`).
 - **Evidence folder,** outside every worktree: the whole output of each repro, mutation and suite run, its command and the commit on the first line. Keep it until the pull request is open. A figure without its output is run again, or the text says it was not checked again.
 - **Full suite and PHPStan:** the fork's CI runs them, Linux and Windows, on each push (section 6). Locally, run the tests the change can reach.
@@ -47,8 +48,8 @@ The private artifact titled "PHPUnit fixes" (`list_artifacts`; its address is in
 ### Merging up
 **One pull request only.** Sebastian Bergmann merges each branch into the next (12.5, 13.5, main) and resolves the conflicts himself. A second one only if a maintainer asks.
 
-Try the merge into 13.5, then that result into main. Only the usual ChangeLog conflict: nothing to do. More than that:
-1. Show the resolution as real merge commits, in his order: branch `<fix branch>-13.5`, and `<fix branch>-main` only when main needs more too. The ChangeLog entry is copied into 13.5's own file. They get an independent review as well.
+Try the merge into 13.5, then that result into main. No conflict and nothing to adapt: nothing to do. Otherwise:
+1. Show the resolution as real merge commits, in his order: branch `<fix branch>-13.5`, and `<fix branch>-main` only when main needs more too. They get an independent review as well.
 2. Look for what must change although git reports no conflict: renamed variables, constructor arguments, unused imports.
 3. In the pull request text, this section, in the format of the merged pull request 7300 (user, 2026-12-27). Leave out its last part, and "and potential pitfalls", when git reports every conflict:
    ```
@@ -70,7 +71,7 @@ The links hold commit hashes: when the fix or the branch changes, redo the merge
 Commit first, record `in-review`. A new subagent (`Agent`, `general-purpose`, `model: opus`) that gets facts and checks, never your reasoning, doubts or what an earlier reviewer said:
 > You are the independent reviewer of one PHPUnit bug fix, before it is proposed upstream. You did not write it: try to find what is wrong with it. Clone `<fork>` (don't fetch, push, commit or stash), commit `<sha>` on `<branch>`, base `upstream/<base>`. Stated intent: "<intent>". Reported symptom: <symptom>.
 > Work only in your own detached worktree under `<scratch folder>`, and remove it before you reply. No heavy run: one process at a time, with `timeout`, neither the full suite nor PHPStan. Post nothing.
-> Check: (1) the new test fails on the base and passes on the fix, for the stated reason; (2) the cause is the real one; (3) mutations: break the fix in several ways, a test must fail each time; (4) the related tests, and other callers of the changed code; (5) every changed expectation is right and none is looser without a reason; (6) the diff holds nothing unrelated; (7) commit message, ChangeLog and code follow `git show upstream/main:.github/CONTRIBUTING.md` (the copy on 12.5 is outdated); (8) no issue, pull request or commit upstream already covers it; (9) what happens on 13.5 and main.
+> Check: (1) the new test fails on the base and passes on the fix, for the stated reason; (2) the cause is the real one; (3) mutations: break the fix in several ways, a test must fail each time; (4) the related tests, and other callers of the changed code; (5) every changed expectation is right and none is looser without a reason; (6) the diff holds nothing unrelated; (7) the ChangeLog is untouched, and commit message and code follow `git show upstream/main:.github/CONTRIBUTING.md` (the copy on 12.5 is outdated); (8) no issue, pull request or commit upstream already covers it; (9) what happens on 13.5 and main.
 > Answer GREEN, CHANGES-NEEDED or INCOMPLETE on the first line, then the findings with their evidence, then what you did not check.
 
 - `CHANGES-NEEDED`: record `rework`, fix, then a **new** reviewer.
@@ -111,7 +112,7 @@ In this order; the record stays `in-review` until step 6.
 Afterwards `/phpunit-board-refresh` follows the pull request. A maintainer's comment: the user decides; a change of the fix goes through sections 5 and 6 again. A closed pull request may still have been merged by hand.
 
 ## Lessons
-- 12.5 moves every day: a `green` fix that waits soon conflicts in the ChangeLog. Tell the user to open it soon, or to ask for a rebase first.
+- 12.5 moves every day: a `green` fix that waits can soon conflict. Tell the user to open it soon, or to ask for a rebase first.
 - `stream_select()` does not work on pipes on Windows before PHP 8.5; for the output of a child process, use a temporary file.
 - A new end-to-end test may show the right text while events are missing: check the events too (`tests/end-to-end/event`).
 - A clean merge into main can still be wrong: one kept the old name of a renamed variable.
