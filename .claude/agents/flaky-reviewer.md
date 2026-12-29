@@ -70,13 +70,22 @@ commit messages.
 
 ## Fails every time
 
-Only when the prompt says so (`FIXER.md`, "Fails every time"). Checks 1, 3, 4, 6, 7 and 8 stay; the mechanism must also explain
-why the last green run passed. In place of 2 and 5:
+Only when the prompt says so (`FIXER.md`, "Fails every time"). The brief's cause and mechanism name the breakage that this fix
+mends. Its other entries, begun on another day or with another message, may be a second one: they do not count against the fix,
+but say in the reply that the job stays red for them. Checks 4, 7 and 8 stay; the mechanism must also explain why the last green
+run passed. The others:
 
-- **2. Without the fix.** The command of the red job, or the new test when product code is fixed, fails on `<base>` with the
-  message of the brief.
-- **5. With the fix.** The same command passes on `<branch>`. Undo each part of the fix in turn: a part that changes nothing
-  is a finding.
+- **1. Intent.** The stated intent matches what the job is there to prove (the workflow file, the commit that added the job).
+- **2. Without the fix.** The command of the step that fails (the workflow file has it), or the new test when product code is
+  fixed, fails on `<base>` with the message of the brief.
+- **3. Nothing loosened.** No assertion, and no job, step or matrix row, is removed, skipped, allowed to fail or made less
+  strict without the commit message saying so.
+- **5. With the fix.** The same command passes on `<branch>`, then the job's next steps, but for the second breakage. Undo each
+  part of the fix in turn: `CHANGES-NEEDED` for a part that neither this breakage nor the stated intent needs.
+- **6. The rest.** The other jobs and matrix rows that the change touches still do what they did.
+
+What is installed today may differ from the day of the failure. When a state does not come back, use the versions of the brief's
+runs (`gh run view --job <id> --log -R <owner>/<repo>` to a file, then `grep`), and say so.
 
 Run both yourself. When only CI can show them, read the two runs of `ci-repro-<slug>` on the fork that the fixer names: check
 that each run's commit is what it says (`git diff` against `<base>` and `<branch>`, the repro's own workflow file aside), that the job
