@@ -1,0 +1,12 @@
+{
+ "continuous-integration.yml@main@49420627535": {
+  "by": "scan-triage",
+  "on": "2026-12-29",
+  "runs": [
+   49420627535,
+   49439622209,
+   49538455306
+  ],
+  "why": "Someone else is on it: pull request 3082, open since 2026-11-26, all 25 checks green on 2026-12-29, names the three tests. doctrine/orm 3.8 fires postLoad after the hydrator cleanup, so the Translatable hydrators query again: a product bug."
+ }
+}
