@@ -276,6 +276,9 @@ FLAKY_PATTERNS = [
     (r"^[^@ ]*(?:pause|sleep|elapsed|expir|outdated|lifetime|retryafter|(?<!re)fresh|configcache|(?-i:Ttl|TTL))[^@ ]*(?:@.*)? "
      r".*false is true", "assertion on time or freshness"),
     (r"two arrays are identical|actual size \d+ matches expected size", "ordering / leftover state"),
+    # four decimals or more: a measured time. A whole number is left out: it may be a size in memory
+    (r"Failed asserting that \d+\.\d{4,} (?:is (?:equal to \S+ or is )?(?:less|greater) than|matches expected) \d",
+     "measured time against a bound"),
 ]
 DEFAULT_INFRA_KEYS, DEFAULT_REAL_PATTERNS, DEFAULT_FLAKY_PATTERNS = tuple(INFRA_KEYS), tuple(REAL_PATTERNS), tuple(FLAKY_PATTERNS)
 # Rule D of the suggested verdicts (suggest_d): PHP and SQL engine errors, which a code change makes and a rerun does
@@ -9439,6 +9442,11 @@ def selftest_flaky_patterns():
         "false is true on a time or freshness test is flaky": all(cls(k, eq) == "flaky" for k in (
             "N\\HttpTest::testPause", "N\\CacheTest::testIsFreshWhenWritten", "N\\ConfigCacheTest::testBuild",
             "N\\StoreTest::testPutOffExpiration@a set", "N\\StoreTest::testKeepsTheTtl")),
+        "a measured time against a bound is flaky": all(cls("N\\ATest::testA", f"Failed asserting that {x}.") == "flaky" for x in (
+            "0.4885893 is less than 0.4", "38.745880126953125 is equal to 40 or is greater than 40", "7.542128086090088 is equal to 5 or is less than 5",
+            "0.9970099925994873 matches expected 0.9991230964660645")),
+        "a whole number, a short decimal or another comparison is not": all(cls("N\\ATest::testA", f"Failed asserting that {x}.") == "unknown" for x in (
+            "69656288 is less than 51059904", "3 is less than 2", "1.25 matches expected 1.5", "0.123456 is identical to 0.123457")),
         "false is true on another test is not": all(cls(k, eq) == "unknown" for k in (
             "N\\ConfigTest::testPaths", "N\\UserTest::testRefreshUser", "N\\ATest::testLittleThings",
             "N\\ATest::testValidCode@expiredCard")),
