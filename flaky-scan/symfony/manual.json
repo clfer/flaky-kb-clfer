@@ -3229,6 +3229,13 @@
   "board": "fix-67",
   "cause": "httpclient-destruct-4s-bound",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "3e6336aa5bd"
+   },
+   "merged_at": "2026-12-29T15:23:13Z",
+   "pr": 70976
+  },
   "links": [
    {
     "date": "2026-10-21",
@@ -3249,7 +3256,7 @@
   ],
   "notes": "Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted: its reason (no recurrence after #68211) no longer holds, 15 failures of the two tests from 12-11 to 12-27\n2026-12-28: fix-67: runner stall measured on Windows (Amp 15.13 s and 5.43 s, nothing injected); bound 4 s -> 30 s, branch fix-httpclient-destruct-bound (repro/httpclient-destruct-bound)",
   "owner": "scan-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed#2a89d83a": {
   "board": "fix-36",
@@ -4298,6 +4305,13 @@
   "board": "fix-67",
   "cause": "httpclient-destruct-4s-bound",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "3e6336aa5bd"
+   },
+   "merged_at": "2026-12-29T15:23:13Z",
+   "pr": 70976
+  },
   "links": [
    {
     "date": "2026-10-21",
@@ -4318,7 +4332,7 @@
   ],
   "notes": "Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28\n2026-12-27: triage 2026-12-27: wontfix lifted: its reason (no recurrence after #68211) no longer holds, 15 failures of the two tests from 12-11 to 12-27\n2026-12-28: fix-67: runner stall measured on Windows (Amp 15.13 s and 5.43 s, nothing injected); bound 4 s -> 30 s, branch fix-httpclient-destruct-bound (repro/httpclient-destruct-bound)",
   "owner": "scan-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "cause": "httpclient-headers-idle-timeout",
