@@ -29,3 +29,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 148101929919 | vasammadhu:patch-1 | Composer validation | [48245227626](https://github.com/composer/composer/actions/runs/48245227626) | **full log** | - | gh api ok |  |
 | 148101930767 | vasammadhu:patch-1 | CI (8.2, locked, ubuntu-latest, false) | [48245227626](https://github.com/composer/composer/actions/runs/48245227626) | **full log** | - | gh api ok |  |
 | 159669971417 | mansur-akhmadi:archive-gitattributes-matching | CI (8.5, highest, ubuntu-latest, false) | [51654967885](https://github.com/composer/composer/actions/runs/51654967885) | **full log** | - | gh api ok |  |
+| 162038593363 | hippi345:fix/issue-13459-safe-bare-repository | CI (7.2, locked, ubuntu-latest, false) | [52386100029](https://github.com/composer/composer/actions/runs/52386100029) | **full log** | - | gh api ok |  |

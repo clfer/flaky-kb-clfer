@@ -1,5 +1,5 @@
 {
- "read_on": "2026-12-28",
+ "read_on": "2026-12-29",
  "states": {
   "cig-01": "merged",
   "cmp-01": "closed",
@@ -78,6 +78,7 @@
   "fix-64": "merged",
   "fix-65": "merged",
   "fix-66": "already-fixed",
+  "fix-67": "wip",
   "gcp-01": "open",
   "gz-01": "closed",
   "gz-02": "already-fixed",

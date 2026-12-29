@@ -239,6 +239,9 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Cake\\Test\\TestCase\\Console\\ConsoleInputArgumentTest::testValidateChoiceEmpty#ecb13f82": {
+  "links_searched": "2026-12-29"
+ },
  "Cake\\Test\\TestCase\\Console\\ConsoleInputArgumentTest::testValidateChoiceSeparatorSuccess@2#ecb13f82": {
   "classification_override": "unknown",
   "links_searched": "2026-12-24",
@@ -3603,6 +3606,9 @@
   "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.",
   "owner": "scan-triage",
   "status": "triaged"
+ },
+ "Cake\\Test\\TestCase\\TestSuite\\Fixture\\DeleteStrategyTest::testStrategyWithoutFixtures#ecb13f82": {
+  "links_searched": "2026-12-29"
  },
  "Cake\\Test\\TestCase\\View\\Helper\\HtmlHelperTest::testPluginScriptTimestamping#4cd155e4": {
   "cause": "time-read-twice",

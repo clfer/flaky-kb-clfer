@@ -68,11 +68,11 @@
  ],
  "since": "2026-08-31",
  "source": "mcp",
- "until": "2026-12-27",
+ "until": "2026-12-28",
  "workflows": [
   "integration-tests.yml",
   "unit-tests.yml",
   "windows.yml"
  ],
- "scanned_at": "2026-12-28T17:26:03Z"
+ "scanned_at": "2026-12-29T09:38:05Z"
 }

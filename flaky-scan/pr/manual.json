@@ -116,6 +116,9 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #69311 TestLogger declaration fatal (same 3 low-deps jobs)",
   "status": "not-flaky"
  },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Security\\Http\\Tests\\#3233f2c9": {
+  "links_searched": "2026-12-29"
+ },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Serializer\\Tests\\Nor#44675f51": {
   "classification_override": "real",
   "links_searched": "2026-12-15",
@@ -715,6 +718,9 @@
  "FATAL src/Symfony/Component/Notifier/Bridge/Jira/Tests/TestLogger.php#884b3b2c": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69311 (kevinonthebit:notifier-jira-bridge) adds Jira Tests/TestLogger.php with typed log(), incompatible with psr/log 1 on low-deps; jobs 150604394180, 151101722851",
   "status": "not-flaky"
+ },
+ "FATAL src/Symfony/Component/Security/Http/Tests/EventListener/OidcTokenRevocationListenerTest.php#857fbeed": {
+  "links_searched": "2026-12-29"
  },
  "FATAL src/Symfony/Component/Serializer/Tests/Normalizer/ObjectNormalizerTest.php#656e55fb": {
   "classification_override": "real",
@@ -6264,6 +6270,9 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR's own new Tui HTML package (phcorp:tui-html-css-pr): Windows/low-deps jobs fail 1-3 of its own new tests on many consecutive commits (d2ce710, fe9f535, 1cd3637, da61a0f), a different test each time as the code was reworked."
  },
+ "Symfony\\Component\\HtmlSanitizer\\Tests\\HtmlSanitizerAllTest::testSanitizeBody#9388e36c": {
+  "links_searched": "2026-12-29"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureAllowsOutOfOrderResponseConsumption#854d9dfa": {
   "links": [
    {
@@ -7578,6 +7587,9 @@
   "notes": "triage 2026-12-27: flaky: the answer (1 s) was read before the timeout (0.5 s) on Windows x86; the pull request changes Tui only.",
   "owner": "scan-triage",
   "status": "triaged"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCallsAfterBreak#2a89d83a": {
+  "links_searched": "2026-12-29"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#06f63396": {
   "links": [
@@ -10770,6 +10782,9 @@
   "notes": "triage 2026-12-27: flaky: one job, 161146986574; testItConsumesMessagesWithAPrefetchCount fails first, the others follow from its leftover consumer (inferred).",
   "owner": "scan-triage",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAnExpirationShorterThanTheDelayDoesNotReleaseTheMessageEarly#20df4f91": {
+  "links_searched": "2026-12-29"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItConsumesMessagesWithAPrefetchCount#b779733e": {
   "cause": "messenger-amqp-prefetch-batch-1ms",
