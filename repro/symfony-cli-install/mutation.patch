@@ -1,0 +1,45 @@
+commit d73221bfa02676a467cf1f417a0782a663b798fd
+Author: Clément FERRIER <6459155+clfer@users.noreply.github.com>
+Date:   Tue Dec 29 20:02:25 2026 +0100
+
+    Mutation: live requests fail, the native config is empty, the shadcn button has no rounded corners
+
+diff --git a/src/LiveComponent/src/EventListener/LiveComponentSubscriber.php b/src/LiveComponent/src/EventListener/LiveComponentSubscriber.php
+index b74129faf..312b043b3 100644
+--- a/src/LiveComponent/src/EventListener/LiveComponentSubscriber.php
++++ b/src/LiveComponent/src/EventListener/LiveComponentSubscriber.php
+@@ -106,6 +106,8 @@ class LiveComponentSubscriber implements EventSubscriberInterface, ServiceSubscr
+             return;
+         }
+ 
++        throw new \RuntimeException('Mutation: no live request is served.');
++
+         $request->attributes->set(self::LIVE_REQUEST_ATTRIBUTE, true);
+ 
+         if ($request->attributes->has('_controller')) {
+diff --git a/src/Native/src/EventListener/DevServerEventListener.php b/src/Native/src/EventListener/DevServerEventListener.php
+index e19471b69..90782a396 100644
+--- a/src/Native/src/EventListener/DevServerEventListener.php
++++ b/src/Native/src/EventListener/DevServerEventListener.php
+@@ -35,7 +35,7 @@ final class DevServerEventListener
+         }
+ 
+         $configuration = $this->configurationBuilder->get($pathInfo);
+-        $event->setResponse(new JsonResponse($configuration->toArray()));
++        $event->setResponse(new JsonResponse([]));
+         $event->stopPropagation();
+     }
+ }
+diff --git a/src/Toolkit/kits/shadcn/button/templates/components/Button.html.twig b/src/Toolkit/kits/shadcn/button/templates/components/Button.html.twig
+index 440d6d96b..f01dbad68 100644
+--- a/src/Toolkit/kits/shadcn/button/templates/components/Button.html.twig
++++ b/src/Toolkit/kits/shadcn/button/templates/components/Button.html.twig
+@@ -7,7 +7,7 @@
+     as = 'button'
+ -%}
+ {%- set style = html_cva(
+-    base: "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
++    base: "group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+     variants: {
+         variant: {
+             default: 'bg-primary text-primary-foreground hover:bg-primary/80',

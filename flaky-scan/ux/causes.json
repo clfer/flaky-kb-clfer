@@ -150,15 +150,14 @@
   "actionable_why": "the workflows can stop depending on an installation that fails without a word; the user asked for the fix",
   "board": "ux-12",
   "evidence": [
-   "25 failed jobs in 16 runs on 8 days, 2026-09-07 to 2026-12-18: 23 in browser-tests.yml (4 of them on 3.x: 2026-11-09 twice, 11-27, 12-18), 2 in app-demo-native.yaml; every browser and Symfony version of the matrix",
-   "The 23 job logs still on GitHub all say 'Could not setup symfony-cli' in the setup-php step (2 older ones answer 410)",
-   "The step fails after 3 to 40 seconds, but after 5 minutes in the two jobs of 2026-12-18 (155490286442, 155500591906: a timeout?). Failures come in bursts: 8 jobs at 09:03-09:05 UTC on 2026-11-08, 10 between 07:25 and 07:59 on 2026-11-09. In a job of the evening of 2026-12-18 that worked: 'Added symfony-cli 5.23.0' after 3 seconds",
-   "Seen with setup-php f3e473d1 and eb7c497e; 3.x uses 2.41.0 (c91f2a26) since 2026-12-26, whose release notes were read only in part. app-benchmarks.yaml and app-toolkit.yaml install the CLI the same way, no failure seen there",
-   "Found on 2026-12-29 while reading the Real bug signature cards; a search of symfony/ux pull requests for symfony-cli and setup-php found none on it that day"
+   "31 failed jobs, 2026-09-07 to 2026-12-18: 25 with 'symfony: command not found' (23 in browser-tests.yml, 2 in app-demo-native.yaml), and 6 in app-toolkit.yaml with webServer exit code 127, each after 'Could not setup symfony-cli' in its log: 110385697079, 114814658836, 128684016161, 129033606477 (3.x), 155441248019, 155441387880 (UNATTRIBUTED browser entries of the scan)",
+   "GitHub incident reports (githubstatus.com) cover 20 of the 29 readable jobs: 2026-11-08 08:43-12:29 UTC, 46.1% of release asset downloads failed (9 jobs); 2026-11-09 05:10-08:15, 38.5% timed out (10 jobs); 2026-11-30 20:15 to 12-01 18:40, expired redirects on unauthenticated downloads (1 job). The reports say unauthenticated requests were the ones hit",
+   "The two jobs of 2026-12-18 at 22:00 and 22:19 waited 300.4 s, curl's default connection timeout; no GitHub incident covers them, nor the jobs of 10-01, 11-27 and 12-18 20:41; those of 10-12 fall near an incident with elevated 500 responses (11:51-12:41 UTC)",
+   "Same code in setup-php f3e473d1, eb7c497e and 2.41.0 (c91f2a26, on 3.x since 2026-12-26): src/scripts/tools/symfony.sh and get() in unix.sh"
   ],
-  "fix_idea": "Make the job independent of that silent failure: setup-php's fail-fast option only moves the failure to the right step; a retry, a direct download of a pinned release, or running the console with php and the server without the CLI would remove it",
+  "fix_idea": "Download the release asset with gh and the job's token, with retries, in one script used by the four workflows (.github/install-symfony-cli.sh); a retry in setup-php itself would help its other users",
   "lead": "",
-  "mechanism": "setup-php (tools: symfony-cli) sometimes fails to install the Symfony CLI, prints 'Could not setup symfony-cli' and lets the job go on; the first 'symfony' command of the workflow then dies with 'symfony: command not found' (browser-tests.yml, app-demo-native.yaml). Why the installation fails is not known: setup-php does not print it",
+  "mechanism": "setup-php (tools: symfony-cli) downloads the Symfony CLI with one anonymous curl -sL from github.com, piped into tar, with no retry and its errors sent to /dev/null; when that request fails it prints 'Could not setup symfony-cli' and lets the job go on. The first use of the CLI then dies: 'symfony: command not found' (browser-tests.yml, app-demo-native.yaml), 'Process from config.webServer was not able to start. Exit code: 127' (app-toolkit.yaml)",
   "ticket": "",
   "title": "symfony/ux CI: setup-php goes on without the Symfony CLI"
  },

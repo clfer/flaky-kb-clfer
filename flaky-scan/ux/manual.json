@@ -50,11 +50,12 @@
   "status": "triaged"
  },
  "STEP shell: command not found#80437a44": {
+  "board": "ux-12",
   "cause": "ux-symfony-cli-not-installed",
   "classification_override": "infra",
-  "notes": "triage 2026-12-29: not the branches' own code: setup-php prints 'Could not setup symfony-cli' in the 23 job logs still on GitHub, and the job goes on without the command",
+  "notes": "triage 2026-12-29: not the branches' own code: setup-php prints 'Could not setup symfony-cli' in the 23 job logs still on GitHub, and the job goes on without the command\n2026-12-29: ux-12: one anonymous download of the CLI by setup-php, no retry; fix: .github/install-symfony-cli.sh (gh, token, 6 tries). Same cause in 6 App Toolkit jobs (webServer exit code 127), repro/symfony-cli-install",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1": {
   "classification_override": "flaky",
