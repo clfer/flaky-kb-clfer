@@ -9837,7 +9837,7 @@ def selftest_regressed():
             deep = os.path.join(fx, "deep")  # shallow, but it holds the merge-base of these two: only the guard says no
             subprocess.run(["git", "clone", "-q", "--depth", "2", "--no-single-branch", f"file://{up}", deep], check=True)
             c["rule T is off on a shallow clone"] = (Git(deep).merge_base("origin/8.2", fix) == fix and
-                                                     Git(deep).fork_point("origin/8.2", fix) == (None, None))
+                                                     Git(deep).fork_point(fix, after) == (None, None))
 
             def occ(rid, sha, base=None):
                 return {"run_id": rid, "job_id": rid * 10, "sha": sha[:10], "branch": "me:feat" if base else "8.2", "date": "2026-11-20",
