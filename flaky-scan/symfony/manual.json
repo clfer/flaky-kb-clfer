@@ -82,7 +82,10 @@
  "FATAL src/Symfony/Bundle/SecurityBundle/Tests/Functional/SecurityTest.php#ae7e52c7": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links": [
@@ -141,7 +144,9 @@
  "FATAL src/Symfony/Component/Cache/Adapter/ArrayAdapter.php#1e9599da": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -241,7 +246,9 @@
  "FATAL src/Symfony/Component/DependencyInjection/Loader/FileLoader.php#1e9599da": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -546,7 +553,10 @@
  "PHPUNIT-ERROR ?#48de1a6b": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "96f87c286c6"
+   },
+   "merged_at": "2026-11-02T10:14:34+01:00",
    "pr": 67790
   },
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: already fixed upstream by #67790 (96f87c286, 2026-11-02, FrameworkBundle command-test kernels left the source tree); all hits predate it",
@@ -555,7 +565,9 @@
  "PHPUNIT-ERROR ?#dbbe58a6": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -625,7 +637,10 @@
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#9685ca64": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "96f87c286c6"
+   },
+   "merged_at": "2026-11-02T10:14:34+01:00",
    "pr": 67790
   },
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: victim of FrameworkBundle CacheClearCommand Fixture dir removal, fixed by #67790 (2026-11-02)",
@@ -918,7 +933,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\ConfigurationTest::testMailerSmimeEncrypterCipherAsInvalidConstantValue#b1ae8893": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1027,7 +1044,10 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#5d7ee001": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links_searched": "2026-12-09",
@@ -1051,7 +1071,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#d28b1e63": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1223,7 +1245,10 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#5d7ee001": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links": [
@@ -1265,7 +1290,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#d28b1e63": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1285,7 +1312,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#f295c9e8": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1389,7 +1418,10 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#5d7ee001": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links": [
@@ -1447,7 +1479,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#d28b1e63": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1475,7 +1509,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#f295c9e8": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1576,7 +1612,16 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses#b779733e": {
   "classification_override": "unknown",
   "fixed_by": {
-   "commits": {},
+   "cleared": {
+    "8.1": {
+     "until": "2026-10-09",
+     "why": "job 113910205923, the run of the merge itself: high-deps installed symfony/json-streamer 8.2.x-dev b736d95 from Packagist, a branch without the fix yet"
+    }
+   },
+   "commits": {
+    "8.1": "f8b2ffc910d"
+   },
+   "merged_at": "2026-10-09T18:09:38+02:00",
    "pr": 66744
   },
   "links_searched": "2026-12-09",
@@ -1634,7 +1679,10 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#5d7ee001": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links_searched": "2026-12-09",
@@ -1658,7 +1706,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#d28b1e63": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1669,7 +1719,9 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#f295c9e8": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1704,7 +1756,10 @@
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "96f87c286c6"
+   },
+   "merged_at": "2026-11-02T10:14:34+01:00",
    "pr": 67790
   },
   "links_searched": "2026-12-09",
@@ -1735,7 +1790,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#27fb9291": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1746,7 +1803,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#65ea6721": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1756,7 +1815,10 @@
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#92959620": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links_searched": "2026-12-09",
@@ -1766,7 +1828,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#a5945fc5": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1791,7 +1855,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#27fb9291": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1802,7 +1868,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#65ea6721": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1812,7 +1880,10 @@
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#92959620": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links_searched": "2026-12-09",
@@ -1822,7 +1893,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#a5945fc5": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1847,7 +1920,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#27fb9291": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1883,7 +1958,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#65ea6721": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -1918,7 +1995,10 @@
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#92959620": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links": [
@@ -1953,7 +2033,9 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#a5945fc5": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -2027,7 +2109,10 @@
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#ff17c858": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "a3fbed67c1d"
+   },
+   "merged_at": "2026-09-06T15:25:34+02:00",
    "pr": 65871
   },
   "links": [
@@ -2184,7 +2269,10 @@
  "Symfony\\Bundle\\TwigBundle\\Tests\\DependencyInjection\\TwigExtensionTest::testLoadFullXmlConfiguration#23e34c8a": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "96f87c286c6"
+   },
+   "merged_at": "2026-11-02T10:14:34+01:00",
    "pr": 67790
   },
   "links_searched": "2026-12-09",
@@ -2230,7 +2318,10 @@
   "board": "fix-18",
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "f77d2bda594"
+   },
+   "merged_at": "2026-11-28T16:38:04+01:00",
    "pr": 68518
   },
   "links_searched": "2026-12-09",
@@ -2296,7 +2387,10 @@
  "Symfony\\Component\\AssetMapper\\Tests\\Compressor\\ZstandardCompressorTest::testCompress#7bc1d71d": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "31ddb8e3090"
+   },
+   "merged_at": "2026-11-16T13:46:33+01:00",
    "pr": 68211
   },
   "links_searched": "2026-12-09",
@@ -2619,7 +2713,9 @@
  "Symfony\\Component\\Cache\\Tests\\Adapter\\PhpArrayAdapterWithFallbackTest::testNumericKeysWorkAfterMemoryLeakPrevention#b927e1c4": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "23cf114355f"
+   },
    "merged_at": "2026-11-02",
    "pr": 67778
   },
@@ -2720,7 +2816,10 @@
  "Symfony\\Component\\Config\\Tests\\Builder\\GeneratedConfigTest::testLegacyConfig#23ef04f1": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "96f87c286c6"
+   },
+   "merged_at": "2026-11-02T10:14:34+01:00",
    "pr": 67790
   },
   "links_searched": "2026-12-09",
@@ -2730,7 +2829,10 @@
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testAnUnchangedGeneratedFileNeedsOnlyOneCorrectiveBuild#6a3b58e7": {
   "board": "fix-03",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "636c8a702d1"
+   },
+   "merged_at": "2026-11-23T11:37:23+01:00",
    "pr": 68317
   },
   "links": [
@@ -2751,7 +2853,10 @@
   "board": "fix-40",
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "f871db642fe"
+   },
+   "merged_at": "2026-12-05T09:19:58+01:00",
    "pr": 68678
   },
   "links": [
@@ -2826,7 +2931,9 @@
   "cause": "console-streamoutput-win-child-deadline",
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "14eb6d8842b"
+   },
    "merged_at": "2026-12-17T20:43:04Z",
    "pr": 69658
   },
@@ -2868,7 +2975,10 @@
  "Symfony\\Component\\CssSelector\\Tests\\XPath\\TranslatorTest::testTranslateLongChain#2a89d83a": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "5.4": "8f3e93fc3fb"
+   },
+   "merged_at": "2026-12-09T19:05:41+01:00",
    "pr": 69096
   },
   "links_searched": "2026-12-09",
@@ -2878,7 +2988,10 @@
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#36235685": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "96f87c286c6"
+   },
+   "merged_at": "2026-11-02T10:14:34+01:00",
    "pr": 67790
   },
   "links": [
@@ -2936,7 +3049,9 @@
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testMakePathRelative#b927e1c4": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "23cf114355f"
+   },
    "merged_at": "2026-11-02",
    "pr": 67778
   },
@@ -2956,7 +3071,9 @@
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testMkdirCreatesDirectoriesFails#f4e42630": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "23cf114355f"
+   },
    "merged_at": "2026-11-02",
    "pr": 67778
   },
@@ -3154,7 +3271,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBufferSink#854d9dfa": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T16:42:06+02:00",
    "pr": 66612
   },
   "links": [
@@ -3284,7 +3404,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testGetRequest#854d9dfa": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T16:42:06+02:00",
    "pr": 66612
   },
   "links": [
@@ -3387,7 +3510,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHeadRequest#854d9dfa": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T16:42:06+02:00",
    "pr": 66612
   },
   "links": [
@@ -3413,7 +3539,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHttp2WithPriorKnowledge#57196144": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "a1c117f0027"
+   },
+   "merged_at": "2026-11-16T12:44:42+01:00",
    "pr": 68183
   },
   "links_searched": "2026-12-09",
@@ -3514,7 +3643,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBufferedGetRequest#854d9dfa": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T16:42:06+02:00",
    "pr": 66612
   },
   "links": [
@@ -3664,7 +3796,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "a1c117f0027"
+   },
+   "merged_at": "2026-11-16T12:44:42+01:00",
    "pr": 68183
   },
   "links_searched": "2026-12-09",
@@ -3675,7 +3810,10 @@
   "board": "fix-39",
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "81c54ca006a"
+   },
+   "merged_at": "2026-12-05T23:01:26+01:00",
    "pr": 68677
   },
   "links": [
@@ -3805,7 +3943,9 @@
   "board": "fix-50",
   "cause": "httpclient-timeout-on-access-margin",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "7a32129e618"
+   },
    "merged_at": "2026-12-17T20:42:31Z",
    "pr": 69656
   },
@@ -4001,7 +4141,10 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "board": "fix-16",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "5e6c3fef4d9"
+   },
+   "merged_at": "2026-11-28T16:11:50+01:00",
    "pr": 68514
   },
   "links": [
@@ -4770,7 +4913,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\CachingHttpClientTest::testRevalidationRetainsStoredFreshnessWhen304OmitsCacheDirectives#9388e36c": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "505942c638d"
+   },
+   "merged_at": "2026-10-04T08:34:55+02:00",
    "pr": 66588
   },
   "links": [
@@ -4799,7 +4945,10 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testDoesNotThrowOnDestructIfExceptionCaughtEarlierEvenWithoutGetStatusCode#3d314932": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links": [
@@ -4818,7 +4967,10 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testDoesNotThrowOnDestructIfExceptionCaughtEarlierWithGetStatusCode#3d314932": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
   "links": [
@@ -4898,7 +5050,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPause#6a3b58e7": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "5f88c569c4d"
+   },
+   "merged_at": "2026-10-20T10:26:09+02:00",
    "pr": 67222
   },
   "links": [
@@ -4957,7 +5112,10 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#04e5a358": {
   "board": "fix-16",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "5e6c3fef4d9"
+   },
+   "merged_at": "2026-11-28T16:11:50+01:00",
    "pr": 68514
   },
   "links": [
@@ -5042,7 +5200,10 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "board": "fix-16",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "5e6c3fef4d9"
+   },
+   "merged_at": "2026-11-28T16:11:50+01:00",
    "pr": 68514
   },
   "links": [
@@ -5069,7 +5230,10 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "board": "fix-16",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "5e6c3fef4d9"
+   },
+   "merged_at": "2026-11-28T16:11:50+01:00",
    "pr": 68514
   },
   "links": [
@@ -5135,7 +5299,10 @@
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "board": "fix-16",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "5e6c3fef4d9"
+   },
+   "merged_at": "2026-11-28T16:11:50+01:00",
    "pr": 68514
   },
   "links": [
@@ -5626,7 +5793,10 @@
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge#9388e36c": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "1ccbe6b25b0"
+   },
+   "merged_at": "2026-10-18T15:35:00+02:00",
    "pr": 67120
   },
   "links_searched": "2026-12-09",
@@ -5635,7 +5805,10 @@
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeAndSharedMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "1ccbe6b25b0"
+   },
+   "merged_at": "2026-10-18T15:35:00+02:00",
    "pr": 67120
   },
   "links_searched": "2026-12-09",
@@ -5645,7 +5818,10 @@
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "1ccbe6b25b0"
+   },
+   "merged_at": "2026-10-18T15:35:00+02:00",
    "pr": 67120
   },
   "links_searched": "2026-12-09",
@@ -5655,7 +5831,10 @@
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMinimumSharedMaxAgeWins#9388e36c": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "1ccbe6b25b0"
+   },
+   "merged_at": "2026-10-18T15:35:00+02:00",
    "pr": 67120
   },
   "links_searched": "2026-12-09",
@@ -5665,7 +5844,10 @@
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testResponseIsExpirableButNotValidateableWhenMainResponseCombinesExpirationAndValidation#9388e36c": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "1ccbe6b25b0"
+   },
+   "merged_at": "2026-10-18T15:35:00+02:00",
    "pr": 67120
   },
   "links_searched": "2026-12-09",
@@ -5786,7 +5968,10 @@
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#8288f286": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "824013adc10"
+   },
+   "merged_at": "2026-10-13T13:31:38+02:00",
    "pr": 66888
   },
   "links_searched": "2026-12-09",
@@ -5796,7 +5981,9 @@
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#05bff734": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
@@ -5806,7 +5993,10 @@
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#4e878e93": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "824013adc10"
+   },
+   "merged_at": "2026-10-13T13:31:38+02:00",
    "pr": 66888
   },
   "links_searched": "2026-12-09",
@@ -6057,7 +6247,10 @@
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#6a3b58e7": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "2aa35dea6b4"
+   },
+   "merged_at": "2026-12-08T21:53:21+01:00",
    "pr": 69038
   },
   "links": [
@@ -6253,7 +6446,10 @@
  "Symfony\\Component\\Lock\\Tests\\Store\\RedisArrayStoreTest::testExpiration#4ca529a3": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "e7cb163bfc2"
+   },
+   "merged_at": "2026-09-11T09:48:52+02:00",
    "pr": 65988
   },
   "links": [
@@ -6303,7 +6499,10 @@
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testProjectIdSeparatesLocks#605a9ea1": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "999f367e018"
+   },
+   "merged_at": "2026-10-19T18:33:28+02:00",
    "pr": 67190
   },
   "links": [
@@ -6321,7 +6520,10 @@
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#44bdbf60": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "999f367e018"
+   },
+   "merged_at": "2026-10-19T18:33:28+02:00",
    "pr": 67190
   },
   "links": [
@@ -6339,7 +6541,10 @@
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#ce8af4fc": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "999f367e018"
+   },
+   "merged_at": "2026-10-19T18:33:28+02:00",
    "pr": 67190
   },
   "links": [
@@ -6568,7 +6773,10 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery#263da791": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "8561829cd53"
+   },
+   "merged_at": "2026-10-04T16:51:36+02:00",
    "pr": 66613
   },
   "links": [
@@ -7370,7 +7578,10 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testItCountMessages#ff17c858": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "e7cb163bfc2"
+   },
+   "merged_at": "2026-09-11T09:48:52+02:00",
    "pr": 65988
   },
   "links_searched": "2026-12-09",
@@ -7694,7 +7905,10 @@
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testFlushBatchOnStop#ff17c858": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.1": "9ea1d2f091a"
+   },
+   "merged_at": "2026-12-06T15:12:16+01:00",
    "pr": 68856
   },
   "links": [
@@ -8255,7 +8469,10 @@
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput#263da791": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "bbbdf8b3a7a"
+   },
+   "merged_at": "2026-10-06T16:47:32+02:00",
    "pr": 66655
   },
   "links": [
@@ -8288,7 +8505,10 @@
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking#2a89d83a": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "f39804c832f"
+   },
+   "merged_at": "2026-10-04T16:41:16+02:00",
    "pr": 66608
   },
   "links": [
@@ -8370,7 +8590,10 @@
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "f39804c832f"
+   },
+   "merged_at": "2026-10-04T16:41:16+02:00",
    "pr": 66608
   },
   "links": [
@@ -8412,7 +8635,10 @@
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "baf64a66d42"
+   },
+   "merged_at": "2026-10-07T07:26:34+02:00",
    "pr": 66668
   },
   "links": [
@@ -8842,7 +9068,10 @@
  "Symfony\\Component\\Security\\Http\\Tests\\AccessToken\\OAuth2\\OAuth2TokenHandlerTest::testCachesTheMetadataKeysUntilTheirExpiresOnTheClock#94a9872b": {
   "classification_override": "real",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "9b7fd921543"
+   },
+   "merged_at": "2026-10-31T17:06:20+01:00",
    "pr": 67671
   },
   "links": [
@@ -8861,7 +9090,10 @@
  "Symfony\\Component\\Security\\Http\\Tests\\AccessToken\\OAuth2\\OAuth2TokenHandlerTest::testDoesNotCacheAResponseBeyondItsExpiration#94a9872b": {
   "classification_override": "real",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "9b7fd921543"
+   },
+   "merged_at": "2026-10-31T17:06:20+01:00",
    "pr": 67671
   },
   "links": [
@@ -8911,7 +9143,10 @@
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c066cdf1b6f"
+   },
+   "merged_at": "2026-11-28T17:27:03+01:00",
    "pr": 68520
   },
   "links_searched": "2026-12-09",
@@ -9021,7 +9256,10 @@
  },
  "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "c066cdf1b6f"
+   },
+   "merged_at": "2026-11-28T17:27:03+01:00",
    "pr": 68520
   },
   "links_searched": "2026-12-09",
@@ -9037,7 +9275,10 @@
  "Symfony\\Component\\Validator\\Tests\\ValidationBundleTest::testMappingPaths#263da791": {
   "classification_override": "unknown",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "91af2c9ebdf"
+   },
+   "merged_at": "2026-09-10T11:53:01+02:00",
    "pr": 65968
   },
   "links": [
@@ -9055,7 +9296,10 @@
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl#208314a1": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "854135f7367"
+   },
+   "merged_at": "2026-10-26T07:52:29+01:00",
    "pr": 67506
   },
   "links_searched": "2026-12-09",
@@ -9064,7 +9308,10 @@
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "6.4": "49ccff3683d"
+   },
+   "merged_at": "2026-09-25T12:09:11+02:00",
    "pr": 66321
   },
   "links": [
@@ -9123,7 +9370,10 @@
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\ResourceCasterTest::testCastCurlIsDeprecated#23ef04f1": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "7.4": "96f87c286c6"
+   },
+   "merged_at": "2026-11-02T10:14:34+01:00",
    "pr": 67790
   },
   "links": [
@@ -9727,7 +9977,10 @@
  "src/Symfony/Component/Security/Http/Tests/AccessToken/OAuth2/OAuth2TokenHandlerTest.php:421#5199c302": {
   "classification_override": "real",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "9b7fd921543"
+   },
+   "merged_at": "2026-10-31T17:06:20+01:00",
    "pr": 67671
   },
   "notes": "2026-12-16: re-scan triage 2026-12-15: low-deps break: lowest symfony/cache gave no expiry metadata (\"Undefined array key expiry\"); co-fails with testCachesTheMetadataKeysUntilTheirExpiresOnTheClock (fixed by 9b7fd92154, #67671)",
@@ -9736,7 +9989,10 @@
  "src/Symfony/Component/Security/Http/Tests/AccessToken/OAuth2/OAuth2TokenHandlerTest.php:533#5199c302": {
   "classification_override": "real",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.2": "9b7fd921543"
+   },
+   "merged_at": "2026-10-31T17:06:20+01:00",
    "pr": 67671
   },
   "notes": "2026-12-16: re-scan triage 2026-12-15: same low-deps break as :421 (#67671)",
