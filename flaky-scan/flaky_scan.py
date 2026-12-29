@@ -28,6 +28,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   fix-states   every board record's coarse state -> fix-states.json of origin's main, for the site
   holds        the repositories the user put on hold on the board -> scan.json of origin's main
   seen         "run already classified? / error already seen? / already fixed?" lookups
+  upstream-changes  open causes whose test changed upstream since it last failed: fixed by someone else? (--repo)
   backfill     fixed_by commit of each recorded pull request that has none (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
   all          parse + classify + report + candidates
@@ -4737,6 +4738,100 @@ def cmd_backfill(args):
     write_stamp(args)
 
 
+def php_method(text, name):
+    """The source of the PHP method `name` in `text`, its comment and attributes included, without indentation; None when the file
+    does not define it."""
+    lines = (text or "").splitlines()
+    at = next((i for i, l in enumerate(lines) if re.search(rf"\bfunction\s+{re.escape(name)}\s*\(", l)), None)
+    if at is None:
+        return None
+    pad = re.match(r"\s*", lines[at])[0]
+    end = next((i for i in range(at, len(lines)) if lines[i].rstrip() == pad + "}"), at)  # at: one line, or an abstract method
+    start = at
+    while start and lines[start - 1].strip() and not re.match(r"\s*[{}]\s*$|.*;\s*$", lines[start - 1]):
+        start -= 1
+    return "\n".join(l.strip() for l in lines[start:end + 1])
+
+
+UPSTREAM_FILES_MAX = 5  # files that define an inherited test method: more, and the name says nothing
+
+
+def upstream_changes(args, git, remote):
+    """The tests of open entries with a cause whose method changed on a maintained branch since their first failure, in a commit that
+    no failure ran with: [{cause, board, test, branch, sha, date, title, last_seen}], the lowest branch with such a change only (the
+    others get it by merges). First-parent commits, so a fix pushed with no pull request counts. A question, never a verdict: the
+    change may have nothing to do with the failure, and a fix of the product or of a helper is not seen."""
+    scan = jload(p(args, "scan.json"), {}) or {}
+    maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
+    skip = tuple(scan.get("out_of_scope_branches", []))
+    there = (git._out("for-each-ref", "--format=%(refname)", f"refs/remotes/{remote}") or "").split()
+    branches = sorted((b for b in (x.split("/", 3)[3] for x in there) if maintained.search(b) and b not in skip),
+                      key=lambda b: (branch_version(b), b))
+    if not branches:
+        sys.exit(f"upstream-changes: {args.repo} has no maintained branch of the remote {remote}")
+    if git.shallow:
+        sys.exit(f"upstream-changes: {args.repo} is a shallow clone (git fetch --unshallow)")
+    causes, backlog = load_causes(args), jload(outp(args, "backlog.json"), {}) or {}
+    onto = {rid: r.get("onto") or "" for rid, r in load_ledger(args).items()}
+    created = {rid: r.get("created_at") or "" for rid, r in load_allruns(args).items()}
+    tests = {}  # (cause, test) -> its open entries: every message and data set of a test counts as a failure of it
+    for _, e in sorted(backlog.items()):
+        if e["kind"] == "test" and e.get("cause") in causes and e.get("status") in OPEN_STATUSES and "::" in e["key"]:
+            tests.setdefault((e["cause"], method_of(e["key"])), []).append(e)
+    todo = []  # (one entry, the failures in scope of all, test method, day of the first failure)
+    for (_, key), es in sorted(tests.items()):
+        occ = [o for e in es for o in in_scope(e, skip)]
+        if occ:
+            todo.append((es[0], occ, key.split("::", 1)[1], min(o["date"][:10] for o in occ)))
+    names = sorted({m for _, _, m, _ in todo if re.fullmatch(r"\w+", m)})
+    if not names:
+        return []
+    out, done, since = [], set(), min(first for *_, first in todo)
+    for b in with_progress("upstream-changes: branches", branches):
+        ref, defined, commits = f"{remote}/{b}", {}, []
+        # one log and one grep for the whole branch: a git call an entry would take minutes
+        for block in (git._out("log", "--first-parent", "-m", "--name-only", f"--since={since}T00:00:00Z", "--format=%x00%H %cI %s", ref) or "").split("\0")[1:]:
+            head, _, paths = block.partition("\n")
+            commits.append((*head.split(" ", 2), set(paths.split())))
+        if not commits:
+            continue
+        for line in (git._out("grep", "-E", f"function ({'|'.join(names)}) *\\(", ref, "--", "*.php") or "").splitlines():
+            path, text = line[len(ref) + 1:].split(":", 1)
+            for m in re.findall(r"function (\w+) *\(", text):
+                defined.setdefault(m, set()).add(path)
+        for n, (e, occ, method, first) in enumerate(todo):
+            files = defined.get(method, set())
+            files = {test_file(e)} & files or files
+            if n in done or not files or len(files) > UPSTREAM_FILES_MAX:
+                continue
+            for sha, date, title, touched in commits:
+                if date[:10] < first or all(php_method(git._out("show", f"{sha}^1:{f}"), method) == php_method(git._out("show", f"{sha}:{f}"), method)
+                                            for f in files & touched):
+                    continue
+                held = [holds_fix(git, [sha], o, onto.get(o["run_id"]), created.get(o["run_id"])) for o in occ]
+                if any(h or h is None and o["date"][:10] > date[:10] for h, o in zip(held, occ)):
+                    continue  # it failed with that change, or later on a commit the clone does not know
+                done.add(n)
+                out.append({"cause": e["cause"], "board": effective_board(e, causes), "test": method_of(e["key"]), "branch": b, "sha": sha[:11],
+                            "date": date[:10], "title": title, "last_seen": max(o["date"][:10] for o in occ)})
+    return out
+
+
+def cmd_upstream_changes(args):
+    """Print upstream_changes, by cause."""
+    ensure_out(args)
+    found = sorted(upstream_changes(args, Git(args.repo), args.remote), key=lambda x: (x["cause"], x["sha"], x["test"]))
+    by = {}
+    for x in found:
+        by.setdefault((x["cause"], x["sha"]), []).append(x)
+    for xs in by.values():
+        x = xs[0]
+        print(f"{x['cause']}{' (' + x['board'] + ')' if x['board'] else ''} | {x['branch']} {x['sha']} {x['date']} {x['title']} | "
+              f"last failure {max(y['last_seen'] for y in xs)} | {', '.join(y['test'] for y in xs[:3])}{f' and {len(xs) - 3} more' if len(xs) > 3 else ''}")
+    print(f"upstream-changes: {len({x['cause'] for x in found})} open causes have a test that changed upstream and has not failed with the change: "
+          "read each commit, it may be the fix" if found else "upstream-changes: none", file=sys.stderr)
+
+
 # ---------------------------------------------------------------- candidates
 def kb_patterns(path, section="6"):
     """Rows of the pattern table under the `## <section>. ` heading (see pattern_rows for the files that hold one):
@@ -9088,6 +9183,7 @@ def cmd_selftest(args):
              "wontfix_repeats": selftest_wontfix_repeats,
              "regressed": selftest_regressed,
              "on_file": selftest_on_file,
+             "upstream_changes": selftest_upstream_changes,
              "claim": selftest_claim,
              "close": selftest_close,
              "gitlab": selftest_gitlab,
@@ -9921,6 +10017,76 @@ def selftest_on_file():
             c["annotate --cause prints it, and does its work"] = "note, pr, " in err.getvalue() and "cause=c1" in err.getvalue()
             c["cause --mechanism prints it for its members"] = "every failure is in a job" in cause(mechanism="P", confidence="read")[1]
     finally:
+        globals()["REPO"] = repo
+        apply_parser_config(cfg)
+    return c
+
+
+def selftest_upstream_changes():
+    """`upstream-changes` on a throwaway clone: {check: passed}."""
+    import contextlib
+    import io
+    c, repo, cfg, old = {}, REPO, dict(CFG), dict(os.environ)
+    for k in [k for k in os.environ if k.startswith("GIT_")]:
+        os.environ.pop(k, None)
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    body = "class T extends B\n{{\n    private $x;\n\n    #[Group('{a}')]\n    public function testA()\n    {{\n        if (1) {{\n        }}\n        wait({n});\n    }}\n\n" \
+           "    public function testAB()\n    {{\n        wait({m});\n    }}\n}}\n"
+    try:
+        with tempfile.TemporaryDirectory() as fx, contextlib.redirect_stderr(io.StringIO()):
+            up, sd = os.path.join(fx, "up"), os.path.join(fx, "sd")
+            subprocess.run(["git", "init", "-q", "-b", "1.x", up], check=True)
+
+            def git(*a, at="2026-11-01T12:00:00Z"):
+                return subprocess.run(["git", "-C", up, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a],
+                                      capture_output=True, text=True, check=True,
+                                      env={**os.environ, "GIT_COMMITTER_DATE": at, "GIT_AUTHOR_DATE": at}).stdout.strip()
+
+            def commit(title, at, files):
+                for f, text in files.items():
+                    os.makedirs(os.path.dirname(os.path.join(up, f)), exist_ok=True)
+                    with open(os.path.join(up, f), "w", encoding="utf-8") as fh:
+                        fh.write(text)
+                git("add", "-A")
+                git("commit", "-q", "-m", title, at=at)
+                return git("rev-parse", "HEAD")
+            own, base = "src/P/T.php", "src/P/Base.php"
+            text = lambda n=1, m=1, a="x": body.format(n=n, m=m, a=a)
+            start = commit("start", "2026-11-01T12:00:00Z", {own: text(), base: "abstract class B\n{\n    public function testInherited()\n    {\n        a();\n    }\n}\n"})
+            commit("another test of the file", "2026-11-12T12:00:00Z", {own: text(m=2)})
+            fix = commit("a longer wait, no pull request", "2026-11-14T12:00:00Z", {own: text(n=9, m=2)})
+            git("branch", "2.x")
+            c["the method's source: attributes in, the next method and indentation out"] = php_method(text(), "testA") == (
+                "#[Group('x')]\npublic function testA()\n{\nif (1) {\n}\nwait(1);\n}") and php_method(text(), "testZ") is None
+
+            def found(sha, key="P\\T::testA@set", day="2026-11-10", **m):
+                git("fetch", "-q", up, "+refs/heads/*:refs/remotes/upstream/*")
+                row = {"run_id": 1, "branch": "1.x", "workflow": "u.yml", "event": "push", "sha": sha[:10], "date": day}
+                jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20"})
+                jdump(os.path.join(sd, "causes.json"), {"c": {"title": "T", "mechanism": "M"}})
+                ns = argparse.Namespace(dir=sd, repo=up, kb=None, remote="upstream")
+                load_repo_config(ns)
+                with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
+                    f.write(json.dumps(row) + "\n")
+                write_failures(ns, [dict(row, job_id=10, job="U", key=key, kind="test", section="failure", excerpt="boom", component=None, sig=sig_of("test", "boom"))])
+                jdump(os.path.join(sd, "manual.json"), {f"{key}#{sig_of('test', 'boom')}": {
+                    "status": "triaged", "classification_override": "flaky", "cause": "c", **m}})
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    cmd_upstream_changes(ns)
+                return out.getvalue()
+            got = found(start)
+            c["the commit that changed the method, once, on the lowest branch"] = got.count("\n") == 1 and f"1.x {fix[:11]} 2026-11-14 a longer wait" in got
+            c["it failed with the change: nothing"] = found(fix, day="2026-11-15") == ""
+            c["it failed later, on an unknown commit: nothing; before: shown"] = (found("f" * 40, day="2026-11-15"), fix[:11] in found("f" * 40)) == ("", True)
+            c["a change of before the first failure: nothing"] = found(start, day="2026-11-16") == ""
+            c["an entry that is fixed, or has no cause: nothing"] = (found(start, status="fixed"), found(start, cause="")) == ("", "")
+            commit("the base class", "2026-11-16T12:00:00Z", {base: "abstract class B\n{\n    public function testInherited()\n    {\n        b();\n    }\n}\n"})
+            c["an inherited test: the file that defines it"] = "the base class" in found(start, "P\\T::testInherited")
+            commit("the group", "2026-11-17T12:00:00Z", {own: text(n=9, m=2, a="slow")})
+            c["a changed attribute counts"] = "the group" in found(start)
+    finally:
+        os.environ.clear()
+        os.environ.update(old)
         globals()["REPO"] = repo
         apply_parser_config(cfg)
     return c
@@ -12072,6 +12238,9 @@ def main():
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--from-notes", action="store_true", help="also entries with no recorded fix whose notes say 'fixed by #NNNN'")
     bf.add_argument("--refresh", action="store_true")
+    uc = sub.add_parser("upstream-changes", help="open causes whose test method changed on a maintained branch, in a commit no failure ran with")
+    uc.add_argument("--repo", required=True, help="an upstream clone, fetched")
+    uc.add_argument("--remote", default="upstream")
     al = sub.add_parser("alerts", help="mass failures that may be flaky, and maintained branches that stay red: list the open ones, or close one")
     al.add_argument("--all", action="store_true", help="the closed and the ruled ones too")
     al.add_argument("--close", metavar="SIG", help="close the alert of this signature (a red branch: the lead's id), with --why and --by")
@@ -12188,7 +12357,7 @@ def main():
         jdump(p(args, "scan.json"), scan)
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
-     "backfill": cmd_backfill, "candidates": cmd_candidates, "pipe": cmd_pipe, "selftest": cmd_selftest, "all": cmd_all,
+     "backfill": cmd_backfill, "upstream-changes": cmd_upstream_changes, "candidates": cmd_candidates, "pipe": cmd_pipe, "selftest": cmd_selftest, "all": cmd_all,
      "rebuild-check": cmd_rebuild_check, "cause": cmd_cause, "alerts": cmd_alerts, "claim": cmd_claim,
      "extract": cmd_extract, "scan": cmd_scan, "scan-report": cmd_scan_report}[args.cmd](args)
 

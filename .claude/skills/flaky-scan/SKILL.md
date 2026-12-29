@@ -58,7 +58,7 @@ Finish one before the next: a session cut short leaves whole phases on `main`, a
 ### Triage
 What: the entries of class `unknown` and status `new` that the candidates list (`to_classify`), those `regressed`, and the open alerts (`flaky_scan.py --dir flaky-scan/<dir> alerts`). None of the three: skip to the analysis.
 1. **Material.** The extracts of the failed jobs, never a whole log, `failures.jsonl` or backlog. Without `--scan` they are in the artifacts of the nightly runs since the repository's last triage, all of them (`triaged_on` of its board document): `gh run list --workflow scan.yml --created '>=<day>' --json databaseId,createdAt`, then `gh run download <id> -n scan-logs -D <scratch>/<id>`, read once for all repositories; `<scratch>` is outside the checkout. A job in none of them: `gh api repos/<repo>/actions/jobs/<id>/logs` to a file, then `grep`.
-2. With a clone of the upstream at hand: `all --repo <clone>`, which marks `regressed` what failed again after a fix.
+2. With a clone of the upstream at hand, fetched: `all --repo <clone>`, which marks `regressed` what failed again after a fix, then `upstream-changes --repo <clone>`: read each commit it lists; the one that fixes the cause is recorded with `annotate --status fixed --fixed-by … --fix-commit …`, on every entry it covers.
 3. **Verdict,** entry by entry, `seen` first, then the candidate file, the extract, the test, its history upstream: `annotate`, owner `scan-triage`, notes prefixed `triage <date>:`.
    - Real, or the branch's own bug: `--status not-flaky`; the suggested verdicts of rules T and D once read.
    - CI environment: its cause, so that its card shows it. The verdict `actionable` is the user's.
