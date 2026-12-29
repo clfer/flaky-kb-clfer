@@ -42,3 +42,4 @@ Branch `fix-httpclient-destruct-bound`, test-only: the bound goes from 4 s to 30
 
 ## Links
 - Pattern row (KNOWLEDGE.md key Patterns): `Failed asserting that N is less than 4.`
+- PR: [symfony/symfony#70976](https://github.com/symfony/symfony/pull/70976), merged 2026-12-29
