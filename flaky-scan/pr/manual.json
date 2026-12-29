@@ -7888,6 +7888,14 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
+  "board": "fix-20",
+  "fixed_by": {
+   "commits": {
+    "7.4": "6cb52daed"
+   },
+   "merged_at": "2026-10-21T05:28:04Z",
+   "pr": 67246
+  },
   "links": [
    {
     "date": "2026-10-20",
@@ -7898,7 +7906,9 @@
     "title": "[HttpClient] Fix testPauseBeforeTheRequestIsSent() failing when the test runner stalls"
    }
   ],
-  "links_searched": "2026-12-09"
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-29: retrofit: failed again on code that holds #67246, read in the log line \"Merge <head> into <base>\": jobs 137499108583 (11-23), 144355434561 (12-03), 161044619401 (12-27), 161773596189 (12-28), Windows x86 minimal-exts. The fastest of 5 requests took 0.93 to 1.15 s, limit 0.9 s: all five were slow, close to the 1 s of each request before the product fix #67223. A delay left in the product is possible, not checked: do not just raise the limit",
+  "status": "regressed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseCountsTowardMaxDuration#2a89d83a": {
   "classification_override": "flaky",
@@ -12967,9 +12977,16 @@
  "Symfony\\Component\\Semaphore\\Tests\\Serializer\\SemaphoreKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
   "cause": "semaphore-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.1": "1bb6dddc471"
+   },
+   "merged_at": "2026-12-25T10:19:44Z",
+   "pr": 70181
+  },
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: LockKeyNormalizerTest compares two real-clock getRemainingLifetime() reads with a 0.001 s delta (0.99845 vs 0.99954, job 147668990986); same decision as in symfony/; unrelated PR",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: LockKeyNormalizerTest compares two real-clock getRemainingLifetime() reads with a 0.001 s delta (0.99845 vs 0.99954, job 147668990986); same decision as in symfony/; unrelated PR\n2026-12-29: retrofit: fixed upstream by #70181, which widens the delta to 0.1 s; no failure since",
+  "status": "fixed"
  },
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\CompiledClassMetadataCacheWarmerTest::testItImplementsCacheWarmerInterface#048c620e": {
   "board": "fix-18",
@@ -13776,9 +13793,9 @@
    "pr": 69539
   },
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: WebLink testParseTimeGrowsLinearly: wall-clock hrtime ratio (64x) on a shared runner (job 146626251792); unrelated PR; same family as HttpHeaderParserTest decided flaky, hits on 7.4/8.3/8.2 branches\n2026-12-12: fix-46: mechanism = CPU contention (parallel -j +3) stretches only the long measurement (> 1 scheduler slice); injected repro: busy loops on the test CPU fail it with the CI message; fix: time 16 parses of the short input vs 1 of the long one (x16 both for parameters/attributes), bound 4x = 64x per parse. Branches fix-weblink-parse-time-ratio (7.4, HttpHeaderParserTest), fix-weblink-jsonlinkset-parse-time-ratio (8.2, JsonLinksetParserTest); notes repro/weblink-parse-time-ratio\n2026-12-12: fix-46 step 6: own PR on 8.2 (board fix-46-82, branch fix-weblink-jsonlinkset-parse-time-ratio), reviewed GREEN\n2026-12-18: 2026-12-18: already fixed upstream, test-only, by 910beb946fa (HttpHeaderParserTest, 7.4) and a3f501f0cae (JsonLinksetParserTest, 8.2), Nicolas Grekas 2026-12-16: same approach as fix-46 (16 short parses vs 1 long) plus up to 5 retries. Every failure predates them (last 12-15; scan up to 12-17). Fix branches deleted, no PR. Board already-fixed.",
+  "notes": "2026-12-10: triage 2026-12-10: WebLink testParseTimeGrowsLinearly: wall-clock hrtime ratio (64x) on a shared runner (job 146626251792); unrelated PR; same family as HttpHeaderParserTest decided flaky, hits on 7.4/8.3/8.2 branches\n2026-12-12: fix-46: mechanism = CPU contention (parallel -j +3) stretches only the long measurement (> 1 scheduler slice); injected repro: busy loops on the test CPU fail it with the CI message; fix: time 16 parses of the short input vs 1 of the long one (x16 both for parameters/attributes), bound 4x = 64x per parse. Branches fix-weblink-parse-time-ratio (7.4, HttpHeaderParserTest), fix-weblink-jsonlinkset-parse-time-ratio (8.2, JsonLinksetParserTest); notes repro/weblink-parse-time-ratio\n2026-12-12: fix-46 step 6: own PR on 8.2 (board fix-46-82, branch fix-weblink-jsonlinkset-parse-time-ratio), reviewed GREEN\n2026-12-18: 2026-12-18: already fixed upstream, test-only, by 910beb946fa (HttpHeaderParserTest, 7.4) and a3f501f0cae (JsonLinksetParserTest, 8.2), Nicolas Grekas 2026-12-16: same approach as fix-46 (16 short parses vs 1 long) plus up to 5 retries. Every failure predates them (last 12-15; scan up to 12-17). Fix branches deleted, no PR. Board already-fixed.\n2026-12-29: retrofit: failed again on code that holds #69539, read in the log line \"Merge <head> into <base>\": job 161104894583 (12-27, 8.3, Linux). Ratio 4.11 for a limit of 4, after 5 tries",
   "owner": "local fixer-fix-46",
-  "status": "fixed"
+  "status": "regressed"
  },
  "Symfony\\Component\\Webhook\\Tests\\WebhookBundleTest::testIncomingWebhooksReachTheirConsumer#25dfcbeb": {
   "classification_override": "real",

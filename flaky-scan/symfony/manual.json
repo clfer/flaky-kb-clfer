@@ -3587,8 +3587,11 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
   "fixed_by": {
-   "commits": {},
-   "pr": 67222
+   "commits": {
+    "7.4": "6cb52daed"
+   },
+   "merged_at": "2026-10-21T05:28:04Z",
+   "pr": 67246
   },
   "links": [
    {
@@ -3600,7 +3603,7 @@
     "title": "[HttpClient] Fix testPauseBeforeTheRequestIsSent() failing when the test runner stalls"
    }
   ],
-  "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (loop stall on timed pauses); gate: pass\n2026-12-10: analysis 2026-12-10: already fixed upstream by #67222 (testPause family); single old hit",
+  "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (loop stall on timed pauses); gate: pass\n2026-12-10: analysis 2026-12-10: already fixed upstream by #67222 (testPause family); single old hit\n2026-12-29: retrofit: fixed by #67246, not #67222: #67246 changed this shared test after this very job (118841535098)",
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseDuringBody#cd2a78aa": {
@@ -5770,9 +5773,15 @@
  "Symfony\\Component\\KeyManagement\\Tests\\DataCollector\\KeyManagementDataCollectorTest::testWhatIsHeldIsBoundedByTheCallSitesAndTheKeys#13c9a0da": {
   "cause": "keymgmt-datacollector-memory-ceiling",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "03660c65b11"
+   },
+   "merged_at": "2026-12-27T20:11:35Z"
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: fixed 64 KiB ceiling on a memory_get_usage delta (heap/GC state, not what the collector holds): 73192 on 95d134f4 (Config-only commit), 72680 on PR 3190b469 (12-09), ~480 green 8.2 Windows runs between\n2026-12-10: triage 2026-12-10: Fixed 64 KiB ceiling on a memory_get_usage delta (heap/GC state, not what the collector holds): 73192 on 95d134f (Config-only commit), 72680 on PR 3190b469; ~480 green 8.2 Windows runs in between.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: fixed 64 KiB ceiling on a memory_get_usage delta (heap/GC state, not what the collector holds): 73192 on 95d134f4 (Config-only commit), 72680 on PR 3190b469 (12-09), ~480 green 8.2 Windows runs between\n2026-12-10: triage 2026-12-10: Fixed 64 KiB ceiling on a memory_get_usage delta (heap/GC state, not what the collector holds): 73192 on 95d134f (Config-only commit), 72680 on PR 3190b469; ~480 green 8.2 Windows runs in between.\n2026-12-29: retrofit: fixed upstream by 03660c65b11 (no pull request), which raises the ceiling to 256 KiB; no failure since",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#8288f286": {
   "classification_override": "flaky",
