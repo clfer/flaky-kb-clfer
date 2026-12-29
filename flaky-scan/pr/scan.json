@@ -50,6 +50,16 @@
   "6.4"
  ],
  "parser": {
+  "infra": [
+   [
+    "jq: parse error: Invalid numeric literal",
+    "INFRA raw.githubusercontent.com: error page instead of a file"
+   ],
+   [
+    "raw\\.githubusercontent\\.com/\\S+ file could not be downloaded \\(HTTP/\\S+ 5\\d\\d",
+    "INFRA raw.githubusercontent.com: error page instead of a file"
+   ]
+  ],
   "pr_commit_identity": "branch",
   "real_patterns": [
    [

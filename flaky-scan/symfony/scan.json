@@ -66,6 +66,18 @@
   "5.4",
   "6.4"
  ],
+ "parser": {
+  "infra": [
+   [
+    "jq: parse error: Invalid numeric literal",
+    "INFRA raw.githubusercontent.com: error page instead of a file"
+   ],
+   [
+    "raw\\.githubusercontent\\.com/\\S+ file could not be downloaded \\(HTTP/\\S+ 5\\d\\d",
+    "INFRA raw.githubusercontent.com: error page instead of a file"
+   ]
+  ]
+ },
  "since": "2026-08-31",
  "source": "mcp",
  "until": "2026-12-28",
