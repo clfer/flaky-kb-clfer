@@ -148,7 +148,7 @@
   "actionable_by": "user-2026-12-29",
   "actionable_on": "2026-12-29",
   "actionable_why": "the workflows can stop depending on an installation that fails without a word; the user asked for the fix",
-  "board": "",
+  "board": "ux-12",
   "evidence": [
    "25 failed jobs in 16 runs on 8 days, 2026-09-07 to 2026-12-18: 23 in browser-tests.yml (4 of them on 3.x: 2026-11-09 twice, 11-27, 12-18), 2 in app-demo-native.yaml; every browser and Symfony version of the matrix",
    "The 23 job logs still on GitHub all say 'Could not setup symfony-cli' in the setup-php step (2 older ones answer 410)",
