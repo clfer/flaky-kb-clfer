@@ -49,6 +49,13 @@
   "cause": "ux-pnpm-node-runtime-download",
   "status": "triaged"
  },
+ "STEP shell: command not found#80437a44": {
+  "cause": "ux-symfony-cli-not-installed",
+  "classification_override": "infra",
+  "notes": "triage 2026-12-29: not the branches' own code: setup-php prints 'Could not setup symfony-cli' in the 23 job logs still on GitHub, and the job goes on without the command",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1": {
   "classification_override": "flaky",
   "fixed_by": {

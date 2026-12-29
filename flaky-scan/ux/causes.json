@@ -143,6 +143,25 @@
   "mechanism": "dropdown_menu_controller.open() calls showPopover() then focuses the first item synchronously; while the popover is still in its visibility transition the item cannot take focus, so toBeFocused on Profile times out (same mechanism as ux-03 navigation-menu).",
   "title": "shadcn dropdown-menu: first-item focus lost right after showPopover"
  },
+ "ux-symfony-cli-not-installed": {
+  "actionable": "yes",
+  "actionable_by": "user-2026-12-29",
+  "actionable_on": "2026-12-29",
+  "actionable_why": "the workflows can stop depending on an installation that fails without a word; the user asked for the fix",
+  "board": "",
+  "evidence": [
+   "25 failed jobs in 16 runs on 8 days, 2026-09-07 to 2026-12-18: 23 in browser-tests.yml (4 of them on 3.x: 2026-11-09 twice, 11-27, 12-18), 2 in app-demo-native.yaml; every browser and Symfony version of the matrix",
+   "The 23 job logs still on GitHub all say 'Could not setup symfony-cli' in the setup-php step (2 older ones answer 410)",
+   "The step fails after 3 to 40 seconds, but after 5 minutes in the two jobs of 2026-12-18 (155490286442, 155500591906: a timeout?). Failures come in bursts: 8 jobs at 09:03-09:05 UTC on 2026-11-08, 10 between 07:25 and 07:59 on 2026-11-09. In a job of the evening of 2026-12-18 that worked: 'Added symfony-cli 5.23.0' after 3 seconds",
+   "Seen with setup-php f3e473d1 and eb7c497e; 3.x uses 2.41.0 (c91f2a26) since 2026-12-26, whose release notes were read only in part. app-benchmarks.yaml and app-toolkit.yaml install the CLI the same way, no failure seen there",
+   "Found on 2026-12-29 while reading the Real bug signature cards; a search of symfony/ux pull requests for symfony-cli and setup-php found none on it that day"
+  ],
+  "fix_idea": "Make the job independent of that silent failure: setup-php's fail-fast option only moves the failure to the right step; a retry, a direct download of a pinned release, or running the console with php and the server without the CLI would remove it",
+  "lead": "",
+  "mechanism": "setup-php (tools: symfony-cli) sometimes fails to install the Symfony CLI, prints 'Could not setup symfony-cli' and lets the job go on; the first 'symfony' command of the workflow then dies with 'symfony: command not found' (browser-tests.yml, app-demo-native.yaml). Why the installation fails is not known: setup-php does not print it",
+  "ticket": "",
+  "title": "symfony/ux CI: setup-php goes on without the Symfony CLI"
+ },
  "ux-toolkit-avatar-image-fallback": {
   "actionable": "",
   "actionable_by": "",
