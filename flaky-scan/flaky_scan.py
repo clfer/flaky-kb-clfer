@@ -28,7 +28,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   fix-states   every board record's coarse state -> fix-states.json of origin's main, for the site
   holds        the repositories the user put on hold on the board -> scan.json of origin's main
   seen         "run already classified? / error already seen? / already fixed?" lookups
-  backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
+  backfill     fixed_by commit of each recorded pull request that has none (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
   all          parse + classify + report + candidates
   next         the causes to fix next, spread over the stacks (/flaky-next), or the start prompt of one
@@ -1818,6 +1818,22 @@ def parse_junit(text):
     return out, readable
 
 
+MERGE_LINE = re.compile(r"\bMerge ([0-9a-f]{40}) into ([0-9a-f]{40})\b")
+MERGE_LINE_WITHIN = 20000  # lines: the checkout is one of the first steps
+
+
+def tested_base(args, job_id, head):
+    """The base commit (10 characters) that a pull request's job tested `head` merged into, from the line of
+    actions/checkout in its cached log, `HEAD is now at 1a2b3c4 Merge <head> into <base>`; "" when the log has none."""
+    for n, l in enumerate(raw_log_lines(args, job_id)):
+        m = MERGE_LINE.search(l) if " into " in l else None
+        if m and head and m[1].startswith(head):
+            return m[2][:10]
+        if n >= MERGE_LINE_WITHIN:
+            break
+    return ""
+
+
 def job_records(args, job):
     """The records one cached job log gives, before the run fields are added: parse_lines, else one UNATTRIBUTED
     record (from the log's last lines), each key + kind once. Depends only on the log, the job meta, the scan.json
@@ -1940,7 +1956,7 @@ def cmd_parse(args):
     reuse = use_cache and not getattr(args, "full", False)
     with open(os.path.abspath(__file__), encoding="utf-8") as f:
         code_key = hashlib.sha1((parser_source_key(f.read()) + json.dumps(CFG, sort_keys=True)).encode()).hexdigest()
-    out, cached_jobs, tails, reparsed = [], set(), set(), 0
+    out, cached_jobs, tails, reparsed, onto = [], set(), set(), 0, {}
     ledger = load_ledger(args)
     for meta_path in with_progress("parse: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
         job = jload(meta_path)
@@ -1961,13 +1977,17 @@ def cmd_parse(args):
         base.update({k: run[k] for k in ("base", "project") if run.get(k)})
         key = parse_cache_key(args, job["id"], code_key) if use_cache else None
         hit = jload(p(args, "cache", "parse", f"{job['id']}.json")) if reuse else None
+        merged = base["event"] == "pull_request"  # the only runs whose log names the base commit they tested
         if hit and hit.get("key") == key:
             recs = hit["records"]
         else:
-            recs = job_records(args, job)
+            recs, hit = job_records(args, job), None
             reparsed += 1
-            if use_cache:
-                jdump(p(args, "cache", "parse", f"{job['id']}.json"), {"key": key, "records": recs})
+        at = "" if not merged else hit["onto"] if hit and "onto" in hit else tested_base(args, job["id"], run.get("sha"))
+        if use_cache and (not hit or merged and "onto" not in hit):
+            jdump(p(args, "cache", "parse", f"{job['id']}.json"), {"key": key, "records": recs, **({"onto": at} if merged else {})})
+        if at:
+            onto.setdefault(job["run_id"], at)
         out += [{**base, **f_} for f_ in recs]
     if use_cache:  # entries of jobs no longer in cache/jobs
         for path in glob.glob(p(args, "cache", "parse", "*.json")):
@@ -1998,17 +2018,18 @@ def cmd_parse(args):
         r.pop("raw", None)  # the matched log line; dropped 2026-12-03 (unused, 8 of pr's 47 MB)
         r.update(with_listing({k: r[k] for k in RUN_FIELDS if k in r}, listing.get(r["run_id"])))
     out.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
-    write_ledger(args, out, strict, listing)
+    write_ledger(args, out, strict, listing, onto)
     write_failures(args, out)
     args.reparsed = reparsed
     print(f"{len(out)} failure records ({len(cached_jobs)} jobs in cache, {reparsed} parsed, "
           f"{len(cached_jobs) - reparsed} from cache/parse)", file=sys.stderr)
 
 
-def write_ledger(args, recs, strict=False, listing=None):
+def write_ledger(args, recs, strict=False, listing=None, onto=None):
     """runs.jsonl: one line per processed run (a run with at least one parsed job log). strict: rows and job ids
     come from the cache and the records only; the previous file still fills the fields of a run that is not cached.
-    `listing` (allruns.jsonl rows by run id) completes each row's run fields (with_listing), as parse does its records."""
+    `listing` (allruns.jsonl rows by run id) completes each row's run fields (with_listing), as parse does its records.
+    `onto`: {run id: base commit its pull request was tested merged into} (tested_base)."""
     ledger = load_ledger(args)
     listing = listing or {}
     runs = {}
@@ -2039,8 +2060,10 @@ def write_ledger(args, recs, strict=False, listing=None):
             "date": (cached.get("created_at") or "")[:10] or old.get("date") or rec.get("date", "?"),
             **{k: v for k in GITLAB_ROW_FIELDS if (v := cached.get(k) or old.get(k))},
         }, listing.get(rid))
+        at = (onto or {}).get(rid) or old.get("onto")
         rows.append({
             **fields,
+            **({"onto": at} if at else {}),
             "run_id": rid,
             "conclusion": cached.get("conclusion") or old.get("conclusion") or "failure",
             "failed_job_ids": sorted(e["failed"] | set(kept.get("failed_job_ids", []))),
@@ -2441,6 +2464,7 @@ class Git:
     """Read-only git queries on a clone, cached; None when a commit or a branch is unknown to the clone."""
     def __init__(self, repo):
         self.repo, self.cache = repo, {}
+        self.shallow = (self._out("rev-parse", "--is-shallow-repository") or "").strip() == "true"
 
     def _out(self, *argv):
         if argv not in self.cache:
@@ -2449,10 +2473,16 @@ class Git:
         return self.cache[argv]
 
     def is_ancestor(self, a, b):
+        """None when it cannot be told: an unknown commit, or a "no" of a shallow clone, whose history stops short."""
         if (a, b) not in self.cache:
             r = subprocess.run(["git", "-C", self.repo, "merge-base", "--is-ancestor", a, b], capture_output=True)
-            self.cache[(a, b)] = {0: True, 1: False}.get(r.returncode)
+            self.cache[(a, b)] = {0: True, 1: None if self.shallow else False}.get(r.returncode)
         return self.cache[(a, b)]
+
+    def tip_at(self, ref, when):
+        """The last commit of the first-parent history of `ref` dated `when` (ISO) or before; None when there is none."""
+        out = self._out("rev-list", "-1", "--first-parent", f"--before={when}", ref)
+        return out.strip() or None if out else None
 
     def branch_ref(self, name):
         """The first of upstream/<name>, origin/<name>, <name> the clone knows."""
@@ -2466,7 +2496,10 @@ class Git:
     def fork_point(self, ref, sha):
         """(base, merge): the merge-base of `sha` and the branch `ref`, and None; when `ref` already holds `sha`, the
         merge-base with `ref` just before the merge commit that brought `sha` in (a binary search of the first-parent
-        history), and that merge. (None, None) when there is none: `sha` is itself on the first-parent history."""
+        history), and that merge. (None, None) when there is none: `sha` is itself on the first-parent history; or when a
+        shallow clone cannot tell."""
+        if self.shallow:
+            return None, None
         if not self.is_ancestor(sha, ref):
             return self.merge_base(ref, sha), None
         line = (self._out("rev-list", "--first-parent", ref) or "").split()  # newest first
@@ -2492,17 +2525,55 @@ def after_merge(created, merged_at):
 
 
 def is_cleared(fixed_by, o):
-    """Is this occurrence on a branch the fix does not reach a failure of something else, as fixed_by.cleared {branch: {"until":
-    day, "why": text}} says? Only up to that day: a later one raises the alarm again."""
+    """Is this occurrence, on a branch the fix does not reach or on code that holds it, a failure of something else, as
+    fixed_by.cleared {branch: {"until": day, "why": text}} says? Only up to that day: a later one raises the alarm again."""
     c = ((fixed_by or {}).get("cleared") or {}).get(o.get("base") or o["branch"])
     return bool(c) and (o.get("date") or "9")[:10] <= c["until"]
 
 
-def fix_check(entry, git, prev_check, base_branch="", created=None):
+# Minutes before and after the start of a run. Measured on 752 runs of symfony/symfony whose base commit is known: the tip
+# 120 minutes before was not in that base for 9 (GitHub had not merged again since), 30 minutes before for 24; the tip at the
+# start held that base every time. Left apart: 4 runs of a pull request moved to another base branch since.
+TIP_BEFORE_MIN, TIP_AFTER_MIN = 120, 30
+
+
+def holds_fix(git, commits, o, tested="", created=""):
+    """Did the code this failure ran on hold every commit of `commits`? None when it cannot be told. GitHub tests a pull request
+    merged into its base (a GitLab merge request pipeline tests its head, unless the project says otherwise: the head decides): its head, or the base commit of that merge, holds each fix. `tested`: that base commit
+    (runs.jsonl `onto`); without it, the tip of the base branch when the run was `created`: the fix is held when the tip
+    TIP_BEFORE_MIN before holds it, not held when the tip TIP_AFTER_MIN after does not, else unknown."""
+    import datetime as dt
+    points = [(o["sha"], o["sha"])]  # (holds it if this one does, does not if that one does not)
+    if tested:
+        points = [*points, (tested, tested)]
+    elif o.get("event") == "pull_request":
+        if not o.get("base"):
+            points.append((None, None))
+        else:
+            ref, day = git.branch_ref(o["base"]), re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d", created or "")
+            if not ref or not day:
+                points.append((None, None))
+            else:
+                at = dt.datetime.fromisoformat(day.group(0))
+                points.append(tuple(git.tip_at(ref, f"{(at + dt.timedelta(minutes=m)).isoformat()}Z")
+                                    for m in (-TIP_BEFORE_MIN, TIP_AFTER_MIN)))
+    known = []
+    for c in commits:
+        if any(yes and git.is_ancestor(c, yes) for yes, _ in points):
+            known.append(True)
+        else:  # the last point decides a "no": the upstream commits of a head are in the base it is merged into
+            no = points[-1][1]
+            known.append(False if no and git.is_ancestor(c, no) is False else None)
+    return False if False in known else None if None in known else True
+
+
+def fix_check(entry, git, prev_check, base_branch="", created=None, onto=None, unsure=None):
     """Compare each occurrence with fixed_by.commits {branch: sha}.
-    open_branches: occurrences on a branch below every fix branch (the fix never reaches it), those is_cleared left out.
-    regressed: occurrences whose commit already contains the fix (needs --repo; kept from the
-    previous run otherwise, so `all` without --repo stays deterministic).
+    Those is_cleared left out of both:
+    open_branches: occurrences on a branch below every fix branch (the fix never reaches it).
+    regressed: occurrences whose code already contains the fix (holds_fix, with `onto` {run id: base commit tested}; needs
+    --repo; kept from the previous run otherwise, so `all` without --repo stays deterministic). One the clone cannot tell
+    keeps its previous result; it joins the set `unsure`, (run id, job id), when that says nothing.
     No commit recorded but fixed_by.merged_at set: regressed = push runs on scan.json `base_branch` created after the
     merge (`created`: run id -> allruns.jsonl created_at, else the occurrence's date), with or without --repo."""
     fb = entry.get("fixed_by") or {}
@@ -2514,17 +2585,23 @@ def fix_check(entry, git, prev_check, base_branch="", created=None):
         runs = sorted({o["run_id"] for o in entry["occurrences"] if o.get("branch") == base_branch and not o.get("base")
                        and after_merge(created.get(o["run_id"]) or o.get("date") or "", fb["merged_at"])})
         return {"open_branches": [], "regressed_runs": runs} if runs else {}
-    open_b, regressed = set(), set()
+    open_b, regressed, cleared = set(), set(), set()
     for o in entry["occurrences"]:
+        if is_cleared(fb, o):
+            cleared.add(o["run_id"])
+            continue
         relevant = [c for b, c in sorted(commits.items()) if branch_version(b) <= branch_version(o.get("base") or o["branch"])]
         if not relevant:
-            if not is_cleared(fb, o):
-                open_b.add(o.get("base") or o["branch"])
-        elif git and all(git.is_ancestor(c, o["sha"]) for c in relevant):
+            open_b.add(o.get("base") or o["branch"])
+        elif git:
+            held = holds_fix(git, relevant, o, (onto or {}).get(o["run_id"]), (created or {}).get(o["run_id"]))
             # contains every recorded fix commit: a regression (record a re-fix with --fix-commit to close it)
-            regressed.add(o["run_id"])
+            if held or held is None and o["run_id"] in (prev_check.get("regressed_runs") or []):
+                regressed.add(o["run_id"])
+            elif held is None and unsure is not None:
+                unsure.add((o["run_id"], o["job_id"]))
     check = {"open_branches": sorted(open_b)}
-    check["regressed_runs"] = sorted(regressed) if git else list(prev_check.get("regressed_runs", []))
+    check["regressed_runs"] = sorted(regressed) if git else [x for x in prev_check.get("regressed_runs") or [] if x not in cleared]
     return check
 
 
@@ -2821,6 +2898,11 @@ def cmd_classify(args):
     left_out -= set(groups)  # entries that failed in broken runs only
     ctx = RunContext(args, recs, scan, neutral=broken)
     listed = {rid: r.get("created_at") or "" for rid, r in load_allruns(args).items()}  # not ctx.created: no cache/
+    onto = {rid: r["onto"] for rid, r in load_ledger(args).items() if r.get("onto")}
+    unsure, no_commit = set(), 0
+    if git and git.shallow:
+        print(f"warning: {args.repo} is a shallow clone: a failure is never cleared of being a regression, and rule T is off "
+              "(git fetch --unshallow)", file=sys.stderr)
     sib = sibling_dir(args)
     sib_manual = (jload(os.path.join(sib, "manual.json"), {}) or {}) if sib else {}
     patterns = SUGGEST_REAL_PATTERNS + [tuple(x) for x in scan.get("suggest_real_patterns") or []]
@@ -2852,7 +2934,10 @@ def cmd_classify(args):
                 entry[f] = sib_manual[eid].get(f, MANUAL_DEFAULTS.get(f, ""))
             entry["inherited_from"] = os.path.basename(sib)
         entry["fix_check"] = fix_check(entry, git, {"regressed_runs": m.get("regressed_runs", [])},
-                                       scan.get("base_branch") or "", listed)
+                                       scan.get("base_branch") or "", listed, onto, unsure)
+        fb = entry["fixed_by"] or {}
+        if entry["status"] == "fixed" and not fb.get("commits") and not (fb.get("merged_at") and scan.get("base_branch")):
+            no_commit += 1
         if entry["fix_check"].get("regressed_runs"):
             entry["status"] = "regressed"
         shown, kept = suggestions(entry, git, m.get("suggested"), scan.get("base_branch") or "", patterns, maintained)
@@ -2887,6 +2972,9 @@ def cmd_classify(args):
         k = e.get("classification_override") or e.get("classification")
         c[k] = c.get(k, 0) + 1
     print(f"backlog: {len(backlog)} entries {dict(sorted(c.items()))}", file=sys.stderr)
+    if git and (unsure or no_commit):
+        print(f"fix check: {len(unsure)} job failures that the clone cannot place before or after a fix; {no_commit} fixed entries name no "
+              "commit, so nothing checks them (backfill --repo)", file=sys.stderr)
     if broken:
         kept_ = len(left_out & set(manual))
         print(f"broken runs: {len(broken)} runs with more than {limit} entries on a branch that is not maintained "
@@ -3569,7 +3657,7 @@ def cleared_option(args, e):
     if not b or day and not re.fullmatch(r"\d{4}-\d\d-\d\d", day):
         sys.exit(f"--cleared {spec!r}: BRANCH=YYYY-MM-DD, the day of the last failure looked at ('BRANCH=' removes it)")
     if args.fixed_by == "" or not (args.fix_commit or (e.get("fixed_by") or {}).get("commits")):
-        sys.exit("--cleared: the entry has no fix commit, so no branch the fix does not reach")
+        sys.exit("--cleared: the entry has no fix commit, so nothing says that a failure came after its fix")
     if bool(day) != bool(why):
         sys.exit("--cleared: a day needs --why, what failed there instead of this; a removal takes none")
     return {b: {"until": day, "why": why} if day else None}
@@ -3677,6 +3765,7 @@ def cmd_annotate(args):
         fb = {k: v for k, v in e["fixed_by"].items() if k != "cleared"}
         left = {b: x for b, x in {**(e["fixed_by"].get("cleared") or {}), **clear}.items() if x}
         e["fixed_by"] = {**fb, "cleared": left} if left else fb
+        e["fix_check"] = fix_check(e, None, e.get("fix_check") or {})
     if e.get("inherited_from") and any(json.dumps(e.get(f), sort_keys=True) != v for f, v in was.items()):
         e.pop("inherited_from")  # an own decision: every inherited field is now this directory's
     jdump(outp(args, "backlog.json"), backlog)
@@ -4494,37 +4583,56 @@ def cmd_seen(args):
 FIX_NOTE = re.compile(r"(?:[Ff]ixed (?:in CI )?by|merged on \S+ by) #(\d+)")
 
 
+BACKFILL_DAYS = 3  # between a recorded merge date and the date of the merge commit
+
+
 def cmd_backfill(args):
-    """Fill fixed_by {pr, merged_at, commits{branch: sha}} from "fixed by #NNNN" notes, using the
-    merge commit found with `git log --first-parent --grep` on the lowest branch of an upstream clone."""
+    """Fill fixed_by {pr, merged_at, commits{branch: sha}} of the entries that record a pull request and no commit: the
+    first-parent commit whose title names the number, on the lowest maintained branch of an upstream clone (a message may name
+    the pull request of another fix). --from-notes: also the entries with no record whose notes say "fixed by #NNNN"; read them
+    after, a triage may have removed a record on purpose. Recorded fields stay; a commit dated over BACKFILL_DAYS from the
+    recorded merge is refused. An inherited entry is left to the directory that decided it."""
+    import datetime as dt
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
-    branches = sorted({o["branch"] for e in backlog.values() for o in e["occurrences"]} | set(args.branches),
-                      key=lambda b: (branch_version(b), b))
-    found = {}
+
+    def git(*a):
+        r = subprocess.run(["git", "-C", args.repo, *a], capture_output=True, text=True)
+        return r.stdout.splitlines() if r.returncode == 0 else []
+    maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
+    there = {x.split("/", 3)[3] for x in git("for-each-ref", "--format=%(refname)", f"refs/remotes/{args.remote}")}
+    branches = sorted(({o.get("base") or o["branch"] for e in backlog.values() for o in e["occurrences"]} | set(args.branches)
+                       | {b for b in there if maintained.search(b)}) & there, key=lambda b: (branch_version(b), b))
+    if not branches:
+        sys.exit(f"backfill: {args.repo} has no branch of the remote {args.remote}")
+    found, titles = {}, {}
     for eid in with_progress("backfill: entries", sorted(backlog)):
         e = backlog[eid]
-        if (e.get("fixed_by") or {}).get("commits") and not args.refresh:
+        was = e.get("fixed_by") or {}
+        if was.get("commits") and not args.refresh or e.get("inherited_from"):
             continue
-        m = FIX_NOTE.search(e.get("notes") or "")
-        if not m:
+        m = FIX_NOTE.search(e.get("notes") or "") if args.from_notes else None
+        if not (was.get("pr") or m):
             continue
-        pr = int(m.group(1))
+        pr = was.get("pr") or int(m.group(1))
         if pr not in found:
             found[pr] = None
             for b in branches:
-                r = subprocess.run(["git", "-C", args.repo, "log", f"{args.remote}/{b}", "--first-parent", "-E",
-                                    f"--grep=#{pr}([^0-9]|$)", "--format=%H %cI"], capture_output=True, text=True)
-                lines = [l for l in r.stdout.splitlines() if l.strip()]
-                if r.returncode == 0 and lines:
-                    sha, date = lines[-1].split()
+                if b not in titles:  # PR number -> its oldest commit, read once a branch
+                    titles[b] = {int(n): l.split(" ", 2)[:2] for l in git("log", f"{args.remote}/{b}", "--first-parent", "--format=%H %cI %s")
+                                 for n in re.findall(r"#(\d+)", l.split(" ", 2)[2])}
+                if pr in titles[b]:
+                    sha, date = titles[b][pr]
                     found[pr] = (b, sha[:11], date)
                     break
         if not found[pr]:
-            print(f"{eid}: #{pr} not found in {args.repo}", file=sys.stderr)
+            print(f"{eid}: #{pr}: no commit of {args.repo} has it in its title", file=sys.stderr)
             continue
         b, sha, date = found[pr]
-        e["fixed_by"] = {"pr": pr, "merged_at": date, "commits": {b: sha}}
+        if was.get("merged_at") and abs((dt.date.fromisoformat(date[:10]) - dt.date.fromisoformat(was["merged_at"][:10])).days) > BACKFILL_DAYS:
+            print(f"{eid}: #{pr}: {b}={sha} is of {date[:10]}, the recorded merge of {was['merged_at'][:10]}: left out", file=sys.stderr)
+            continue
+        e["fixed_by"] = {"merged_at": date, **{k: v for k, v in was.items() if v}, "pr": pr, "commits": {b: sha}}
         print(f"{eid}: fixed_by #{pr} {b}={sha}", file=sys.stderr)
     jdump(outp(args, "backlog.json"), backlog)
     save_manual(args, backlog)
@@ -6096,7 +6204,9 @@ def cmd_scan_all(args, here=None, run=None):
 
     def fetch(repo):
         path, remote = clones[repo]
-        r = claim_git(path, "fetch", "-q", remote)
+        shallow = claim_git(path, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"  # hides regressions
+        # the commit graph makes each ancestry question of classify some 50 times faster
+        r = claim_git(path, "fetch", "-q", "--write-commit-graph", *(["--unshallow"] if shallow else []), remote)
         if r.returncode:
             print(f"warning: {path}: git fetch {remote} failed, used as it is: {' '.join(r.stderr.split())[:200]}", flush=True)
 
@@ -8875,6 +8985,7 @@ def cmd_selftest(args):
              "mass_alerts": selftest_mass_alerts,
              "red_branches": selftest_red_branches,
              "wontfix_repeats": selftest_wontfix_repeats,
+             "regressed": selftest_regressed,
              "claim": selftest_claim,
              "close": selftest_close,
              "gitlab": selftest_gitlab,
@@ -9487,6 +9598,151 @@ def selftest_red_branches():
         REPO = repo
         CFG.clear()
         CFG.update(cfg)
+    return c
+
+
+def selftest_regressed():
+    """The commit check of a fix on a throwaway clone, whole and shallow: merges of a pull request, the base tip that stands in
+    for them, unknown commits; the base commit read from a log; backfill: {check: passed}."""
+    import contextlib
+    import io
+    c, repo, cfg, old = {}, REPO, dict(CFG), dict(os.environ)
+    for k in [k for k in os.environ if k.startswith("GIT_")]:
+        os.environ.pop(k, None)
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    try:
+        with tempfile.TemporaryDirectory() as fx, contextlib.redirect_stderr(io.StringIO()) as err:
+            up = os.path.join(fx, "up")
+            subprocess.run(["git", "init", "-q", "-b", "8.2", up], check=True)
+
+            def git(*a, at=None, cwd=up):
+                env = {**os.environ, **({"GIT_COMMITTER_DATE": at, "GIT_AUTHOR_DATE": at} if at else {})}
+                return subprocess.run(["git", "-C", cwd, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a],
+                                      capture_output=True, text=True, check=True, env=env).stdout.strip()
+
+            def commit(title, at, *body):
+                git("commit", "-q", "--allow-empty", "-m", title, *(x for b in body for x in ("-m", b)), at=at)
+                return git("rev-parse", "HEAD")
+            before = commit("start", "2026-11-01T12:00:00Z")
+            git("branch", "8.1")
+            commit("minor #8 another", "2026-11-05T12:00:00Z", "see #7")
+            fix = commit("bug #7 the fix", "2026-11-10T12:00:00Z")
+            after = commit("minor #77 later", "2026-11-20T12:00:00Z", "follows #7")
+            git("checkout", "-q", "-b", "feat", before)
+            head = commit("a pull request", "2026-11-02T12:00:00Z")
+            git("checkout", "-q", "8.2")
+            whole, shallow = Git(up), os.path.join(fx, "shallow")
+            subprocess.run(["git", "clone", "-q", "--depth", "1", "--no-single-branch", f"file://{up}", shallow], check=True)
+            shallow = Git(shallow)
+            c["a shallow clone is known, and its no is a don't know"] = (
+                whole.shallow, shallow.shallow, whole.is_ancestor(fix, head), shallow.is_ancestor(head, after)) == (False, True, False, None)
+            deep = os.path.join(fx, "deep")  # shallow, but it holds the merge-base of these two: only the guard says no
+            subprocess.run(["git", "clone", "-q", "--depth", "2", "--no-single-branch", f"file://{up}", deep], check=True)
+            c["rule T is off on a shallow clone"] = (Git(deep).merge_base("origin/8.2", fix) == fix and
+                                                     Git(deep).fork_point("origin/8.2", fix) == (None, None))
+
+            def occ(rid, sha, base=None):
+                return {"run_id": rid, "job_id": rid * 10, "sha": sha[:10], "branch": "me:feat" if base else "8.2", "date": "2026-11-20",
+                        "event": "pull_request" if base else "push",
+                        **({"base": base} if base else {})}
+
+            def check(o, g=whole, was=(), created="", onto=""):
+                unsure = set()
+                got = fix_check({"fixed_by": {"commits": {"8.2": fix[:11]}}, "occurrences": [o]}, g, {"regressed_runs": list(was)}, "",
+                                {o["run_id"]: created}, {o["run_id"]: onto}, unsure)
+                return got["regressed_runs"], len(unsure)
+            c["a push: its commit decides"] = (check(occ(1, after)), check(occ(1, before), was=[1])) == (([1], 0), ([], 0))
+            c["a pull request: the base commit it was tested with decides"] = (
+                check(occ(1, head, "8.2"), onto=after[:10]), check(occ(1, head, "8.2"), onto=before[:10], was=[1]),
+                check(occ(1, "f" * 10, "8.2"), onto=after[:10]), check(occ(1, "f" * 10, "8.2"), onto=before[:10])) == (
+                ([1], 0), ([], 0), ([1], 0), ([], 0))
+            c["no such commit on file: the tip of the base when the run started, unknown near the merge"] = [
+                check(occ(1, head, "8.2"), created=f"2026-11-10T{t}Z") for t in ("11:20:00", "11:45:00", "13:45:00", "14:15:00")] == [
+                ([], 0), ([], 1), ([], 1), ([1], 0)]
+            c["no start time, or an unknown base branch: unknown"] = (
+                check(occ(1, head, "8.2")), check(occ(1, head, "9.9"), created="2026-11-20T12:00:00Z")) == (([], 1), ([], 1))
+            gone = {"commits": {"8.2": fix[:11]}, "cleared": {"8.2": {"until": "2026-11-20", "why": "w"}}}
+            c["cleared: not a regression up to that day, with a clone or from the file"] = [
+                fix_check({"fixed_by": gone, "occurrences": [dict(occ(1, after)), dict(occ(2, after), date="2026-11-21")]}, g,
+                          {"regressed_runs": [1, 2]})["regressed_runs"] for g in (whole, None)] == [[2], [2]]
+            mr = dict(occ(1, head, "8.2"), event="merge_request_event")
+            c["a GitLab merge request: its head decides, the tip of its target says nothing"] = check(mr, created="2026-11-20T12:00:00Z") == ([], 0)
+            lost = {k: v for k, v in occ(1, head, "8.2").items() if k != "base"}  # a pull request whose base was not found
+            c["a pull request with no base on file: the commit tested decides, else unknown"] = [
+                fix_check({"fixed_by": {"commits": {"5.4": fix[:11]}}, "occurrences": [lost]}, whole, {}, "", {}, {1: x}, u)["regressed_runs"] + [len(u)]
+                for x, u in ((after[:10], set()), ("", set()))] == [[1, 0], [1]]
+            c["unknown keeps the regression on file, counted only when there is none"] = (
+                check(occ(1, before), shallow, was=[1]), check(occ(1, before), shallow), check(occ(1, "f" * 10), was=[1])) == (
+                ([1], 0), ([], 1), ([1], 0))
+
+            # ---- parse: the base commit, from the log to runs.jsonl, through the parse cache
+            sd = os.path.join(fx, "sd")
+            jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20", "events": ["pull_request"]})
+            ns = argparse.Namespace(dir=sd, repo=None, kb=None, strict=False, full=False)
+            load_repo_config(ns)
+            log = lambda h, b: f"2026-11-20T12:00:00.0Z HEAD is now at 1a2b3c4 Merge {h} into {b}\nThere was 1 failure:\n\n1) A\\B::t\nboom\n"
+            for rid, h, event in ((1, head, "pull_request"), (2, "e" * 40, "pull_request"), (3, head, "push")):
+                jdump(os.path.join(sd, "cache", "runs", f"{rid}.json"), {
+                    "id": rid, "branch": "me:feat", "base": "8.2", "event": event, "workflow": "u.yml", "sha": head[:10],
+                    "created_at": "2026-11-20T12:00:00Z", "conclusion": "failure"})
+                save_job(ns, rid, rid * 10, "Unit", log(h, after), full=True)
+
+            def stored():
+                return {r: x.get("onto") for r, x in load_ledger(ns).items()}
+            cmd_parse(ns)
+            c["parse: of a pull request only, and of its own head"] = stored() == {1: after[:10], 2: None, 3: None}
+            kept = os.path.join(sd, "cache", "parse", "10.json")
+            jdump(kept, {k: v for k, v in jload(kept).items() if k != "onto"})
+            rows = [{k: v for k, v in r.items() if k != "onto"} for r in load_ledger(ns).values()]
+            with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps(r) + "\n" for r in rows)
+            cmd_parse(ns)
+            c["parse: a cache entry of before is completed, its log not parsed again"] = (
+                stored()[1], jload(kept).get("onto"), ns.reparsed) == (after[:10], after[:10], 0)
+            os.remove(os.path.join(sd, "cache", "jobs", "10.json"))
+            cmd_parse(ns)
+            c["parse: a run no longer in the cache keeps it"] = stored()[1] == after[:10]
+            ns.repo = up
+            eid = f"A\\B::t#{sig_of('test', 'boom')}"
+
+            def state(**fb):
+                jdump(os.path.join(sd, "manual.json"), {eid: {"status": "fixed", "classification_override": "flaky", "fixed_by": fb}})
+                err.truncate(0)
+                cmd_classify(ns)
+                return jload(outp(ns, "backlog.json"))[eid]["status"]
+            c["classify: the merge makes it regressed"] = state(pr=7, commits={"8.2": fix[:11]}) == "regressed"
+            c["classify: a fix with no commit is counted"] = state(pr=7) == "fixed" and "1 fixed entries name no commit" in err.getvalue()
+
+            state(pr=7, commits={"8.2": fix[:11]})
+            cmd_annotate(argparse.Namespace(**vars(ns), match="B::t", all_sigs=False, status="fixed", owner=None, override=None, notes=None,
+                                            append_notes=None, board=None, cause=None, fixed_by=None, merged_at=None, fix_commit=None,
+                                            cleared="8.2=2026-11-20", why="a heap error"))
+            now = jload(os.path.join(sd, "manual.json"))[eid]
+            cmd_classify(ns)
+            c["annotate --cleared on a regressed entry: fixed again, and it stays"] = (
+                now["status"], "regressed_runs" in now, jload(outp(ns, "backlog.json"))[eid]["status"]) == ("fixed", False, "fixed")
+
+            # ---- backfill
+            git("remote", "add", "origin", up)
+            git("checkout", "-q", "8.1")
+            git("commit", "-q", "--allow-empty", "-m", "bug #9 on 8.1", "-m", "replaces #7", at="2026-11-09T12:00:00Z")
+            git("fetch", "-q", "origin")
+
+            def backfill(notes="", from_notes=False, **fb):
+                jdump(os.path.join(sd, "manual.json"), {eid: {"status": "fixed", "notes": notes, "fixed_by": fb}})
+                cmd_backfill(argparse.Namespace(**vars(ns), branches=[], remote="origin", refresh=False, from_notes=from_notes))
+                return jload(os.path.join(sd, "manual.json"))[eid].get("fixed_by", {})
+            day = "2026-11-10T09:00:00Z"
+            c["backfill: from the pull request on file, by the title, not a message on a lower branch, the other fields kept"] = backfill(
+                "fixed by #77", pr=7, merged_at=day, commits={}) == {"pr": 7, "merged_at": day, "commits": {"8.2": fix[:11]}}
+            c["backfill: a branch where nothing failed counts too"] = list(backfill(pr=9)["commits"]) == ["8.1"]
+            c["backfill: from a note on demand only"] = (backfill("fixed by #7"), backfill("fixed by #7", True).get("commits")) == ({}, {"8.2": fix[:11]})
+            c["backfill: a commit far from the merge on file is refused"] = "commits" not in backfill(pr=7, merged_at="2026-11-01")
+    finally:
+        os.environ.clear()
+        os.environ.update(old)
+        globals()["REPO"] = repo
+        apply_parser_config(cfg)
     return c
 
 
@@ -11552,8 +11808,8 @@ def main():
     a.add_argument("--merged-at", help="merge date of that PR (ISO 8601)")
     a.add_argument("--fix-commit", action="append", metavar="BRANCH=SHA",
                    help="merge commit of the fix on a branch (repeatable)")
-    a.add_argument("--cleared", metavar="BRANCH=DAY", help="failures on this branch, which the fix does not reach, are something "
-                                                           "else up to that day; needs --why; 'BRANCH=' removes it")
+    a.add_argument("--cleared", metavar="BRANCH=DAY", help="failures on this branch, which the fix does not reach or which came "
+                                                           "after it, are something else up to that day; needs --why; 'BRANCH=' removes it")
     a.add_argument("--why", help="with --cleared: what failed there, in one line")
     a.add_argument("--all-sigs", action="store_true", help="apply to every entry the regex matches")
     a.add_argument("--cause", help="cause slug of causes.json (a flaky or state-leak verdict, or a triaged CI entry); "
@@ -11609,10 +11865,11 @@ def main():
     se.add_argument("--key", help="regex on the test key")
     se.add_argument("--occurrences", type=int, default=0, metavar="N",
                     help="also print the N latest occurrences of each hit: date, branch, sha, run, job")
-    bf = sub.add_parser("backfill", help="fixed_by from 'fixed by #NNNN' notes (git log in an upstream clone)")
+    bf = sub.add_parser("backfill", help="the commit of each recorded pull request that has none (git log in an upstream clone)")
     bf.add_argument("--repo", required=True)
     bf.add_argument("--remote", default="origin")
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
+    bf.add_argument("--from-notes", action="store_true", help="also entries with no recorded fix whose notes say 'fixed by #NNNN'")
     bf.add_argument("--refresh", action="store_true")
     al = sub.add_parser("alerts", help="mass failures that may be flaky, and maintained branches that stay red: list the open ones, or close one")
     al.add_argument("--all", action="store_true", help="the closed and the ruled ones too")
