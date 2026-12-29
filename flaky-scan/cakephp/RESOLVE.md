@@ -60,3 +60,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 160576874085 | cakephp:feature/entity-state-metadata | Coding Standard & Static Analysis | [51936414422](https://github.com/cakephp/cakephp/actions/runs/51936414422) | **full log** | - | gh api ok |  |
 | 160635445129 | TomasVotruba:rector-register-applied | Coding Standard & Static Analysis | [51955074775](https://github.com/cakephp/cakephp/actions/runs/51955074775) | **full log** | - | gh api ok |  |
 | 161252931903 | cakephp:6.0-cookie-decrypt | Coding Standard & Static Analysis | [52148227860](https://github.com/cakephp/cakephp/actions/runs/52148227860) | **full log** | - | gh api ok |  |
+| 161992260086 | cakephp:prototype/controller-constructor | Coding Standard & Static Analysis | [52372556929](https://github.com/cakephp/cakephp/actions/runs/52372556929) | **full log** | - | gh api ok |  |

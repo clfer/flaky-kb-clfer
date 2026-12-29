@@ -101,3 +101,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 160976133397 | pawell67:fix/5292-move-print-titles | phpstan | [52061740503](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52061740503) | **full log** | - | gh api ok |  |
 | 160990869269 | master | phpstan | [52066392445](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52066392445) | **full log** | - | gh api ok |  |
 | 160992350776 | jinwovo:fix/5279-ceiling-floor-multiples | phpstan | [52066853595](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52066853595) | **full log** | - | gh api ok |  |
+| 161500950986 | master | PHPWin 8.5 | [52225469576](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52225469576) | **full log** | - | gh api ok |  |
+| 161679163146 | TomasVotruba:useless-comments | PHP nightly | [52280447399](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52280447399) | **full log** | - | gh api ok |  |
+| 162036906839 | TomasVotruba:assert-same-runtime-types | PHPWin 8.6 | [52385605191](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52385605191) | **full log** | - | gh api ok |  |

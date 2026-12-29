@@ -1179,5 +1179,38 @@
   "run_id": 52066853595,
   "source": "full log",
   "workflow": "main.yml"
+ },
+ {
+  "branch": "master",
+  "fetch": "gh api ok",
+  "job": "PHPWin 8.5",
+  "job_id": 161500950986,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52225469576,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "TomasVotruba:useless-comments",
+  "fetch": "gh api ok",
+  "job": "PHP nightly",
+  "job_id": 161679163146,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52280447399,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "TomasVotruba:assert-same-runtime-types",
+  "fetch": "gh api ok",
+  "job": "PHPWin 8.6",
+  "job_id": 162036906839,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52385605191,
+  "source": "full log",
+  "workflow": "main.yml"
  }
 ]

@@ -314,5 +314,16 @@
   "run_id": 51654967885,
   "source": "full log",
   "workflow": "continuous-integration.yml"
+ },
+ {
+  "branch": "hippi345:fix/issue-13459-safe-bare-repository",
+  "fetch": "gh api ok",
+  "job": "CI (7.2, locked, ubuntu-latest, false)",
+  "job_id": 162038593363,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52386100029,
+  "source": "full log",
+  "workflow": "continuous-integration.yml"
  }
 ]
