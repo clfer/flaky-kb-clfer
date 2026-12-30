@@ -2494,6 +2494,28 @@ class Git:
             self.cache[argv] = r.stdout if r.returncode == 0 else None
         return self.cache[argv]
 
+    def must(self, *argv, none=None):
+        """The output of a git command that has to work: any failure stops the script with git's message, where _out gives None.
+        `none`: the exit code that means "nothing found" (1 for grep), then "". Two failures leave the exit code alone: grep goes on
+        past a file it cannot read, and for-each-ref past a broken branch. Paths and text come as they are, whatever the
+        user's git settings."""
+        if ("must", *argv) not in self.cache:
+            r = subprocess.run(["git", "-C", self.repo, "-c", "core.quotePath=false", "-c", "color.ui=false", *argv], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", env={**os.environ, "LC_ALL": "C"})
+            silent = r"^(?:error|fatal): " if argv[0] == "grep" else r"^warning: ignoring broken ref "
+            if r.returncode not in (0, none) or re.search(silent, r.stderr, re.M):
+                sys.exit(f"{self.repo}: git {argv[0]} failed, so nothing can be said: {' '.join(r.stderr.split())[:300] or f'exit code {r.returncode}'}")
+            self.cache[("must", *argv)] = r.stdout
+        return self.cache[("must", *argv)]
+
+    def content(self, commit, path):
+        """The text of a file at `commit`, None when the commit has no such file. One it has and git cannot read stops the script
+        (a clone with --filter=blob:none, with no network)."""
+        text = self._out("show", f"{commit}:{path}")
+        if text is None and re.search(r"^\d+ blob ", self.must("ls-tree", commit, "--", path)):  # a submodule is no file
+            self.must("show", f"{commit}:{path}")
+        return text
+
     def is_ancestor(self, a, b):
         """None when it cannot be told: an unknown commit, or a "no" of a shallow clone, whose history stops short."""
         if (a, b) not in self.cache:
@@ -4773,12 +4795,13 @@ def upstream_changes(args, git, remote):
     pushed with no pull request counts. Out-of-scope branches are read too: a fix made there comes up by a merge, whose title
     says nothing; such a merge is left out when the commit it brings was read on its own branch. Not a commit that the notes of
     the entries, or the evidence of the cause, name already. A question, never a verdict: the change may have nothing to do
-    with the failure, and a fix of the product or of a helper is not seen."""
+    with the failure, and a fix of the product or of a helper is not seen. A git command that fails stops it (Git.must): an
+    error must not pass for "no change"."""
     import datetime as dt
     scan = jload(p(args, "scan.json"), {}) or {}
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     skip = tuple(scan.get("out_of_scope_branches", []))
-    there = (git._out("for-each-ref", "--format=%(refname)", f"refs/remotes/{remote}") or "").split()
+    there = git.must("for-each-ref", "--format=%(refname)", f"refs/remotes/{remote}").split()
     branches = sorted((b for b in (x.split("/", 3)[3] for x in there) if maintained.search(b)), key=lambda b: (branch_version(b), b))
     if not branches:
         sys.exit(f"upstream-changes: {args.repo} has no maintained branch of the remote {remote} (--remote)")
@@ -4805,17 +4828,18 @@ def upstream_changes(args, git, remote):
     for b in with_progress("upstream-changes: branches", branches):
         ref, defined, commits = f"{remote}/{b}", {}, []
         # one log and one grep for the whole branch: a git call an entry would take minutes
-        for block in (git._out("log", "--first-parent", "-m", "--no-renames", "--name-only", f"--since={since}T00:00:00Z", "--format=%x00%H %ct %P%n%s", ref) or "").split("\0")[1:]:
+        for block in git.must("log", "--first-parent", "-m", "--no-renames", "--name-only", f"--since={since}T00:00:00Z",
+                              "--format=%x00%H %ct %P%n%s", ref).split("\0")[1:]:
             head, title, *paths = block.split("\n")
             sha, when, *parents = head.split()
             if sha in below:
                 continue  # before the branches parted
             up = len(parents) > 1 and parents[1] in below
-            commits.append((up, sha, dt.datetime.fromtimestamp(int(when), dt.timezone.utc).date().isoformat(), title, set(paths)))
-        below.update((git._out("rev-list", "--first-parent", ref) or "").split())
+            commits.append((up, sha, parents[0] if parents else "", dt.datetime.fromtimestamp(int(when), dt.timezone.utc).date().isoformat(), title, set(paths)))
+        below.update(git.must("rev-list", "--first-parent", ref).split())
         if not commits:
             continue
-        for line in (git._out("grep", "-E", f"function ({'|'.join(names)}) *\\(", ref, "--", "*.php") or "").splitlines():
+        for line in git.must("grep", "-E", f"function ({'|'.join(names)}) *\\(", ref, "--", "*.php", none=1).splitlines():
             path, text = line[len(ref) + 1:].split(":", 1)
             for m in re.findall(r"function (\w+) *\(", text):
                 defined.setdefault(m, set()).add(path)
@@ -4825,11 +4849,12 @@ def upstream_changes(args, git, remote):
             files = {test_file(e)} & files or named or files
             if not files or len(files) > UPSTREAM_FILES_MAX:
                 continue
-            for up, sha, date, title, touched in commits:
+            for up, sha, parent, date, title, touched in commits:
                 if date < first:
                     continue
-                pairs = [(php_method(git._out("show", f"{sha}^1:{f}"), method), php_method(git._out("show", f"{sha}:{f}"), method)) for f in sorted(files & touched)]
-                gone = [php_method(git._out("show", f"{sha}^1:{g}"), method) for g in sorted(touched - files)
+                before = lambda f: php_method(git.content(parent, f), method) if parent else None  # a root commit has none
+                pairs = [(before(f), php_method(git.content(sha, f), method)) for f in sorted(files & touched)]
+                gone = [before(g) for g in sorted(touched - files)
                         if g.endswith(".php")] if any(old is None for old, _ in pairs) else []
                 if all(old == new or old is None and new in gone for old, new in pairs):  # in gone: a file that moved
                     continue
@@ -10150,6 +10175,39 @@ def selftest_upstream_changes():
             git("merge", "-q", "--no-ff", "-m", "Merge 1.x into 2.x, late", "1.x", at="2026-11-22T12:00:00Z")
             got = found(only, "P\\B::testInherited", day="2026-11-21", branch="2.x")
             c["a fix made before the first failure and merged up after it: the merge"] = "Merge 1.x into 2.x, late" in got and low[:11] not in got
+            blob = lambda rev, f: os.path.join(up, ".git", "objects", (x := git("rev-parse", f"{rev}:{f}"))[:2], x[2:])
+
+            def without(path, *a, **kw):  # what the command says when an object of the clone is missing
+                os.rename(path, path + ".away")
+                try:
+                    return "printed: " + found(*a, **kw)
+                except SystemExit as e:
+                    return str(e)
+                finally:
+                    os.rename(path + ".away", path)
+            c["an old content git cannot read: it stops, and says so"] = "git show failed, so nothing" in without(blob(f"{fix}^1", own), start)
+            c["a content of the tip git cannot read: the same"] = "git grep failed, so nothing" in without(blob("2.x", own), start)
+            tree = git("rev-parse", f"{fix}^{{tree}}")
+            c["a tree git cannot read: the same"] = "git log failed, so nothing" in without(os.path.join(up, ".git", "objects", tree[:2], tree[2:]), start)
+            broken = os.path.join(up, ".git", "refs", "remotes", "upstream", "3.x")
+            with open(broken, "w", encoding="utf-8"):
+                pass
+            try:
+                Git(up).must("for-each-ref", "refs/remotes/upstream")
+                c["a broken branch: the same"] = False
+            except SystemExit as e:
+                c["a broken branch: the same"] = "ignoring broken ref" in str(e)
+            os.remove(broken)
+            c["a grep that finds nothing is no error"] = Git(up).must("grep", "-E", "no such text", "upstream/1.x", none=1) == ""
+            c["nor is a root commit, whose tests have no version before it"] = found(start, day="2026-10-20") != ""
+            git("checkout", "-q", "1.x")
+            odd = commit("a name git would quote", "2026-11-21T12:00:00Z", {"src/\u00e9/OddTest.php": "class OddTest\n{\n    public function testOdd()\n    {\n        a();\n    }\n}\n"})
+            odd2 = commit("its fix", "2026-11-22T12:00:00Z", {"src/\u00e9/OddTest.php": "class OddTest\n{\n    public function testOdd()\n    {\n        b();\n    }\n}\n"})
+            git("config", "color.ui", "always")
+            c["a path that is not ASCII, colours always on"] = odd2[:11] in found(odd, "P\\OddTest::testOdd", day="2026-11-21")
+            git("config", "--unset", "color.ui")
+            git("checkout", "-q", "2.x")
+            c["a file that a commit does not have is no error"] = (Git(up).content(start, "src/P/None.php"), Git(up).content(start, own)[:7]) == (None, "class T")
             git("mv", own, "src/P/Moved.php")
             moved = commit("moved", "2026-11-23T13:00:00Z", {"src/P/x.php": "<?php\n"})
             c["a file that moved with the test unchanged: nothing"] = moved[:11] not in found(start)
