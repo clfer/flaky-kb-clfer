@@ -1,5 +1,5 @@
 {
- "read_on": "2026-12-29",
+ "read_on": "2026-12-30",
  "states": {
   "cig-01": "merged",
   "cmp-01": "closed",
@@ -78,7 +78,7 @@
   "fix-64": "merged",
   "fix-65": "merged",
   "fix-66": "already-fixed",
-  "fix-67": "wip",
+  "fix-67": "merged",
   "gcp-01": "open",
   "gz-01": "closed",
   "gz-02": "already-fixed",
@@ -98,7 +98,7 @@
   "pma-03": "merged",
   "pma-04": "merged",
   "pma-05": "merged",
-  "pma-06": "open",
+  "pma-06": "merged",
   "pma-07": "closed",
   "pma-07-master": "closed",
   "pma-08": "merged",
@@ -115,6 +115,7 @@
   "ux-08": "merged",
   "ux-09": "open",
   "ux-10": "open",
-  "ux-11": "merged"
+  "ux-11": "merged",
+  "ux-12": "open"
  }
 }
