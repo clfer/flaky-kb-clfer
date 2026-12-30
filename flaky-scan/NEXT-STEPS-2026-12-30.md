@@ -7,7 +7,7 @@
 | 1 | Check the first nightly scan with the new code | nothing | to do, after about 10:00 UTC |
 | 2 | Mend `upstream-changes` (done); test `scan-all` | nothing | 2.3 and 2.4 to do |
 | 3 | Symfony: alerts, regressions, a cause fixed upstream | nothing (five CI verdicts given on 2026-12-30) | done on 2026-12-30: `flaky-scan/symfony/ANALYSIS-2026-12-30.md` |
-| 4 | The three checks on the other repositories | the list of hits before any status changes; the repositories on hold | to do |
+| 4 | The other repositories: a full retrofit of five, the three checks on the 14 others | the list of hits before any status changes | to do: `RETROFIT-PLAN-2026-12-30.md` |
 | 5 | Infection: too many logs | a choice, asked since 12-27 | waits for the user |
 | 6 | Later: blind rulings, cards re-measured, porting | yes to each | late January, but for 6b |
 
@@ -53,10 +53,12 @@ As `/flaky-scan symfony/symfony` says (triage, then analysis), in a worktree.
 **Done when** `alerts` and `to_classify` are 0 for symfony/symfony, or the reply says why not. Fixes: `/flaky-next`, on the user's choice.
 
 ## 4. The three checks on the other repositories
-**Not the full study:** at most 5 fixes merged since 12-10 in any of them, against 27 in Symfony, and their cards are as old as those already studied.
+**Changed by the user (2026-12-30):** a full study of phpmyadmin, cakephp, codeigniter4, composer and debugbar, the three checks on the others, nothing on the repositories on hold: `RETROFIT-PLAN-2026-12-30.md`. This section stays the reference for how the checks are run; its list of repositories no longer holds.
+
+**Before that, not the full study:** at most 5 fixes merged since 12-10 in any of them, against 27 in Symfony, and their cards are as old as those already studied.
 
 **Which:** cakephp, codeigniter4, composer, debugbar, doctrine-extensions, google-cloud-php, guzzle, infection (last: 810 MB of cache), maker-bundle, mongodb-odm, paratest, phpmyadmin, phpspreadsheet, predis, sentry-php, ux.
-- **On hold, asked first:** livewire (28 open causes, 7 fixes with no commit) and laravel (4 and 3).
+- **On hold, left out (user, 2026-12-30):** livewire and laravel.
 - **Left out, no clone here:** ai, aws-sdk-php, phpstan-src. One open cause between them.
 
 **How.** `classify --repo` writes `regressed` into `manual.json` by itself, so first on a copy, one repository at a time:
@@ -96,6 +98,6 @@ So it is small. If a repository still gives more than 10 regressions: group them
 - **6e. Porting** `held`, `silent`, `onfile`, `upstream`, `bound` and `python` to the method: the conditions in `KNOWLEDGE.md`, key **Trials**, wait for the user's confirmation. Until then the Drupal analysis does not have them. The mending in 2.1 restarts the count of `upstream`.
 
 ## What the user decides
-1. Step 4: Laravel and Livewire too, though on hold? Suggested: yes, the checks start no fix.
+1. Step 4: decided on 2026-12-30, Laravel and Livewire are left out.
 2. Step 5: which option for Infection? Suggested: option 1.
 3. Step 6e: the porting conditions, as written or others?
