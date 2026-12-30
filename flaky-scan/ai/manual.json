@@ -6,6 +6,13 @@
   "ruled_on": "2026-12-23",
   "status": "wontfix"
  },
+ "INFRA importmap: jsDelivr CDN error#5e03a58d": {
+  "cause": "jsdelivr-refuses-runner",
+  "classification_override": "infra",
+  "notes": "2026-12-30: triage 2026-12-30: jsDelivr refuses the runner with a Cloudflare challenge page.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\AI\\Agent\\Tests\\Toolbox\\AmpToolExecutorTest::testItSettlesSiblingCallsBeforePropagatingTheToolboxException#263da791": {
   "classification_override": "real",
   "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: PR feat/amp-tool-executor: lowest-deps job resolves an amphp/amp without Amp\\Future\\awaitAll / Revolt EventLoop::createSuspension (Error in the same job, job 131618692828); deterministic constraint too low in the PR's composer.json, not timing."

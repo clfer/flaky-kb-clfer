@@ -1,0 +1,19 @@
+{
+ "jsdelivr-refuses-runner": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "4 runs, 2026-12-27..12-28, on 4 pull requests, jobs Integration / Demo and Demo (no-dev); 138 runs of ci.yaml were green on these two days",
+   "none on 2026-12-29 (30 green runs)"
+  ],
+  "fix_idea": "Try the step again after a while, or keep the vendor assets of the demo in a cache between runs",
+  "lead": "",
+  "mechanism": "The demo jobs run composer run-script auto-scripts, whose importmap:install downloads the packages from jsDelivr. The answer is HTTP 403 and an HTML page with a Cloudflare challenge (/cdn-cgi/challenge-platform/), which no command line client can pass. Which runners get it is not known: likely by their address.",
+  "ticket": "",
+  "title": "importmap:install stops: jsDelivr answers 403 with a Cloudflare challenge"
+ }
+}
