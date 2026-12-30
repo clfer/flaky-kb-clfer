@@ -4541,7 +4541,12 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#c5bfffa3": {
-  "links_searched": "2026-12-30"
+  "cause": "httpclient-headers-idle-timeout",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: triage 2026-12-30: same cause, data set 2 (a 302): fopen() failed instead of the idle timeout, Windows x86, job 162152212626.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "cause": "httpclient-headers-idle-timeout",
@@ -4749,6 +4754,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseDuringBody#cd2a78aa": {
+  "cause": "httpclient-pause-body-wall-clock",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-09-16",
@@ -4759,7 +4766,10 @@
     "title": "[Yaml] Fix the line offset handed to nested block parsers"
    }
   ],
-  "links_searched": "2026-12-30"
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: triage 2026-12-30: same cause: 0.899 s by microtime() for a pause of 1 s, Windows x86, 7.4, job 162177596675. The test still reads microtime() on 7.4.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
@@ -5419,7 +5429,12 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCallsAfterBreak#6a388573": {
-  "links_searched": "2026-12-30"
+  "cause": "httpclient-timeout-stream-margin",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: triage 2026-12-30: line 108, TimeoutException expected: the answer had arrived between the timeout of the stream and getStatusCode().",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutWithActiveConcurrentStream#ddf07ae6": {
   "classification_override": "real",
@@ -8641,7 +8656,10 @@
     "title": "Random failure of the Process tests"
    }
   ],
-  "links_searched": "2026-12-30"
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: triage 2026-12-30: watch: the child gave no output at all (0 of 2049 bytes, data set 2), PHP 8.2.0 on Windows x86, job 162412663513, 7.4, once. The test checks neither the exit code nor stderr first, so a child that died at start would look like this (php-windows-heap-init is on the same job): not proven.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testSetStreamAsInput#9f59d95f": {
   "classification_override": "flaky",
@@ -9292,6 +9310,20 @@
   ],
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Semaphore\\Tests\\Serializer\\SemaphoreKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
+  "cause": "semaphore-keynormalizer-lifetime-delta",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.1": "1bb6dddc471"
+   },
+   "merged_at": "2026-12-25T10:19:44Z",
+   "pr": 70181
+  },
+  "notes": "2026-12-30: triage 2026-12-30: failed on 2026-12-14, before #70181; found with the hidden runs.",
+  "owner": "scan-triage",
   "status": "fixed"
  },
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {

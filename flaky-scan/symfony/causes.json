@@ -410,6 +410,22 @@
   "ticket": "",
   "title": "testTimeoutOnAccess: 0.1 s timeout vs 0.3 s endpoint leaves a 0.2 s margin"
  },
+ "httpclient-timeout-stream-margin": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "likely",
+  "evidence": [
+   "run 52496187973 job 162406362318, 7.4, push, 2026-12-29, CurlHttpClientTest, Windows x86, the only failure of the component"
+  ],
+  "fix_idea": "As in pr/: a route that answers later (/timeout-header-slow), for both tests of the pair, in one fix",
+  "lead": "",
+  "mechanism": "Same margin as the cause of this name in pr/. The stream gives its timeout at 0.5 s, then getStatusCode() must throw at once (HttpClientTestCase.php:108 on 7.4). /timeout-long answers after 1 s: a process stalled for the 0.5 s between them finds the answer there, and nothing is thrown. Inferred from the code, not reproduced.",
+  "ticket": "",
+  "title": "testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCallsAfterBreak: 0.5 s timeout against a server that answers after 1 s"
+ },
  "httpkernel-kerneltest-stale-mtime": {
   "actionable": "",
   "actionable_by": "",
