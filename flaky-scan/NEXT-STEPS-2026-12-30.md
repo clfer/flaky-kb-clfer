@@ -1,12 +1,12 @@
 # Next steps after the scanner retrofit (plan, 2026-12-30)
 
-**State:** a plan, reviewed by an independent agent, which tried step 4 on 14 repositories. Done of it: 2.1 and 2.2. What came before: `flaky-scan/symfony/HANDOFF-2026-12-29.md`, "Progress". Whoever takes a step updates its line.
+**State:** a plan, reviewed by an independent agent, which tried step 4 on 14 repositories. Done of it: 2.1, 2.2, 3 and 6b. What came before: `flaky-scan/symfony/HANDOFF-2026-12-29.md`, "Progress". Whoever takes a step updates its line.
 
 | # | step | needs from the user | state |
 |---|---|---|---|
 | 1 | Check the first nightly scan with the new code | nothing | to do, after about 10:00 UTC |
 | 2 | Mend `upstream-changes` (done); test `scan-all` | nothing | 2.3 and 2.4 to do |
-| 3 | Symfony: alerts, regressions, a cause fixed upstream | the verdict on the CI card | to do |
+| 3 | Symfony: alerts, regressions, a cause fixed upstream | the verdict on five CI cards | done on 2026-12-30: `flaky-scan/symfony/ANALYSIS-2026-12-30.md` |
 | 4 | The three checks on the other repositories | the list of hits before any status changes; the repositories on hold | to do |
 | 5 | Infection: too many logs | a choice, asked since 12-27 | waits for the user |
 | 6 | Later: blind rulings, cards re-measured, porting | yes to each | late January, but for 6b |
@@ -90,7 +90,7 @@ So it is small. If a repository still gives more than 10 regressions: group them
 
 ## 6. Later
 - **6a. The six checks before a mechanism is written** (handoff, "What needs something else"): not before 6c says that the skill of 12-25 and M3 are not enough.
-- **6b. Rulings that still hide failures:** about 10 `UNATTRIBUTED` entries of symfony/symfony are `not-flaky` or bare `triaged`, up to 45 runs since. Ruled again as `wontfix`, they get a date and an alert. No code. With step 3.
+- **6b. Rulings that still hide failures (done with step 3):** about 10 `UNATTRIBUTED` entries of symfony/symfony are `not-flaky` or bare `triaged`, up to 45 runs since. Ruled again as `wontfix`, they get a date and an alert. No code. With step 3.
 - **6c. The cards re-measured:** late January, those written since 12-25 whose fix has merged, all repositories together, by the method of the handoff ("Next", step 3). Worth it from about 15 such fixes.
 - **6d. Push and pull-request failures judged together:** a trial that changes many entries. After 6c.
 - **6e. Porting** `held`, `silent`, `onfile`, `upstream`, `bound` and `python` to the method: the conditions in `KNOWLEDGE.md`, key **Trials**, wait for the user's confirmation. Until then the Drupal analysis does not have them. The mending in 2.1 restarts the count of `upstream`.
