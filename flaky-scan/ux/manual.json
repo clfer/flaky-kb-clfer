@@ -60,7 +60,10 @@
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "3.x": "ed97b93b7ee"
+   },
+   "merged_at": "2026-09-16T21:36:26+02:00",
    "pr": 3881
   },
   "links": [
@@ -95,6 +98,12 @@
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f": {
   "board": "ux-05",
   "fixed_by": {
+   "cleared": {
+    "3.x": {
+     "until": "2026-10-09",
+     "why": "run 37913009590 tested db131e421b merged into 569e0677044, a commit of 2.x (read in the log of job 113762404865): neither holds #3881; the pull request is listed under 3.x now"
+    }
+   },
    "commits": {
     "3.x": "ed97b93b7ee"
    },
@@ -261,28 +270,28 @@
  "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\LockIconsCommandTest::testForceImportFoundIcons#854d9dfa": {
   "cause": "ux-icons-live-iconify-network",
   "links_searched": "2026-12-10",
-  "notes": "external network: idle timeout on api.iconify.design, 1 occurrence (3.x dev job); gate: fail",
+  "notes": "external network: idle timeout on api.iconify.design, 1 occurrence (3.x dev job); gate: fail\n2026-12-30: read 2a2702d503c (one more icon expected) and f866b267272 (the tests join the group network, which no workflow leaves out): they still call api.iconify.design. No fix.",
   "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\LockIconsCommandTest::testImportFoundIcons#68361f58": {
   "cause": "ux-icons-live-iconify-network",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Network: TransportException 'Recv failure: Connection reset by peer' from api.iconify.design (job 105213445587); real HTTP call in the test, other jobs/commit green.",
+  "notes": "2026-12-10: triage 2026-12-10: Network: TransportException 'Recv failure: Connection reset by peer' from api.iconify.design (job 105213445587); real HTTP call in the test, other jobs/commit green.\n2026-12-30: read 2a2702d503c (one more icon expected) and f866b267272 (the tests join the group network, which no workflow leaves out): they still call api.iconify.design. No fix.",
   "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\WarmCacheCommandTest::testCanWarmCache#68361f58": {
   "cause": "ux-icons-live-iconify-network",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: WarmCacheCommandTest fetches real https://api.iconify.design: \"Recv failure: Connection reset by peer\" (job 105429820503); next commits green, no related change",
+  "notes": "2026-12-10: triage 2026-12-10: WarmCacheCommandTest fetches real https://api.iconify.design: \"Recv failure: Connection reset by peer\" (job 105429820503); next commits green, no related change\n2026-12-30: read 2a2702d503c (one more icon expected) and f866b267272 (the tests join the group network, which no workflow leaves out): they still call api.iconify.design. No fix.",
   "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Integration\\RenderIconsInTwigTest::testRenderAliasIcons#203892b9": {
   "cause": "ux-icons-live-iconify-network",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Network: 'Recv failure: Connection reset by peer' from api.iconify.design/flowbite.json during Twig render (job 105786427509); live HTTP call, other jobs of the sha pass.",
+  "notes": "2026-12-10: triage 2026-12-10: Network: 'Recv failure: Connection reset by peer' from api.iconify.design/flowbite.json during Twig render (job 105786427509); live HTTP call, other jobs of the sha pass.\n2026-12-30: read 2a2702d503c (one more icon expected) and f866b267272 (the tests join the group network, which no workflow leaves out): they still call api.iconify.design. No fix.",
   "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#263da791": {
@@ -754,7 +763,9 @@
  "Symfony\\UX\\TwigComponent\\Tests\\Unit\\DataCollector\\TwigComponentDataCollectorTest::testLateCollectWithCollectedData#7a2ef224": {
   "board": "ux-06",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "3.x": "9ed9a9118b2"
+   },
    "merged_at": "2026-10-15T21:33:11Z",
    "pr": 4108
   },
@@ -2721,7 +2732,10 @@
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (dark)#06fffb27": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "3.x": "2da39997f85"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
    "pr": 4071
   },
   "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism\n2026-12-10: analysis 2 2026-12-10: submenu x+width measured mid-animation (479.46>479); PR #4071 (cd46c041, merged 2026-10-12) awaits getAnimations().finished in this test; no failure since.",
@@ -2729,7 +2743,10 @@
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (light)#06fffb27": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "3.x": "2da39997f85"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
    "pr": 4071
   },
   "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism\n2026-12-10: analysis 2 2026-12-10: submenu x+width measured mid-animation (479.46>479); PR #4071 (cd46c041, merged 2026-10-12) awaits getAnimations().finished in this test; no failure since.",
@@ -2761,7 +2778,10 @@
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#7a15d8f1": {
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "3.x": "2da39997f85"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
    "pr": 4071
   },
   "notes": "2026-12-10: triage 2026-12-10 watch: low confidence: Toolkit dropdown-menu toBeFocused timing (focus after click, 5s timeout, job 114939909721, fails with retry); branch fix_comment_parsing touches no Toolkit file, next commit 5040ec8 passes app-toolkit. A second failure, or a passing re-run on the same sha, would decide it.\n2026-12-10: analysis 2 2026-12-10: toBeFocused after showPopover; failure on sha 4c564bb7 (10-12 17:57), PR #4071 'Fix the focus lost on open in dropdown-menu' merged 21:29 same day; no failure since.",
@@ -3101,6 +3121,12 @@
  },
  "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update#256e1e0f": {
   "fixed_by": {
+   "cleared": {
+    "3.x": {
+     "until": "2026-11-26",
+     "why": "a commit of #4366 made backslashes literal, so the pages listened to the wrong topic (read in the diff, not run): the three broadcast tests failed in its 6 jobs, and the next commit passed. The race fails at the second submit"
+    }
+   },
    "commits": {
     "3.x": "c4b69f9c"
    },
