@@ -607,7 +607,11 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testCommonTableExpressionsWithTheSamePrefix#7bfd775c": {
-  "links_searched": "2026-12-30"
+  "classification_override": "real",
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: rule D suggested, confirmed by scan-triage: engine error in every failure: missing table or column (`SQLSTATE[42P01]`)\n2026-12-30: triage 2026-12-30: the pull request 19769 (open) adds this test file, not on 5.x, and the identifier shortening it covers; PostgreSQL refuses the query built at LongIdentifiersTest.php:392 (\"missing FROM-clause entry for table second\"). The own work of the branch, not a flake.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\LongIdentifiersTest::testNamedWindowsWithTheSamePrefix#047fdac9": {
   "classification_override": "real",
