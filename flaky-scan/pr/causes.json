@@ -28,6 +28,24 @@
   "ticket": "",
   "title": "HttpClient: fopen() fails instead of the idle timeout when the test server is slow to send the first header line"
  },
+ "httpclient-pause-before-send-slow": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "guess",
+  "evidence": [
+   "jobs 137499108583 (11-23, 1.15 s), 144355434561 (12-03, 0.93 s), 161044619401 (12-27, 0.97 s), 161773596189 (12-28, 0.96 s): x86 / minimal-exts, bases 7.4, 8.2, 8.3",
+   "AsyncDecoratorTraitTest only, never NativeHttpClientTest, whose client it wraps",
+   "every one on code that holds symfony/symfony#67246 (fix-20), which took the fastest of five"
+  ],
+  "fix_idea": "Not a higher limit: before the product fix symfony/symfony#67223 each request took 1 s, which is what the test guards. Measure where the time goes first (pause, connection, server).",
+  "lead": "",
+  "mechanism": "Each request is paused 0.1 s before it is sent, and the fastest of the five must take less than 0.9 s. On Windows all five were slow. A guess: the runner gives the client or the test server too little CPU for the whole test (some 5 s), so taking the fastest of five does not help. A lead to rule out first, read in NativeResponse::select() on 7.4: when the pause ends between schedule() and select(), the request has no handle and no pause left, so select() sleeps its whole timeout (up to 1 s). It would give 1.1 s or more, so it cannot explain the three failures at 0.93 to 0.97 s.",
+  "ticket": "",
+  "title": "testPauseBeforeTheRequestIsSent: the fastest of 5 paused requests takes about 1 s"
+ },
  "httpclient-retry-delay-server-stall": {
   "actionable": "",
   "actionable_by": "",
@@ -78,10 +96,15 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "likely",
   "evidence": [
-   "job 159630957913 (2026-12-24, PR branch tui-restore-title, which is about Tui; Windows x86, PHP 8.4.1): testAWorkerStoppingMidBatchLeavesTheRestAvailable, \"Could not start the SQLite child process: Unable to prepare statement: database is locked\""
+   "job 159630957913 (2026-12-24, PR branch tui-restore-title, which is about Tui; Windows x86, PHP 8.4.1): testAWorkerStoppingMidBatchLeavesTheRestAvailable, \"Could not start the SQLite child process: Unable to prepare statement: database is locked\"",
+   "job 161338300930 (2026-12-27, pull request about the Serializer, Linux, PHP 8.5): testSetupIsIdempotent, same message, two transports in setup() at once",
+   "job 162030302273 (2026-12-28, push on 8.3, Windows x86): testAWorkerStoppingMidBatchLeavesTheRestAvailable, same message",
+   "3 failures in all, on 12-24, 12-27 and 12-28: the 6 others that the entry testSetupIsIdempotent counts, up to 11-17, were fix-02's"
   ],
   "fix_idea": "Raise the busy timeout of createTransport() to the 30 s its connector already allows the child process; first check that no test of the class asserts the 1 s.",
+  "lead": "",
   "mechanism": "createTransport() sets withBusyTimeout(1000) (AmpSqlTransportTest.php:699 on 8.3; the library default is 5000). When the second transport first uses the database, its child process enables WAL and retries for the busy timeout only (amp-sqlite3 WorkerProcess::enableWal), so a connection of the first transport that holds the lock for more than 1 s makes the start fail with \"database is locked\". Likely: the lock wait was inferred from the code and the message, the stall is not in the log.",
   "ticket": "",
   "title": "AmpSqlTransportTest: a second transport gives up after 1 s on a locked SQLite file"

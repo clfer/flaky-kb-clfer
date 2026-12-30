@@ -19,6 +19,72 @@
   "mechanism": "Unconfirmed: on the Relay adapter (Integration 8.4) the item is still a hit after TTL 1 and sleep(2); server expiry granularity or Relay's client-side cache serving the stale item.",
   "title": "RedisTagAwareRelayAdapterTest::testRefreshAfterExpires: item still a hit after sleep(2) with TTL 1"
  },
+ "ci-apt-repositories": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "60 jobs: packages.microsoft.com 29 (403), security.ubuntu.com 27 (503 or no connection), the Launchpad PPA 4 (503)"
+  ],
+  "fix_idea": "Remove the Microsoft list of the runner image before apt-get update (sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list), and add Acquire::Retries.",
+  "lead": "",
+  "mechanism": "unit-tests.yml and integration-tests.yml run apt-get update, then install. update fails as a whole when one repository of the runner image refuses: packages.microsoft.com answered 403 on 11-27 and from 12-11 to 12-19, though the job needs nothing from it. On 11-19 and 11-30, security.ubuntu.com failed on zopfli.",
+  "ticket": "",
+  "title": "apt-get fails on a package repository, and the job stops"
+ },
+ "ci-download-outages": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "push and pull requests from 2026-09-13 to 2026-12-28: composer about 68 jobs besides the corrupted zips, git 23, image pulls 22 (16 on one day of October), Chocolatey about 38 runs"
+  ],
+  "fix_idea": "Retry composer update and the clones in the workflow; the zip errors are composer writing what GitHub cut short. Chocolatey has not failed since 2026-11-29. Little to do about the rest.",
+  "lead": "",
+  "mechanism": "A step before the tests downloads something once: composer packages (HTTP 5xx, connection timeout, a truncated zip), a git clone (nst/JSONTestSuite and jsonpath-compliance-test-suite have no dist, 300 s limit), a service image, memurai by Chocolatey, the Windows PHP archives. An outage or a slow answer ends the job.",
+  "ticket": "",
+  "title": "A download fails while a job is set up: Packagist, GitHub, Docker Hub, Chocolatey"
+ },
+ "ci-localstack-unhealthy": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "likely",
+  "evidence": [
+   "18 jobs from 2026-09-24 to 2026-12-28 (7 push, 11 pull requests), Integration (8.2) and (8.4), every branch",
+   "unhealthy 20 to 29 s after docker create in the 18 logs"
+  ],
+  "fix_idea": "Give the aws service longer health options (options: --health-start-period 60s --health-retries 12), or none (--no-healthcheck) and wait for port 4566 in a step.",
+  "lead": "",
+  "mechanism": "integration-tests.yml starts localstack/localstack:3.0.2 with no health options. The runner reads its health once the other services are up; when Docker says \"unhealthy\", the job ends before any test. The log of the container stops after its version lines: it had not finished starting. Why Docker calls it unhealthy that early, with 5 retries every 10 s in the image's Dockerfile, is not explained.",
+  "ticket": "",
+  "title": "The LocalStack container is unhealthy 20 to 29 s after its creation, and the Integration job stops"
+ },
+ "ci-raw-githubusercontent-errors": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "28 push runs and 9 or more pull-request runs, almost all from 2026-12-25 to 2026-12-27",
+   "after #70250: job 161367348898 (12-27), curl --retry 5, six 503 in a row"
+  ],
+  "fix_idea": "symfony/symfony#70250 (2026-12-26) made the curl try again, but 5 attempts in a row still get 503 when the outage lasts, and composer update has no retry of its own. Keep the index in the Actions cache as a fallback, or retry the composer step.",
+  "lead": "",
+  "mechanism": "Two steps read symfony/recipes from raw.githubusercontent.com: the curl that finds the development branch, and composer update (flex index.json). An error page or a 503 ends the job before any test.",
+  "ticket": "",
+  "title": "raw.githubusercontent.com answers 503 while a job is set up"
+ },
  "clock-datepoint-two-clock-reads": {
   "board": "fix-47",
   "evidence": [
@@ -252,15 +318,20 @@
   "title": "testPauseDuringBody measures a 1 s pause with microtime(), the clients time it with hrtime()"
  },
  "httpclient-pause-max-duration-margin": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
   "board": "",
+  "confidence": "likely",
   "evidence": [
-   "job 134049654806 (sha 4977781246, PR nicolas-grekas:console-invocation-no-binary, 2026-11-17), Windows x86 minimal-exts",
-   "src/Symfony/Component/HttpClient/Tests/HttpClientTestCase.php testTransferAfterPauseCountsTowardMaxDuration (pause 1.4 vs max_duration 1.5, /timeout-long)",
-   "precedent: e2176ac623e (2026-11-16) made testPauseCountsTowardMaxDuration pause 30 s for the same reason"
+   "job 134049654806 (2026-11-17), base 2c57b79e2bf, without the fix"
   ],
-  "fix_idea": "Widen the relationship like e2176ac623e: pause far past max_duration (and make the endpoint slower than the remaining budget) so a stalled runner cannot flip the outcome.",
-  "mechanism": "The test pauses 1.4 s with max_duration 1.5 against an endpoint whose headers come after 1 s; it needs the response not to complete in the 0.1 s left after the pause. A start-up stall shifts the clock so the TransportException is not thrown ('TransportException expected').",
-  "title": "testTransferAfterPauseCountsTowardMaxDuration: 0.1 s margin between pause and max_duration"
+  "fix_idea": "Done upstream by symfony/symfony#68245.",
+  "lead": "",
+  "mechanism": "The test paused 0.8 s with max_duration 1 on /timeout-header, and expected the 0.2 s left to be too short. It failed once when the exception did not come. symfony/symfony#68245 widened the margin the same day (pause 1.4 s, max_duration 1.5, headers after 1 s).",
+  "ticket": "",
+  "title": "testTransferAfterPauseCountsTowardMaxDuration: too little margin after the pause"
  },
  "httpclient-released-contracts-margin": {
   "actionable": "",
@@ -450,6 +521,25 @@
   "ticket": "",
   "title": "MysqlStoreTest/DoctrineDbalMysqlStoreTest reuse the literal key \"foo\" whose GET_LOCK outlives the test"
  },
+ "messenger-ampsql-1s-busy-timeout": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "likely",
+  "evidence": [
+   "job 159630957913 (2026-12-24, PR branch tui-restore-title, which is about Tui; Windows x86, PHP 8.4.1): testAWorkerStoppingMidBatchLeavesTheRestAvailable, \"Could not start the SQLite child process: Unable to prepare statement: database is locked\"",
+   "job 161338300930 (2026-12-27, pull request about the Serializer, Linux, PHP 8.5): testSetupIsIdempotent, same message, two transports in setup() at once",
+   "job 162030302273 (2026-12-28, push on 8.3, Windows x86): testAWorkerStoppingMidBatchLeavesTheRestAvailable, same message",
+   "3 failures in all, on 12-24, 12-27 and 12-28: the 6 others that the entry testSetupIsIdempotent counts, up to 11-17, were fix-02's"
+  ],
+  "fix_idea": "Raise the busy timeout of createTransport() to the 30 s its connector already allows the child process; first check that no test of the class asserts the 1 s.",
+  "lead": "",
+  "mechanism": "createTransport() sets withBusyTimeout(1000) (AmpSqlTransportTest.php:699 on 8.3; the library default is 5000). When the second transport first uses the database, its child process enables WAL and retries for the busy timeout only (amp-sqlite3 WorkerProcess::enableWal), so a connection of the first transport that holds the lock for more than 1 s makes the start fail with \"database is locked\". Likely: the lock wait was inferred from the code and the message, the stall is not in the log.",
+  "ticket": "",
+  "title": "AmpSqlTransportTest: a second transport gives up after 1 s on a locked SQLite file"
+ },
  "messenger-ampsql-listing-leftover-rows": {
   "actionable": "",
   "actionable_by": "",
@@ -539,6 +629,24 @@
   "mechanism": "GnuPG nvc_set_private_key (common/name-value.c) collapses whitespace inside quoted strings: when the random salt/nonce of the key gpg-agent re-protects at import prints as a quoted string with a space after a space or parenthesis, it reads back 1 byte short and agent_unprotect returns CORRUPTED_PROTECTION (~5.6e-5 per key); sign (PgpProcess) and decrypt (test helper) paths",
   "ticket": "",
   "title": "Mime PGP tests: gpg 'Corrupted protection' on the first use of a key imported without --batch"
+ },
+ "php-windows-heap-init": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "37 jobs in December 2026 (15 push, 22 pull requests), all x86 / minimal-exts / lowest-php",
+   "entries of this message by base branch: 41 on 7.4, 2 on 6.4, none on 8.1 to 8.3, whose jobs use PHP 8.4.1",
+   "php-src issue 9650 has the same message and the same platform; NEWS of PHP 8.2.1 names the fix"
+  ],
+  "fix_idea": "Put a PHP 8.2 of 8.2.1 or later in symfony-tools/binary-utils (its release v0.1 has 8.2.0 only) and use it in windows.yml of 7.4. The job is named \"lowest-php\": 8.2.1 would still be the lowest without the bug. The same change may cure win-x86-php820-opcache-corruption, another defect of 8.2.0 on the same job.",
+  "lead": "",
+  "mechanism": "PHP bug GH-9650 (32-bit Windows, a race in the aligned allocation of the first 2 MB), fixed in PHP 8.2.1 (\"Fixed bug GH-9650\", 2023-01-05). The Windows jobs of 7.4 install php-8.2.0-Win32-vs16-x86.zip, those of 6.4 php-8.1.0. A php process that hits it prints one line and exits: a test in a separate process fails, or a whole component is KO with no test named. Error 0x1e7 is ERROR_INVALID_ADDRESS, not a lack of memory, as the earlier notes said.",
+  "ticket": "",
+  "title": "PHP 8.2.0 on Windows x86 sometimes fails to start: \"Can't initialize heap\""
  },
  "phpunit-sourcemap-nested-vendor-race": {
   "actionable": "",

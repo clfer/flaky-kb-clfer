@@ -1202,7 +1202,8 @@
   "cause": "psrhttp-response-age-second-boundary",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Response::getAge() uses time(): the two assertEquals(getAge()) calls straddle a second boundary (1 vs 0), wall-clock race on Windows x86 (job 138518613723); PR touches DI only",
+  "notes": "2026-12-10: triage 2026-12-10: Response::getAge() uses time(): the two assertEquals(getAge()) calls straddle a second boundary (1 vs 0), wall-clock race on Windows x86 (job 138518613723); PR touches DI only\n2026-12-30: triage 2026-12-30: read d3f3dc23fe2: assertEquals becomes assertSame, not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Bridge\\Twig\\Tests\\AppVariableTest::testGetFlashes#40753d97": {
@@ -6398,7 +6399,11 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own new Tui HTML package (phcorp:tui-html-css-pr): Windows/low-deps jobs fail 1-3 of its own new tests on many consecutive commits (d2ce710, fe9f535, 1cd3637, da61a0f), a different test each time as the code was reworked."
  },
  "Symfony\\Component\\HtmlSanitizer\\Tests\\HtmlSanitizerAllTest::testSanitizeBody#9388e36c": {
-  "links_searched": "2026-12-29"
+  "classification_override": "real",
+  "links_searched": "2026-12-29",
+  "notes": "2026-12-30: triage 2026-12-30: masterminds/html5 2.15, released that day, changed the result; the tests were adapted by 06399ce91b5 (7.4, 2026-12-28)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureAllowsOutOfOrderResponseConsumption#854d9dfa": {
   "links": [
@@ -6681,7 +6686,8 @@
    }
   ],
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: AmpHttpClient tests fail in unit low-deps of d574b85 (Amp weakClosure callback: Call to undefined method class@anonymous, job 127310700179) while the PR only touches Tui; next commit 7693e12 green on the same HttpClient code",
+  "notes": "2026-12-10: triage 2026-12-10: AmpHttpClient tests fail in unit low-deps of d574b85 (Amp weakClosure callback: Call to undefined method class@anonymous, job 127310700179) while the PR only touches Tui; next commit 7693e12 green on the same HttpClient code\n2026-12-30: triage 2026-12-30: read 039017e8635: only the port of the test server, not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDnsFailure#c38afc13": {
@@ -6870,7 +6876,8 @@
    }
   ],
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: AmpHttpClient tests fail in unit low-deps of d574b85 (Amp weakClosure callback: Call to undefined method class@anonymous, job 127310700179) while the PR only touches Tui; next commit 7693e12 green on the same HttpClient code",
+  "notes": "2026-12-10: triage 2026-12-10: AmpHttpClient tests fail in unit low-deps of d574b85 (Amp weakClosure callback: Call to undefined method class@anonymous, job 127310700179) while the PR only touches Tui; next commit 7693e12 green on the same HttpClient code\n2026-12-30: triage 2026-12-30: read 039017e8635: only the port of the test server, not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testMaxConnectDuration#8f0a617e": {
@@ -7609,6 +7616,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
   "cause": "httpclient-amp-windows-loop-stalls",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -7636,8 +7650,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-amp-windows-loop-stalls as in symfony; 73 hits on 63 branches, all Windows x86 minimal-exts lowest-php (8.2:41, 8.3:30, 8.1:2), last 12-14",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-amp-windows-loop-stalls as in symfony; 73 hits on 63 branches, all Windows x86 minimal-exts lowest-php (8.2:41, 8.3:30, 8.1:2), last 12-14\n2026-12-30: triage 2026-12-30: fixed by #69339, as in symfony/: every failure is on code without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#4d1d6988": {
   "links": [
@@ -7670,6 +7685,13 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "cause": "httpclient-amp-windows-loop-stalls",
+  "fixed_by": {
+   "commits": {
+    "7.4": "62eaca854fb"
+   },
+   "merged_at": "2026-12-14T12:10:36Z",
+   "pr": 69339
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -7697,8 +7719,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-amp-windows-loop-stalls as in symfony; 1 hit 09-08 Windows x86 minimal-exts (Idle timeout on timeout-header)",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-amp-windows-loop-stalls as in symfony; 1 hit 09-08 Windows x86 minimal-exts (Idle timeout on timeout-header)\n2026-12-30: triage 2026-12-30: fixed by #69339, as in symfony/: every failure is on code without it",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStream#263da791": {
   "links": [
@@ -7741,7 +7764,11 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCallsAfterBreak#2a89d83a": {
-  "links_searched": "2026-12-29"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-29",
+  "notes": "2026-12-30: triage 2026-12-30: watch: one failure (job 162053588206), 0.489 s for a limit of 0.4 where almost nothing is expected. Close to a whole new 0.5 s timeout, what the test guards against, or a stall: one failure does not tell",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#06f63396": {
   "links": [
@@ -7890,11 +7917,19 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#c5bfffa3": {
+  "cause": "httpclient-headers-idle-timeout",
+  "classification_override": "flaky",
+  "notes": "2026-12-30: triage 2026-12-30: the same failure as #eaeaf1e1; the message changed with symfony/symfony#68884, which hides the token of the URL",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: watch, as symfony Native sibling: \"HTTP request failed!\" instead of the idle timeout; jobs 150963515748 (12-13), 151729157927 (12-14), 8.3 Windows x86\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch, as symfony Native sibling: \"HTTP request failed!\" instead of the idle timeout; jobs 150963515748 (12-13), 151729157927 (12-14), 8.3 Windows x86\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#6b46b849": {
@@ -8033,14 +8068,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
-  "board": "fix-20",
-  "fixed_by": {
-   "commits": {
-    "7.4": "6cb52daed"
-   },
-   "merged_at": "2026-10-21T05:28:04Z",
-   "pr": 67246
-  },
+  "cause": "httpclient-pause-before-send-slow",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-10-20",
@@ -8052,14 +8081,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-29: retrofit: failed again on code that holds #67246, read in the log line \"Merge <head> into <base>\": jobs 137499108583 (11-23), 144355434561 (12-03), 161044619401 (12-27), 161773596189 (12-28), Windows x86 minimal-exts. The fastest of 5 requests took 0.93 to 1.15 s, limit 0.9 s: all five were slow, close to the 1 s of each request before the product fix #67223. A delay left in the product is possible, not checked: do not just raise the limit",
-  "regressed_runs": [
-   45116074884,
-   47135237268,
-   52083223431,
-   52308725958
-  ],
-  "status": "regressed"
+  "notes": "2026-12-29: retrofit: failed again on code that holds #67246, read in the log line \"Merge <head> into <base>\": jobs 137499108583 (11-23), 144355434561 (12-03), 161044619401 (12-27), 161773596189 (12-28), Windows x86 minimal-exts. The fastest of 5 requests took 0.93 to 1.15 s, limit 0.9 s: all five were slow, close to the 1 s of each request before the product fix #67223. A delay left in the product is possible, not checked: do not just raise the limit\n2026-12-30: triage 2026-12-30: #67246 (fix-20, 7.4=6cb52daed, 2026-10-21) did not hold: 4 failures since. New cause; the record of the first fix is taken off",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseCountsTowardMaxDuration#2a89d83a": {
   "classification_override": "flaky",
@@ -8455,6 +8479,13 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTransferAfterPauseCountsTowardMaxDuration#101a06bf": {
   "cause": "httpclient-pause-max-duration-margin",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "6.4": "12814e74077"
+   },
+   "merged_at": "2026-11-17T17:42:25+01:00",
+   "pr": 68245
+  },
   "links": [
    {
     "date": "2026-11-17",
@@ -8466,8 +8497,9 @@
    }
   ],
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient timing test (max duration after pause, KNOWLEDGE Windows HttpClient contention), job 134049654806; PR touches Console only, other jobs green",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient timing test (max duration after pause, KNOWLEDGE Windows HttpClient contention), job 134049654806; PR touches Console only, other jobs green\n2026-12-30: triage 2026-12-30: fixed upstream by #68245, the day of this failure; the failing run did not hold it (merge base 2c57b79e2bf)",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testUncheckedTimeoutThrows#06f63396": {
   "links": [
@@ -8996,7 +9028,7 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "links_searched": "2026-12-15",
-  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout"
+  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testNoticeWhileSendingTheRequestIsATransportError#9b1a2f9d": {
   "classification_override": "real",
@@ -9055,7 +9087,8 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryWithDnsIssue#9388e36c": {
-  "links_searched": "2026-12-09"
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-30: triage 2026-12-30: read 280a9ac70c6: on 8.3 it puts the test in the group \"network\"; 8.2, where it failed, is unchanged, so not the fix"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\BinaryFileResponseTest::testDeleteFileAfterSendIsIgnoredWithXSendfile#6ddb4220": {
   "classification_override": "real",
@@ -9565,6 +9598,12 @@
   "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestAttributeValueResolverTest::testFractionalAndOutOfRangeIntBecomes404#15397bd7": {
+  "classification_override": "real",
+  "notes": "2026-12-30: triage 2026-12-30: the branch's own work: it changes this feature, and the test failed nowhere else",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testMapRequestPayloadDoesNotGiveUploadedFilesToPropertiesNotTypedForFiles#7c06f64a": {
   "classification_override": "real",
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69155 changes RequestPayloadValueResolver(+Test), adds UploadedFileDenormalizer; the new tests need PhpStanExtractor and phpdocumentor/type-resolver is absent in the deps jobs 148947165920, 148947166271",
@@ -9807,8 +9846,16 @@
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "6.4": "1ccbe6b25b0"
+   },
+   "merged_at": "2026-10-18T15:35:00+02:00",
+   "pr": 67120
+  },
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate\n2026-12-10: re-scan triage 2026-12-10: second boundary, single hit 2026-10-02 predates the upstream fix 22b9348a5 (2026-10-18), as decided in symfony/",
+  "owner": "scan-triage",
   "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\SubRequestHandlerTest::testUntrustedHeadersAreRemoved#c070a267": {
@@ -10674,6 +10721,12 @@
   "owner": "symfony-triage",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Mailer\\Bridge\\Mailway\\Tests\\Transport\\MailwayHttpTransportTest::testOptionHeadersCoveredByADkimSignatureStayInTheMessage#82cf97fe": {
+  "classification_override": "real",
+  "notes": "2026-12-30: triage 2026-12-30: the branch's own work: it changes this feature, and the test failed nowhere else",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Mailer\\Bridge\\Resend\\Tests\\Transport\\ResendApiTransportTest::testSendQuotesTheNamesOfAddresses#263da791": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR's own fix (resend-quote-addresses): low-deps job fails (backslash quoting in names, job 145628435439) and next commit 9a81e8 failed too; deterministic."
@@ -10900,6 +10953,13 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery#263da791": {
+  "fixed_by": {
+   "commits": {
+    "8.2": "8561829cd53"
+   },
+   "merged_at": "2026-10-04T16:51:36+02:00",
+   "pr": 66613
+  },
   "links": [
    {
     "date": "2026-10-04",
@@ -10912,6 +10972,7 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "coordinator 2026-12-02: already fixed upstream by 16b341382 (2026-10-04); last PR occurrence 10-04; skipped",
+  "owner": "scan-triage",
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testKeepaliveExtendsClaim#263da791": {
@@ -10965,14 +11026,8 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent#ed00ea84": {
-  "board": "fix-02",
-  "fixed_by": {
-   "commits": {
-    "8.2": "37f89e19d"
-   },
-   "merged_at": "2026-11-23T10:37:00Z",
-   "pr": 68320
-  },
+  "cause": "messenger-ampsql-1s-busy-timeout",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-22",
@@ -10984,11 +11039,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending\n2026-12-28: triage 2026-12-28: back after #68320 (which skips on Windows only): job 161338300930, unit (8.5) on Linux, 8.3 base, PR that changes the Serializer only. Caused by \"Could not start the SQLite child process: database is locked\" while two transports run setup() at once. One hit; mechanism not read further, no new cause",
-  "regressed_runs": [
-   52174850654
-  ],
-  "status": "regressed"
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending\n2026-12-28: triage 2026-12-28: back after #68320 (which skips on Windows only): job 161338300930, unit (8.5) on Linux, 8.3 base, PR that changes the Serializer only. Caused by \"Could not start the SQLite child process: database is locked\" while two transports run setup() at once. One hit; mechanism not read further, no new cause\n2026-12-30: triage 2026-12-30: the failure of 12-27 is another cause than fix-02 (#68320, 8.2=37f89e19d, 2026-11-23, which skips on Windows): SQLite locked at the start of the second transport. The record of fix-02 is taken off; the failures up to 11-17 were its own",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAConsumingTransportPublishesWhileTheBrokerPushesDeliveries#55b7212b": {
   "cause": "messenger-amqp-prefetch-batch-1ms",
@@ -12956,6 +13009,12 @@
   "owner": "symfony-triage",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Scheduler\\Tests\\Trigger\\PeriodicalTriggerTest::testConstructor#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-30: triage 2026-12-30: the branch's own work: it changes this feature, and the test failed nowhere else",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Scheduler\\Tests\\Trigger\\PeriodicalTriggerTest::testRelativeDatesAreResolvedWithTheClock#331d70a5": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 13 consecutive runs)",
@@ -13070,6 +13129,12 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Response Date header compared by assertEquals differs by 1 s (17:08:43 vs 17:08:42): second-boundary wall-clock race on Windows x86 (job 111250193469); PR touches serializer pass\n2026-12-10: analysis 2026-12-10 no cause: no Date header assertion at 8.2 head; test rewritten, hit 10-03\n2026-12-10: analysis 2 2026-12-10: Date header differing by 1 s in assertEquals of redirect responses (attempt 2 also failed). #66611 (merged 2026-10-04, the day after the hit) compares target URLs; none since.",
   "status": "fixed"
+ },
+ "Symfony\\Component\\Security\\Http\\Tests\\Authenticator\\Oidc\\OidcTokenRefresherTest::testAnExpiredEntryIsIgnored#ff17c858": {
+  "classification_override": "real",
+  "notes": "2026-12-30: triage 2026-12-30: the branch's own work: it changes this feature, and the test failed nowhere else",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\LoginLink\\LoginLinkNotificationTest::testCustomContentAndSubjectAreNotTranslated#629eefbd": {
   "classification_override": "real",
@@ -13922,8 +13987,16 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl#208314a1": {
+  "fixed_by": {
+   "commits": {
+    "7.4": "854135f7367"
+   },
+   "merged_at": "2026-10-26T07:52:29+01:00",
+   "pr": 67506
+  },
   "links_searched": "2026-12-09",
   "notes": "coordinator 2026-12-02: live example.com, fixed upstream by 35bbda97f (2026-10-25); last PR hit 10-26 (head predates); skipped",
+  "owner": "scan-triage",
   "status": "fixed"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
@@ -14329,68 +14402,94 @@
   "status": "wontfix"
  },
  "UNATTRIBUTED Integration (8.2)#40b9188f": {
-  "notes": "2026-12-03: PHP fatals + TypeInfo StringTypeResolver failure, mixed PRs; not attributable to a test",
-  "status": "triaged"
+  "notes": "2026-12-03: PHP fatals + TypeInfo StringTypeResolver failure, mixed PRs; not attributable to a test\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED Integration (8.4)#40b9188f": {
-  "notes": "2026-12-03: mostly docker/kmip container + apt infra; rest PR fatals (Cannot redeclare); no test attributable",
-  "ruled_on": "2026-12-03",
+  "notes": "2026-12-03: mostly docker/kmip container + apt infra; rest PR fatals (Cannot redeclare); no test attributable\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.1)#40b9188f": {
-  "notes": "2026-12-03: single PR: PHP fatal Declaration of ... must be compatible (own breakage)",
-  "status": "not-flaky"
+  "notes": "2026-12-03: single PR: PHP fatal Declaration of ... must be compatible (own breakage)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2)#40b9188f": {
-  "notes": "2026-12-03: PR own breakage: PHP parse error/fatals, one branch each",
-  "status": "not-flaky"
+  "notes": "2026-12-03: PR own breakage: PHP parse error/fatals, one branch each\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2, low-deps)#40b9188f": {
-  "notes": "2026-12-03: only deprecation-notice summary left, failing test not in log",
-  "status": "triaged"
+  "notes": "2026-12-03: only deprecation-notice summary left, failing test not in log\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)#40b9188f": {
-  "notes": "2026-12-03: git clone of symfony/form failed (infra) or OK-with-issues summary; not attributable",
-  "status": "triaged"
+  "notes": "2026-12-03: git clone of symfony/form failed (infra) or OK-with-issues summary; not attributable\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.3)#40b9188f": {
-  "notes": "2026-12-03: jq parse error / GH API step failure (infra)",
-  "ruled_on": "2026-12-03",
+  "notes": "2026-12-03: jq parse error / GH API step failure (infra)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4)#40b9188f": {
-  "notes": "2026-12-03: PR own breakage: PHP parse error and Cannot redeclare function (gc_collect_cycles) fatals; plus some apt/api.github.com infra",
-  "status": "not-flaky"
+  "notes": "2026-12-03: PR own breakage: PHP parse error and Cannot redeclare function (gc_collect_cycles) fatals; plus some apt/api.github.com infra\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4, high-deps)#40b9188f": {
-  "notes": "2026-12-03: apt 503 (zopfli etc.) and api.github.com download infra failures",
-  "ruled_on": "2026-12-03",
+  "notes": "2026-12-03: apt 503 (zopfli etc.) and api.github.com download infra failures\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4, low-deps)#40b9188f": {
-  "notes": "2026-12-03: KO <component> annotations / OK-but-issues runs with no test name; not attributable",
-  "status": "triaged"
+  "notes": "2026-12-03: KO <component> annotations / OK-but-issues runs with no test name; not attributable\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.5)#40b9188f": {
-  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable",
-  "status": "triaged"
+  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.6)#40b9188f": {
-  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable",
-  "status": "triaged"
+  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.7)#40b9188f": {
-  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable",
-  "status": "triaged"
+  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {
-  "notes": "2026-12-03: Windows runner: chocolatey install / runner infra failures",
-  "ruled_on": "2026-12-03",
+  "notes": "2026-12-03: Windows runner: chocolatey install / runner infra failures\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED x86 / minimal-exts / lowest-php#40b9188f": {
-  "notes": "2026-12-03: Windows x86 OK-but-issues / KO only, test name not in log",
-  "status": "triaged"
+  "notes": "2026-12-03: Windows x86 OK-but-issues / KO only, test name not in log\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "src/Symfony/Bridge/Doctrine/Form/DoctrineOrmTypeGuesser.php:177#521862c5": {
   "classification_override": "real",
@@ -14709,6 +14808,12 @@
  "src/Symfony/Component/Mailer/Bridge/Amazon/Tests/Transport/SesHttpAsyncAwsTransportTest.php:125#a5361c34": {
   "classification_override": "real",
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66086 (SES tenant, merged 2026-09-18) changes these tests and transports; low-deps job 104374566441: Undefined array key TenantName; PR branch only",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Mailer/Bridge/Mailway/Tests/Transport/MailwayHttpTransportTest.php:211#020b2f50": {
+  "classification_override": "real",
+  "notes": "2026-12-30: triage 2026-12-30: the branch's own work: it changes this feature, and the test failed nowhere else",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "src/Symfony/Component/Mailer/Tests/Transport/phpt/sendmail_without_proc_open.phpt#972074b4": {

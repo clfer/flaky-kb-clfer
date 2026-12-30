@@ -46,6 +46,13 @@
  },
  "FATAL src/Symfony/Bridge/Twig/Extension/CsrfExtension.php#3b267dd1": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T11:02:52+01:00",
+   "pr": 68270
+  },
   "links": [
    {
     "date": "2026-11-19",
@@ -57,6 +64,7 @@
    }
   ],
   "notes": "reclassified: empty parent name (\"cannot extend final class  on line 21\") = same PHP 8.2.0 opcache class-table corruption as #68270, same job (Windows 7.4 all-extensions); not a dependency change",
+  "owner": "scan-triage",
   "status": "fixed"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php#1e9599da": {
@@ -533,15 +541,66 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: CI card win-x86-php820-opcache-corruption; \"cannot extend final class  \" (empty name) at EmailValidator.php:27 class line, 2026-10-25 before #68270",
   "status": "triaged"
  },
+ "INFRA PHP on Windows x86: heap not initialized (php-src GH-9650)#5e03a58d": {
+  "cause": "php-windows-heap-init",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA PowerShell: a download of the Windows setup failed#5e03a58d": {
+  "cause": "ci-download-outages",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA apt: a package repository refused or failed#5e03a58d": {
+  "cause": "ci-apt-repositories",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA chocolatey: memurai not installed#5e03a58d": {
+  "cause": "ci-download-outages",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA composer: Packagist or GitHub download failed#5e03a58d": {
+  "cause": "ci-download-outages",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "INFRA composer: corrupted (0-byte) dist download#5e03a58d": {
+  "cause": "ci-download-outages",
   "notes": "CI infra: GitHub zipball returned 0 bytes (psr/event-dispatcher, symfony/property-access, psr/log); composer aborts; not a test, nothing to fix in Symfony",
-  "ruled_on": "2026-11-27",
-  "status": "wontfix"
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA composer: corrupted dist download (not a valid zip archive)#5e03a58d": {
+  "cause": "ci-download-outages",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "INFRA composer: packagist network timeout#5e03a58d": {
   "notes": "CI infra: repo.packagist.org port 443 timeout (curl 28) during composer update of Notifier/Bridge/JoliNotif; not a test",
   "ruled_on": "2026-11-27",
   "status": "wontfix"
+ },
+ "INFRA docker: image pull failed#5e03a58d": {
+  "cause": "ci-download-outages",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA docker: the LocalStack container is unhealthy at start#5e03a58d": {
+  "cause": "ci-localstack-unhealthy",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA git: clone from GitHub failed#5e03a58d": {
+  "cause": "ci-download-outages",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "INFRA raw.githubusercontent.com: error page instead of a file#5e03a58d": {
+  "cause": "ci-raw-githubusercontent-errors",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "PHPUNIT-ERROR ?#4042f5e5": {
   "cause": "phpunit-sourcemap-nested-vendor-race",
@@ -750,7 +809,8 @@
   "cause": "psrhttp-response-age-second-boundary",
   "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: push 8.1 hit, \"1 matches expected 0\", same as the cause",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: push 8.1 hit, \"1 matches expected 0\", same as the cause\n2026-12-30: triage 2026-12-30: read d3f3dc23fe2: assertEquals becomes assertSame, not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
@@ -4484,7 +4544,8 @@
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-28",
-  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout",
+  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
@@ -5105,8 +5166,15 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testRelativeRedirectToGetDropsCredentialsOnOtherOrigins#9388e36c": {
   "classification_override": "real",
+  "fixed_by": {
+   "commits": {
+    "5.4": "5ce5c9cac30"
+   },
+   "merged_at": "2026-11-12T15:33:25+01:00",
+   "pr": 68119
+  },
   "notes": "real: every Windows job on all branches 2026-11-12 (libcurl on Windows reports the user info); fixed by ed846fe1fc1 \"Fix testing redirects with user info on libcurl < 8.23\" (6.4, 2026-11-12 12:44+01:00); not seen after 11-12",
-  "owner": "scan",
+  "owner": "scan-triage",
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#04e5a358": {
@@ -5193,7 +5261,7 @@
    }
   ],
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: scan triage 2026-12-23: Windows x86, 1.379 s for a 1.0 s bound; single failure\n2026-12-24: watch: fixer triage 2026-12-24, no fix started: user decision, wait for a repeat. Failing SHA 002c9b9163 has the 2 s endpoint of #68514 plus #69339 and #69696, none of which covers this Curl test (its tag of #68316 went with #68514). The 5 PR hits in pr/ predate #68514. On a repeat, consider CurlHttpClientTest::testTimeoutOnInitialize with it: same bound, 2 PR hits after #68514 (jobs 151950501593, 152680091040), now wontfix. Mechanism not reproduced for Curl.",
+  "notes": "2026-12-23: scan triage 2026-12-23: Windows x86, 1.379 s for a 1.0 s bound; single failure\n2026-12-24: watch: fixer triage 2026-12-24, no fix started: user decision, wait for a repeat. Failing SHA 002c9b9163 has the 2 s endpoint of #68514 plus #69339 and #69696, none of which covers this Curl test (its tag of #68316 went with #68514). The 5 PR hits in pr/ predate #68514. On a repeat, consider CurlHttpClientTest::testTimeoutOnInitialize with it: same bound, 2 PR hits after #68514 (jobs 151950501593, 152680091040), now wontfix. Mechanism not reproduced for Curl.\n2026-12-30: triage 2026-12-30: read 092240262d0: it skips the timeout tests when the test server lacks a route, not the fix",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -5437,7 +5505,8 @@
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: data set #3 (100 Continue reply) got \"HTTP request failed!\" instead of the 0.5 s idle timeout; respond-and-close server likely closed first on a stalled Windows runner; one occurrence\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: data set #3 (100 Continue reply) got \"HTTP request failed!\" instead of the 0.5 s idle timeout; respond-and-close server likely closed first on a stalled Windows runner; one occurrence\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
@@ -5483,7 +5552,8 @@
   "cause": "httpclient-retry-dns-real-resolver",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: single hit 10-10; watch\n2026-12-10: analysis 2 2026-12-10: Real resolver message asserted: got \"dns_get_record(): A temporary server error occurred.\" (10-10, 8.2 unit 8.5) and \"DNS Query failed\" (10-07 PR Windows) instead of \"Could not resolve host\".",
+  "notes": "2026-12-04: symfony coordinator classify: single hit 10-10; watch\n2026-12-10: analysis 2 2026-12-10: Real resolver message asserted: got \"dns_get_record(): A temporary server error occurred.\" (10-10, 8.2 unit 8.5) and \"DNS Query failed\" (10-07 PR Windows) instead of \"Could not resolve host\".\n2026-12-30: triage 2026-12-30: read 280a9ac70c6: on 8.3 it puts the test in the group \"network\"; 8.2, where it failed, is unchanged, so not the fix",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\File\\UploadedFileTest::testGetMaxFilesizeWithUnlimitedSettings#b3d4e433": {
@@ -6756,7 +6826,12 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testAWorkerStoppingMidBatchLeavesTheRestAvailable#ed00ea84": {
-  "links_searched": "2026-12-29"
+  "cause": "messenger-ampsql-1s-busy-timeout",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-29",
+  "notes": "2026-12-30: triage 2026-12-30: job 162030302273: \"Could not start the SQLite child process: database is locked\", as job 159630957913 of a pull request",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
   "board": "fix-29",
@@ -8741,8 +8816,15 @@
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#98f162cf": {
   "classification_override": "real",
+  "fixed_by": {
+   "commits": {
+    "8.2": "3ae9d83f793"
+   },
+   "merged_at": "2026-11-16T13:01:53+01:00",
+   "pr": 68207
+  },
   "notes": "real: 8.2 low-deps after d3331e369e6 (TypeInfo resolves conditional PHPDoc types); test fixed by bdfe38b4267 (2026-11-16 12:50+01:00, reached 8.2 with 4107c1eb622); both failing SHAs predate it",
-  "owner": "scan",
+  "owner": "scan-triage",
   "status": "fixed"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeIsRefusedUntilTheLatestRetryAfter#6a3b58e7": {
@@ -9819,31 +9901,27 @@
   "status": "wontfix"
  },
  "UNATTRIBUTED Integration (8.2)#40b9188f": {
-  "notes": "2026-12-03: resolve: 108797631661 infra (localstack/localstack:3.0.2 container failed to start); 109341621854 and 109400196965 PHP Fatal RelayClusterProxy::expireat() declaration incompatible with Relay\\Cluster (real, branch 7.4)",
-  "status": "triaged"
+  "notes": "2026-12-03: resolve: 108797631661 infra (localstack/localstack:3.0.2 container failed to start); 109341621854 and 109400196965 PHP Fatal RelayClusterProxy::expireat() declaration incompatible with Relay\\Cluster (real, branch 7.4)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
  },
  "UNATTRIBUTED Integration (8.4)#40b9188f": {
-  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
-  "owner": "scan",
-  "ruled_on": "2026-11-27",
+  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2)#40b9188f": {
-  "notes": "2026-11-01..10 scan: failing test not visible in the 5000-line tail",
-  "owner": "scan",
-  "ruled_on": "2026-11-28",
+  "notes": "2026-11-01..10 scan: failing test not visible in the 5000-line tail\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.2, low-deps)#40b9188f": {
   "notes": "2026-11-01..10 scan: failing test not visible in the 5000-line tail",
   "owner": "scan",
   "ruled_on": "2026-11-28",
-  "status": "wontfix"
- },
- "UNATTRIBUTED unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)#40b9188f": {
-  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
-  "owner": "scan",
-  "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.3)#40b9188f": {
@@ -9853,21 +9931,21 @@
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4)#40b9188f": {
-  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
-  "owner": "scan",
-  "ruled_on": "2026-11-27",
+  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4, high-deps)#40b9188f": {
-  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
-  "owner": "scan",
-  "ruled_on": "2026-11-27",
+  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.4, low-deps)#40b9188f": {
-  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
-  "owner": "scan",
-  "ruled_on": "2026-11-27",
+  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.5)#40b9188f": {
@@ -9889,15 +9967,15 @@
   "status": "wontfix"
  },
  "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {
-  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
-  "owner": "scan",
-  "ruled_on": "2026-11-27",
+  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "UNATTRIBUTED x86 / minimal-exts / lowest-php#40b9188f": {
-  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
-  "owner": "scan",
-  "ruled_on": "2026-11-27",
+  "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)\n2026-12-30: triage 2026-12-30: every job with a log at hand was read (4 have none in symfony/, 8 in pr/): what is left are breaks of a day (php-code-coverage against php-parser on 12-03 and 12-04, the return types of Dotenv on 12-09) or of the pull request itself (syntax errors, missing types, its own component). The downloads, the containers and the PHP start-up failures have their own INFRA entries now",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  },
  "src/Symfony/Component/Console/Tests/phpt/single_application/default.phpt#972074b4": {

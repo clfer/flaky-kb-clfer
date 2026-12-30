@@ -5,6 +5,7 @@
  ],
  "note": "pull_request: only 11 failed Windows runs sampled (2026-11-25..27), all UrlSanitizer; push is the full scan; events push only since 2026-12-15 (pull_request runs are scanned in pr/); 2026-11-01..10 re-scan: push runs listed from 2026-11-01T17:05Z, 5.4 runs skipped (out of scope), 1 run with expired logs (41338801849)",
  "known_breakages": [
+  {"message": "Can't initialize heap: \\[0x", "kind": "infra", "label": "PHP on Windows x86: heap not initialized (php-src GH-9650)"},
   {
    "message": "^ParseError: syntax error, unexpected token \"->\"$",
    "since": "2026-10-21",
@@ -75,6 +76,46 @@
    [
     "##\\[error\\]The \"https://raw\\.githubusercontent\\.com/\\S+ file could not be downloaded \\(HTTP/\\S+ 5\\d\\d",
     "INFRA raw.githubusercontent.com: error page instead of a file"
+   ],
+   [
+    "##\\[error\\]'.*' is not a zip archive",
+    "INFRA composer: corrupted dist download (not a valid zip archive)"
+   ],
+   [
+    "##\\[error\\](?:The \"https://(?:repo\\.packagist\\.org|api\\.github\\.com|codeload\\.github\\.com)/\\S+ file could not be downloaded|curl error \\d+ while downloading https://(?:repo\\.packagist\\.org|api\\.github\\.com|codeload\\.github\\.com)/)",
+    "INFRA composer: Packagist or GitHub download failed"
+   ],
+   [
+    "^E: Failed to fetch https?://",
+    "INFRA apt: a package repository refused or failed"
+   ],
+   [
+    "##\\[error\\](?:Failed to execute git clone|The process .*git\\S* clone .*exceeded the timeout)|^fatal: unable to access '?https://github\\.com/",
+    "INFRA git: clone from GitHub failed"
+   ],
+   [
+    "##\\[error\\]Failed to initialize container localstack/",
+    "INFRA docker: the LocalStack container is unhealthy at start"
+   ],
+   [
+    "##\\[error\\]Docker pull failed",
+    "INFRA docker: image pull failed"
+   ],
+   [
+    "Can't initialize heap: \\[0x",
+    "INFRA PHP on Windows x86: heap not initialized (php-src GH-9650)"
+   ],
+   [
+    "^curl: \\(22\\) The requested URL returned error: 5\\d\\d",
+    "INFRA raw.githubusercontent.com: error page instead of a file"
+   ],
+   [
+    "Failed to fetch results from V\\d feed at 'https://community\\.chocolatey\\.org|Unable to resolve dependency 'memurai",
+    "INFRA chocolatey: memurai not installed"
+   ],
+   [
+    "^\\s*\\d+ \\|\\s+iwr .*-outf ",
+    "INFRA PowerShell: a download of the Windows setup failed"
    ]
   ]
  },
