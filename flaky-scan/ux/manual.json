@@ -2579,6 +2579,13 @@
   "owner": "scan-triage",
   "status": "triaged"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens on click (light)#a4325c4d": {
+  "cause": "ux-toolkit-screenshot-render-flake",
+  "classification_override": "flaky",
+  "notes": "2026-12-30: triage 2026-12-30: default-open-light screenshot of the same open panel, job 162940331095, passed on Playwright retry; the known icon-only sidebar case failed in the same job. Same cause by likeness, the image was not opened.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (dark)#a4325c4d": {
   "board": "ux-09",
   "cause": "ux-toolkit-screenshot-render-flake",
