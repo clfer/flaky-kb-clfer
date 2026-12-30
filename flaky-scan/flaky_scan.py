@@ -2563,6 +2563,9 @@ class Git:
             self.must("show", f"{commit}:{path}")
         return text
 
+    def knows(self, commit):
+        return self._out("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}") is not None
+
     def is_ancestor(self, a, b):
         """None when it cannot be told: an unknown commit, or a "no" of a shallow clone, whose history stops short."""
         if (a, b) not in self.cache:
@@ -2694,6 +2697,16 @@ def fix_check(entry, git, prev_check, base_branch="", created=None, onto=None, u
     check = {"open_branches": sorted(open_b)}
     check["regressed_runs"] = sorted(regressed) if git else [x for x in prev_check.get("regressed_runs") or [] if x not in cleared]
     return check
+
+
+def unknown_fix_commits(backlog, git):
+    """{(branch, commit): ids of the entries it is recorded on} of the fix commits (fixed_by.commits) the clone does not know."""
+    out = {}
+    for eid in sorted(backlog):
+        for b, c in ((backlog[eid].get("fixed_by") or {}).get("commits") or {}).items():
+            if not git.knows(c):
+                out.setdefault((b, c), []).append(eid)
+    return out
 
 
 SUGGEST_RULES = ("T", "D")
@@ -3068,6 +3081,11 @@ def cmd_classify(args):
     if git and (unsure or no_commit):
         print(f"fix check: {len(unsure)} job failures that the clone cannot place before or after a fix; {no_commit} fixed entries name no "
               "commit, so nothing checks them (backfill --repo)", file=sys.stderr)
+    unknown = unknown_fix_commits(backlog, git) if git else {}
+    if unknown:
+        print(f"fix check: {len(unknown)} recorded fix commits that {args.repo} does not know, so they check nothing (a wrong commit, "
+              "a branch that is not fetched, or one older than a shallow clone): " + "; ".join(f"{c} ({b}) of {ids[0]}" + (f" and {len(ids) - 1} more" if ids[1:] else "")
+                                                           for (b, c), ids in sorted(unknown.items())), file=sys.stderr)
     if broken:
         kept_ = len(left_out & set(manual))
         print(f"broken runs: {len(broken)} runs with more than {limit} entries on a branch that is not maintained "
@@ -10027,6 +10045,9 @@ def selftest_regressed():
                 ([], 0), ([], 1), ([], 1), ([1], 0)]
             c["no start time, or an unknown base branch: unknown"] = (
                 check(occ(1, head, "8.2")), check(occ(1, head, "9.9"), created="2026-11-20T12:00:00Z")) == (([], 1), ([], 1))
+            c["a recorded fix commit the clone does not know is named, with its entries"] = unknown_fix_commits(
+                {"A::t#1": {"fixed_by": {"commits": {"8.2": fix[:11], "8.1": "f" * 11}}}, "B::t#1": {"fixed_by": {"commits": {"8.1": "f" * 11}}},
+                 "C::t#1": {"fixed_by": {"pr": 7}}, "D::t#1": {}}, whole) == {("8.1", "f" * 11): ["A::t#1", "B::t#1"]}
             gone = {"commits": {"8.2": fix[:11]}, "cleared": {"8.2": {"until": "2026-11-20", "why": "w"}}}
             c["cleared: not a regression up to that day, with a clone or from the file"] = [
                 fix_check({"fixed_by": gone, "occurrences": [dict(occ(1, after)), dict(occ(2, after), date="2026-11-21")]}, g,
