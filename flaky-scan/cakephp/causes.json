@@ -31,6 +31,24 @@
   "ticket": "",
   "title": "CurlTest::testSendLiveResponseCheck reads the live api.cakephp.org"
  },
+ "mockery-count-of-container-tests": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "4 jobs, 2026-12-12..12-28, 6.x and pull requests to 5.next and 6.x, always \"performed 19 assertions\", each time in another test; the 4 logs have a Random Seed",
+   "Mockery counts the expectations with a call limit only (ExpectationDirector::getExpectationCount): the class has 18 once() and 1 twice(), 19",
+   "that this class ran just before is inferred from the number: the logs do not show the order"
+  ],
+  "fix_idea": "Close Mockery in the class: the MockeryPHPUnitIntegration trait, or extend Cake\\TestSuite\\TestCase. Same for Container/Argument/ArgumentResolverTest, whose 3 expectations have no limit and count for 0 today. Prove it with the seed of a log: --order-by=random --random-order-seed=1798492196",
+  "lead": "",
+  "mechanism": "Cake\\TestSuite\\TestCase::assertPostConditions() adds Mockery::getContainer()->mockery_getExpectationCount() to the assertions of the test, and tearDown() closes the container. DefinitionAggregateTest (tests/TestCase/Container/Definition) uses Mockery but extends PHPUnit\\Framework\\TestCase: nothing closes the container after it. The next Cake test gets its count. When that test calls expectNotToPerformAssertions(), PHPUnit calls it risky, and the job fails. The random order decides which test comes next.",
+  "ticket": "",
+  "title": "Mockery expectations of DefinitionAggregateTest are counted in the next test class"
+ },
  "mysql-persistent-connection-rollback": {
   "actionable": "",
   "actionable_by": "",
@@ -86,12 +104,15 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "",
   "evidence": [
-   "4 runs, 5 jobs on 3 branches, 2026-10-13..2026-12-26",
-   "first run 38336244018 job 115096856692, last run 51895253433 job 160445808092",
-   "2026-12-27: QueryTest::testUnion on 4.x (pgsql): a distinct UNION and a UNION ALL compared row by row, rows 3 and 4 swapped"
+   "5 runs, 6 jobs, 2026-10-13..2026-12-29, all pgsql",
+   "first run 38336244018 job 115096856692, last run 52549138024 job 162586572387",
+   "2026-12-27: QueryTest::testUnion on 4.x (pgsql): a distinct UNION and a UNION ALL compared row by row, rows 3 and 4 swapped",
+   "2026-12-29: QueryRegressionTest::testAssociationChainOrder, green on re-run: first() with no order; article 3 has no row in articles_tags"
   ],
   "fix_idea": "Add an order to the query or its contain (sort), or sort before comparing",
+  "lead": "",
   "mechanism": "The query has no ORDER BY and the test compares the rows, or the contained rows, by position. PostgreSQL gave them in another order. Every failure is in a pgsql job. Read in the logs and the code, not reproduced.",
   "ticket": "",
   "title": "Tests compare rows in a fixed order that PostgreSQL does not guarantee"

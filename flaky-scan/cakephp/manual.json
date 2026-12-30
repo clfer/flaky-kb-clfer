@@ -240,12 +240,18 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Console\\ConsoleInputArgumentTest::testValidateChoiceEmpty#ecb13f82": {
-  "links_searched": "2026-12-29"
+  "cause": "mockery-count-of-container-tests",
+  "classification_override": "state-leak",
+  "links_searched": "2026-12-29",
+  "notes": "2026-12-30: triage 2026-12-30: random order (Random Seed in the log): the 19 assertions are the Mockery expectations DefinitionAggregateTest leaves open.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\Console\\ConsoleInputArgumentTest::testValidateChoiceSeparatorSuccess@2#ecb13f82": {
-  "classification_override": "unknown",
+  "cause": "mockery-count-of-container-tests",
+  "classification_override": "state-leak",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: watch: expectNotToPerformAssertions() but 19 assertions counted, one job of one 6.x run (50349535835, 2026-12-18); cause not known.",
+  "notes": "full analysis 2026-12-24: watch: expectNotToPerformAssertions() but 19 assertions counted, one job of one 6.x run (50349535835, 2026-12-18); cause not known.\n2026-12-30: triage 2026-12-30: random order (Random Seed in the log): the 19 assertions are the Mockery expectations DefinitionAggregateTest leaves open.",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -3490,7 +3496,12 @@
   "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testAssociationChainOrder#c5eaa03e": {
-  "links_searched": "2026-12-30"
+  "cause": "pgsql-rows-without-order-by",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: triage 2026-12-30: find()->contain(...)->first() has no order: PostgreSQL gave another article first, likely article 3, the only one with no tag, so assertNotEmpty($resultA->articles_tag->author) reads NULL. Green on re-run of the same commit.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testNestedMatchingConditionsStayOnTheirOwnJoin#01dcbe31": {
   "classification_override": "real",
@@ -3525,6 +3536,7 @@
   "status": "triaged"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testMatchingWithContain#f1f0cd1c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2015-01-06",
@@ -3535,7 +3547,10 @@
     "title": "3.x matching() overwrites contain()"
    }
   ],
-  "links_searched": "2026-12-30"
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: triage 2026-12-30: the change of the pull request itself (#20100, assertEquals to assertSame): SQL Server gives the id as a string on this query.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testSelectRandomIsNotConstant#7a2ef224": {
   "classification_override": "unknown",
@@ -3688,7 +3703,19 @@
   "status": "triaged"
  },
  "Cake\\Test\\TestCase\\TestSuite\\Fixture\\DeleteStrategyTest::testStrategyWithoutFixtures#ecb13f82": {
-  "links_searched": "2026-12-29"
+  "cause": "mockery-count-of-container-tests",
+  "classification_override": "state-leak",
+  "links_searched": "2026-12-29",
+  "notes": "2026-12-30: triage 2026-12-30: random order (Random Seed in the log): the 19 assertions are the Mockery expectations DefinitionAggregateTest leaves open.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
+ "Cake\\Test\\TestCase\\TestSuite\\LogTestTraitTest::testAbsentLogWithoutSetup#ecb13f82": {
+  "cause": "mockery-count-of-container-tests",
+  "classification_override": "state-leak",
+  "notes": "2026-12-30: triage 2026-12-30: random order (Random Seed in the log): the 19 assertions are the Mockery expectations DefinitionAggregateTest leaves open.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Cake\\Test\\TestCase\\View\\Helper\\HtmlHelperTest::testPluginScriptTimestamping#4cd155e4": {
   "cause": "time-read-twice",
