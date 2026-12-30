@@ -10160,6 +10160,9 @@ def selftest_wontfix_repeats():
             c["a new infrastructure entry is counted and listed until it has a verdict"] = [of_kind("infra", "INFRA x", **m) for m in (
                 {}, {"notes": "n"}, {"status": "triaged", "cause": "c"}, {"status": "not-flaky"},
                 {"classification_override": "infra"})] == [(0, 1, True)] * 2 + [(0, 0, False)] * 3
+            jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20", "maintained_branches": ["dev"], "out_of_scope_branches": ["dev"]})
+            c["nor one that failed on out-of-scope branches only"] = of_kind("infra", "INFRA x") == (0, 0, False)
+            jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20", "maintained_branches": ["dev"]})
             c["not a new job that names no test: its group on the site shows it"] = of_kind("unattributed", "UNATTRIBUTED Unit") == (0, 0, False)
             write_failures(ns, rows)
             rule(ruled_on="2026-11-01")
