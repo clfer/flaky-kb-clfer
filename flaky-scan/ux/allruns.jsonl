@@ -4984,6 +4984,7 @@
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-03T08:11:55Z", "event": "push", "run_attempt": 1, "run_id": 41601497369, "sha": "2b43f3d894", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "failure", "created_at": "2026-11-03T08:11:55Z", "event": "push", "run_attempt": 1, "run_id": 41601497423, "sha": "2b43f3d894", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "ker0x:turbo-stream-from-subscribe", "conclusion": "success", "created_at": "2026-11-03T08:28:48Z", "event": "pull_request", "run_attempt": 1, "run_id": 41603577136, "sha": "425945a572", "workflow": "unit-tests.yaml"}
+{"base": "3.x", "branch": "ker0x:turbo-stream-from-subscribe", "conclusion": "success", "created_at": "2026-11-03T08:28:48Z", "event": "pull_request", "run_attempt": 1, "run_id": 41603577143, "sha": "425945a572", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "failure", "created_at": "2026-11-03T10:40:45Z", "event": "push", "run_attempt": 1, "run_id": 41621259480, "sha": "3953093421", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-03T10:40:45Z", "event": "push", "run_attempt": 1, "run_id": 41621259489, "sha": "3953093421", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "ker0x:turbo-ignore-cookie-domain-errors", "conclusion": "success", "created_at": "2026-11-03T11:15:07Z", "event": "pull_request", "run_attempt": 1, "run_id": 41625983126, "sha": "cc9e7f4752", "workflow": "unit-tests.yaml"}
@@ -5275,6 +5276,7 @@
 {"base": "3.x", "branch": "Kocal:css-mergeable-classes", "conclusion": "failure", "created_at": "2026-11-09T07:04:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 42576960649, "sha": "510fec40f7", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "Kocal:css-mergeable-classes", "conclusion": "success", "created_at": "2026-11-09T07:04:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 42576960760, "sha": "510fec40f7", "workflow": "app-bundler.yaml"}
 {"base": "3.x", "branch": "Kocal:twig-component-keep-mergeable-attributes", "conclusion": "success", "created_at": "2026-11-09T07:17:00Z", "event": "pull_request", "run_attempt": 1, "run_id": 42578336583, "sha": "c9aa41a978", "workflow": "unit-tests.yaml"}
+{"base": "3.x", "branch": "Kocal:twig-component-keep-mergeable-attributes", "conclusion": "success", "created_at": "2026-11-09T07:17:01Z", "event": "pull_request", "run_attempt": 1, "run_id": 42578336638, "sha": "c9aa41a978", "workflow": "app-toolkit.yaml"}
 {"base": "3.x", "branch": "Kocal:twig-component-keep-mergeable-attributes", "conclusion": "failure", "created_at": "2026-11-09T07:17:01Z", "event": "pull_request", "run_attempt": 1, "run_id": 42578336736, "sha": "c9aa41a978", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "failure", "created_at": "2026-11-09T07:24:48Z", "event": "push", "run_attempt": 1, "run_id": 42579175318, "sha": "8bfc75e37b", "workflow": "app-toolkit.yaml"}
 {"branch": "3.x", "conclusion": "failure", "created_at": "2026-11-09T07:24:48Z", "event": "push", "run_attempt": 1, "run_id": 42579175325, "sha": "8bfc75e37b", "workflow": "browser-tests.yml"}
@@ -5294,6 +5296,7 @@
 {"base": "3.x", "branch": "Kocal:css-mergeable-classes", "conclusion": "success", "created_at": "2026-11-09T07:57:13Z", "event": "pull_request", "run_attempt": 1, "run_id": 42582550366, "sha": "aed8c4ea9a", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "Kocal:css-mergeable-classes", "conclusion": "success", "created_at": "2026-11-09T22:20:23Z", "event": "pull_request", "run_attempt": 1, "run_id": 42710976707, "sha": "27eac67dfb", "workflow": "app-bundler.yaml"}
 {"base": "3.x", "branch": "Kocal:css-mergeable-classes", "conclusion": "success", "created_at": "2026-11-09T22:20:23Z", "event": "pull_request", "run_attempt": 1, "run_id": 42710976724, "sha": "27eac67dfb", "workflow": "browser-tests.yml"}
+{"base": "3.x", "branch": "Kocal:css-mergeable-classes", "conclusion": "success", "created_at": "2026-11-09T22:20:23Z", "event": "pull_request", "run_attempt": 1, "run_id": 42710976815, "sha": "27eac67dfb", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "Kocal:css-runtime-cache", "conclusion": "success", "created_at": "2026-11-09T22:20:44Z", "event": "pull_request", "run_attempt": 1, "run_id": 42711030769, "sha": "71aea2dcd9", "workflow": "app-bundler.yaml"}
 {"base": "3.x", "branch": "Kocal:css-runtime-cache", "conclusion": "success", "created_at": "2026-11-09T22:20:44Z", "event": "pull_request", "run_attempt": 1, "run_id": 42711030930, "sha": "71aea2dcd9", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "Kocal:css-runtime-cache", "conclusion": "success", "created_at": "2026-11-09T22:20:44Z", "event": "pull_request", "run_attempt": 1, "run_id": 42711031340, "sha": "71aea2dcd9", "workflow": "browser-tests.yml"}
@@ -5757,6 +5760,7 @@
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T07:02:38Z", "event": "push", "run_attempt": 1, "run_id": 43820980885, "sha": "d3e137ae0e", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T07:02:38Z", "event": "push", "run_attempt": 1, "run_id": 43820980959, "sha": "d3e137ae0e", "workflow": "app-toolkit.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T07:05:08Z", "event": "push", "run_attempt": 1, "run_id": 43821280003, "sha": "b9414420fe", "workflow": "app-toolkit.yaml"}
+{"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T07:05:08Z", "event": "push", "run_attempt": 1, "run_id": 43821280031, "sha": "b9414420fe", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T07:05:08Z", "event": "push", "run_attempt": 1, "run_id": 43821280033, "sha": "b9414420fe", "workflow": "unit-tests.yaml"}
 {"branch": "perf/twig-component-string-attribute-values", "conclusion": "success", "created_at": "2026-11-16T07:07:56Z", "event": "pull_request", "run_attempt": 1, "run_id": 43821619965, "sha": "bf0e106dbb", "workflow": "app-toolkit.yaml"}
 {"branch": "perf/twig-component-string-attribute-values", "conclusion": "cancelled", "created_at": "2026-11-16T07:07:56Z", "event": "pull_request", "run_attempt": 1, "run_id": 43821620029, "sha": "bf0e106dbb", "workflow": "unit-tests.yaml"}
@@ -5849,6 +5853,7 @@
 {"branch": "toolkit-tooltip-modal-dialog", "conclusion": "success", "created_at": "2026-11-16T14:44:48Z", "event": "pull_request", "run_attempt": 1, "run_id": 43888972192, "sha": "6b29b19a37", "workflow": "toolkit-lint-kits.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T20:31:46Z", "event": "push", "run_attempt": 1, "run_id": 43950708315, "sha": "1f3cd9229b", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T20:31:46Z", "event": "push", "run_attempt": 1, "run_id": 43950708328, "sha": "1f3cd9229b", "workflow": "app-bundler.yaml"}
+{"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T20:31:46Z", "event": "push", "run_attempt": 1, "run_id": 43950708530, "sha": "1f3cd9229b", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T20:33:23Z", "event": "push", "run_attempt": 1, "run_id": 43950991452, "sha": "fbee97bdc1", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T20:33:23Z", "event": "push", "run_attempt": 1, "run_id": 43950991523, "sha": "fbee97bdc1", "workflow": "app-bundler.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-16T20:33:23Z", "event": "push", "run_attempt": 1, "run_id": 43950991795, "sha": "fbee97bdc1", "workflow": "unit-tests.yaml"}
@@ -6102,6 +6107,7 @@
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-17T23:09:41Z", "event": "push", "run_attempt": 1, "run_id": 44196864196, "sha": "1c8f0846da", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-17T23:09:41Z", "event": "push", "run_attempt": 1, "run_id": 44196864245, "sha": "1c8f0846da", "workflow": "app-bundler.yaml"}
 {"branch": "feat/dropzone-reject-messages", "conclusion": "success", "created_at": "2026-11-17T23:12:01Z", "event": "pull_request", "run_attempt": 1, "run_id": 44197235257, "sha": "009917f939", "workflow": "browser-tests.yml"}
+{"base": "3.x", "branch": "ker0x:feat/dropzone-reject-messages", "conclusion": "success", "created_at": "2026-11-17T23:12:01Z", "event": "pull_request", "run_attempt": 1, "run_id": 44197235285, "sha": "009917f939", "workflow": "unit-tests.yaml"}
 {"branch": "feat/dropzone-reject-messages", "conclusion": "success", "created_at": "2026-11-17T23:12:01Z", "event": "pull_request", "run_attempt": 1, "run_id": 44197235435, "sha": "009917f939", "workflow": "app-bundler.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-17T23:22:20Z", "event": "push", "run_attempt": 1, "run_id": 44198782061, "sha": "920fbf9a53", "workflow": "app-bundler.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-17T23:22:20Z", "event": "push", "run_attempt": 1, "run_id": 44198782081, "sha": "920fbf9a53", "workflow": "unit-tests.yaml"}
@@ -6211,6 +6217,7 @@
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-19T06:21:27Z", "event": "push", "run_attempt": 1, "run_id": 44471563582, "sha": "216ff7314c", "workflow": "unit-tests.yaml"}
 {"branch": "feat/toolkit-shadcn-native-popover", "conclusion": "success", "created_at": "2026-11-19T08:58:06Z", "event": "pull_request", "run_attempt": 1, "run_id": 44492123497, "sha": "a3406970fb", "workflow": "app-toolkit.yaml"}
 {"branch": "feat/toolkit-shadcn-native-popover", "conclusion": "success", "created_at": "2026-11-19T08:58:06Z", "event": "pull_request", "run_attempt": 1, "run_id": 44492123623, "sha": "a3406970fb", "workflow": "browser-tests.yml"}
+{"base": "3.x", "branch": "ker0x:feat/toolkit-shadcn-native-popover", "conclusion": "success", "created_at": "2026-11-19T08:58:06Z", "event": "pull_request", "run_attempt": 1, "run_id": 44492123746, "sha": "a3406970fb", "workflow": "toolkit-lint-kits.yaml"}
 {"branch": "feat/toolkit-shadcn-native-popover", "conclusion": "success", "created_at": "2026-11-19T08:58:06Z", "event": "pull_request", "run_attempt": 1, "run_id": 44492123885, "sha": "a3406970fb", "workflow": "unit-tests.yaml"}
 {"branch": "feat/toolkit-shadcn-native-hover-card", "conclusion": "success", "created_at": "2026-11-19T08:58:08Z", "event": "pull_request", "run_attempt": 1, "run_id": 44492129049, "sha": "db8735b631", "workflow": "app-toolkit.yaml"}
 {"branch": "feat/toolkit-shadcn-native-hover-card", "conclusion": "success", "created_at": "2026-11-19T08:58:08Z", "event": "pull_request", "run_attempt": 1, "run_id": 44492129140, "sha": "db8735b631", "workflow": "unit-tests.yaml"}
@@ -6467,6 +6474,7 @@
 {"branch": "stimulus-assetmapper-applications", "conclusion": "success", "created_at": "2026-11-23T21:44:05Z", "event": "pull_request", "run_attempt": 1, "run_id": 45272654149, "sha": "e35dca69d6", "workflow": "browser-tests.yml"}
 {"branch": "sa/stimulus-test-stubs", "conclusion": "failure", "created_at": "2026-11-23T22:24:27Z", "event": "pull_request", "run_attempt": 2, "run_id": 45279371990, "sha": "e5405d5cd2", "workflow": "app-demo-native.yaml"}
 {"branch": "sa/stimulus-test-stubs", "conclusion": "success", "created_at": "2026-11-23T22:24:27Z", "event": "pull_request", "run_attempt": 2, "run_id": 45279372005, "sha": "e5405d5cd2", "workflow": "unit-tests.yaml"}
+{"base": "3.x", "branch": "smnandre:sa/stimulus-test-stubs", "conclusion": "success", "created_at": "2026-11-23T22:24:27Z", "event": "pull_request", "run_attempt": 1, "run_id": 45279372032, "sha": "e5405d5cd2", "workflow": "app-benchmarks.yaml"}
 {"branch": "sa/stimulus-test-stubs", "conclusion": "success", "created_at": "2026-11-23T22:24:27Z", "event": "pull_request", "run_attempt": 1, "run_id": 45279372051, "sha": "e5405d5cd2", "workflow": "browser-tests.yml"}
 {"branch": "sa/demo-native-deps", "conclusion": "success", "created_at": "2026-11-24T03:58:57Z", "event": "pull_request", "run_attempt": 1, "run_id": 45323178183, "sha": "98e6984ad3", "workflow": "browser-tests.yml"}
 {"branch": "sa/demo-native-deps", "conclusion": "success", "created_at": "2026-11-24T03:58:57Z", "event": "pull_request", "run_attempt": 1, "run_id": 45323178294, "sha": "98e6984ad3", "workflow": "app-demo-native.yaml"}
@@ -6701,6 +6709,7 @@
 {"base": "2.x", "branch": "Kocal:twig-component/anonymous-template-name", "conclusion": "success", "created_at": "2026-11-27T16:04:36Z", "event": "pull_request", "run_attempt": 1, "run_id": 46030466843, "sha": "6e2df7a412", "workflow": "unit-tests.yaml"}
 {"base": "2.x", "branch": "Kocal:twig-component/anonymous-template-name", "conclusion": "success", "created_at": "2026-11-27T16:04:36Z", "event": "pull_request", "run_attempt": 1, "run_id": 46030466910, "sha": "6e2df7a412", "workflow": "app-demo-native.yaml"}
 {"base": "2.x", "branch": "Kocal:twig-component/anonymous-template-name", "conclusion": "success", "created_at": "2026-11-27T16:04:36Z", "event": "pull_request", "run_attempt": 1, "run_id": 46030466913, "sha": "6e2df7a412", "workflow": "browser-tests.yml"}
+{"base": "2.x", "branch": "Kocal:twig-component/anonymous-template-name", "conclusion": "success", "created_at": "2026-11-27T16:04:36Z", "event": "pull_request", "run_attempt": 1, "run_id": 46030467041, "sha": "6e2df7a412", "workflow": "app-encore.yaml"}
 {"base": "2.x", "branch": "Kocal:autocomplete/malformed-query-parameters", "conclusion": "success", "created_at": "2026-11-27T16:04:36Z", "event": "pull_request", "run_attempt": 1, "run_id": 46030467477, "sha": "a34aa2d5e6", "workflow": "app-encore.yaml"}
 {"base": "2.x", "branch": "Kocal:autocomplete/malformed-query-parameters", "conclusion": "success", "created_at": "2026-11-27T16:04:36Z", "event": "pull_request", "run_attempt": 1, "run_id": 46030467486, "sha": "a34aa2d5e6", "workflow": "browser-tests.yml"}
 {"base": "2.x", "branch": "Kocal:autocomplete/malformed-query-parameters", "conclusion": "success", "created_at": "2026-11-27T16:04:36Z", "event": "pull_request", "run_attempt": 1, "run_id": 46030467511, "sha": "a34aa2d5e6", "workflow": "unit-tests.yaml"}
@@ -6777,6 +6786,7 @@
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:38:44Z", "event": "push", "run_attempt": 1, "run_id": 46035351032, "sha": "71e6944d5a", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:38:44Z", "event": "push", "run_attempt": 1, "run_id": 46035351271, "sha": "71e6944d5a", "workflow": "browser-tests.yml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:39:14Z", "event": "push", "run_attempt": 1, "run_id": 46035418404, "sha": "635f1401b0", "workflow": "browser-tests.yml"}
+{"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:39:14Z", "event": "push", "run_attempt": 1, "run_id": 46035418472, "sha": "635f1401b0", "workflow": "app-encore.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:39:14Z", "event": "push", "run_attempt": 1, "run_id": 46035418473, "sha": "635f1401b0", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:40:12Z", "event": "push", "run_attempt": 1, "run_id": 46035550827, "sha": "597da915c6", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:40:12Z", "event": "push", "run_attempt": 1, "run_id": 46035550915, "sha": "597da915c6", "workflow": "browser-tests.yml"}
@@ -6786,6 +6796,7 @@
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:41:36Z", "event": "push", "run_attempt": 1, "run_id": 46035743351, "sha": "4b28c30af5", "workflow": "app-encore.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:42:19Z", "event": "push", "run_attempt": 1, "run_id": 46035842037, "sha": "5ac37b8d2e", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:42:19Z", "event": "push", "run_attempt": 1, "run_id": 46035842190, "sha": "5ac37b8d2e", "workflow": "browser-tests.yml"}
+{"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:42:19Z", "event": "push", "run_attempt": 1, "run_id": 46035842226, "sha": "5ac37b8d2e", "workflow": "app-encore.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:42:54Z", "event": "push", "run_attempt": 1, "run_id": 46035921617, "sha": "6584c4036f", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:42:54Z", "event": "push", "run_attempt": 1, "run_id": 46035921716, "sha": "6584c4036f", "workflow": "app-encore.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-11-27T16:42:54Z", "event": "push", "run_attempt": 1, "run_id": 46035921767, "sha": "6584c4036f", "workflow": "browser-tests.yml"}
@@ -6801,6 +6812,7 @@
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-27T16:52:49Z", "event": "push", "run_attempt": 1, "run_id": 46037287229, "sha": "35d12485c5", "workflow": "app-bundler.yaml"}
 {"branch": "3.x", "conclusion": "failure", "created_at": "2026-11-27T16:55:02Z", "event": "push", "run_attempt": 1, "run_id": 46037583149, "sha": "a2cb1834c2", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-27T16:55:02Z", "event": "push", "run_attempt": 1, "run_id": 46037583651, "sha": "a2cb1834c2", "workflow": "browser-tests.yml"}
+{"branch": "3.x", "conclusion": "failure", "created_at": "2026-11-27T16:55:40Z", "event": "push", "run_attempt": 1, "run_id": 46037673572, "sha": "c185a1f7c1", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-27T16:55:40Z", "event": "push", "run_attempt": 1, "run_id": 46037673678, "sha": "c185a1f7c1", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-27T16:57:09Z", "event": "push", "run_attempt": 1, "run_id": 46037869535, "sha": "9162bcd99c", "workflow": "toolkit-lint-kits.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-27T16:57:09Z", "event": "push", "run_attempt": 1, "run_id": 46037869563, "sha": "9162bcd99c", "workflow": "app-toolkit.yaml"}
@@ -7154,6 +7166,7 @@
 {"base": "3.x", "branch": "Enz000:toolkit-daisyui-dropdown", "conclusion": "cancelled", "created_at": "2026-11-28T21:58:18Z", "event": "pull_request", "run_attempt": 1, "run_id": 46194252635, "sha": "95905585ce", "workflow": "toolkit-lint-kits.yaml"}
 {"base": "3.x", "branch": "Enz000:toolkit-daisyui-dropdown", "conclusion": "cancelled", "created_at": "2026-11-28T21:58:18Z", "event": "pull_request", "run_attempt": 1, "run_id": 46194252682, "sha": "95905585ce", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "Enz000:toolkit-daisyui-dropdown", "conclusion": "cancelled", "created_at": "2026-11-28T21:58:18Z", "event": "pull_request", "run_attempt": 1, "run_id": 46194252707, "sha": "95905585ce", "workflow": "browser-tests.yml"}
+{"base": "3.x", "branch": "Enz000:toolkit-daisyui-dropdown", "conclusion": "cancelled", "created_at": "2026-11-28T21:58:18Z", "event": "pull_request", "run_attempt": 1, "run_id": 46194252742, "sha": "95905585ce", "workflow": "app-toolkit.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-28T21:58:38Z", "event": "push", "run_attempt": 1, "run_id": 46194277897, "sha": "2c2ebee857", "workflow": "toolkit-lint-kits.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-11-28T21:58:38Z", "event": "push", "run_attempt": 1, "run_id": 46194277943, "sha": "2c2ebee857", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "failure", "created_at": "2026-11-28T21:58:39Z", "event": "push", "run_attempt": 1, "run_id": 46194277966, "sha": "2c2ebee857", "workflow": "app-toolkit.yaml"}
@@ -7460,6 +7473,7 @@
 {"base": "2.x", "branch": "melbings:live-component-unknown-action-404", "conclusion": "success", "created_at": "2026-12-10T08:02:17Z", "event": "pull_request", "run_attempt": 1, "run_id": 48500868281, "sha": "4b02cd8e9c", "workflow": "browser-tests.yml"}
 {"base": "2.x", "branch": "melbings:live-component-unknown-action-404", "conclusion": "success", "created_at": "2026-12-10T08:02:17Z", "event": "pull_request", "run_attempt": 1, "run_id": 48500868334, "sha": "4b02cd8e9c", "workflow": "app-encore.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:upload-svg-preview-data-url", "conclusion": "success", "created_at": "2026-12-10T09:14:31Z", "event": "pull_request", "run_attempt": 1, "run_id": 48512503826, "sha": "d8f8197340", "workflow": "app-bundler.yaml"}
+{"base": "3.x", "branch": "nicolas-grekas:upload-svg-preview-data-url", "conclusion": "success", "created_at": "2026-12-10T09:14:31Z", "event": "pull_request", "run_attempt": 1, "run_id": 48512503896, "sha": "d8f8197340", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:upload-svg-preview-data-url", "conclusion": "success", "created_at": "2026-12-10T09:14:31Z", "event": "pull_request", "run_attempt": 1, "run_id": 48512503955, "sha": "d8f8197340", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "nicolas-grekas:icons-lock-valid-finder-names", "conclusion": "success", "created_at": "2026-12-10T09:14:35Z", "event": "pull_request", "run_attempt": 1, "run_id": 48512513202, "sha": "cd66ed6c2c", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "nicolas-grekas:icons-lock-valid-finder-names", "conclusion": "success", "created_at": "2026-12-10T09:14:35Z", "event": "pull_request", "run_attempt": 1, "run_id": 48512513303, "sha": "cd66ed6c2c", "workflow": "unit-tests.yaml"}
@@ -7477,6 +7491,7 @@
 {"base": "3.x", "branch": "nicolas-grekas:upload-pending-quota-per-owner", "conclusion": "success", "created_at": "2026-12-10T09:34:06Z", "event": "pull_request", "run_attempt": 1, "run_id": 48515867532, "sha": "4b4b035ce9", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "nicolas-grekas:toolkit-print-kit-strings-literally", "conclusion": "success", "created_at": "2026-12-10T09:34:09Z", "event": "pull_request", "run_attempt": 1, "run_id": 48515876306, "sha": "97b4662463", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:toolkit-print-kit-strings-literally", "conclusion": "success", "created_at": "2026-12-10T09:34:09Z", "event": "pull_request", "run_attempt": 1, "run_id": 48515876346, "sha": "97b4662463", "workflow": "app-toolkit.yaml"}
+{"base": "3.x", "branch": "nicolas-grekas:toolkit-print-kit-strings-literally", "conclusion": "success", "created_at": "2026-12-10T09:34:09Z", "event": "pull_request", "run_attempt": 1, "run_id": 48515876410, "sha": "97b4662463", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "nicolas-grekas:toolkit-print-kit-strings-literally", "conclusion": "success", "created_at": "2026-12-10T09:34:09Z", "event": "pull_request", "run_attempt": 1, "run_id": 48515876524, "sha": "97b4662463", "workflow": "toolkit-lint-kits.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:pagination-cursor-join-condition", "conclusion": "success", "created_at": "2026-12-10T09:34:12Z", "event": "pull_request", "run_attempt": 1, "run_id": 48515884319, "sha": "e2910e8a86", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:pagination-cursor-join-condition", "conclusion": "success", "created_at": "2026-12-10T09:34:12Z", "event": "pull_request", "run_attempt": 1, "run_id": 48515884528, "sha": "e2910e8a86", "workflow": "browser-tests.yml"}
@@ -7493,6 +7508,7 @@
 {"base": "2.x", "branch": "nicolas-grekas:live-nested-path-walk", "conclusion": "success", "created_at": "2026-12-10T10:04:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521132180, "sha": "f3ebcd698f", "workflow": "app-encore.yaml"}
 {"base": "2.x", "branch": "nicolas-grekas:live-entity-identifier-list", "conclusion": "failure", "created_at": "2026-12-10T10:04:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521136646, "sha": "60836e428c", "workflow": "unit-tests.yaml"}
 {"base": "2.x", "branch": "nicolas-grekas:live-entity-identifier-list", "conclusion": "success", "created_at": "2026-12-10T10:04:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521136674, "sha": "60836e428c", "workflow": "app-encore.yaml"}
+{"base": "2.x", "branch": "nicolas-grekas:live-entity-identifier-list", "conclusion": "success", "created_at": "2026-12-10T10:04:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521136703, "sha": "60836e428c", "workflow": "browser-tests.yml"}
 {"base": "2.x", "branch": "nicolas-grekas:live-entity-identifier-list", "conclusion": "success", "created_at": "2026-12-10T10:04:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521136799, "sha": "60836e428c", "workflow": "app-demo-native.yaml"}
 {"base": "2.x", "branch": "nicolas-grekas:live-form-values-cap", "conclusion": "success", "created_at": "2026-12-10T10:04:26Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521149168, "sha": "cf9c066a54", "workflow": "app-encore.yaml"}
 {"base": "2.x", "branch": "nicolas-grekas:live-form-values-cap", "conclusion": "success", "created_at": "2026-12-10T10:04:26Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521149243, "sha": "cf9c066a54", "workflow": "app-demo-native.yaml"}
@@ -7598,6 +7614,7 @@
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-10T12:14:52Z", "event": "push", "run_attempt": 1, "run_id": 48543585106, "sha": "3c98b6c7f9", "workflow": "app-encore.yaml"}
 {"branch": "2.x", "conclusion": "failure", "created_at": "2026-12-10T12:14:52Z", "event": "push", "run_attempt": 1, "run_id": 48543585331, "sha": "3c98b6c7f9", "workflow": "browser-tests.yml"}
 {"branch": "2.x", "conclusion": "failure", "created_at": "2026-12-10T12:14:52Z", "event": "push", "run_attempt": 1, "run_id": 48543585405, "sha": "3c98b6c7f9", "workflow": "unit-tests.yaml"}
+{"branch": "2.x", "conclusion": "success", "created_at": "2026-12-10T12:16:48Z", "event": "push", "run_attempt": 1, "run_id": 48543928140, "sha": "aa45f75780", "workflow": "browser-tests.yml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-10T12:16:48Z", "event": "push", "run_attempt": 1, "run_id": 48543928141, "sha": "aa45f75780", "workflow": "app-encore.yaml"}
 {"branch": "2.x", "conclusion": "failure", "created_at": "2026-12-10T12:16:49Z", "event": "push", "run_attempt": 1, "run_id": 48543928386, "sha": "aa45f75780", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "failure", "created_at": "2026-12-10T12:17:04Z", "event": "push", "run_attempt": 1, "run_id": 48543973159, "sha": "15abe07737", "workflow": "unit-tests.yaml"}
@@ -7629,6 +7646,7 @@
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-10T12:37:55Z", "event": "push", "run_attempt": 1, "run_id": 48547585578, "sha": "e65890dea3", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-10T12:44:25Z", "event": "push", "run_attempt": 1, "run_id": 48548719140, "sha": "78d8206435", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-10T12:44:25Z", "event": "push", "run_attempt": 1, "run_id": 48548719153, "sha": "78d8206435", "workflow": "app-benchmarks.yaml"}
+{"branch": "3.x", "conclusion": "success", "created_at": "2026-12-10T12:44:25Z", "event": "push", "run_attempt": 1, "run_id": 48548719323, "sha": "78d8206435", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-10T12:48:23Z", "event": "push", "run_attempt": 1, "run_id": 48549415711, "sha": "decd043baa", "workflow": "app-benchmarks.yaml"}
 {"branch": "3.x", "conclusion": "failure", "created_at": "2026-12-10T12:48:23Z", "event": "push", "run_attempt": 1, "run_id": 48549415854, "sha": "decd043baa", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-10T12:48:23Z", "event": "push", "run_attempt": 1, "run_id": 48549415890, "sha": "decd043baa", "workflow": "browser-tests.yml"}
@@ -8027,6 +8045,7 @@
 {"base": "2.x", "branch": "nicolas-grekas:autocomplete-extra-options-defaults", "conclusion": "success", "created_at": "2026-12-16T09:41:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 49766561365, "sha": "d10b90e20c", "workflow": "browser-tests.yml"}
 {"base": "2.x", "branch": "nicolas-grekas:toolkit-git-directory", "conclusion": "success", "created_at": "2026-12-16T09:41:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 49766561458, "sha": "ae419004ee", "workflow": "app-encore.yaml"}
 {"base": "2.x", "branch": "nicolas-grekas:toolkit-git-directory", "conclusion": "success", "created_at": "2026-12-16T09:41:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 49766561486, "sha": "ae419004ee", "workflow": "app-demo-native.yaml"}
+{"base": "2.x", "branch": "nicolas-grekas:autocomplete-extra-options-defaults", "conclusion": "success", "created_at": "2026-12-16T09:41:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 49766561500, "sha": "d10b90e20c", "workflow": "app-demo-native.yaml"}
 {"base": "2.x", "branch": "nicolas-grekas:autocomplete-extra-options-defaults", "conclusion": "success", "created_at": "2026-12-16T09:41:20Z", "event": "pull_request", "run_attempt": 1, "run_id": 49766561511, "sha": "d10b90e20c", "workflow": "app-encore.yaml"}
 {"base": "2.x", "branch": "nicolas-grekas:toolkit-git-directory", "conclusion": "success", "created_at": "2026-12-16T09:41:21Z", "event": "pull_request", "run_attempt": 1, "run_id": 49766561559, "sha": "ae419004ee", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "nicolas-grekas:live-checksum-canonical-form-3.x", "conclusion": "failure", "created_at": "2026-12-16T09:41:21Z", "event": "pull_request", "run_attempt": 1, "run_id": 49766561605, "sha": "efa2d41aff", "workflow": "unit-tests.yaml"}
@@ -8063,6 +8082,7 @@
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-16T09:53:30Z", "event": "push", "run_attempt": 1, "run_id": 49768779475, "sha": "ad22a8a5c4", "workflow": "browser-tests.yml"}
 {"branch": "2.x", "conclusion": "cancelled", "created_at": "2026-12-16T09:53:30Z", "event": "push", "run_attempt": 1, "run_id": 49768779566, "sha": "ad22a8a5c4", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-16T09:53:30Z", "event": "push", "run_attempt": 1, "run_id": 49768779599, "sha": "ad22a8a5c4", "workflow": "app-encore.yaml"}
+{"branch": "2.x", "conclusion": "cancelled", "created_at": "2026-12-16T09:54:04Z", "event": "push", "run_attempt": 1, "run_id": 49768882355, "sha": "bc7b380866", "workflow": "unit-tests.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-16T09:54:04Z", "event": "push", "run_attempt": 1, "run_id": 49768882440, "sha": "bc7b380866", "workflow": "browser-tests.yml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-16T09:54:04Z", "event": "push", "run_attempt": 1, "run_id": 49768882479, "sha": "bc7b380866", "workflow": "app-encore.yaml"}
 {"branch": "2.x", "conclusion": "success", "created_at": "2026-12-16T09:54:23Z", "event": "push", "run_attempt": 1, "run_id": 49768938235, "sha": "894d407e62", "workflow": "app-encore.yaml"}
@@ -8096,6 +8116,7 @@
 {"branch": "3.x", "conclusion": "cancelled", "created_at": "2026-12-16T10:10:33Z", "event": "push", "run_attempt": 1, "run_id": 49771902298, "sha": "89d3566ae2", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-16T10:10:33Z", "event": "push", "run_attempt": 1, "run_id": 49771902668, "sha": "89d3566ae2", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "cancelled", "created_at": "2026-12-16T10:10:52Z", "event": "push", "run_attempt": 1, "run_id": 49771963772, "sha": "edb1a12947", "workflow": "unit-tests.yaml"}
+{"branch": "3.x", "conclusion": "success", "created_at": "2026-12-16T10:10:52Z", "event": "push", "run_attempt": 1, "run_id": 49771963817, "sha": "edb1a12947", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-16T10:11:16Z", "event": "push", "run_attempt": 1, "run_id": 49772037480, "sha": "bd5ab8d1a2", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "cancelled", "created_at": "2026-12-16T10:11:16Z", "event": "push", "run_attempt": 1, "run_id": 49772037760, "sha": "bd5ab8d1a2", "workflow": "unit-tests.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-16T10:11:16Z", "event": "push", "run_attempt": 1, "run_id": 49772038015, "sha": "bd5ab8d1a2", "workflow": "app-bundler.yaml"}
@@ -8120,6 +8141,7 @@
 {"base": "3.x", "branch": "nicolas-grekas:ux-harden-live-idiomorph-0.8", "conclusion": "success", "created_at": "2026-12-16T11:27:30Z", "event": "pull_request", "run_attempt": 1, "run_id": 49785845432, "sha": "10fb903b5b", "workflow": "app-benchmarks.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:ux-harden-live-idiomorph-0.8", "conclusion": "success", "created_at": "2026-12-16T11:27:30Z", "event": "pull_request", "run_attempt": 1, "run_id": 49785845439, "sha": "10fb903b5b", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "nicolas-grekas:ux-harden-live-idiomorph-0.8", "conclusion": "success", "created_at": "2026-12-16T11:27:30Z", "event": "pull_request", "run_attempt": 1, "run_id": 49785845440, "sha": "10fb903b5b", "workflow": "app-toolkit.yaml"}
+{"base": "3.x", "branch": "clfer:fix-playwright-browsers-resolve-once", "conclusion": "success", "created_at": "2026-12-16T14:46:29Z", "event": "pull_request", "run_attempt": 1, "run_id": 49823815809, "sha": "66d9bad101", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "clfer:fix-playwright-browsers-resolve-once", "conclusion": "success", "created_at": "2026-12-16T14:46:29Z", "event": "pull_request", "run_attempt": 1, "run_id": 49823815891, "sha": "66d9bad101", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:ux-783-hooks-after-controller-attributes", "conclusion": "success", "created_at": "2026-12-16T15:42:14Z", "event": "pull_request", "run_attempt": 1, "run_id": 49836158100, "sha": "1ca8459e00", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "nicolas-grekas:ux-783-hooks-after-controller-attributes", "conclusion": "success", "created_at": "2026-12-16T15:42:14Z", "event": "pull_request", "run_attempt": 1, "run_id": 49836158133, "sha": "1ca8459e00", "workflow": "app-benchmarks.yaml"}
@@ -8137,6 +8159,7 @@
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-16T17:50:14Z", "event": "push", "run_attempt": 1, "run_id": 49864123358, "sha": "73374901be", "workflow": "app-toolkit.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-16T17:50:14Z", "event": "push", "run_attempt": 1, "run_id": 49864123388, "sha": "73374901be", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "smnandre:stimulus-typed-controllers", "conclusion": "success", "created_at": "2026-12-16T18:03:58Z", "event": "pull_request", "run_attempt": 1, "run_id": 49866977881, "sha": "a73dd47d88", "workflow": "unit-tests.yaml"}
+{"base": "3.x", "branch": "smnandre:stimulus-typed-controllers", "conclusion": "success", "created_at": "2026-12-16T18:03:58Z", "event": "pull_request", "run_attempt": 1, "run_id": 49866977990, "sha": "a73dd47d88", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "smnandre:stimulus-typed-controllers", "conclusion": "success", "created_at": "2026-12-16T18:03:58Z", "event": "pull_request", "run_attempt": 1, "run_id": 49866978068, "sha": "a73dd47d88", "workflow": "app-bundler.yaml"}
 {"base": "3.x", "branch": "smnandre:stimulus-typed-controllers", "conclusion": "success", "created_at": "2026-12-16T18:18:57Z", "event": "pull_request", "run_attempt": 1, "run_id": 49870205115, "sha": "276a7f13e5", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "smnandre:stimulus-typed-controllers", "conclusion": "success", "created_at": "2026-12-16T18:18:57Z", "event": "pull_request", "run_attempt": 1, "run_id": 49870205157, "sha": "276a7f13e5", "workflow": "app-bundler.yaml"}
@@ -8389,6 +8412,7 @@
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-20T15:42:21Z", "event": "push", "run_attempt": 1, "run_id": 50645442563, "sha": "8d47102495", "workflow": "browser-tests.yml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-20T15:42:21Z", "event": "push", "run_attempt": 1, "run_id": 50645442567, "sha": "8d47102495", "workflow": "app-toolkit.yaml"}
 {"branch": "3.x", "conclusion": "success", "created_at": "2026-12-20T15:42:21Z", "event": "push", "run_attempt": 1, "run_id": 50645442612, "sha": "8d47102495", "workflow": "app-benchmarks.yaml"}
+{"base": "3.x", "branch": "Kocal:live-prop-access-warmup", "conclusion": "success", "created_at": "2026-12-20T15:51:30Z", "event": "pull_request", "run_attempt": 1, "run_id": 50646409946, "sha": "541d62c68f", "workflow": "browser-tests.yml"}
 {"base": "3.x", "branch": "Kocal:live-prop-access-warmup", "conclusion": "success", "created_at": "2026-12-20T15:51:30Z", "event": "pull_request", "run_attempt": 1, "run_id": 50646409948, "sha": "541d62c68f", "workflow": "app-benchmarks.yaml"}
 {"base": "3.x", "branch": "Kocal:live-prop-access-warmup", "conclusion": "success", "created_at": "2026-12-20T15:51:30Z", "event": "pull_request", "run_attempt": 1, "run_id": 50646410060, "sha": "541d62c68f", "workflow": "unit-tests.yaml"}
 {"base": "3.x", "branch": "dragosprotung:upload-expired-remove", "conclusion": "success", "created_at": "2026-12-20T17:07:58Z", "event": "pull_request", "run_attempt": 1, "run_id": 50654615164, "sha": "359513220b", "workflow": "app-bundler.yaml"}

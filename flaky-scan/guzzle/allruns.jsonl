@@ -1,3 +1,6 @@
+{"branch": "shared-pool-connection-caps", "conclusion": "success", "created_at": "2026-09-06T13:46:36Z", "event": "push", "run_attempt": 1, "run_id": 34037119537, "sha": "b43c279805", "workflow": "ci.yml"}
+{"branch": "release-8.2.0", "conclusion": "success", "created_at": "2026-09-06T13:55:01Z", "event": "push", "run_attempt": 1, "run_id": 34037543969, "sha": "55496224e0", "workflow": "ci.yml"}
+{"branch": "8.2.0", "conclusion": "success", "created_at": "2026-09-06T13:55:36Z", "event": "push", "run_attempt": 1, "run_id": 34037572328, "sha": "9393947095", "workflow": "ci.yml"}
 {"branch": "security-maintainers", "conclusion": "success", "created_at": "2026-10-17T12:30:29Z", "event": "push", "run_attempt": 1, "run_id": 39032794878, "sha": "93587d9d10", "workflow": "ci.yml"}
 {"branch": "sleep-long-delays", "conclusion": "success", "created_at": "2026-10-17T13:55:37Z", "event": "push", "run_attempt": 1, "run_id": 39038571282, "sha": "3d249870d5", "workflow": "ci.yml"}
 {"branch": "sleep-long-delays-7.15", "conclusion": "success", "created_at": "2026-10-17T13:55:41Z", "event": "push", "run_attempt": 1, "run_id": 39038575420, "sha": "7b960a7186", "workflow": "ci.yml"}
@@ -276,6 +279,7 @@
 {"branch": "7.17", "conclusion": "success", "created_at": "2026-11-18T15:41:03Z", "event": "push", "run_attempt": 1, "run_id": 44338461243, "sha": "96ec2ec63d", "workflow": "ci.yml"}
 {"branch": "7.17", "conclusion": "success", "created_at": "2026-11-18T16:11:08Z", "event": "push", "run_attempt": 1, "run_id": 44344239782, "sha": "e1ab6a2d7f", "workflow": "ci.yml"}
 {"branch": "8.6", "conclusion": "success", "created_at": "2026-11-18T16:11:52Z", "event": "push", "run_attempt": 1, "run_id": 44344377257, "sha": "19c6a1a20c", "workflow": "ci.yml"}
+{"branch": "convert-idn-hosts-before-parsing-8.6", "conclusion": "success", "created_at": "2026-11-18T18:16:17Z", "event": "push", "run_attempt": 1, "run_id": 44367851842, "sha": "118a159d99", "workflow": "ci.yml"}
 {"base": "8.6", "branch": "guzzle:convert-idn-hosts-before-parsing-8.6", "conclusion": "success", "created_at": "2026-11-18T18:16:21Z", "event": "pull_request", "run_attempt": 1, "run_id": 44367865382, "sha": "118a159d99", "workflow": "ci.yml"}
 {"branch": "9.0", "conclusion": "success", "created_at": "2026-11-18T20:26:45Z", "event": "push", "run_attempt": 1, "run_id": 44391095728, "sha": "19c6a1a20c", "workflow": "ci.yml"}
 {"branch": "bump-version-9.0", "conclusion": "failure", "created_at": "2026-11-18T20:28:14Z", "event": "push", "run_attempt": 1, "run_id": 44391350329, "sha": "09d26c7519", "workflow": "ci.yml"}
@@ -392,10 +396,12 @@
 {"base": "7.17", "branch": "guzzle:redact-proxy-credentials-named-as-host-7.17", "conclusion": "success", "created_at": "2026-11-20T16:45:58Z", "event": "pull_request", "run_attempt": 1, "run_id": 44776632328, "sha": "dfee544493", "workflow": "ci.yml"}
 {"branch": "redact-proxy-credentials-named-as-host-8.6", "conclusion": "success", "created_at": "2026-11-20T16:45:59Z", "event": "push", "run_attempt": 1, "run_id": 44776635513, "sha": "5ba4cd5799", "workflow": "ci.yml"}
 {"base": "8.6", "branch": "guzzle:redact-proxy-credentials-named-as-host-8.6", "conclusion": "success", "created_at": "2026-11-20T16:46:03Z", "event": "pull_request", "run_attempt": 1, "run_id": 44776648704, "sha": "5ba4cd5799", "workflow": "ci.yml"}
+{"branch": "redact-proxy-passwords-behind-raw-separator-7.17", "conclusion": "success", "created_at": "2026-11-20T16:46:05Z", "event": "push", "run_attempt": 1, "run_id": 44776654995, "sha": "3f5c8599af", "workflow": "ci.yml"}
 {"base": "7.17", "branch": "guzzle:redact-proxy-passwords-behind-raw-separator-7.17", "conclusion": "success", "created_at": "2026-11-20T16:46:10Z", "event": "pull_request", "run_attempt": 1, "run_id": 44776667255, "sha": "3f5c8599af", "workflow": "ci.yml"}
 {"branch": "digest-connect-exception-test-8.6", "conclusion": "success", "created_at": "2026-11-20T16:50:19Z", "event": "push", "run_attempt": 1, "run_id": 44777350981, "sha": "f4b912b54b", "workflow": "ci.yml"}
 {"base": "8.6", "branch": "guzzle:digest-connect-exception-test-8.6", "conclusion": "success", "created_at": "2026-11-20T16:50:23Z", "event": "pull_request", "run_attempt": 1, "run_id": 44777362697, "sha": "f4b912b54b", "workflow": "ci.yml"}
 {"branch": "deprecate-ssl-options-on-old-libcurl-7.17", "conclusion": "success", "created_at": "2026-11-20T17:28:10Z", "event": "push", "run_attempt": 1, "run_id": 44783578346, "sha": "e21a9adcfe", "workflow": "ci.yml"}
+{"base": "7.17", "branch": "guzzle:deprecate-ssl-options-on-old-libcurl-7.17", "conclusion": "success", "created_at": "2026-11-20T17:28:14Z", "event": "pull_request", "run_attempt": 1, "run_id": 44783589698, "sha": "e21a9adcfe", "workflow": "ci.yml"}
 {"branch": "allow-ssl-options-8.6", "conclusion": "success", "created_at": "2026-11-20T17:28:15Z", "event": "push", "run_attempt": 1, "run_id": 44783591391, "sha": "4c85873fd0", "workflow": "ci.yml"}
 {"base": "8.6", "branch": "guzzle:allow-ssl-options-8.6", "conclusion": "success", "created_at": "2026-11-20T17:28:19Z", "event": "pull_request", "run_attempt": 1, "run_id": 44783601631, "sha": "4c85873fd0", "workflow": "ci.yml"}
 {"branch": "8.6", "conclusion": "success", "created_at": "2026-11-20T17:29:03Z", "event": "push", "run_attempt": 1, "run_id": 44783715992, "sha": "d9da7848c7", "workflow": "ci.yml"}
@@ -618,6 +624,8 @@
 {"branch": "9.0", "conclusion": "success", "created_at": "2026-11-22T16:52:09Z", "event": "push", "run_attempt": 1, "run_id": 45046213038, "sha": "6c75465ee4", "workflow": "ci.yml"}
 {"branch": "raise-minimum-libcurl-version-9.0", "conclusion": "success", "created_at": "2026-11-22T16:53:24Z", "event": "push", "run_attempt": 1, "run_id": 45046328138, "sha": "ef6dfef3f1", "workflow": "ci.yml"}
 {"base": "9.0", "branch": "guzzle:raise-minimum-libcurl-version-9.0", "conclusion": "success", "created_at": "2026-11-22T16:53:26Z", "event": "pull_request", "run_attempt": 1, "run_id": 45046331367, "sha": "ef6dfef3f1", "workflow": "ci.yml"}
+{"branch": "abu-tahir-0:fix/reject-multiple-host-headers-4002", "conclusion": "success", "created_at": "2026-11-24T01:07:03Z", "event": "pull_request", "run_attempt": 1, "run_id": 45302562532, "sha": "30b49b9eef", "workflow": "ci.yml"}
+{"branch": "draarivpatel-ui:fix/reject-control-characters-in-header-values", "conclusion": "success", "created_at": "2026-11-25T23:54:10Z", "event": "pull_request", "run_attempt": 1, "run_id": 45724818758, "sha": "d5c8672aad", "workflow": "ci.yml"}
 {"base": "8.6", "branch": "joshbarros:fix/4002-multiple-host", "conclusion": "success", "created_at": "2026-11-27T22:10:41Z", "event": "pull_request", "run_attempt": 1, "run_id": 46074998968, "sha": "ce50d73951", "workflow": "ci.yml"}
 {"base": "8.6", "branch": "lingyicute:8.6", "conclusion": "success", "created_at": "2026-11-30T12:43:42Z", "event": "pull_request", "run_attempt": 1, "run_id": 46421397291, "sha": "6f934a55dc", "workflow": "ci.yml"}
 {"base": "8.6", "branch": "Solimansorks:patch-1", "conclusion": "success", "created_at": "2026-11-30T13:01:40Z", "event": "pull_request", "run_attempt": 1, "run_id": 46424261540, "sha": "7be78fa48b", "workflow": "ci.yml"}
@@ -1870,6 +1878,7 @@
 {"base": "8.9", "branch": "guzzle:psr7-minimum-8.9", "conclusion": "success", "created_at": "2026-12-17T03:02:08Z", "event": "pull_request", "run_attempt": 1, "run_id": 49964202956, "sha": "803dc9327f", "workflow": "ci.yml"}
 {"branch": "8.9", "conclusion": "success", "created_at": "2026-12-17T03:04:34Z", "event": "push", "run_attempt": 1, "run_id": 49964543846, "sha": "60ddbc6dab", "workflow": "ci.yml"}
 {"branch": "sink-directory-credentials-8.9", "conclusion": "success", "created_at": "2026-12-17T03:05:54Z", "event": "push", "run_attempt": 1, "run_id": 49964736389, "sha": "2c0295832e", "workflow": "ci.yml"}
+{"base": "8.9", "branch": "guzzle:sink-directory-credentials-8.9", "conclusion": "success", "created_at": "2026-12-17T03:05:57Z", "event": "pull_request", "run_attempt": 1, "run_id": 49964742766, "sha": "2c0295832e", "workflow": "ci.yml"}
 {"branch": "stream-content-length-7.19", "conclusion": "success", "created_at": "2026-12-17T03:30:05Z", "event": "push", "run_attempt": 1, "run_id": 49968124455, "sha": "0ce6fd89f2", "workflow": "ci.yml"}
 {"base": "7.19", "branch": "guzzle:stream-content-length-7.19", "conclusion": "success", "created_at": "2026-12-17T03:30:08Z", "event": "pull_request", "run_attempt": 1, "run_id": 49968131826, "sha": "0ce6fd89f2", "workflow": "ci.yml"}
 {"branch": "8.9", "conclusion": "success", "created_at": "2026-12-17T03:34:45Z", "event": "push", "run_attempt": 1, "run_id": 49968794161, "sha": "f9b2a75f02", "workflow": "ci.yml"}

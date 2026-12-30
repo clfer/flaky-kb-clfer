@@ -1172,6 +1172,7 @@
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-05T00:25:45Z", "event": "schedule", "run_attempt": 1, "run_id": 41941245448, "sha": "c4a4f73e42", "workflow": "ci-windows.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-05T00:31:45Z", "event": "schedule", "run_attempt": 1, "run_id": 41941988906, "sha": "c4a4f73e42", "workflow": "ci-linux.yaml"}
 {"branch": "make-validator-target-option", "conclusion": "cancelled", "created_at": "2026-11-05T16:24:07Z", "event": "pull_request", "run_attempt": 1, "run_id": 42064044968, "sha": "e69eb2a252", "workflow": "ci-windows.yaml"}
+{"base": "1.x", "branch": "kevinonthebit:make-validator-target-option", "conclusion": "cancelled", "created_at": "2026-11-05T16:24:07Z", "event": "pull_request", "run_attempt": 1, "run_id": 42064044972, "sha": "e69eb2a252", "workflow": "ci-linux.yaml"}
 {"branch": "make-validator-target-option", "conclusion": "failure", "created_at": "2026-11-05T16:24:07Z", "event": "pull_request", "run_attempt": 1, "run_id": 42064045050, "sha": "e69eb2a252", "workflow": "ci-static-analysis.yaml"}
 {"branch": "make-validator-target-option", "conclusion": "success", "created_at": "2026-11-05T16:27:19Z", "event": "pull_request", "run_attempt": 1, "run_id": 42064604575, "sha": "f904ca9a89", "workflow": "ci-static-analysis.yaml"}
 {"branch": "make-validator-target-option", "conclusion": "success", "created_at": "2026-11-05T16:27:19Z", "event": "pull_request", "run_attempt": 1, "run_id": 42064604789, "sha": "f904ca9a89", "workflow": "ci-windows.yaml"}
@@ -1368,6 +1369,7 @@
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-20T00:09:52Z", "event": "schedule", "run_attempt": 1, "run_id": 44643598985, "sha": "713997f03b", "workflow": "ci-static-analysis.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-20T00:23:34Z", "event": "schedule", "run_attempt": 1, "run_id": 44645488723, "sha": "713997f03b", "workflow": "ci-windows.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-20T00:29:12Z", "event": "schedule", "run_attempt": 1, "run_id": 44646235684, "sha": "713997f03b", "workflow": "ci-linux.yaml"}
+{"branch": "1.x", "conclusion": "success", "created_at": "2026-11-21T00:10:31Z", "event": "schedule", "run_attempt": 1, "run_id": 44842024121, "sha": "713997f03b", "workflow": "ci-static-analysis.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-21T00:24:55Z", "event": "schedule", "run_attempt": 1, "run_id": 44843655920, "sha": "713997f03b", "workflow": "ci-windows.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-21T00:30:48Z", "event": "schedule", "run_attempt": 1, "run_id": 44844312844, "sha": "713997f03b", "workflow": "ci-linux.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-22T00:11:34Z", "event": "schedule", "run_attempt": 1, "run_id": 44965415968, "sha": "713997f03b", "workflow": "ci-static-analysis.yaml"}
@@ -1494,6 +1496,7 @@
 {"base": "1.x", "branch": "seb-jean:make-messenger-middleware-attribute", "conclusion": "success", "created_at": "2026-11-30T14:04:16Z", "event": "pull_request", "run_attempt": 1, "run_id": 46434894661, "sha": "3d9ae31111", "workflow": "ci-windows.yaml"}
 {"base": "1.x", "branch": "seb-jean:make-messenger-middleware-attribute", "conclusion": "success", "created_at": "2026-11-30T14:04:16Z", "event": "pull_request", "run_attempt": 1, "run_id": 46434894823, "sha": "3d9ae31111", "workflow": "ci-static-analysis.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-30T14:04:19Z", "event": "push", "run_attempt": 1, "run_id": 46434905542, "sha": "1ddb765e6d", "workflow": "ci-static-analysis.yaml"}
+{"branch": "1.x", "conclusion": "success", "created_at": "2026-11-30T14:04:19Z", "event": "push", "run_attempt": 1, "run_id": 46434905614, "sha": "1ddb765e6d", "workflow": "ci-linux.yaml"}
 {"branch": "1.x", "conclusion": "success", "created_at": "2026-11-30T14:04:19Z", "event": "push", "run_attempt": 1, "run_id": 46434905773, "sha": "1ddb765e6d", "workflow": "ci-windows.yaml"}
 {"base": "1.x", "branch": "clfer:fix-maker-tests-preinstall-dependencies", "conclusion": "success", "created_at": "2026-11-30T14:09:31Z", "event": "pull_request", "run_attempt": 1, "run_id": 46435832639, "sha": "f9b798052c", "workflow": "ci-static-analysis.yaml"}
 {"base": "1.x", "branch": "clfer:fix-maker-tests-preinstall-dependencies", "conclusion": "failure", "created_at": "2026-11-30T14:09:31Z", "event": "pull_request", "run_attempt": 1, "run_id": 46435832644, "sha": "f9b798052c", "workflow": "ci-linux.yaml"}
@@ -1734,6 +1737,7 @@
 {"base": "1.x", "branch": "seb-jean:consolidate-make-test", "conclusion": "success", "created_at": "2026-12-14T21:22:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 49396044611, "sha": "a207041e7b", "workflow": "ci-static-analysis.yaml"}
 {"base": "1.x", "branch": "seb-jean:make-entity-date-point-type", "conclusion": "success", "created_at": "2026-12-14T21:22:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 49396046549, "sha": "58e4b8f980", "workflow": "ci-linux.yaml"}
 {"base": "1.x", "branch": "seb-jean:make-entity-date-point-type", "conclusion": "success", "created_at": "2026-12-14T21:22:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 49396046678, "sha": "58e4b8f980", "workflow": "ci-static-analysis.yaml"}
+{"base": "1.x", "branch": "seb-jean:make-entity-date-point-type", "conclusion": "success", "created_at": "2026-12-14T21:22:22Z", "event": "pull_request", "run_attempt": 1, "run_id": 49396046758, "sha": "58e4b8f980", "workflow": "ci-windows.yaml"}
 {"base": "1.x", "branch": "seb-jean:not-nullable-field", "conclusion": "success", "created_at": "2026-12-14T21:26:55Z", "event": "pull_request", "run_attempt": 1, "run_id": 49396965392, "sha": "8518394760", "workflow": "ci-static-analysis.yaml"}
 {"base": "1.x", "branch": "seb-jean:not-nullable-field", "conclusion": "success", "created_at": "2026-12-14T21:26:55Z", "event": "pull_request", "run_attempt": 1, "run_id": 49396965393, "sha": "8518394760", "workflow": "ci-linux.yaml"}
 {"base": "1.x", "branch": "seb-jean:not-nullable-field", "conclusion": "success", "created_at": "2026-12-14T21:26:55Z", "event": "pull_request", "run_attempt": 1, "run_id": 49396965604, "sha": "8518394760", "workflow": "ci-windows.yaml"}

@@ -28,6 +28,7 @@
 {"key": "Composer\\Test\\Command\\SbomCommandTest::testPurlEncodesSpecialCharactersInVersion", "sig": "738df798", "kind": "test", "section": "error", "component": null, "excerpt": "Symfony\\Component\\Process\\Exception\\RuntimeException: The provided cwd \"\" does not exist.", "jobs": [126199184909]}
 {"key": "Composer\\Test\\Command\\SbomCommandTest::testSpdxIdsAreUniqueWhenNamesCollide", "sig": "738df798", "kind": "test", "section": "error", "component": null, "excerpt": "Symfony\\Component\\Process\\Exception\\RuntimeException: The provided cwd \"\" does not exist.", "jobs": [126199184909]}
 {"key": "Composer\\Test\\Command\\ShowCommandTest::testNotExistingPackage@package with --all option", "sig": "99946f7d", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that exception message 'curl error 28 while downloading https://repo.packagist.org/packages.json: Connection timed out after 10006 milliseconds' matches '/^Package \"not\\/existing\" not", "jobs": [129273976262]}
+{"key": "Composer\\Test\\Command\\ShowCommandTest::testOutdatedStrictFailsForPackagesMissingFromAllRepositories", "sig": "7f7bb582", "kind": "test", "section": "error", "component": null, "excerpt": "Composer\\Downloader\\TransportException: curl error 28 while downloading https://repo.packagist.org/packages.json: Connection timed out after 10006 milliseconds", "jobs": [144652690219]}
 {"key": "Composer\\Test\\Command\\StatusCommandTest::testLocallyModifiedPackages@locally modified package from source", "sig": "08fc7dd6", "kind": "test", "section": "error", "component": null, "excerpt": "RuntimeException: Failed to execute git clone --mirror -- https://github.com/composer/class-map-generator.git /tmp/composer-test-177a648f6a400c244630/composer-home/cache/vcs/https---github.com-compose", "jobs": [138019148090]}
 {"key": "Composer\\Test\\Command\\UpdateCommandTest::testUpdateAuditReportsPinnedDevVersion", "sig": "854c004f", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that 'Loading composer repositories with package information\\n", "jobs": [153716999601]}
 {"key": "Composer\\Test\\Command\\ValidateCommandTest::testValidate@passing but with warnings", "sig": "9388e36c", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two strings are identical.", "jobs": [117109143903]}
@@ -159,6 +160,7 @@
 {"key": "UNATTRIBUTED CI (8.5, locked, ubuntu-latest, false)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": " Symfony\\Component\\Console\\Application->run() at /home/runner/work/composer/composer/src/Composer/Console/Application.php:141 |  Composer\\Console\\Application->run() at /home/runner/work/composer/compo", "jobs": [108131596259]}
 {"key": "UNATTRIBUTED CI (8.5, locked, ubuntu-latest, false)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "This usually happens when composer files are incorrectly merged or the composer.json file is manually edited. | Read more about correctly resolving merge conflicts https://getcomposer.org/doc/articles", "jobs": [118836787000]}
 {"key": "UNATTRIBUTED CI (8.5, windows-latest, locked, false)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Remaining indirect deprecation notices (28)", "jobs": [128294031790]}
+{"key": "UNATTRIBUTED CI (8.6, lowest-ignore, ubuntu-latest, false)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Remaining indirect deprecation notices (3071)", "jobs": [141878170888]}
 {"key": "UNATTRIBUTED CI (8.6, lowest-ignore, ubuntu-latest, true)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": " Symfony\\Component\\Console\\Application->run() at /home/runner/work/composer/composer/src/Composer/Console/Application.php:141 |  Composer\\Console\\Application->run() at /home/runner/work/composer/compo", "jobs": [108135122937]}
 {"key": "UNATTRIBUTED Composer validation", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "  COMPOSER_NO_AUDIT: 1 | Composer could not find a composer.json file in /home/runner/work/composer/composer | To initialize a project, please create a composer.json file. See https://getcomposer.org/", "jobs": [148101929919]}
 {"key": "UNATTRIBUTED Composer validation", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "This usually happens when composer files are incorrectly merged or the composer.json file is manually edited. | Read more about correctly resolving merge conflicts https://getcomposer.org/doc/articles", "jobs": [118836786369, 118838577694]}
@@ -251,6 +253,7 @@
 {"job_id": 141028901251, "run_id": 46161271529, "job": "CI (7.3, locked, ubuntu-latest, false)"}
 {"job_id": 141089117376, "run_id": 46180623337, "job": "CI (7.3, locked, ubuntu-latest, false)"}
 {"job_id": 141774200155, "run_id": 46397223460, "job": "CI (7.4, windows-latest, locked, false)"}
+{"job_id": 141878170888, "run_id": 46427503121, "job": "CI (8.6, lowest-ignore, ubuntu-latest, false)"}
 {"job_id": 142911868310, "run_id": 46722623573, "job": "CI (8.5, windows-latest, locked, false)"}
 {"job_id": 143030067387, "run_id": 46755575135, "job": "CI (8.6, highest-ignore, ubuntu-latest, false)"}
 {"job_id": 143035581462, "run_id": 46757115522, "job": "CI (7.2, lowest, ubuntu-latest, false)"}
@@ -260,6 +263,7 @@
 {"job_id": 144525373642, "run_id": 47182509909, "job": "CI (7.4, macos-latest, locked, false)"}
 {"job_id": 144526306874, "run_id": 47182766404, "job": "CI (8.3, locked, ubuntu-latest, false)"}
 {"job_id": 144527152794, "run_id": 47183007316, "job": "CI (8.5, highest, ubuntu-latest, false)"}
+{"job_id": 144652690219, "run_id": 47218060194, "job": "CI (8.0, locked, ubuntu-latest, false)"}
 {"job_id": 145221967781, "run_id": 47384738463, "job": "CI"}
 {"job_id": 145221968996, "run_id": 47384738407, "job": "CI (8.4, locked, ubuntu-latest, false)"}
 {"job_id": 145378054031, "run_id": 47429299520, "job": "CI (8.1, locked, ubuntu-latest, false)"}
