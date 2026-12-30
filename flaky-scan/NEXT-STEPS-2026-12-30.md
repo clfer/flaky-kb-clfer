@@ -1,17 +1,17 @@
 # Next steps after the scanner retrofit (plan, 2026-12-30)
 
-**State:** a plan, reviewed by an independent agent, which tried step 4 on 14 repositories. Nothing of it started. What came before: `flaky-scan/symfony/HANDOFF-2026-12-29.md`, "Progress". Whoever takes a step updates its line.
+**State:** a plan, reviewed by an independent agent, which tried step 4 on 14 repositories. Done of it: 2.1 and 2.2. What came before: `flaky-scan/symfony/HANDOFF-2026-12-29.md`, "Progress". Whoever takes a step updates its line.
 
 | # | step | needs from the user | state |
 |---|---|---|---|
 | 1 | Check the first nightly scan with the new code | nothing | to do, after about 10:00 UTC |
-| 2 | Mend `upstream-changes`; test Python 3.9 and `scan-all` | yes to pull two Docker images | to do |
+| 2 | Mend `upstream-changes` (done); test `scan-all` | nothing | 2.3 and 2.4 to do |
 | 3 | Symfony: alerts, regressions, a cause fixed upstream | the verdict on the CI card | to do |
 | 4 | The three checks on the other repositories | the list of hits before any status changes; the repositories on hold | to do |
 | 5 | Infection: too many logs | a choice, asked since 12-27 | waits for the user |
 | 6 | Later: blind rulings, cards re-measured, porting | yes to each | late January, but for 6b |
 
-**Order:** only `upstream-changes` on the six `blob:none` clones (step 2.1 names them) waits for the mending in 2.1. The rest of 4's reading, and 3, wait for nothing.
+**Order:** no step waits for another.
 
 **Before pushing scan files** (`runs.jsonl`, `failures.jsonl`, `scan.json`…, all but `manual.json`): `gh run list --workflow scan.yml` shows none `queued` or `in_progress`, then pull. A push between the night's checkout and its own push makes it push nothing.
 
@@ -24,8 +24,8 @@ The schedule says 02:17 UTC, but GitHub started the last four between 08:37 and 
 **Done when** the checks hold on one scheduled run.
 
 ## 2. Mend and test
-1. **`upstream-changes` can answer "none" when git failed** (found by the review): `Git._out` gives nothing for any error. Six clones lack file contents (`blob:none`: cakephp, doctrine-extensions, google-cloud-php, mongodb-odm, phpmyadmin, sentry-php), so without the network it says "none" wrongly. Make a failed `log`, `rev-list` or `grep` (exit code above 1) stop the command with git's message, and a failed `show` too: when both versions of a file cannot be read, they compare as equal and the commit is skipped. A file that does not exist at a commit is normal: ask `git ls-tree <sha> -- <file>` first, never git's message. `[T] upstream`, with an independent review and a selftest that covers a missing old content, not only a failed `grep`.
-2. **Python 3.9 and 3.11:** the full `selftest` in `python:3.9` and `python:3.11` (not `-slim`: it needs `git`). Done when both pass, or when the README and the script's help state another minimum.
+1. **Done (2026-12-30): `upstream-changes` could answer "none" when git had failed.** It now stops with git's message; "none" means that everything was read. Six clones lack file contents (`blob:none`: cakephp, doctrine-extensions, google-cloud-php, mongodb-odm, phpmyadmin, sentry-php): with no network the command stops there, with it git fetches them as it goes.
+2. **Dropped (user, 2026-12-30): tests on Python 3.9 and 3.11.** The tool runs here and on the workflows' `ubuntu-24.04`, both on 3.12: the documentation now says 3.12 or later. To look at again if others are to use the method.
 3. **`scan-all`:** `--dirs composer`, in a worktree, outside the night's run. Done when the report has no `DISAGREE` and the clone has a commit graph. The scan files it leaves are committed as any scan, or discarded.
 4. **`--unshallow`:** no clone is shallow, so 3 does not test it. A selftest of `scan-all` with a shallow clone.
 
@@ -93,10 +93,9 @@ So it is small. If a repository still gives more than 10 regressions: group them
 - **6b. Rulings that still hide failures:** about 10 `UNATTRIBUTED` entries of symfony/symfony are `not-flaky` or bare `triaged`, up to 45 runs since. Ruled again as `wontfix`, they get a date and an alert. No code. With step 3.
 - **6c. The cards re-measured:** late January, those written since 12-25 whose fix has merged, all repositories together, by the method of the handoff ("Next", step 3). Worth it from about 15 such fixes.
 - **6d. Push and pull-request failures judged together:** a trial that changes many entries. After 6c.
-- **6e. Porting** `held`, `silent`, `onfile`, `upstream` and `bound` to the method: the conditions in `KNOWLEDGE.md`, key **Trials**, wait for the user's confirmation. Until then the Drupal analysis does not have them. The mending in 2.1 restarts the count of `upstream`.
+- **6e. Porting** `held`, `silent`, `onfile`, `upstream`, `bound` and `python` to the method: the conditions in `KNOWLEDGE.md`, key **Trials**, wait for the user's confirmation. Until then the Drupal analysis does not have them. The mending in 2.1 restarts the count of `upstream`.
 
 ## What the user decides
-1. Step 2: may a session pull `python:3.9` and `python:3.11` from Docker Hub?
-2. Step 4: Laravel and Livewire too, though on hold? Suggested: yes, the checks start no fix.
-3. Step 5: which option for Infection? Suggested: option 1.
-4. Step 6e: the porting conditions, as written or others?
+1. Step 4: Laravel and Livewire too, though on hold? Suggested: yes, the checks start no fix.
+2. Step 5: which option for Infection? Suggested: option 1.
+3. Step 6e: the porting conditions, as written or others?
