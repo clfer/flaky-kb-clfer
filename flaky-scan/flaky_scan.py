@@ -4771,7 +4771,7 @@ def upstream_changes(args, git, remote):
     """The tests of open entries with a cause whose method changed on a maintained branch since their first failure, in a commit that
     no failure of that cause ran with: [{cause, board, test, branch, sha, date, title, last_seen}]. First-parent commits, so a fix
     pushed with no pull request counts. Out-of-scope branches are read too: a fix made there comes up by a merge, whose title
-    says nothing; such merges are left out, the commit they bring is listed on its own branch. Not a commit that the notes of
+    says nothing; such a merge is left out when the commit it brings was read on its own branch. Not a commit that the notes of
     the entries, or the evidence of the cause, name already. A question, never a verdict: the change may have nothing to do
     with the failure, and a fix of the product or of a helper is not seen."""
     import datetime as dt
@@ -4800,16 +4800,18 @@ def upstream_changes(args, git, remote):
     names = sorted({x[2] for x in todo if re.fullmatch(r"\w+", x[2])})
     if not names:
         return []
+    changed = {}  # place in todo -> the commits that changed that test, listed or not: a merge that brings one says nothing new
     out, since, below = [], min(x[3] for x in todo), set()  # below: the first-parent commits of the lower branches
     for b in with_progress("upstream-changes: branches", branches):
         ref, defined, commits = f"{remote}/{b}", {}, []
         # one log and one grep for the whole branch: a git call an entry would take minutes
-        for block in (git._out("log", "--first-parent", "-m", "--name-only", f"--since={since}T00:00:00Z", "--format=%x00%H %ct %P%n%s", ref) or "").split("\0")[1:]:
+        for block in (git._out("log", "--first-parent", "-m", "--no-renames", "--name-only", f"--since={since}T00:00:00Z", "--format=%x00%H %ct %P%n%s", ref) or "").split("\0")[1:]:
             head, title, *paths = block.split("\n")
             sha, when, *parents = head.split()
-            if len(parents) > 1 and parents[1] in below:
-                continue  # a lower branch merged up
-            commits.append((sha, dt.datetime.fromtimestamp(int(when), dt.timezone.utc).date().isoformat(), title, set(paths)))
+            if sha in below:
+                continue  # before the branches parted
+            up = len(parents) > 1 and parents[1] in below
+            commits.append((up, sha, dt.datetime.fromtimestamp(int(when), dt.timezone.utc).date().isoformat(), title, set(paths)))
         below.update((git._out("rev-list", "--first-parent", ref) or "").split())
         if not commits:
             continue
@@ -4817,17 +4819,24 @@ def upstream_changes(args, git, remote):
             path, text = line[len(ref) + 1:].split(":", 1)
             for m in re.findall(r"function (\w+) *\(", text):
                 defined.setdefault(m, set()).add(path)
-        for e, occ, method, first, read in todo:
+        for n, (e, occ, method, first, read) in enumerate(todo):
             files = defined.get(method, set())
             named = {f for f in files if os.path.basename(f) == class_of(e["key"]).split("\\")[-1] + ".php"}
             files = {test_file(e)} & files or named or files
             if not files or len(files) > UPSTREAM_FILES_MAX:
                 continue
-            for sha, date, title, touched in commits:
-                if date < first or any(sha.startswith(x) for x in read):
+            for up, sha, date, title, touched in commits:
+                if date < first:
                     continue
                 pairs = [(php_method(git._out("show", f"{sha}^1:{f}"), method), php_method(git._out("show", f"{sha}:{f}"), method)) for f in sorted(files & touched)]
-                if all(old is None or old == new for old, new in pairs):  # None: a test that is new, or a file that moved
+                gone = [php_method(git._out("show", f"{sha}^1:{g}"), method) for g in sorted(touched - files)
+                        if g.endswith(".php")] if any(old is None for old, _ in pairs) else []
+                if all(old == new or old is None and new in gone for old, new in pairs):  # in gone: a file that moved
+                    continue
+                if up and any(git.is_ancestor(x, sha) for x in changed.get(n, ())):
+                    continue  # merged up, seen on its own branch
+                changed.setdefault(n, []).append(sha)
+                if any(sha.startswith(x) for x in read):
                     continue
                 held = [holds_fix(git, [sha], o, onto.get(o["run_id"]), created.get(o["run_id"])) for o in occ]
                 if any(h or h is None and o["date"][:10] > date for h, o in zip(held, occ)):
@@ -10132,8 +10141,17 @@ def selftest_upstream_changes():
             c["a fix on a higher branch only is listed too, a merge from a lower one is not"] = f"2.x {only[:11]}" in got and "Merge 1.x" not in got
             got = found(start, branch="2.x", scope=["1.x"])
             c["a fix of an out-of-scope branch, by its own title"] = f"1.x {fix[:11]}" in got and "Merge 1.x" not in got
+            late = commit("merged up late", "2026-11-19T12:30:00Z", {own: text(n=12, m=2, a="slow")[:-2] + "\n    public function testInherited()\n    {\n"
+                          "        parent::testInherited();\n    }\n}\n"})
+            c["an override added to an inherited test"] = late[:11] in found(start, "P\\T::testInherited")
+            git("checkout", "-q", "1.x")
+            low = commit("on 1.x, before the failure on 2.x", "2026-11-20T12:00:00Z", {base: "abstract class B\n{\n    public function testInherited()\n    {\n        c();\n    }\n}\n"})
+            git("checkout", "-q", "2.x")
+            git("merge", "-q", "--no-ff", "-m", "Merge 1.x into 2.x, late", "1.x", at="2026-11-22T12:00:00Z")
+            got = found(only, "P\\B::testInherited", day="2026-11-21", branch="2.x")
+            c["a fix made before the first failure and merged up after it: the merge"] = "Merge 1.x into 2.x, late" in got and low[:11] not in got
             git("mv", own, "src/P/Moved.php")
-            moved = commit("moved", "2026-11-19T13:00:00Z", {"src/P/x.php": "<?php\n"})
+            moved = commit("moved", "2026-11-23T13:00:00Z", {"src/P/x.php": "<?php\n"})
             c["a file that moved with the test unchanged: nothing"] = moved[:11] not in found(start)
             c["braces in a heredoc, a method of one line, an abstract one"] = [php_method(x, "a") for x in (
                 "  function a()\n  {\n    $x = <<<EOT\n  }\n    EOT;\n    b();\n  }\n  }\n", "  function a() { b(); }\n  c();\n  }\n",
