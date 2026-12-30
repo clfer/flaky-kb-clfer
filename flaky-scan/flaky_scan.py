@@ -20,8 +20,8 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   resolve      UNATTRIBUTED jobs: tail -> annotations -> full log -> none (RESOLVE.md)
   candidates   out/backlog.json -> out/candidates/*.md + README.md (one brief per open flaky candidate)
   annotate     manual fields -> manual.json (+ out/backlog.json)
-  alerts       mass failures that may be flaky, maintained branches that stay red (out/alerts.json, by classify): list, or
-               --close one -> alerts.json
+  alerts       mass failures and CI steps that may be flaky, maintained branches that stay red (out/alerts.json, by
+               classify): list, or --close one -> alerts.json
   claim        board record of a cause or entry -> causes.json / manual.json of origin's main, committed and pushed
   close        entries of a merged fix -> fixed in every manual.json of origin's main, with its fix-log row
   release      a fix that ended unmerged: its board record off the causes and open entries of origin's main
@@ -2110,6 +2110,19 @@ def broken_runs(recs, limit, maintained, passed=()):
             if len(s) > limit and rid in failed and not maintained.search(own_head(branch[rid]) or "")}
 
 
+def between_greens(ledger, allruns):
+    """Ids of the runs that stand between two green runs of their workflow and branch."""
+    seq, out = {}, set()
+    unlisted = [{**r, "created_at": f"{r.get('date') or ''}T00:00:00Z"} for rid, r in ledger.items() if rid not in allruns]
+    for r in [*allruns.values(), *unlisted]:  # a failed run that was read but that the listing lacks still stands there
+        if r.get("conclusion") in ("success", "failure"):
+            seq.setdefault((r.get("workflow"), r.get("branch")), []).append((r.get("created_at") or "", r["run_id"], r["conclusion"]))
+    for rows in seq.values():
+        rows.sort()
+        out.update(cur[1] for before, cur, after in zip(rows, rows[1:], rows[2:]) if before[2] == after[2] == "success")
+    return out
+
+
 MASS_ALERT_MIN = 20  # distinct test methods of one job with one signature: a mass failure that mass_alerts looks at
 
 
@@ -2133,25 +2146,52 @@ def mass_alerts(recs, ledger, allruns, maintained):
         sig = entry_id(r).rsplit("#", 1)[1]
         if r["kind"] == "test" and (sig, r["job_id"]) in mass:
             by_sig.setdefault(sig, []).append(r)
-    seq = {}
-    unlisted = [{**r, "created_at": f"{r.get('date') or ''}T00:00:00Z"} for rid, r in ledger.items() if rid not in allruns]
-    for r in [*allruns.values(), *unlisted]:  # a failed run that was read but that the listing lacks still stands there
-        if r.get("conclusion") in ("success", "failure"):
-            seq.setdefault((r.get("workflow"), r.get("branch")), []).append((r.get("created_at") or "", r["run_id"], r["conclusion"]))
-    beside = {}
-    for rows in seq.values():
-        rows.sort()
-        for before, cur, after in zip([None] + rows, rows, rows[1:] + [None]):
-            beside[cur[1]] = bool(before and after) and before[2] == after[2] == "success"
-    out = []
+    beside, out = between_greens(ledger, allruns), []
     for sig, rs in by_sig.items():
         why = ["rerun"] * any(passed_on_rerun(r, passed) for r in rs) + ["between"] * all(
-            beside.get(r["run_id"]) and maintained.search(own_head(r.get("branch") or "") or "") for r in rs)
+            r["run_id"] in beside and maintained.search(own_head(r.get("branch") or "") or "") for r in rs)
         if why:
             days = sorted(r["date"][:10] for r in rs)
             out.append({"sig": sig, "message": rs[0]["excerpt"], "tests": max(len(methods[sig, r["job_id"]]) for r in rs),
                         "runs": sorted({r["run_id"] for r in rs}), "jobs": sorted({r["job_id"] for r in rs}),
                         "branches": sorted({r.get("branch") or "" for r in rs}), "first_seen": days[0], "last_seen": days[-1], "why": why})
+    return sorted(out, key=lambda a: (a["last_seen"], a["sig"]), reverse=True)
+
+
+STEP_ALERT_RUNS, STEP_ALERT_BRANCHES, STEP_ALERT_DAYS, STEP_ALERT_SHARE = 3, 2, 2, 4  # see step_alerts
+STEP_NOISE = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|[0-9]+")  # the runner's script names, numbers
+
+
+def step_alerts(backlog, ledger, allruns):
+    """[{type: "step", sig, entry, message, tests: 0, runs, jobs, branches, first_seen, last_seen, seen_in, why}] of the CI steps
+    outside the tests (kind `setup`, always class real) that fail now and then with one message (STEP_NOISE apart): a tool that
+    setup-php could not download. Its telling runs passed on a re-run of the same commit (`rerun`) or stand between two green
+    runs of their workflow and branch (`between`). An alert needs STEP_ALERT_RUNS of them, on STEP_ALERT_BRANCHES branches,
+    STEP_ALERT_DAYS days apart, and one run in STEP_ALERT_SHARE among all those with the message (`seen_in`): a check that
+    branches break themselves (code style, static analysis) is mended by the next commit now and then, and most often is not.
+    A question for the triage, like mass_alerts."""
+    import datetime as dt
+    passed, beside, out = passed_ids(ledger, allruns), between_greens(ledger, allruns), []
+    for eid, e in sorted(backlog.items()):
+        if e["kind"] != "setup":
+            continue
+        by_message = {}
+        for o in e["occurrences"]:
+            by_message.setdefault(STEP_NOISE.sub("0", (o.get("excerpt") or "").strip()), []).append(o)
+        for message, occ in sorted(by_message.items()):
+            rerun = [o for o in occ if passed_on_rerun(o, passed)]
+            again = {o["run_id"] for o in rerun}
+            between = [o for o in occ if o["run_id"] in beside and o["run_id"] not in again]
+            told, runs = rerun + between, {o["run_id"] for o in occ}
+            days = sorted({(o.get("date") or "")[:10] for o in told} - {""})
+            n = len({o["run_id"] for o in told})
+            if (n < STEP_ALERT_RUNS or n * STEP_ALERT_SHARE < len(runs) or len({o.get("branch") for o in told}) < STEP_ALERT_BRANCHES
+                    or not days or (dt.date.fromisoformat(days[-1]) - dt.date.fromisoformat(days[0])).days < STEP_ALERT_DAYS):
+                continue
+            out.append({"type": "step", "sig": "step-" + hashlib.sha1(f"{eid} {message}".encode()).hexdigest()[:8], "entry": eid, "message": occ[-1]["excerpt"].strip(),
+                        "tests": 0, "runs": sorted({o["run_id"] for o in told}), "jobs": sorted({o["job_id"] for o in told}),
+                        "branches": sorted({o.get("branch") or "" for o in told}), "first_seen": days[0], "last_seen": days[-1],
+                        "seen_in": len(runs), "why": ["rerun"] * bool(rerun) + ["between"] * bool(between)})
     return sorted(out, key=lambda a: (a["last_seen"], a["sig"]), reverse=True)
 
 
@@ -2254,24 +2294,24 @@ def lead_state(a, causes, done, until):
 
 
 def alert_states(args):
-    """The mass_alerts and red_leads of the last classify (out/alerts.json), each with its `state`: `closed`, by the triage (alerts.json:
-    signature -> {why, by, on, runs}) and no other run since; `ruled`, every entry of the signature is accepted as flaky
-    or infrastructure (a cause, or that override); else `open`. A closed one opens again when it happens in a run its
+    """The mass_alerts, step_alerts and red_leads of the last classify (out/alerts.json), each with its `state`: `closed`, by the
+    triage (alerts.json: signature -> {why, by, on, runs}) and no other run since; `ruled`, every entry of the signature (a CI
+    step: its entry) is accepted as flaky or infrastructure (a cause, or that override); else `open`. A closed one opens again when it happens in a run its
     closing did not know. The other rulings (not-flaky, real, fixed, a watch) never close an alert: they were made on the
     runs of their day, and a green re-run since may prove them wrong. A red branch: lead_state."""
     ensure_out(args)
     causes, until = lead_causes(args), (jload(p(args, "scan.json"), {}) or {}).get("until") or ""
     done, ruled = jload(p(args, "alerts.json"), {}) or {}, {}
-    for e in (jload(outp(args, "backlog.json"), {}) or {}).values():
-        if e["kind"] == "test":
-            ruled.setdefault(e["sig"], []).append(bool(e.get("cause")) or e.get("classification_override") in TEST_CLASSES + ("infra",))
+    for eid, e in (jload(outp(args, "backlog.json"), {}) or {}).items():
+        if e["kind"] in ("test", "setup"):
+            ruled.setdefault(e["sig"] if e["kind"] == "test" else eid, []).append(bool(e.get("cause")) or e.get("classification_override") in TEST_CLASSES + ("infra",))
     out = []
     for a in jload(outp(args, "alerts.json"), []) or []:
         if a.get("type") == "red-branch":
             out.append({**a, "state": lead_state(a, causes, done, until)})
             continue
         closed = a["sig"] in done and set(a["runs"]) <= set(done[a["sig"]]["runs"])
-        out.append({**a, "state": "closed" if closed else "ruled" if all(ruled.get(a["sig"]) or [False]) else "open"})
+        out.append({**a, "state": "closed" if closed else "ruled" if all(ruled.get(a.get("entry") or a["sig"]) or [False]) else "open"})
     return out
 
 
@@ -2327,7 +2367,8 @@ def cmd_alerts(args):
             print(f"{a['sig']} | {a['state']} | red-branch | {a['tests']} entries | red since {a['first_seen']}, {green}, last run {a['last_run']} | "
                   f"{len(a['runs'])} runs ({', '.join(map(str, a['runs'][-3:]))}) | {a['message']}")
             continue
-        print(f"{a['sig']} | {a['state']} | {' + '.join(a['why'])} | up to {a['tests']} tests a job | {a['first_seen']}..{a['last_seen']} | "
+        size = f"CI step, {len(a['runs'])} of {a['seen_in']} runs tell" if a.get("type") == "step" else f"up to {a['tests']} tests a job"
+        print(f"{a['sig']} | {a['state']} | {' + '.join(a['why'])} | {size} | {a['first_seen']}..{a['last_seen']} | "
               f"{len(a['runs'])} runs ({', '.join(map(str, a['runs'][:5]))}) | {', '.join(a['branches'][:3])} | {a['message']}")
     backlog = jload(outp(args, "backlog.json"), {}) or {}
     fresh = new_infra(backlog, tuple((jload(p(args, "scan.json"), {}) or {}).get("out_of_scope_branches", [])))
@@ -3000,7 +3041,8 @@ def cmd_classify(args):
     jdump(outp(args, "backlog.json"), backlog)
     ledger, listed_runs = load_ledger(args), load_allruns(args)
     series = red_series(backlog, ledger, listed_runs, maintained, tuple(scan.get("out_of_scope_branches", [])))
-    jdump(outp(args, "alerts.json"), mass_alerts(recs, ledger, listed_runs, maintained) + red_leads(backlog, series, scan.get("until") or ""))
+    jdump(outp(args, "alerts.json"), mass_alerts(recs, ledger, listed_runs, maintained)
+          + step_alerts(backlog, ledger, listed_runs) + red_leads(backlog, series, scan.get("until") or ""))
     runs = {}
     for r in recs:
         if r["run_id"] in broken:
@@ -9203,6 +9245,7 @@ def cmd_selftest(args):
              "pages": selftest_pages,
              "broken_runs": selftest_broken_runs,
              "mass_alerts": selftest_mass_alerts,
+             "step_alerts": selftest_step_alerts,
              "red_branches": selftest_red_branches,
              "wontfix_repeats": selftest_wontfix_repeats,
              "regressed": selftest_regressed,
@@ -9660,6 +9703,75 @@ def selftest_mass_alerts():
         REPO = repo
         _GITLAB.clear()
         _GITLAB.update(saved)
+        apply_parser_config(cfg)
+    return c
+
+
+def selftest_step_alerts():
+    """step_alerts, their states and `alerts`: {check: passed}. Runs of one CI step that fails with one message, each written
+    (day, branch, telling?): a telling run stands between two green runs of its branch, another is followed by a red one."""
+    global REPO
+    import contextlib
+    import io
+    c, repo, cfg, key = {}, REPO, dict(CFG), "STEP shell: command not found"
+    uuid = "68951e94-0e47-4e0c-bded-0cf1963fa7{:02}"
+    try:
+        with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()):
+            ns = argparse.Namespace(dir=sd, repo=None, kb=None, strict=False, full=True, parse_cache=False)
+            jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-28", "maintained_branches": ["main"]})
+
+            def alerts(fails, kind="setup", text="/tmp/{}.sh: line {}: symfony: command not found", rerun=()):
+                rows = {"runs.jsonl": [], "allruns.jsonl": [], "failures.jsonl": []}
+                for n, (day, branch, tells) in enumerate(fails, 1):
+                    for i, concl in enumerate(("success", "failure", "success" if tells else "failure")):
+                        rid = n * 10 + i
+                        row = {"run_id": rid, "branch": branch, "workflow": f"w{n}.yml", "sha": f"s{rid}", "date": f"2026-11-{day:02}",
+                               "conclusion": "success" if i == 1 and n in rerun else concl, "event": "push"}
+                        rows["allruns.jsonl"].append(dict(row, created_at=f"2026-11-{day:02}T0{i}:00:00Z", run_attempt=1))
+                        if i == 1:
+                            rows["runs.jsonl"].append(dict(row, conclusion="failure", failed_job_ids=[rid], parsed_job_ids=[rid]))
+                            rows["failures.jsonl"].append(dict(row, job_id=rid, job="Unit", kind=kind, section=kind, component=None, key=key,
+                                                               excerpt=text.format(uuid.format(n), n, chr(96 + n))))
+                for name, x in rows.items():
+                    with open(os.path.join(sd, name), "w", encoding="utf-8") as f:
+                        f.writelines(json.dumps(r) + "\n" for r in x)
+                load_repo_config(ns)
+                cmd_parse(ns)
+                cmd_classify(ns)
+                return alert_states(ns)
+
+            def manual(**m):
+                jdump(os.path.join(sd, "manual.json"), {f"{key}#{sig_of('setup', '')}": m} if m else {})
+                return [a["state"] for a in alert_states(ns)]
+
+            def listing(**k):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    cmd_alerts(argparse.Namespace(**{**vars(ns), "all": False, "close": None, "why": None, "by": None, **k}))
+                return out.getvalue()
+            three = [(3, "x:a", True), (3, "x:b", True), (5, "main", True)]
+            got = alerts(three)
+            c["3 telling runs, 2 branches, 2 days apart: one alert, script names and numbers apart"] = [
+                (a["type"], a["state"], a["why"], a["runs"], a["seen_in"], a["branches"], a["first_seen"], a["last_seen"]) for a in got] == [
+                ("step", "open", ["between"], [11, 21, 31], 3, ["main", "x:a", "x:b"], "2026-11-03", "2026-11-05")]
+            c["counted, and listed"] = pipe_counts(ns)["alerts"] == 1 and "CI step, 3 of 3 runs tell" in listing()
+            c["a cause or an accepting override rules it, `not-flaky` does not"] = [manual(**m) for m in (
+                {"cause": "c"}, {"classification_override": "infra"}, {"classification_override": "flaky"}, {"status": "not-flaky"}, {})] == [
+                ["ruled"]] * 3 + [["open"]] * 2
+            listing(close=got[0]["sig"], why="w", by="me")
+            c["closed, and open again in a new run"] = ([a["state"] for a in alert_states(ns)], [
+                a["state"] for a in alerts([*three, (9, "x:c", True)])]) == (["closed"], ["open"])
+            os.remove(os.path.join(sd, "alerts.json"))
+            c["2 telling runs, one branch, or one day apart: none"] = [alerts(x) for x in (
+                three[1:], [(d, "main", True) for d in (3, 5, 9)], [(3, "x:a", True), (3, "x:b", True), (4, "main", True)])] == [[]] * 3
+            own = [(6, f"x:o{i}", False) for i in range(10)]  # what branches break themselves
+            c["one run in 4 tells, the others beside it; one in 5 does not"] = [
+                [(len(a["runs"]), a["seen_in"]) for a in alerts(three + own[:n])] for n in (9, 10)] == [[(3, 12)], []]
+            c["a green re-run tells too"] = [(a["why"], a["runs"]) for a in alerts(
+                [*three[:2], (5, "main", False)], rerun=(3,))] == [(["rerun", "between"], [11, 21, 31])]
+            c["another message each time: none"] = alerts(three, text="tool-{2}: command not found") == []
+            c["a failed test is not a CI step"] = alerts(three, kind="test") == []
+    finally:
+        REPO = repo
         apply_parser_config(cfg)
     return c
 
