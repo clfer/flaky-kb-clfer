@@ -140,7 +140,7 @@
    }
   ],
   "links_searched": "2026-12-19",
-  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01\n2026-12-30: retrofit: one cause for the 3 entries: with no `repositories` key, initTempComposer() leaves packagist.org on. A sixth failure is not in our data: ShowCommandTest::testOutdatedStrictFailsForPackagesMissingFromAllRepositories, job 144652690219 (2026-12-03), run 47218060194, which GitHub does not list by status.",
   "status": "fixed"
  },
  "Composer\\Test\\Command\\AuditCommandTest::testAuditPackageWithNoDevOptionPassed#41554fc3": {
@@ -170,8 +170,14 @@
    }
   ],
   "links_searched": "2026-12-19",
-  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01\n2026-12-30: retrofit: one cause for the 3 entries: with no `repositories` key, initTempComposer() leaves packagist.org on. A sixth failure is not in our data: ShowCommandTest::testOutdatedStrictFailsForPackagesMissingFromAllRepositories, job 144652690219 (2026-12-03), run 47218060194, which GitHub does not list by status.",
   "status": "fixed"
+ },
+ "Composer\\Test\\Command\\ClearCacheCommandTest::testClearCacheCommandWithOptionNoCache#7cd0fc8a": {
+  "classification_override": "real",
+  "notes": "2026-12-30: retrofit: fails with PHP 8.4.26 and 8.5.11 on Windows, passes with 8.5.10 (one log); in the runs based on main (pull requests and pushes) the two Windows images alternated on 2026-09-30, hence likely the red and green runs. Fixed by #13092 (48be8a79b93, 2026-09-30).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Composer\\Test\\Command\\DiagnoseCommandTest::testCmdSuccess#750c4a7c": {
   "links": [
@@ -185,7 +191,7 @@
    }
   ],
   "links_searched": "2026-12-19",
-  "notes": "full analysis 2026-12-24: watch: diagnose returned an error once in a PR that changes only Tar (job 126818007221). The test runs its live checks (packagist, github.com, versions), so the network is likely, but the log does not print the output. Missing: which check failed.",
+  "notes": "full analysis 2026-12-24: watch: diagnose returned an error once in a PR that changes only Tar (job 126818007221). The test runs its live checks (packagist, github.com, versions), so the network is likely, but the log does not print the output. Missing: which check failed.\n2026-12-30: retrofit: \"Command failed.\" is exit code 1, a warning; a failed connection gives 2 (packagist, GitHub) or 0 (audit), never 1, and the suite took 27 s, so likely no timeout. The network is no longer the likely reason; which check warned is not in the log.",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -301,7 +307,7 @@
    }
   ],
   "links_searched": "2026-12-19",
-  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01\n2026-12-30: retrofit: one cause for the 3 entries: with no `repositories` key, initTempComposer() leaves packagist.org on. A sixth failure is not in our data: ShowCommandTest::testOutdatedStrictFailsForPackagesMissingFromAllRepositories, job 144652690219 (2026-12-03), run 47218060194, which GitHub does not list by status.",
   "status": "fixed"
  },
  "Composer\\Test\\Command\\StatusCommandTest::testLocallyModifiedPackages@locally modified package from source#08fc7dd6": {
@@ -784,11 +790,42 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "INFRA 32-bit container: no thread on the ubuntu-26.04 host#5e03a58d": {
+  "classification_override": "infra",
+  "fixed_by": {
+   "commits": {
+    "main": "052197e721a"
+   },
+   "merged_at": "2026-11-10T08:59:59Z"
+  },
+  "notes": "2026-12-30: retrofit: a break, not a flake: 8 finished runs of 8 failed from 2026-11-09 14:11Z to 11-10 08:51Z, when ubuntu-latest became ubuntu-26.04; 052197e721a (2026-11-10, pushed without a pull request) pins ubuntu-24.04, and the next run is green.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "INFRA composer: truncated zip archive from GitHub#5e03a58d": {
+  "classification_override": "infra",
+  "fixed_by": {
+   "commits": {
+    "main": "c4ee1418303"
+   },
+   "merged_at": "2026-10-01T09:21:50Z",
+   "pr": 13094
+  },
+  "notes": "2026-12-30: retrofit: job 110106634160 (2026-09-30), symfony/finder cut at 10,636 bytes, HTTP 200 with no Content-Length. #13094 quotes this size: a zip with no end record is now downloaded again. The CI uses the Composer snapshot, so it has the fix.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
  "UNATTRIBUTED CI (7.2, highest, ubuntu-latest, false)#40b9188f": {
   "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 1 job(s), read in the job log: 1x a composer dist archive arrived corrupt (job 110106634160, main).",
   "owner": "scan-triage",
   "ruled_on": "2026-12-24",
   "status": "wontfix"
+ },
+ "UNATTRIBUTED CI (7.2, locked, ubuntu-latest, false)#40b9188f": {
+  "classification_override": "real",
+  "notes": "2026-12-30: retrofit: job 162038593363 (2026-12-28): PHP parse error in SafeBareRepositoryTest.php line 27, a new file of the pull request (typed property, PHP 7.2).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "UNATTRIBUTED CI (7.2, lowest, ubuntu-latest, false)#40b9188f": {
   "classification_override": "real",
@@ -825,6 +862,13 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "UNATTRIBUTED CI (8.5, highest, ubuntu-latest, false)#40b9188f": {
+  "classification_override": "infra",
+  "notes": "2026-12-30: retrofit: job 159669971417 (2026-12-24): codeload.github.com answered HTTP 429 for symfony/deprecation-contracts, in the installation of the dependencies. Once: outside the repository.",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
+  "status": "wontfix"
+ },
  "UNATTRIBUTED CI (8.5, locked, ubuntu-latest, false)#40b9188f": {
   "classification_override": "real",
   "notes": "full analysis 2026-12-24: not a flaky test. 2 job(s), read in the job logs: 1x the PR calls a class-map-generator method not released yet (job 108131596259, Seldaek:ambiguous-folder-detection); 1x composer.lock not in sync with composer.json (job 118836787000, Seldaek:tls-chain-denylist).",
@@ -844,7 +888,7 @@
   "status": "not-flaky"
  },
  "UNATTRIBUTED CI#40b9188f": {
-  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 8 job(s), read in the job logs: 8x git fetch failed in the 32-bit container (getaddrinfo thread failed to start) (job 129217492058, main).",
+  "notes": "full analysis 2026-12-24: no test failed; CI environment or service failure. 8 job(s), read in the job logs: 8x git fetch failed in the 32-bit container (getaddrinfo thread failed to start) (job 129217492058, main).\n2026-12-30: retrofit: the 8 jobs of this ruling are now \"INFRA 32-bit container: no thread\". The one left is another failure, not covered by it: job 162854948384 (php32bit.yml, main, 2026-12-29), libxml2.so.2 not found, on the push of setup-php 2.41.0 (8784e72c2c); the push before is green. Likely a break by that version, not a flake; it was the last run on 2026-12-30.",
   "owner": "scan-triage",
   "ruled_on": "2026-12-24",
   "status": "wontfix"
