@@ -7,7 +7,7 @@
 | 1 | Check the first nightly scan with the new code | nothing | to do, after about 10:00 UTC |
 | 2 | Mend `upstream-changes` (done); test `scan-all` | nothing | 2.3 and 2.4 to do |
 | 3 | Symfony: alerts, regressions, a cause fixed upstream | nothing (five CI verdicts given on 2026-12-30) | done on 2026-12-30: `flaky-scan/symfony/ANALYSIS-2026-12-30.md` |
-| 4 | The other repositories: a full retrofit of five, the three checks on the 14 others | the list of hits before any status changes | to do: `RETROFIT-PLAN-2026-12-30.md` |
+| 4 | The other repositories: a full retrofit of five, the three checks on the 14 others | the list of hits before any status changes | done, the user's decisions wait: `RETROFIT-SUMMARY-2026-12-30.md` |
 | 5 | Infection: too many logs | a choice, asked since 12-27 | waits for the user |
 | 6 | Later: blind rulings, cards re-measured, porting | yes to each | late January, but for 6b |
 
