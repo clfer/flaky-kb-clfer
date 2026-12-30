@@ -325,5 +325,16 @@
   "run_id": 52386100029,
   "source": "full log",
   "workflow": "continuous-integration.yml"
+ },
+ {
+  "branch": "main",
+  "fetch": "gh api ok",
+  "job": "CI",
+  "job_id": 162854948384,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52626827390,
+  "source": "full log",
+  "workflow": "php32bit.yml"
  }
 ]

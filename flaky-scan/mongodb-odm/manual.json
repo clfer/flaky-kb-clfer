@@ -108,6 +108,19 @@
   "owner": "scan-triage",
   "status": "triaged"
  },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasAutoEmbedding#c5ea2e36": {
+  "links": [
+   {
+    "date": "2026-09-10",
+    "matched": "testAtlasAutoEmbedding",
+    "number": 3046,
+    "pr": true,
+    "state": "closed",
+    "title": "PHPORM-472: Gate auto-embedding test on MongoDB 8.2 instead of Atlas"
+   }
+  ],
+  "links_searched": "2026-12-30"
+ },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasVectorSearchWithBinaryType#d23b1778": {
   "cause": "atlas-local-server-lost",
   "classification_override": "flaky",
@@ -172,6 +185,12 @@
   "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#03d4cf45": {
+  "links_searched": "2026-12-30"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#11822d2f": {
+  "links_searched": "2026-12-30"
+ },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#16b02b55": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
@@ -207,6 +226,9 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#4bc24aeb": {
+  "links_searched": "2026-12-30"
+ },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#52ddc71c": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
@@ -214,12 +236,21 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#5bda69d8": {
+  "links_searched": "2026-12-30"
+ },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#66bfd7fb": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#6f075c19": {
+  "links_searched": "2026-12-30"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#801b8f1d": {
+  "links_searched": "2026-12-30"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#97b3ce45": {
   "classification_override": "real",
@@ -234,6 +265,9 @@
   "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#af3132d3": {
+  "links_searched": "2026-12-30"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#b621d17b": {
   "classification_override": "real",
@@ -256,12 +290,18 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#e84c7ee2": {
+  "links_searched": "2026-12-30"
+ },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#e927940f": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
   "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#eaf1dd32": {
+  "links_searched": "2026-12-30"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#f16aeb21": {
   "classification_override": "real",

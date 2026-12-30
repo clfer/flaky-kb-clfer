@@ -7920,6 +7920,7 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#c5bfffa3": {
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
+  "links_searched": "2026-12-30",
   "notes": "2026-12-30: triage 2026-12-30: the same failure as #eaeaf1e1; the message changed with symfony/symfony#68884, which hides the token of the URL",
   "owner": "scan-triage",
   "status": "triaged"

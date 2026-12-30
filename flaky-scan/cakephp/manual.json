@@ -3425,6 +3425,9 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testAssociationChainOrder#c5eaa03e": {
+  "links_searched": "2026-12-30"
+ },
  "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testNestedMatchingConditionsStayOnTheirOwnJoin#01dcbe31": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
@@ -3456,6 +3459,19 @@
   "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.",
   "owner": "scan-triage",
   "status": "triaged"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testMatchingWithContain#f1f0cd1c": {
+  "links": [
+   {
+    "date": "2015-01-06",
+    "matched": "testMatchingWithContain",
+    "number": 5584,
+    "pr": false,
+    "state": "closed",
+    "title": "3.x matching() overwrites contain()"
+   }
+  ],
+  "links_searched": "2026-12-30"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testSelectRandomIsNotConstant#7a2ef224": {
   "classification_override": "unknown",

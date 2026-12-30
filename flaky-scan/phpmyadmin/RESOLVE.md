@@ -139,3 +139,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 157558803422 | liviuconcioiu:twig | Selenium (Table/Structure) | [51031748623](https://github.com/phpmyadmin/phpmyadmin/actions/runs/51031748623) | **full log** | - | gh api ok | ERRORS! |
 | 157575802847 | QA_5_2 | Selenium (Table/Structure) | [51037108092](https://github.com/phpmyadmin/phpmyadmin/actions/runs/51037108092) | **full log** | - | gh api ok | ERRORS! |
 | 160950689582 | clfer:fix-km-po-format-master | Selenium (ServerSettings) | [52053741252](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52053741252) | **full log** | - | gh api ok | ERRORS! |
+| 162756587469 | QA_5_2 | Selenium (Export) | [52598032131](https://github.com/phpmyadmin/phpmyadmin/actions/runs/52598032131) | **full log** | - | gh api ok | ERRORS! |

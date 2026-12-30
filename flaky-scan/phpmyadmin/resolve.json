@@ -1685,5 +1685,18 @@
   "run_id": 52053741252,
   "source": "full log",
   "workflow": "test-selenium.yml"
+ },
+ {
+  "branch": "QA_5_2",
+  "fetch": "gh api ok",
+  "job": "Selenium (Export)",
+  "job_id": 162756587469,
+  "lines": [
+   "ERRORS!"
+  ],
+  "log_host": null,
+  "run_id": 52598032131,
+  "source": "full log",
+  "workflow": "test-selenium.yml"
  }
 ]

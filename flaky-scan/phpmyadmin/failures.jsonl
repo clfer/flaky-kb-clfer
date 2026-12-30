@@ -631,7 +631,7 @@
 {"key": "UNATTRIBUTED Selenium (Database/Structure)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Time: 2.04 minutes, Memory: 10.00 MB | ERRORS! | Tests: 2, Assertions: 0, Errors: 2.", "jobs": [134905071306]}
 {"key": "UNATTRIBUTED Selenium (Database/Triggers)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Time: 3.08 minutes, Memory: 10.00 MB | ERRORS! | Tests: 3, Assertions: 0, Errors: 3.", "jobs": [134905070713]}
 {"key": "UNATTRIBUTED Selenium (Export)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "    - symfony/expression-language is locked to version v7.4.18 and an update of this package was not requested. |     - symfony/cache v8.1.7 requires php >=8.4.1 -> your php version (8.2.99; overridde", "jobs": [110893677752]}
-{"key": "UNATTRIBUTED Selenium (Export)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "   │ | ERRORS! | Tests: 9, Assertions: 14, Errors: 1.", "jobs": [123164024100, 137908808621]}
+{"key": "UNATTRIBUTED Selenium (Export)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "   │ | ERRORS! | Tests: 9, Assertions: 14, Errors: 1.", "jobs": [123164024100, 137908808621, 162756587469]}
 {"key": "UNATTRIBUTED Selenium (Export)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "   │ | ERRORS! | Tests: 9, Assertions: 157, Errors: 1.", "jobs": [117703605568]}
 {"key": "UNATTRIBUTED Selenium (Export)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": " ✔ Table export with data set #1 | ERRORS! | Tests: 9, Assertions: 159, Errors: 1.", "jobs": [146370356249]}
 {"key": "UNATTRIBUTED Selenium (Export)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": " ✔ Table export with data set #2 | ERRORS! | Tests: 9, Assertions: 159, Errors: 1.", "jobs": [140456776099]}
@@ -2165,3 +2165,4 @@
 {"job_id": 161159850180, "run_id": 52119153889, "job": "Selenium (Xss)"}
 {"job_id": 161159850190, "run_id": 52119153889, "job": "Selenium (CreateRemoveUser)"}
 {"job_id": 161159850221, "run_id": 52119153889, "job": "Selenium (Database/Operations)"}
+{"job_id": 162756587469, "run_id": 52598032131, "job": "Selenium (Export)"}

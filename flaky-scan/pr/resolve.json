@@ -92,32 +92,6 @@
   "workflow": "integration-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:no-runtime-dispatcher-mutation",
-  "fetch": "gh api repos/symfony/symfony/actions/jobs/104555401464/logs failed: gh: Server Error (HTTP 410)",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 104555401464,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
-  "log_host": null,
-  "run_id": 35020722373,
-  "source": "annotations",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:no-runtime-dispatcher-mutation",
-  "fetch": "gh api repos/symfony/symfony/actions/jobs/104555401748/logs failed: gh: Server Error (HTTP 410)",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 104555401748,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
-  "log_host": null,
-  "run_id": 35020722373,
-  "source": "annotations",
-  "workflow": "windows.yml"
- },
- {
   "branch": "Valmonzo:feature/validator-audio-constraint",
   "fetch": "gh api repos/symfony/symfony/actions/jobs/105201755936/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
@@ -129,36 +103,6 @@
   "run_id": 35221273681,
   "source": "annotations",
   "workflow": "integration-tests.yml"
- },
- {
-  "branch": "GromNaN:feature/doctrine-collection-normalizer",
-  "fetch": "gh api repos/symfony/symfony/actions/jobs/105215082612/logs failed: gh: Server Error (HTTP 410)",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 105215082612,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Postmark",
-   "##[error]KO src/Symfony/Component/Serializer"
-  ],
-  "log_host": null,
-  "run_id": 35225259887,
-  "source": "tail",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "GromNaN:feature/doctrine-collection-normalizer",
-  "fetch": "gh api repos/symfony/symfony/actions/jobs/105215082702/logs failed: gh: Server Error (HTTP 410)",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 105215082702,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Pushy^",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Primotexto^",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Twitter^",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/RocketChat^"
-  ],
-  "log_host": null,
-  "run_id": 35225259887,
-  "source": "tail",
-  "workflow": "unit-tests.yml"
  },
  {
   "branch": "prateekbhujel:fix-security-controller-expression-test",
@@ -226,19 +170,6 @@
   "workflow": "integration-tests.yml"
  },
  {
-  "branch": "ZakyB:feature/routing-50461-unused-routing-requirements",
-  "fetch": "gh api repos/symfony/symfony/actions/jobs/107243550123/logs failed: gh: Server Error (HTTP 410)",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 107243550123,
-  "lines": [
-   "unattributed (log truncated)"
-  ],
-  "log_host": null,
-  "run_id": 35879374541,
-  "source": "none",
-  "workflow": "windows.yml"
- },
- {
   "branch": "nicolas-grekas:uid-native-v1-v6",
   "fetch": "gh api repos/symfony/symfony/actions/jobs/107340167268/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
@@ -250,41 +181,6 @@
   "run_id": 35907927662,
   "source": "none",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "jmsche:fix/wdt-event-source-close",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 107616811622,
-  "lines": [],
-  "log_host": null,
-  "run_id": 35994714984,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "thomas-chauchefoin-tob:fix/video-audio-validator-ffprobe",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 107756934585,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/Twig^"
-  ],
-  "log_host": null,
-  "run_id": 36036244417,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:event-collector-lazy-stubs",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 107818336883,
-  "lines": [],
-  "log_host": null,
-  "run_id": 36054612045,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
  },
  {
   "branch": "mtarld:typeinfo-global-namespace",
@@ -389,19 +285,6 @@
   ],
   "log_host": null,
   "run_id": 36121018289,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "mtarld:jsonstreamer-generic-object-shape",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 108383014238,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/Twig"
-  ],
-  "log_host": null,
-  "run_id": 36234244266,
   "source": "full log",
   "workflow": "unit-tests.yml"
  },
@@ -563,19 +446,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "HypeMC:rate-limit-condition",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 112344271572,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
-  ],
-  "log_host": null,
-  "run_id": 37485482288,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "HypeMC:as-closure-service",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
@@ -602,255 +472,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:di-log-inlined-env-vars",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 113716074867,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/TwigBundle",
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
-   "##[error]KO src/Symfony/Bundle/WebProfilerBundle",
-   "##[error]KO src/Symfony/Bundle/DebugBundle",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Bridge/Twig",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
-  ],
-  "log_host": null,
-  "run_id": 37898740122,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:di-log-inlined-env-vars",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 113716074925,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage^",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle^",
-   "##[error]KO src/Symfony/Bundle/WebProfilerBundle^",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^",
-   "##[error]KO src/Symfony/Bundle/DebugBundle^",
-   "##[error]KO src/Symfony/Bundle/TwigBundle^",
-   "##[error]KO src/Symfony/Bridge/Twig^"
-  ],
-  "log_host": null,
-  "run_id": 37898740122,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:notifier-admin-recipients-alias",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114021187013,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37989929334,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:webhook-default-parser",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114021344918,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37989976682,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:security-reauth-entry-point-key",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114023008452,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37990467293,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:doctrine-iterable-collection-mapper",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114023366639,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37990570748,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:object-mapper-reverse-same-name",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114026752497,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37991555874,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:serializer-default-groups-mixed",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114028371789,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37992022860,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:oidc-discovery-base-uri-path",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 114031564647,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37992952688,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:config-json-schema-shorthands",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114034017698,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37993659892,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:form-bounds-row-label",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114034900843,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37993915245,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:key-management-env-dsn",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114036132381,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37994264227,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:password-serialize-null-doc",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114036476543,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37994365035,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:guest-authentication-attributes",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114037017285,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37994520151,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:password-serialize-null-doc",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114037500453,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37994660200,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:domcrawler-assertion-messages",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114038616251,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37994987118,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:config-json-schema-shorthands",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114039346721,
-  "lines": [],
-  "log_host": null,
-  "run_id": 37995200095,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:env-vars-read-outside-container",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 114238001194,
-  "lines": [],
-  "log_host": null,
-  "run_id": 38060632741,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "KalimeroMK:scheduler-task-stamps",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 114398408392,
-  "lines": [],
-  "log_host": null,
-  "run_id": 38115132164,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:oidc-token-generate-not-before-clock",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 114713087736,
-  "lines": [],
-  "log_host": null,
-  "run_id": 38219818975,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "lyrixx:process-passthru",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 115962870116,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
-  ],
-  "log_host": null,
-  "run_id": 38596030272,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "nicolas-grekas:sevenio-101-failure",
   "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
@@ -858,132 +479,6 @@
   "lines": [],
   "log_host": null,
   "run_id": 38739696542,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:remember-me-re-authentication",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 116465925617,
-  "lines": [],
-  "log_host": null,
-  "run_id": 38747798774,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:stalled/58053-password-migration-targets",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 117030238598,
-  "lines": [],
-  "log_host": null,
-  "run_id": 38917968093,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "GromNaN:fix/video-constraint-rotation-and-thumbnail",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 117632749685,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "Remaining direct deprecation notices (2)",
-   "Legacy deprecation notices (1)",
-   "Other deprecation notices (20)"
-  ],
-  "log_host": null,
-  "run_id": 39112948743,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:http-foundation-shutdown-close",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118120098543,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39270177357,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:http-client-shutdown",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118122086331,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39270697898,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:perf-cache-control-directives",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118122935335,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39270995790,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:release-exception-handler",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118126357845,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39271979610,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:perf-security-debug-logs",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118146403932,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39277775298,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:perf-access-map-patterns",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118146451574,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39277789182,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:perf-locale-reset",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118146464504,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39277793600,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:perf-request-context-resetter",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118146616766,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39277861864,
   "source": "full log",
   "workflow": "windows.yml"
  },
@@ -999,17 +494,6 @@
   "run_id": 39281614308,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:lock-shutdown-close",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118156845414,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39281614263,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:lock-shutdown-close",
@@ -1049,17 +533,6 @@
   "run_id": 39281614528,
   "source": "full log",
   "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:semaphore-shutdown-close",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118156856869,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39281618730,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:semaphore-shutdown-close",
@@ -1114,17 +587,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:http-foundation-shutdown-close",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118158100069,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39282042384,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "nicolas-grekas:lock-shutdown-close",
   "fetch": "gh api ok",
   "job": "unit (8.5)",
@@ -1177,28 +639,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:lock-shutdown-close",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118160347781,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39282805595,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:mailer-shutdown-close",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118161413526,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39283095700,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "nicolas-grekas:cache-shutdown",
   "fetch": "gh api ok",
   "job": "Integration (8.4)",
@@ -1223,17 +663,6 @@
   "run_id": 39285068471,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:cache-shutdown",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118168576937,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39285068310,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:cache-shutdown",
@@ -1316,17 +745,6 @@
  {
   "branch": "m1rm:twig-lint-junit-format",
   "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118193159239,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39291543383,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "m1rm:twig-lint-junit-format",
-  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 118193159669,
   "lines": [
@@ -1377,31 +795,6 @@
   "workflow": "integration-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:cache-gc-mock-redeclare",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 118200563369,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39293677749,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "Amoifr:feature-46188-disable-validation-public",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 119264297061,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Stopwatch",
-   "##[error]KO src/Symfony/Component/Tui"
-  ],
-  "log_host": null,
-  "run_id": 39612377174,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "nicolas-grekas:perf-shared-reset-metadata",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
@@ -1411,17 +804,6 @@
   "run_id": 39635064827,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "HypeMC:fix-mime-message-normalizer",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 119359436476,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39639623784,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
  },
  {
   "branch": "Fan2Shrek:chore/neutral-message",
@@ -1468,28 +850,6 @@
   ],
   "log_host": null,
   "run_id": 39938315119,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "mtarld:json-streamer-missing-value-transformer",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 120430441031,
-  "lines": [],
-  "log_host": null,
-  "run_id": 39958560359,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "kbond:inline-rate-limit-attributes",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 120779626101,
-  "lines": [],
-  "log_host": null,
-  "run_id": 40062772701,
   "source": "full log",
   "workflow": "windows.yml"
  },
@@ -1572,19 +932,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "denzyldick:fix/tui-division-by-zero",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 125462761055,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
-  ],
-  "log_host": null,
-  "run_id": 41499425503,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "malekkadri:feature/expanded-choice-empty-message",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
@@ -1594,72 +941,6 @@
   "run_id": 41652807058,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "KalimeroMK:messenger-message-expiration",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 127308919597,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42045984328,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "phcorp:tui-fix-stale-rects",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 127310701499,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42046485353,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "phcorp:tui-fix-stale-rects",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 127310702533,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42046485353,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "KalimeroMK:messenger-message-expiration",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 127918002138,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42225552466,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:serializer-generic-inheritance",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 127971983884,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42241301617,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:serializer-generic-inheritance",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 127971984292,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42241301617,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:ci-build-packages-repositories",
@@ -1697,17 +978,6 @@
  {
   "branch": "nicolas-grekas:typeinfo-list-shapes",
   "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 127976051599,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42242484683,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:typeinfo-list-shapes",
-  "fetch": "gh api ok",
   "job": "unit (8.2)",
   "job_id": 127976053424,
   "lines": [],
@@ -1715,28 +985,6 @@
   "run_id": 42242485173,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "sx4im:fix-67909-attribute-loader-bc",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 127976265577,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42242546962,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "sx4im:fix-67909-attribute-loader-bc",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 127976266242,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42242546962,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:propertyinfo-trait-keywords",
@@ -1759,50 +1007,6 @@
   "run_id": 42243668570,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "KalimeroMK:security-token-handlers",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 128548811171,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42420867654,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "KalimeroMK:security-token-handlers",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 128548811423,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42420867654,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "Stella050408:messenger-parallel-reset",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 128612744160,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42441902125,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "Stella050408:messenger-parallel-reset",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 128612744242,
-  "lines": [],
-  "log_host": null,
-  "run_id": 42441902125,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "momito69:http-deprecation-headers",
@@ -1875,39 +1079,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "Sameer1122:ahasend-v1-bcc",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 130567285967,
-  "lines": [],
-  "log_host": null,
-  "run_id": 43033801808,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Sameer1122:ahasend-v1-bcc",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 130567286038,
-  "lines": [],
-  "log_host": null,
-  "run_id": 43033801808,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Sameer1122:ahasend-v1-bcc",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 130567286396,
-  "lines": [],
-  "log_host": null,
-  "run_id": 43033802014,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
   "branch": "Amoifr:feature-68055-transport-message-id",
   "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
@@ -1942,50 +1113,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "skybleak333:httpclient-caching-invalid-expires",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 131270836939,
-  "lines": [],
-  "log_host": null,
-  "run_id": 43243760251,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "momito69:http-deprecation-headers",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 131979914632,
-  "lines": [],
-  "log_host": null,
-  "run_id": 43453030447,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:webhook-message-bus",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 132521429490,
-  "lines": [],
-  "log_host": null,
-  "run_id": 43619404109,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "jack-worman:fix-ratelimit-attribute-ipv6-network",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 132922386115,
-  "lines": [],
-  "log_host": null,
-  "run_id": 43750245388,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
   "branch": "phcorp:mailer-pgp-test-timeout-82",
   "fetch": "gh api ok",
   "job": "Integration (8.4)",
@@ -1995,17 +1122,6 @@
   "run_id": 43861585578,
   "source": "full log",
   "workflow": "integration-tests.yml"
- },
- {
-  "branch": "phcorp:tui-background-line-end",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 134202790256,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44129628657,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
  },
  {
   "branch": "Samyra312007:feature_rate_limiter_refund",
@@ -2030,17 +1146,6 @@
   "run_id": 44219318900,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "pawell67:bugfix/console-mapinput-promoted-defaults",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 134843025399,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44316253830,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "chr-hertel:messenger-worker-profiler",
@@ -2069,105 +1174,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "pawell67:bugfix/di-lint-extension-env-placeholders",
-  "fetch": "gh api ok",
-  "job": "Integration (8.1)",
-  "job_id": 135547590558,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44520509140,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "pawell67:bugfix/property-access-error-message-periods",
-  "fetch": "gh api ok",
-  "job": "Integration (8.1)",
-  "job_id": 135553117921,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44522115108,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "pawell67:bugfix/di-lint-extension-env-placeholders",
-  "fetch": "gh api ok",
-  "job": "Integration (8.1)",
-  "job_id": 135554198760,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44522431683,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:yaml-schema-lint-fixes",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 135583951742,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44530994210,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:yaml-schema-lint-fixes",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 135583952147,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44530994210,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:yaml-schema-lint-fixes",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 135583952199,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44530994210,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:yaml-schema-lint-fixes",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 135591155173,
-  "lines": [],
-  "log_host": null,
-  "run_id": 44530994210,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "phcorp:tui-html-css-pr",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 137499108939,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45116074868,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "prateekbhujel:fix/jsonstreamer-iterable-json-encode",
-  "fetch": "gh api ok",
-  "job": "unit (8.3)",
-  "job_id": 137726217819,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45184425003,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "nicolas-grekas:objectmapper-virtual-set-only-internal-classes",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
@@ -2179,30 +1185,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "Amoifr:feature-57863-disable-input",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 137804677283,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/JoliNotif"
-  ],
-  "log_host": null,
-  "run_id": 45206820018,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "prateekbhujel:fix/xml-encoder-force-collection",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 137837426315,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45216068158,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "prateekbhujel:fix/validator-write-only-virtual-properties",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
@@ -2212,212 +1194,6 @@
   "run_id": 45218072033,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "prateekbhujel:fix/validator-write-only-virtual-properties",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 137844532717,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
-   "##[error]KO src/Symfony/Bridge/Monolog",
-   "##[error]KO src/Symfony/Component/VarDumper",
-   "##[error]KO src/Symfony/Bridge/Doctrine",
-   "##[error]KO src/Symfony/Bridge/Twig",
-   "##[error]KO src/Symfony/Component/Cache",
-   "##[error]KO src/Symfony/Component/AssetMapper",
-   "##[error]KO src/Symfony/Component/JsonPath",
-   "##[error]KO src/Symfony/Component/Notifier",
-   "##[error]KO src/Symfony/Component/HttpClient",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Firebase",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/OneSignal",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/LineBot",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sipgate",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/FreeMobile",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/SmsBiuras",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Unifonic",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Esendex",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Telegram",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/FakeChat",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/JoliNotif",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Lox24",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Clickatell",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Redlink",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Matrix",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/GoIp",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/MessageMedia",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sinch",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/SimpleTextin",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Chatwork",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Ntfy",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/SmsSluzba",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Smsense",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Isendpro",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Mobyt",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Mercure",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/SpotHit",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Twitter",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Slack",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/AmazonSns"
-  ],
-  "log_host": null,
-  "run_id": 45218072033,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "prateekbhujel:fix/serializer-array-keys-and-dnf-types",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 137848391954,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45219163726,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prateekbhujel:fix/xml-encoder-force-collection",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 137860062083,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45222458300,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prateekbhujel:fix/xml-encoder-force-collection",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 137860062866,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45222458300,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prateekbhujel:console-ext-terminal",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 137870813574,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45225515150,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prateekbhujel:console-ext-terminal",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 137870814133,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45225515150,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:virtual-properties-propertyaccess-jsonstreamer",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 137871373592,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45225676853,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:virtual-properties-propertyaccess-jsonstreamer",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 137871374227,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45225676853,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prateekbhujel:tui-ext-terminal-read-event",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 137874366639,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45226517227,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prateekbhujel:tui-ext-terminal-read-event",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 137874367216,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45226517227,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prateekbhujel:console-ext-terminal-ansi-color-depth",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 137874665256,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45226556119,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:httpclient-caching-chunk-ttl",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 137990081416,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45259487014,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "haraldpdl:messenger-release-fetched",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 138012706807,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45265928955,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "prateekbhujel:fix/serializer-property-path-denormalize",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 138544276464,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45422147748,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "malekkadri:fix/messenger-delay-for-millisecond-precision",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 138546040440,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45422646820,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
  },
  {
   "branch": "phcorp:tui-html-css-pr",
@@ -2486,17 +1262,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "soyuka:object-mapper-abstract-target",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 140411282943,
-  "lines": [],
-  "log_host": null,
-  "run_id": 45971043788,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "malekkadri:fix/expression-language-dump-hash-keys",
   "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
@@ -2547,28 +1312,6 @@
   "workflow": "integration-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:mailer-inline-cid-74",
-  "fetch": "gh api ok",
-  "job": "unit (8.6)",
-  "job_id": 140531825647,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46006782709,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "jack-worman:fix-pgp-recipient-key-selection",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 140546088442,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46010975251,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
   "branch": "Truta446:validator-deprecate-star-group",
   "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
@@ -2580,39 +1323,6 @@
   "run_id": 46103031407,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:console-global-options-error-hint",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 141049619623,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46167953903,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:translation-extract-bundle-php",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 141049622163,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46167954575,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:doctrine-retain-acknowledged-messages",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 141049624017,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46167955265,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "kevinonthebit:notifier-github-bridge",
@@ -2733,171 +1443,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:jsonpath-parsing-gaps",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 141443568932,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46293948020,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "whoalin1:devin/1796021000-custom-thrown-errors",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 141499488084,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46311740191,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "ahbaqdadi:fix/form-dateinterval-weeks",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 141865046296,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423679157,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "MizouziE:fix_68587",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 141865163939,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423712598,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "lazerg:fix/issue-68593-stylesheet-crossorigin",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 141865299526,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423750400,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Truta446:validator-deprecate-star-group",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 141865543894,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423819830,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Truta446:validator-deprecate-star-group",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 141865544238,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423819830,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Spomky:oidc-form-post-same-site-8.3",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 141865656247,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423851540,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "BenMacha:lock-dbal-fractional-ttl",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 141865797372,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423890936,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:lock-db-expiration-bigint",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 141871898407,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46425670193,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "ahbaqdadi:fix/form-dateinterval-weeks",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 141874853536,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423679157,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "MizouziE:fix_68587",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 141874912957,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46423712598,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "micbis:fix/messenger-parallel-pdo-code",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 141878194729,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46427463899,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "whoalin1:devin/1796021000-custom-thrown-errors",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 142033567660,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46471307233,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "mtarld:jsonstreamer-union-same-class",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 142488744009,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46603022102,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "mtarld:jsonstreamer-typeinfo-exceptions",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
@@ -2905,61 +1450,6 @@
   "lines": [],
   "log_host": null,
   "run_id": 46612415361,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "keulinho:codex/fix-twig-debug-decorated-loader",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 142654963635,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46651035486,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "keulinho:codex/fix-twig-debug-decorated-loader",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 142654963895,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46651035486,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 142731044953,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46672441986,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 142731048661,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46672442066,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "mtarld:jsonstreamer-cache-variant-config",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 142736041431,
-  "lines": [],
-  "log_host": null,
-  "run_id": 46673818618,
   "source": "full log",
   "workflow": "unit-tests.yml"
  },
@@ -4971,28 +3461,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "Asimmirzac:finder-gitignore-consecutive-asterisks",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 145590428557,
-  "lines": [],
-  "log_host": null,
-  "run_id": 47493220225,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "DominicLuidold:deprecate_doctrine-types-sql-comment-hint",
-  "fetch": "gh api ok",
-  "job": "unit (8.5)",
-  "job_id": 145699016174,
-  "lines": [],
-  "log_host": null,
-  "run_id": 47528088608,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "nematzade:patch-1",
   "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
@@ -5004,39 +3472,6 @@
   "run_id": 47535431469,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:jsonstreamer-null-duplicate-key",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 145845067161,
-  "lines": [],
-  "log_host": null,
-  "run_id": 47574644812,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "andreybolonin:form-collection-entry-prefixes",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 146227761341,
-  "lines": [],
-  "log_host": null,
-  "run_id": 47695610721,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "andreybolonin:yaml-inline-scalar-scanning",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 146505282015,
-  "lines": [],
-  "log_host": null,
-  "run_id": 47782704057,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:messenger-redis-serializer-deprecation",
@@ -5053,19 +3488,6 @@
   "run_id": 47838758913,
   "source": "full log",
   "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:domcrawler-simple-children",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 147323324116,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
-  ],
-  "log_host": null,
-  "run_id": 48021465851,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
  },
  {
   "branch": "andreybolonin:finder-vcs-ignore-parent-walk",
@@ -5200,28 +3622,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "Neirda24:feature/security-granted-and-veto-voters",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 150115477780,
-  "lines": [],
-  "log_host": null,
-  "run_id": 48822673006,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "binaryfire:fix/process-unix-pipes-error-handler",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 150273848526,
-  "lines": [],
-  "log_host": null,
-  "run_id": 48867262673,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
   "branch": "HypeMC:object-mapper-closure-callables",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
@@ -5235,160 +3635,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "andreybolonin:debug-container-resolve-env",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 150486938825,
-  "lines": [],
-  "log_host": null,
-  "run_id": 48929170856,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:jsonpath-stream-reduction",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 151040018460,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49101369839,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "kevinonthebit:notifier-jira-bridge",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 151109430743,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49123344065,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "kremnyi:fix-retry-after-overflow",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 151553720479,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49260721311,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "prateekbhujel:fix/config-enum-node-int-validation",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 151568164639,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49264906115,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "mackrais:feat/sendpulse-mailer",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 151584663183,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49269753994,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:serializer-flat-csv-rows",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 151594466407,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49272606372,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:jsonpath-selection-filters",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 151637623870,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49285107994,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 151706496780,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49304862074,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:var-dumper-copy-property-path",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 151728850332,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49311183316,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "OskarStark:di-not-empty-env-processor",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 151751389087,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49317491863,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "mtarld:jsonstreamer-stream-scalar-root",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 151801003596,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49331330077,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:lossy-bool-74-rfc",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 152422922250,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49510277333,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "seb-jean:twig-bridge-form-block-data",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 152901887933,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49645002365,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
   "branch": "haraldpdl:messenger-release-fetched-ampsql",
   "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
@@ -5396,63 +3642,6 @@
   "lines": [],
   "log_host": null,
   "run_id": 49656417400,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "haraldpdl:messenger-release-fetched-sqs",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 153019777469,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49678098851,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "prakash:lock-expiration-index",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 153766072256,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49895092078,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "prakash:lock-expiration-index",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 153774101298,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49897297297,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "polnikale:feat/sequenzy-mailer-bridge",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 153780392760,
-  "lines": [],
-  "log_host": null,
-  "run_id": 49899021311,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "skybleak333:lock-pg-create-table-in-transaction",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 154507578801,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 50110986816,
   "source": "full log",
   "workflow": "windows.yml"
  },
@@ -5471,111 +3660,6 @@
   "workflow": "windows.yml"
  },
  {
-  "branch": "skybleak333:lock-hash-key-names-the-database-rejects",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 154656647271,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50153366586,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "skybleak333:lock-hash-key-names-the-database-rejects",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 154656647628,
-  "lines": [
-   "##[error]KO src/Symfony/Component/EventDispatcher",
-   "##[error]KO src/Symfony/Component/AssetMapper",
-   "##[error]KO src/Symfony/Bundle/WebProfilerBundle",
-   "##[error]KO src/Symfony/Bundle/DebugBundle",
-   "##[error]KO src/Symfony/Bundle/TwigBundle",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage"
-  ],
-  "log_host": null,
-  "run_id": 50153366498,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:cache-pg-tx-reads",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 154658400048,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/DebugBundle",
-   "##[error]KO src/Symfony/Component/Runtime",
-   "##[error]KO src/Symfony/Bundle/WebProfilerBundle",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Bundle/TwigBundle",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle",
-   "##[error]KO src/Symfony/Component/Messenger/Bridge/Doctrine",
-   "##[error]KO src/Symfony/Component/Serializer",
-   "##[error]KO src/Symfony/Component/Messenger/Bridge/AmazonSqs",
-   "##[error]KO src/Symfony/Component/HttpClient",
-   "##[error]KO src/Symfony/Component/Cache",
-   "##[error]KO src/Symfony/Component/AssetMapper",
-   "##[error]KO src/Symfony/Component/Form",
-   "##[error]KO src/Symfony/Component/Semaphore",
-   "##[error]KO src/Symfony/Component/Uid",
-   "##[error]KO src/Symfony/Component/HttpFoundation",
-   "##[error]KO src/Symfony/Component/Lock",
-   "##[error]KO src/Symfony/Component/Lock/Bridge/DynamoDb",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailomat"
-  ],
-  "log_host": null,
-  "run_id": 50153863047,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:cache-pg-tx-reads",
-  "fetch": "gh api ok",
-  "job": "unit (8.7)",
-  "job_id": 154658400522,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50153863047,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:cache-pg-tx-reads",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 154658400647,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50153863200,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:cache-pg-tx-reads",
-  "fetch": "gh api ok",
-  "job": "unit (8.3)",
-  "job_id": 154658400863,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50153863047,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "clfer:fix-process-wait-until-start-output",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 154659513000,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50154175734,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "andreybolonin:dom-crawler-single-element",
   "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
@@ -5583,17 +3667,6 @@
   "lines": [],
   "log_host": null,
   "run_id": 50289218429,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "Sezil:console-reschedule-alarm-on-throw",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 155418840299,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50377078060,
   "source": "full log",
   "workflow": "windows.yml"
  },
@@ -5609,180 +3682,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "Sezil:console-reschedule-alarm-on-throw",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 155418840624,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Component/Validator",
-   "##[error]KO src/Symfony/Component/RemoteEvent",
-   "##[error]KO src/Symfony/Component/Form",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle",
-   "##[error]KO src/Symfony/Component/Translation",
-   "##[error]KO src/Symfony/Component/Translation/Bridge/Phrase",
-   "##[error]KO src/Symfony/Component/Translation/Bridge/Loco",
-   "##[error]KO src/Symfony/Component/Translation/Bridge/Crowdin",
-   "##[error]KO src/Symfony/Component/Translation/Bridge/Lokalise",
-   "##[error]KO src/Symfony/Component/Mailer",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailomat",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Resend",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailjet",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Brevo",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/AhaSend",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailtrap",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailgun",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailchimp",
-   "##[error]KO src/Symfony/Component/Security/Core",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Sendgrid",
-   "##[error]KO src/Symfony/Component/Security/Csrf",
-   "##[error]KO src/Symfony/Component/VarDumper",
-   "##[error]KO src/Symfony/Component/Security/Http",
-   "##[error]KO src/Symfony/Component/HttpKernel",
-   "##[error]KO src/Symfony/Component/ErrorHandler",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Telegram",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Bandwidth",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Telnyx",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sendberry",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Chatwork",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/OneSignal",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Bluesky",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sinch",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Iqsms",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Twilio",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Twitter",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/GoogleChat",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sweego",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Mailjet"
-  ],
-  "log_host": null,
-  "run_id": 50377078081,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Sezil:console-reschedule-alarm-on-throw",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 155418840651,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Runtime",
-   "##[error]KO src/Symfony/Bundle/DebugBundle",
-   "##[error]KO src/Symfony/Bundle/TwigBundle",
-   "##[error]KO src/Symfony/Component/Messenger/Bridge/Beanstalkd",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Component/Messenger/Bridge/AmazonSqs",
-   "##[error]KO src/Symfony/Component/AssetMapper",
-   "##[error]KO src/Symfony/Component/Webhook",
-   "##[error]KO src/Symfony/Component/Console",
-   "##[error]KO src/Symfony/Component/Cache",
-   "##[error]KO src/Symfony/Component/RemoteEvent",
-   "##[error]KO src/Symfony/Component/Form",
-   "##[error]KO src/Symfony/Component/JsonPath",
-   "##[error]KO src/Symfony/Component/Serializer",
-   "##[error]KO src/Symfony/Component/HttpFoundation",
-   "##[error]KO src/Symfony/Component/Translation/Bridge/Loco",
-   "##[error]KO src/Symfony/Component/Translation/Bridge/Phrase",
-   "##[error]KO src/Symfony/Component/Translation/Bridge/Lokalise",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailomat",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Sweego",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Resend",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Postmark",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailjet",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailerSend",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailgun",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle",
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/Sendgrid",
-   "##[error]KO src/Symfony/Component/Security/Core",
-   "##[error]KO src/Symfony/Component/Security/Http",
-   "##[error]KO src/Symfony/Component/HttpKernel",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/MessageMedia",
-   "##[error]KO src/Symfony/Component/Notifier",
-   "##[error]KO src/Symfony/Component/Workflow",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Smsmode",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Bandwidth",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Telnyx",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Smsbox",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/FakeChat",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/ContactEveryone",
-   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sevenio"
-  ],
-  "log_host": null,
-  "run_id": 50377078081,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Sezil:console-reschedule-alarm-on-throw",
-  "fetch": "gh api ok",
-  "job": "unit (8.5)",
-  "job_id": 155418840753,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50377078081,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "prakash:lock-prune-failure",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 155517565450,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50405229253,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "prakash:lock-prune-failure",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 155517566438,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailerSend"
-  ],
-  "log_host": null,
-  "run_id": 50405229267,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:di-builder-service-ids-memory",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 155735559572,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50472186361,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "ismailnakkar:resend-rfc3339-created-at",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 155740090523,
-  "lines": [],
-  "log_host": null,
-  "run_id": 50473630094,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "thunderer:var-dumper-property-made-public-in-child",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 158118178094,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
-  ],
-  "log_host": null,
-  "run_id": 51193467069,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "andreybolonin:idempotency-poc",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
@@ -5792,19 +3691,6 @@
   "run_id": 51252708614,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:fix-lokalise-keys",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 158620035347,
-  "lines": [
-   "KO src\\Symfony/Component/Uid"
-  ],
-  "log_host": null,
-  "run_id": 51343361434,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "rabbybubun:i18n/bn-translations",
@@ -5842,50 +3728,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "jaggx:console-arrayinput-false-option",
-  "fetch": "gh api ok",
-  "job": "unit (8.7)",
-  "job_id": 160139299460,
-  "lines": [],
-  "log_host": null,
-  "run_id": 51799544674,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "dylanpulver:fix/mailer-ahasend-short-fraction",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 160165222766,
-  "lines": [],
-  "log_host": null,
-  "run_id": 51807691577,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "dylanpulver:fix/mailer-ahasend-short-fraction",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 160165223092,
-  "lines": [],
-  "log_host": null,
-  "run_id": 51807691577,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "OskarStark:scheduler-one-time-tasks",
-  "fetch": "gh api ok",
-  "job": "unit (8.7)",
-  "job_id": 160543902736,
-  "lines": [],
-  "log_host": null,
-  "run_id": 51925967481,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "Nyholm:fix/remaining-secret-sensitive-parameters",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
@@ -5893,85 +3735,6 @@
   "lines": [],
   "log_host": null,
   "run_id": 51972019071,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Nyholm:fix/remaining-secret-sensitive-parameters",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 160721801917,
-  "lines": [],
-  "log_host": null,
-  "run_id": 51982443525,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:deprecate-bundle-constructor-parameters",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 160767443696,
-  "lines": [],
-  "log_host": null,
-  "run_id": 51996801742,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:fix/doctrine-message-headers",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 160998061284,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 52068634778,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:fix/remove-link-slash",
-  "fetch": "gh api ok",
-  "job": "Integration (8.2)",
-  "job_id": 161006782907,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52071381931,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "andreybolonin:fix/native-body-read-failure",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 161019809555,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52075493445,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:fix/lock-retry-lifetime",
-  "fetch": "gh api ok",
-  "job": "unit (8.4)",
-  "job_id": 161025043429,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52077142156,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:fix/sqs-case-reserved",
-  "fetch": "gh api ok",
-  "job": "unit (8.5)",
-  "job_id": 161029197529,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52078428622,
   "source": "full log",
   "workflow": "unit-tests.yml"
  },
@@ -5998,17 +3761,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "andreybolonin:fix/throttle-before-dispatch",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 161043978239,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52083023084,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "andreybolonin:fix/http-long-retry-after",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
@@ -6031,178 +3783,14 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "phcorp:tui-editor-keep-column",
+  "branch": "andreybolonin:tests/false-zero-types-coverage",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
-  "job_id": 161104892077,
+  "job_id": 162297172435,
   "lines": [],
   "log_host": null,
-  "run_id": 52101998380,
+  "run_id": 52463302472,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:fix/chain-disabled-apcu",
-  "fetch": "gh api ok",
-  "job": "unit (8.6)",
-  "job_id": 161118362696,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52106181161,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "aghaSeyed:fix_serializer_ignored_attributes_perf",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 161150349578,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
-  ],
-  "log_host": null,
-  "run_id": 52116229163,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "skybleak333:cache-reset-tag-aware-pools",
-  "fetch": "gh api ok",
-  "job": "unit (8.6)",
-  "job_id": 161274437013,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52154974034,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "bayrameker:fix/yaml-flow-tagged-scalars",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 161308771669,
-  "lines": [
-   "##[error]KO src/Symfony/Component/HttpClient"
-  ],
-  "log_host": null,
-  "run_id": 52165702393,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "OskarStark:html-sanitizer-allow-css-properties",
-  "fetch": "gh api ok",
-  "job": "unit (8.6)",
-  "job_id": 161355742956,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52180255234,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "Neirda24:security-profiler-nested-decisions",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 161367994143,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52184036475,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:messenger-execute-message-command",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 161538417113,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52237285536,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:idempotency-poc",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 161633140558,
-  "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
-  ],
-  "log_host": null,
-  "run_id": 52266630630,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "AurelienPillevesse:httpkernel-argument-resolution-request-path",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 161776970349,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52309722499,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:test/config-file-locator-order-83",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 161924264194,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52352725467,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
- },
- {
-  "branch": "andreybolonin:feature/lazy-csv-decoding",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 161952261043,
-  "lines": [
-   "##[error]KO src/Symfony/Component/RemoteEvent^",
-   "##[error]KO src/Symfony/Component/Uid^",
-   "##[error]KO src/Symfony/Component/AssetMapper^",
-   "##[error]KO src/Symfony/Bundle/DebugBundle^",
-   "##[error]KO src/Symfony/Bundle/WebProfilerBundle^",
-   "##[error]KO src/Symfony/Bundle/TwigBundle^",
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage^",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle^",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^",
-   "##[error]KO src/Symfony/Bridge/Doctrine^",
-   "##[error]KO src/Symfony/Bridge/Monolog^",
-   "##[error]KO src/Symfony/Bridge/Twig^"
-  ],
-  "log_host": null,
-  "run_id": 52360885489,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:tests/parent-nullsafe-coverage",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, high-deps)",
-  "job_id": 162054252470,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Form^"
-  ],
-  "log_host": null,
-  "run_id": 52390718243,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:tests/yaml-alias-falsy-coverage",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 162129356139,
-  "lines": [],
-  "log_host": null,
-  "run_id": 52412972239,
-  "source": "full log",
-  "workflow": "windows.yml"
  }
 ]

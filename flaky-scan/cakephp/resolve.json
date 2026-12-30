@@ -625,5 +625,16 @@
   "run_id": 52372556929,
   "source": "full log",
   "workflow": "ci.yml"
+ },
+ {
+  "branch": "cakephp:prototype/controller-constructor",
+  "fetch": "gh api ok",
+  "job": "Coding Standard & Static Analysis",
+  "job_id": 162408965694,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52496926206,
+  "source": "full log",
+  "workflow": "ci.yml"
  }
 ]

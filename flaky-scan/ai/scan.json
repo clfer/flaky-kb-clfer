@@ -30,11 +30,11 @@
  "repo": "symfony/ai",
  "since": "2026-11-10",
  "source": "gh",
- "until": "2026-12-28",
+ "until": "2026-12-29",
  "workflows": [
   "ci.yaml",
   "tests-high-volume.yaml",
   "tests.yaml"
  ],
- "scanned_at": "2026-12-29T09:35:47Z"
+ "scanned_at": "2026-12-30T09:23:25Z"
 }

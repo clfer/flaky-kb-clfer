@@ -4540,6 +4540,9 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#c5bfffa3": {
+  "links_searched": "2026-12-30"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
@@ -4744,6 +4747,19 @@
   ],
   "notes": "Already fixed upstream (fix-20): #67246 (90dce12ed, 10-20); the only failure (8.2 7ed3806bc1) predates it.",
   "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseDuringBody#cd2a78aa": {
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "testPauseDuringBody",
+    "number": 66123,
+    "pr": true,
+    "state": "closed",
+    "title": "[Yaml] Fix the line offset handed to nested block parsers"
+   }
+  ],
+  "links_searched": "2026-12-30"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
@@ -5401,6 +5417,9 @@
   ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header); gate: fail\n2026-12-10: analysis 2026-12-10: pre-#68514 (2026-11-28, timeout-header-slow endpoint); no hit after",
   "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCallsAfterBreak#6a388573": {
+  "links_searched": "2026-12-30"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutWithActiveConcurrentStream#ddf07ae6": {
   "classification_override": "real",
@@ -8570,6 +8589,59 @@
   "notes": "WATCH: echo of two escaped args returned empty stdout (7.4 unit 8.2 Linux); no evident mechanism in replacePlaceholders/UnixPipes, no related change since; log (exit code, stderr, concurrent Process failures) needed on a 2nd occurrence\n2026-12-10: analysis 2 2026-12-10: covered by fix-32: Empty stdout of a trivial echo child, Linux unit 8.2/8.4 on 7.4/8.2 and 3 PR runs (11-12..12-05): same symptom as fix-32 (UnixPipes drops data already in the pipe).",
   "owner": "scan",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testProcessPipes#9f59d95f": {
+  "links": [
+   {
+    "date": "2017-02-14",
+    "matched": "testProcessPipes",
+    "number": 21608,
+    "pr": true,
+    "state": "closed",
+    "title": "[Form] Compare fields inside a RepeatedType through compare option"
+   },
+   {
+    "date": "2016-01-14",
+    "matched": "testProcessPipes",
+    "number": 17366,
+    "pr": false,
+    "state": "closed",
+    "title": "Let's make Symfony tests faster"
+   },
+   {
+    "date": "2014-07-01",
+    "matched": "testProcessPipes",
+    "number": 11264,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Use correct test for empty string in UnixPipes"
+   },
+   {
+    "date": "2014-03-11",
+    "matched": "testProcessPipes",
+    "number": 10420,
+    "pr": true,
+    "state": "closed",
+    "title": "[2.3][Process] Make Process::start non-blocking on Windows platform"
+   },
+   {
+    "date": "2013-10-21",
+    "matched": "testProcessPipes",
+    "number": 9354,
+    "pr": true,
+    "state": "closed",
+    "title": "[2.2][Process] Fix #9343 : revert file handle usage on Windows platform"
+   },
+   {
+    "date": "2013-10-01",
+    "matched": "testProcessPipes",
+    "number": 9182,
+    "pr": false,
+    "state": "closed",
+    "title": "Random failure of the Process tests"
+   }
+  ],
+  "links_searched": "2026-12-30"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testSetStreamAsInput#9f59d95f": {
   "classification_override": "flaky",

@@ -44,32 +44,12 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 102620297313 | 8.2 | Integration (8.4) | [34397373805](https://github.com/symfony/symfony/actions/runs/34397373805) | **none** | - | gh api repos/symfony/symfony/actions/jobs/102620297313/logs failed: gh: Server Error (HTTP 410) | unattributed (log truncated) |
 | 102850986947 | 8.2 | x86 / all extensions / lowest-php | [34471117058](https://github.com/symfony/symfony/actions/runs/34471117058) | **none** | - | gh api repos/symfony/symfony/actions/jobs/102850986947/logs failed: gh: Server Error (HTTP 410) | unattributed (log truncated) |
 | 103013022497 | 8.2 | x86 / all extensions / lowest-php | [34519455055](https://github.com/symfony/symfony/actions/runs/34519455055) | **none** | - | gh api repos/symfony/symfony/actions/jobs/103013022497/logs failed: gh: Server Error (HTTP 410) | unattributed (log truncated) |
-| 103709403824 | 8.2 | Integration (8.4) | [34751764931](https://github.com/symfony/symfony/actions/runs/34751764931) | **annotations** | - | gh api repos/symfony/symfony/actions/jobs/103709403824/logs failed: gh: Server Error (HTTP 410) | failure: Docker pull failed with exit code 1<br>warning: Docker pull failed with exit code 1, back off 7.382 seconds before retry.<br>warning: Docker pull failed with exit code 1, back off 4.723 seconds before retry. |
-| 104024686732 | 8.2 | x86 / minimal-exts / lowest-php | [34858634732](https://github.com/symfony/symfony/actions/runs/34858634732) | **none** | - | gh api repos/symfony/symfony/actions/jobs/104024686732/logs failed: gh: Server Error (HTTP 410) | unattributed (log truncated) |
 | 105686723291 | 7.4 | unit (8.2) | [35371629142](https://github.com/symfony/symfony/actions/runs/35371629142) | **none** | - | gh api repos/symfony/symfony/actions/jobs/105686723291/logs failed: gh: Server Error (HTTP 410) | unattributed (log truncated) |
-| 106386422592 | 8.2 | x86 / all extensions / lowest-php | [35615903560](https://github.com/symfony/symfony/actions/runs/35615903560) | **none** | - | gh api repos/symfony/symfony/actions/jobs/106386422592/logs failed: gh: Server Error (HTTP 410) | unattributed (log truncated) |
-| 108125654274 | 7.4 | x86 / all extensions / lowest-php | [36151511136](https://github.com/symfony/symfony/actions/runs/36151511136) | **full log** | - | gh api ok |  |
-| 108797631661 | 7.4 | Integration (8.2) | [36381366290](https://github.com/symfony/symfony/actions/runs/36381366290) | **full log** | - | gh api ok |  |
 | 109341621854 | 7.4 | Integration (8.2) | [36548807843](https://github.com/symfony/symfony/actions/runs/36548807843) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Symfony\Component\Cache\Traits\RelayClusterProxy::expireat($key, $timestamp): Relay\Cluster\|bool must be compatible with Relay\Cluster::expireat(mixed $key, int $timestamp, ?string $mode  |
 | 109400196965 | 7.4 | Integration (8.2) | [36566678537](https://github.com/symfony/symfony/actions/runs/36566678537) | **full log** | - | gh api ok | PHP Fatal error:  Declaration of Symfony\Component\Cache\Traits\RelayClusterProxy::expireat($key, $timestamp): Relay\Cluster\|bool must be compatible with Relay\Cluster::expireat(mixed $key, int $timestamp, ?string $mode  |
-| 109446743785 | 8.1 | unit (8.4, high-deps) | [36580401414](https://github.com/symfony/symfony/actions/runs/36580401414) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bridge/Twig |
-| 109838954452 | 8.2 | unit (8.4, high-deps) | [36700625223](https://github.com/symfony/symfony/actions/runs/36700625223) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/FrameworkBundle^ |
-| 109959027496 | 8.1 | x86 / minimal-exts / lowest-php | [36736370043](https://github.com/symfony/symfony/actions/runs/36736370043) | **full log** | - | gh api ok |  |
-| 111379809046 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [37183226105](https://github.com/symfony/symfony/actions/runs/37183226105) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bridge/Doctrine |
 | 111490731183 | 8.2 | unit (8.4) | [37220858114](https://github.com/symfony/symfony/actions/runs/37220858114) | **full log** | - | gh api ok |  |
 | 111495555056 | 8.2 | unit (8.4) | [37222513073](https://github.com/symfony/symfony/actions/runs/37222513073) | **full log** | - | gh api ok |  |
-| 112885877635 | 7.4 | x86 / all extensions / lowest-php | [37648642642](https://github.com/symfony/symfony/actions/runs/37648642642) | **full log** | - | gh api ok |  |
-| 116442655763 | 7.4 | x86 / all extensions / lowest-php | [38741084769](https://github.com/symfony/symfony/actions/runs/38741084769) | **full log** | - | gh api ok |  |
 | 117630746189 | 7.4 | unit (8.4, high-deps) | [39112273123](https://github.com/symfony/symfony/actions/runs/39112273123) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bridge/Twig<br>Remaining direct deprecation notices (75) |
-| 118156167923 | 8.2 | x86 / all extensions / lowest-php | [39281381142](https://github.com/symfony/symfony/actions/runs/39281381142) | **full log** | - | gh api ok |  |
-| 118156732716 | 8.2 | x86 / all extensions / lowest-php | [39281576617](https://github.com/symfony/symfony/actions/runs/39281576617) | **full log** | - | gh api ok |  |
-| 118159504228 | 8.2 | x86 / all extensions / lowest-php | [39282548061](https://github.com/symfony/symfony/actions/runs/39282548061) | **full log** | - | gh api ok |  |
-| 118161706539 | 8.2 | x86 / all extensions / lowest-php | [39283173869](https://github.com/symfony/symfony/actions/runs/39283173869) | **full log** | - | gh api ok |  |
-| 118163808185 | 8.2 | x86 / all extensions / lowest-php | [39283747891](https://github.com/symfony/symfony/actions/runs/39283747891) | **full log** | - | gh api ok |  |
-| 118164322956 | 8.2 | x86 / all extensions / lowest-php | [39283892477](https://github.com/symfony/symfony/actions/runs/39283892477) | **full log** | - | gh api ok |  |
-| 118165345930 | 8.2 | x86 / all extensions / lowest-php | [39284184535](https://github.com/symfony/symfony/actions/runs/39284184535) | **full log** | - | gh api ok |  |
-| 118166077872 | 8.2 | x86 / all extensions / lowest-php | [39284383933](https://github.com/symfony/symfony/actions/runs/39284383933) | **full log** | - | gh api ok |  |
-| 118166454697 | 8.2 | x86 / all extensions / lowest-php | [39284487514](https://github.com/symfony/symfony/actions/runs/39284487514) | **full log** | - | gh api ok |  |
 | 118178038605 | 8.2 | Integration (8.4) | [39287343262](https://github.com/symfony/symfony/actions/runs/39287343262) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu |
 | 118178040388 | 8.2 | unit (8.5) | [39287343317](https://github.com/symfony/symfony/actions/runs/39287343317) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu |
 | 118178040605 | 8.2 | unit (8.4) | [39287343317](https://github.com/symfony/symfony/actions/runs/39287343317) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu |
@@ -91,38 +71,16 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 118181913613 | 8.2 | unit (8.6) | [39288272277](https://github.com/symfony/symfony/actions/runs/39288272277) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio |
 | 118181913814 | 8.2 | unit (8.5) | [39288272277](https://github.com/symfony/symfony/actions/runs/39288272277) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio |
 | 118194132707 | 8.2 | Integration (8.4) | [39291821367](https://github.com/symfony/symfony/actions/runs/39291821367) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio |
-| 118194133700 | 8.2 | x86 / all extensions / lowest-php | [39291821456](https://github.com/symfony/symfony/actions/runs/39291821456) | **full log** | - | gh api ok |  |
 | 118194135688 | 8.2 | unit (8.6) | [39291821708](https://github.com/symfony/symfony/actions/runs/39291821708) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio |
 | 118194135702 | 8.2 | unit (8.4) | [39291821708](https://github.com/symfony/symfony/actions/runs/39291821708) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio |
 | 118194135709 | 8.2 | unit (8.5) | [39291821708](https://github.com/symfony/symfony/actions/runs/39291821708) | **full log** | - | gh api ok | PHP Fatal error:  Cannot redeclare function Symfony\Component\DependencyInjection\Kernel\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio |
-| 118206738861 | 8.2 | x86 / all extensions / lowest-php | [39295482319](https://github.com/symfony/symfony/actions/runs/39295482319) | **full log** | - | gh api ok |  |
-| 118504072024 | 8.1 | unit (8.4, high-deps) | [39385450247](https://github.com/symfony/symfony/actions/runs/39385450247) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/SecurityBundle |
 | 119343605446 | 8.2 | unit (8.4) | [39635183679](https://github.com/symfony/symfony/actions/runs/39635183679) | **full log** | - | gh api ok |  |
 | 119344222327 | 8.2 | unit (8.4) | [39635355586](https://github.com/symfony/symfony/actions/runs/39635355586) | **full log** | - | gh api ok |  |
 | 119348171748 | 8.2 | unit (8.4) | [39636456549](https://github.com/symfony/symfony/actions/runs/39636456549) | **full log** | - | gh api ok |  |
-| 120495668125 | 7.4 | unit (8.4, high-deps) | [39977451569](https://github.com/symfony/symfony/actions/runs/39977451569) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/FrameworkBundle<br>Remaining direct deprecation notices (15) |
-| 120645917628 | 8.2 | Integration (8.4) | [40021204598](https://github.com/symfony/symfony/actions/runs/40021204598) | **full log** | - | gh api ok |  |
-| 121175189823 | 7.4 | unit (8.4, high-deps) | [40195449836](https://github.com/symfony/symfony/actions/runs/40195449836) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bridge/Twig |
 | 127901135718 | 7.4 | unit (8.2) | [42220527048](https://github.com/symfony/symfony/actions/runs/42220527048) | **full log** | - | gh api ok |  |
 | 127924107982 | 7.4 | unit (8.2) | [42227351991](https://github.com/symfony/symfony/actions/runs/42227351991) | **full log** | - | gh api ok |  |
 | 127942293376 | 7.4 | unit (8.2) | [42232691117](https://github.com/symfony/symfony/actions/runs/42232691117) | **full log** | - | gh api ok |  |
-| 137645679858 | 8.1 | unit (8.4, low-deps) | [45160875577](https://github.com/symfony/symfony/actions/runs/45160875577) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bridge/PsrHttpMessage<br>##[error]KO src/Symfony/Bridge/PhpUnit<br>##[error]KO src/Symfony/Component/Intl<br>##[error]KO src/Symfony/Component/ObjectMapper<br>##[error]KO src/Symfony/Bridge/Monolog<br>##[error]KO src/Symfony/Bridge/Doctrine<br>##[error]KO src/Symfony/Bridge/Twig |
-| 137773400664 | 7.4 | unit (8.4) | [45197965427](https://github.com/symfony/symfony/actions/runs/45197965427) | **full log** | - | gh api ok |  |
-| 137864827690 | 8.2 | unit (8.4, low-deps) | [45223811323](https://github.com/symfony/symfony/actions/runs/45223811323) | **full log** | - | gh api ok |  |
-| 137870486799 | 7.4 | x86 / all extensions / lowest-php | [45225423393](https://github.com/symfony/symfony/actions/runs/45225423393) | **full log** | - | gh api ok |  |
-| 137870487481 | 7.4 | x86 / minimal-exts / lowest-php | [45225423393](https://github.com/symfony/symfony/actions/runs/45225423393) | **full log** | - | gh api ok |  |
-| 137874599556 | 8.2 | x86 / minimal-exts / lowest-php | [45226586489](https://github.com/symfony/symfony/actions/runs/45226586489) | **full log** | - | gh api ok |  |
-| 137874600304 | 8.2 | x86 / all extensions / lowest-php | [45226586489](https://github.com/symfony/symfony/actions/runs/45226586489) | **full log** | - | gh api ok |  |
-| 137933333134 | 7.4 | unit (8.4, high-deps) | [45243284479](https://github.com/symfony/symfony/actions/runs/45243284479) | **full log** | - | gh api ok |  |
-| 137990281689 | 7.4 | x86 / minimal-exts / lowest-php | [45259542172](https://github.com/symfony/symfony/actions/runs/45259542172) | **full log** | - | gh api ok |  |
-| 137990881807 | 8.1 | x86 / all extensions / lowest-php | [45259709083](https://github.com/symfony/symfony/actions/runs/45259709083) | **full log** | - | gh api ok |  |
-| 138002024439 | 8.1 | x86 / all extensions / lowest-php | [45259709083](https://github.com/symfony/symfony/actions/runs/45259709083) | **full log** | - | gh api ok |  |
 | 138506805138 | 8.2 | unit (8.4, low-deps) | [45411665499](https://github.com/symfony/symfony/actions/runs/45411665499) | **full log** | - | gh api ok |  |
-| 140514260982 | 7.4 | unit (8.4, high-deps) | [46001574536](https://github.com/symfony/symfony/actions/runs/46001574536) | **full log** | - | gh api ok |  |
-| 140533572411 | 8.1 | unit (8.4) | [46007295955](https://github.com/symfony/symfony/actions/runs/46007295955) | **full log** | - | gh api ok |  |
-| 141108914353 | 8.2 | Integration (8.4) | [46186964064](https://github.com/symfony/symfony/actions/runs/46186964064) | **full log** | - | gh api ok |  |
-| 141857493511 | 7.4 | unit (8.4, high-deps) | [46421478245](https://github.com/symfony/symfony/actions/runs/46421478245) | **full log** | - | gh api ok |  |
-| 141870463176 | 8.1 | unit (8.4) | [46425262258](https://github.com/symfony/symfony/actions/runs/46425262258) | **full log** | - | gh api ok |  |
 | 145255465295 | 7.4 | unit (8.5) | [47394263335](https://github.com/symfony/symfony/actions/runs/47394263335) | **full log** | - | gh api ok |  |
 | 145255465715 | 7.4 | unit (8.7) | [47394263335](https://github.com/symfony/symfony/actions/runs/47394263335) | **full log** | - | gh api ok |  |
 | 145255465759 | 7.4 | unit (8.6) | [47394263335](https://github.com/symfony/symfony/actions/runs/47394263335) | **full log** | - | gh api ok |  |
@@ -151,8 +109,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 145334052345 | 8.1 | x86 / all extensions / lowest-php | [47416654980](https://github.com/symfony/symfony/actions/runs/47416654980) | **full log** | - | gh api ok |  |
 | 145334055631 | 8.2 | x86 / minimal-exts / lowest-php | [47416656171](https://github.com/symfony/symfony/actions/runs/47416656171) | **full log** | - | gh api ok |  |
 | 145334056078 | 8.2 | x86 / all extensions / lowest-php | [47416656171](https://github.com/symfony/symfony/actions/runs/47416656171) | **full log** | - | gh api ok |  |
-| 145595268503 | 7.4 | x86 / minimal-exts / lowest-php | [47494764446](https://github.com/symfony/symfony/actions/runs/47494764446) | **full log** | - | gh api ok | KO src\Symfony/Component/HttpKernel |
-| 146738503933 | 8.3 | Integration (8.4) | [47850761192](https://github.com/symfony/symfony/actions/runs/47850761192) | **full log** | - | gh api ok |  |
 | 148145635405 | 8.2 | unit (8.4) | [48258362102](https://github.com/symfony/symfony/actions/runs/48258362102) | **full log** | - | gh api ok |  |
 | 148145635523 | 7.4 | unit (8.2) | [48258361890](https://github.com/symfony/symfony/actions/runs/48258361890) | **full log** | - | gh api ok |  |
 | 148145635729 | 8.3 | unit (8.4) | [48258362090](https://github.com/symfony/symfony/actions/runs/48258362090) | **full log** | - | gh api ok |  |
@@ -167,75 +123,6 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 148231754497 | 8.2 | unit (8.4) | [48283432482](https://github.com/symfony/symfony/actions/runs/48283432482) | **full log** | - | gh api ok |  |
 | 148241946506 | 8.1 | unit (8.4) | [48286341653](https://github.com/symfony/symfony/actions/runs/48286341653) | **full log** | - | gh api ok |  |
 | 148243920210 | 8.1 | unit (8.4) | [48286899240](https://github.com/symfony/symfony/actions/runs/48286899240) | **full log** | - | gh api ok |  |
-| 148988901669 | 8.1 | Integration (8.4) | [48499173623](https://github.com/symfony/symfony/actions/runs/48499173623) | **full log** | - | gh api ok |  |
-| 149140016850 | 8.1 | unit (8.4, low-deps) | [48543093173](https://github.com/symfony/symfony/actions/runs/48543093173) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/FrameworkBundle |
-| 149288170788 | 7.4 | x86 / all extensions / lowest-php | [48584822843](https://github.com/symfony/symfony/actions/runs/48584822843) | **full log** | - | gh api ok |  |
-| 149288170872 | 7.4 | x86 / minimal-exts / lowest-php | [48584822843](https://github.com/symfony/symfony/actions/runs/48584822843) | **full log** | - | gh api ok |  |
-| 150105266789 | 7.4 | unit (8.4, high-deps) | [48819799585](https://github.com/symfony/symfony/actions/runs/48819799585) | **full log** | - | gh api ok |  |
-| 150105267015 | 7.4 | unit (8.4) | [48819799585](https://github.com/symfony/symfony/actions/runs/48819799585) | **full log** | - | gh api ok |  |
-| 151587794124 | 7.4 | unit (8.4, high-deps) | [49270659477](https://github.com/symfony/symfony/actions/runs/49270659477) | **full log** | - | gh api ok |  |
-| 151594335812 | 7.4 | unit (8.4, high-deps) | [49272566724](https://github.com/symfony/symfony/actions/runs/49272566724) | **full log** | - | gh api ok |  |
-| 151598036753 | 8.1 | unit (8.4) | [49273643204](https://github.com/symfony/symfony/actions/runs/49273643204) | **full log** | - | gh api ok |  |
-| 151598375261 | 8.2 | Integration (8.4) | [49273740923](https://github.com/symfony/symfony/actions/runs/49273740923) | **full log** | - | gh api ok |  |
-| 151631998080 | 8.2 | unit (8.4, high-deps) | [49283478025](https://github.com/symfony/symfony/actions/runs/49283478025) | **full log** | - | gh api ok |  |
-| 151784054581 | 8.3 | unit (8.4) | [49326604167](https://github.com/symfony/symfony/actions/runs/49326604167) | **full log** | - | gh api ok |  |
-| 151801162597 | 8.1 | Integration (8.4) | [49331373294](https://github.com/symfony/symfony/actions/runs/49331373294) | **full log** | - | gh api ok |  |
-| 152534948680 | 7.4 | x86 / minimal-exts / lowest-php | [49542450931](https://github.com/symfony/symfony/actions/runs/49542450931) | **full log** | - | gh api ok | KO src\Symfony/Component/HttpKernel |
-| 152585532726 | 7.4 | unit (8.4, high-deps) | [49556825682](https://github.com/symfony/symfony/actions/runs/49556825682) | **full log** | - | gh api ok |  |
-| 154650795952 | 7.4 | x86 / minimal-exts / lowest-php | [50151700876](https://github.com/symfony/symfony/actions/runs/50151700876) | **full log** | - | gh api ok | KO src\Symfony/Component/VarDumper |
-| 154658002594 | 7.4 | Integration (8.2) | [50153751001](https://github.com/symfony/symfony/actions/runs/50153751001) | **full log** | - | gh api ok |  |
-| 154658004136 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [50153751272](https://github.com/symfony/symfony/actions/runs/50153751272) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Cache<br>##[error]KO src/Symfony/Component/Mailer/Bridge/Amazon |
-| 154658600777 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [50153919189](https://github.com/symfony/symfony/actions/runs/50153919189) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Cache<br>##[error]KO src/Symfony/Component/HttpClient<br>##[error]KO src/Symfony/Component/HttpKernel<br>##[error]KO src/Symfony/Component/Serializer<br>##[error]KO src/Symfony/Component/Semaphore<br>##[error]KO src/Symfony/Component/Notifier/Bridge/AmazonSns<br>##[error]KO src/Symfony/Component/Notifier/Bridge/Matrix<br>##[error]KO src/Symfony/Component/Runtime |
-| 154658601211 | 7.4 | unit (8.7) | [50153919189](https://github.com/symfony/symfony/actions/runs/50153919189) | **full log** | - | gh api ok |  |
-| 154659012160 | 7.4 | x86 / all extensions / lowest-php | [50154035068](https://github.com/symfony/symfony/actions/runs/50154035068) | **full log** | - | gh api ok |  |
-| 154659012721 | 7.4 | unit (8.4, high-deps) | [50154035092](https://github.com/symfony/symfony/actions/runs/50154035092) | **full log** | - | gh api ok |  |
-| 154659012831 | 7.4 | unit (8.3) | [50154035092](https://github.com/symfony/symfony/actions/runs/50154035092) | **full log** | - | gh api ok |  |
-| 154659012892 | 7.4 | unit (8.7) | [50154035092](https://github.com/symfony/symfony/actions/runs/50154035092) | **full log** | - | gh api ok |  |
-| 154659012911 | 7.4 | unit (8.5) | [50154035092](https://github.com/symfony/symfony/actions/runs/50154035092) | **full log** | - | gh api ok |  |
-| 154659012921 | 7.4 | x86 / minimal-exts / lowest-php | [50154035068](https://github.com/symfony/symfony/actions/runs/50154035068) | **full log** | - | gh api ok |  |
-| 154659368203 | 8.2 | unit (8.5) | [50154135284](https://github.com/symfony/symfony/actions/runs/50154135284) | **full log** | - | gh api ok |  |
-| 154659368349 | 8.2 | unit (8.6) | [50154135284](https://github.com/symfony/symfony/actions/runs/50154135284) | **full log** | - | gh api ok |  |
-| 154659369458 | 8.2 | x86 / minimal-exts / lowest-php | [50154135759](https://github.com/symfony/symfony/actions/runs/50154135759) | **full log** | - | gh api ok |  |
 | 154992799363 | 7.4 | Integration (8.2) | [50253037095](https://github.com/symfony/symfony/actions/runs/50253037095) | **full log** | - | gh api ok |  |
-| 158030725687 | 8.2 | unit (8.4, high-deps) | [51168139097](https://github.com/symfony/symfony/actions/runs/51168139097) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Form |
-| 158225267911 | 7.4 | unit (8.2) | [51225365847](https://github.com/symfony/symfony/actions/runs/51225365847) | **full log** | - | gh api ok |  |
 | 159332006790 | 7.4 | unit (8.3) | [51553814409](https://github.com/symfony/symfony/actions/runs/51553814409) | **full log** | - | gh api ok |  |
-| 160043139703 | 8.1 | unit (8.5) | [51769472076](https://github.com/symfony/symfony/actions/runs/51769472076) | **full log** | - | gh api ok |  |
-| 160043141000 | 8.2 | unit (8.4) | [51769472511](https://github.com/symfony/symfony/actions/runs/51769472511) | **full log** | - | gh api ok |  |
-| 160043382400 | 7.4 | unit (8.4) | [51769549714](https://github.com/symfony/symfony/actions/runs/51769549714) | **full log** | - | gh api ok |  |
-| 160045070098 | 7.4 | Integration (8.2) | [51770079446](https://github.com/symfony/symfony/actions/runs/51770079446) | **full log** | - | gh api ok |  |
-| 160045720224 | 7.4 | unit (8.4, high-deps) | [51770274891](https://github.com/symfony/symfony/actions/runs/51770274891) | **full log** | - | gh api ok |  |
-| 160235527021 | 7.4 | unit (8.5) | [51829733727](https://github.com/symfony/symfony/actions/runs/51829733727) | **full log** | - | gh api ok |  |
-| 160236132666 | 7.4 | unit (8.4) | [51829924296](https://github.com/symfony/symfony/actions/runs/51829924296) | **full log** | - | gh api ok |  |
-| 160650227055 | 7.4 | unit (8.4) | [51959798990](https://github.com/symfony/symfony/actions/runs/51959798990) | **full log** | - | gh api ok |  |
-| 160650227102 | 7.4 | unit (8.5) | [51959798990](https://github.com/symfony/symfony/actions/runs/51959798990) | **full log** | - | gh api ok |  |
-| 160650227143 | 7.4 | unit (8.2) | [51959798990](https://github.com/symfony/symfony/actions/runs/51959798990) | **full log** | - | gh api ok |  |
-| 160652112796 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51960400169](https://github.com/symfony/symfony/actions/runs/51960400169) | **full log** | - | gh api ok |  |
-| 160653121396 | 7.4 | unit (8.6) | [51960719626](https://github.com/symfony/symfony/actions/runs/51960719626) | **full log** | - | gh api ok |  |
-| 160653466381 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51960826970](https://github.com/symfony/symfony/actions/runs/51960826970) | **full log** | - | gh api ok |  |
-| 160653466580 | 7.4 | unit (8.5) | [51960826970](https://github.com/symfony/symfony/actions/runs/51960826970) | **full log** | - | gh api ok |  |
-| 160654064798 | 7.4 | unit (8.4, high-deps) | [51961017693](https://github.com/symfony/symfony/actions/runs/51961017693) | **full log** | - | gh api ok |  |
-| 160657442335 | 7.4 | unit (8.4) | [51962096872](https://github.com/symfony/symfony/actions/runs/51962096872) | **full log** | - | gh api ok |  |
-| 160658632778 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51962468926](https://github.com/symfony/symfony/actions/runs/51962468926) | **full log** | - | gh api ok |  |
-| 160659705551 | 7.4 | unit (8.7) | [51962808670](https://github.com/symfony/symfony/actions/runs/51962808670) | **full log** | - | gh api ok |  |
-| 160660538508 | 7.4 | unit (8.3) | [51963069433](https://github.com/symfony/symfony/actions/runs/51963069433) | **full log** | - | gh api ok |  |
-| 160661100922 | 7.4 | unit (8.3) | [51963250132](https://github.com/symfony/symfony/actions/runs/51963250132) | **full log** | - | gh api ok |  |
-| 160695314106 | 8.1 | Integration (8.4) | [51974067506](https://github.com/symfony/symfony/actions/runs/51974067506) | **full log** | - | gh api ok |  |
-| 160721913479 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [51982477789](https://github.com/symfony/symfony/actions/runs/51982477789) | **full log** | - | gh api ok |  |
-| 160972970049 | 7.4 | unit (8.6) | [52060751178](https://github.com/symfony/symfony/actions/runs/52060751178) | **full log** | - | gh api ok |  |
-| 160986827708 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52065113653](https://github.com/symfony/symfony/actions/runs/52065113653) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Translation/Bridge/Loco<br>##[error]KO src/Symfony/Component/Translation/Bridge/Lokalise<br>##[error]KO src/Symfony/Component/Translation/Bridge/Crowdin<br>##[error]KO src/Symfony/Component/Translation/Bridge/Phrase<br>##[error]KO src/Symfony/Component/Workflow<br>##[error]KO src/Symfony/Component/Translation<br>##[error]KO src/Symfony/Component/Webhook<br>##[error]KO src/Symfony/Component/Console<br>##[error]KO src/Symfony/Component/Ldap<br>##[error]KO src/Symfony/Component/Security/Csrf |
-| 161024303452 | 7.4 | unit (8.2) | [52076906430](https://github.com/symfony/symfony/actions/runs/52076906430) | **full log** | - | gh api ok |  |
-| 161035009527 | 7.4 | unit (8.7) | [52080241034](https://github.com/symfony/symfony/actions/runs/52080241034) | **full log** | - | gh api ok |  |
-| 161045535069 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52083512402](https://github.com/symfony/symfony/actions/runs/52083512402) | **full log** | - | gh api ok |  |
-| 161056648668 | 7.4 | unit (8.2) | [52086998566](https://github.com/symfony/symfony/actions/runs/52086998566) | **full log** | - | gh api ok |  |
-| 161149022065 | 7.4 | unit (8.7) | [52115801078](https://github.com/symfony/symfony/actions/runs/52115801078) | **full log** | - | gh api ok |  |
-| 161290841870 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52160119931](https://github.com/symfony/symfony/actions/runs/52160119931) | **full log** | - | gh api ok |  |
-| 161303476750 | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | [52164063119](https://github.com/symfony/symfony/actions/runs/52164063119) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Bundle/SecurityBundle |
-| 161307637863 | 7.4 | unit (8.5) | [52165348700](https://github.com/symfony/symfony/actions/runs/52165348700) | **full log** | - | gh api ok |  |
-| 161339873169 | 8.3 | unit (8.7) | [52175331531](https://github.com/symfony/symfony/actions/runs/52175331531) | **full log** | - | gh api ok |  |
-| 161367348898 | 8.3 | unit (8.4, high-deps) | [52183836319](https://github.com/symfony/symfony/actions/runs/52183836319) | **full log** | - | gh api ok |  |
-| 161370412149 | 8.3 | unit (8.4, high-deps) | [52184770559](https://github.com/symfony/symfony/actions/runs/52184770559) | **full log** | - | gh api ok | ##[error]KO src/Symfony/Component/Form^ |
-| 161376347976 | 8.1 | unit (8.6) | [52186610307](https://github.com/symfony/symfony/actions/runs/52186610307) | **full log** | - | gh api ok |  |
-| 161382307423 | 8.1 | unit (8.4, high-deps) | [52188466375](https://github.com/symfony/symfony/actions/runs/52188466375) | **full log** | - | gh api ok |  |
-| 161544129282 | 8.1 | x86 / minimal-exts / lowest-php | [52239069929](https://github.com/symfony/symfony/actions/runs/52239069929) | **full log** | - | gh api ok |  |
-| 161866827164 | 8.3 | x86 / minimal-exts / lowest-php | [52335991300](https://github.com/symfony/symfony/actions/runs/52335991300) | **full log** | - | gh api ok |  |
+| 162703679884 | 8.3 | x86 / minimal-exts / lowest-php | [52582760068](https://github.com/symfony/symfony/actions/runs/52582760068) | **full log** | - | gh api ok |  |
