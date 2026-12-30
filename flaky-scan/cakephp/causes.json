@@ -31,6 +31,24 @@
   "ticket": "",
   "title": "CurlTest::testSendLiveResponseCheck reads the live api.cakephp.org"
  },
+ "mysql-persistent-connection-rollback": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "17 jobs in 17 runs, 2026-10-05..10-08, 8 pull requests and one push of 5.x (job 112434393685), all in the mysql highest jobs of PHP 8.4 or 8.5",
+   "always at the same place of the suite, test 8381 to 8386 of about 9830, in the 17 logs, in file order",
+   "none in 347 push runs that have the fix"
+  ],
+  "fix_idea": "persistent => false for the test connection (done, tests/bootstrap.php)",
+  "lead": "",
+  "mechanism": "The MySQL driver opens persistent connections, so two PDO handles for the test database share one server session. When PHP collects the second handle, it rolls back the transaction the test is in, and the rows saved so far are gone (commit message and comment of the fix). Where the collection falls depends on the tests run before.",
+  "ticket": "",
+  "title": "HasManyTest loses the rows it has just saved: a second PDO handle on the same MySQL session"
+ },
  "mysql-service-not-ready": {
   "actionable": "",
   "actionable_by": "",
@@ -84,12 +102,14 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "likely",
   "evidence": [
-   "12 runs, 12 jobs on 5 branches, 2026-11-22..2026-12-11",
-   "first run 45065980354 job 137342095197, last run 48849551249 job 150211001811"
+   "13 runs, 13 jobs, 2026-11-22..2026-12-28: 9 on 4.x, 2 on 5.x, 2 on 6.x",
+   "no job after #20003 on 5.x, 5.next, 6.x; 4.x still uses phive, last job 162065468027"
   ],
-  "fix_idea": "Pass GITHUB_AUTH_TOKEN (2e55342 on 5.x) on every branch",
-  "mechanism": "The static analysis job installs phpstan and psalm with phive, which asks the GitHub API and gets HTTP 403 (the unauthenticated rate limit, inferred); in 2 jobs the phive download itself returned XML.",
+  "fix_idea": "4.x only: GITHUB_AUTH_TOKEN in the phive step, or the Composer tools project of #20003",
+  "lead": "",
+  "mechanism": "The static analysis jobs install phpstan and psalm with phive, which asks the GitHub API and gets HTTP 403 (the unauthenticated rate limit, inferred): the phive step passes no token on 4.x, and passed GITHUB_TOKEN on 5.x and 6.x, which phive does not read (inferred from 2e55342). 2e55342 (5.x, 2026-12-04) renamed it in one job of two; the two later failures of 5.x are in the other, `Static Analysis for Split Packages`. #20003 (5.x 2026-12-22, 5.next and 6.x 2026-12-23) no longer uses phive. In 2 jobs the phive download itself returned XML.",
   "ticket": "",
   "title": "phive cannot download the analysis tools (GitHub API 403)"
  },
@@ -99,14 +119,33 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "",
   "evidence": [
-   "7 runs, 43 jobs on 4 branches, 2026-11-09..2026-11-26",
-   "first run 42626914202 job 129192928063, last run 45748985241 job 139671914789"
+   "flaky: 34 jobs in 6 runs, 2026-11-25..11-26, on 6.x and two of its pull-request branches; the test that fails changes from job to job",
+   "not this cause: run 42626914202 (2026-11-09), 9 jobs of 9, the change of #19777 itself"
   ],
   "fix_idea": "Clear the cache in setUp (done)",
+  "lead": "",
   "mechanism": "PluginConfig caches the plugin list in a static property that PluginConfigTest did not clear, so a test run after another reader of the cache got an empty list. Read from the fix, which adds PluginConfig::clearCache() to setUp.",
   "ticket": "",
   "title": "PluginConfig static cache kept between tests"
+ },
+ "response-cache-frozen-clock": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "48 jobs in 12 runs, 2026-12-01..12-06, 1 to 6 of the 7 Linux jobs of a run; every one of the 12 runs is mixed",
+   "first run 46641088331 (b47b1d1989), last run 47683960826; none in the 54 push runs of 6.x that have 9328d551ab"
+  ],
+  "fix_idea": "Set the test clock in the test (done). Left: Response::withCache() still reads both clocks, and the two tests leave the clock changed",
+  "lead": "",
+  "mechanism": "The bootstrap freezes the I18n clock. The test takes time(); since b47b1d1989 the Date header comes from the frozen clock. They agree only when testWithDisabledCache, which ends with DateTime::setTestNow(), has run before: the random order decides.",
+  "ticket": "",
+  "title": "ResponseTest::testWithCache compares the real clock with the frozen test clock"
  },
  "setup-php-pcov-missing": {
   "actionable": "",
@@ -129,13 +168,16 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "likely",
   "evidence": [
-   "43 runs, 43 jobs on 29 branches, 2026-09-26..2026-12-23",
-   "first run 36252670723 job 108433507766, last run 51269284900 job 158369919558",
-   "green after a re-run: 38046482522, 38266650421, 43837220474, 48072747138, 50636041621"
+   "57 runs, 57 jobs, 2026-09-26..2026-12-28: 44 of 1159 completed runs without #20002 (3.8 %), 12 of 233 with it (5.2 %), and 1 cancelled run",
+   "first attempt `Cannot create an automatic instance` in the 46 logs at hand",
+   "with #20095: job 162605379019 (5.x, 2026-12-29), 3 attempts used",
+   "read on GitHub, 2026-12-29: 70 Windows jobs with a retry loop, 6 whose first start failed, none of the 6 recovered"
   ],
-  "fix_idea": "Delete and re-create the instance between attempts",
-  "mechanism": "`SqlLocalDB start MSSQLLocalDB` times out or its process fails to start, and the job ends before PHPUnit. #20002 (merged 2026-12-21) retries 3 times; one job failed since with its 3 attempts used, all 3 on `SQL Server process failed to start`, so a retry on the same instance does not cover that case.",
+  "fix_idea": "Not found yet. Deleting and re-creating the instance (#20095) is not enough. To try: remove the instance folder as well, or a named instance; read the error log that #20095 prints",
+  "lead": "",
+  "mechanism": "On a fresh runner the first `SqlLocalDB start` fails with `Cannot create an automatic instance`, and no later attempt has been seen to succeed. #20002 (2026-12-21) starts again twice: both answer `SQL Server process failed to start`. #20095 (2026-12-29, 5.x only) deletes and re-creates the instance before the third attempt: the new instance failed too, its error log says 5173, the files of master do not match. Why the first start fails is not known.",
   "ticket": "",
   "title": "SQL Server LocalDB does not start on the Windows jobs"
  },
@@ -160,13 +202,15 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "read",
   "evidence": [
    "39 runs, 45 jobs on 24 branches, 2026-11-26..2026-12-13",
    "first run 45814233021 job 139891472519, last run 49088107902 job 150998199009",
    "green after a re-run: 46222251065, 46560467360, 47569949140, 48779460608, 48794762157"
   ],
   "fix_idea": "Declare the fixture (done)",
-  "mechanism": "TranslateBehaviorShadowTableTest did not declare the core.Translates fixture. Inferred from the fix, which only adds that fixture: rows it wrote stayed in the table and TranslateBehaviorEavTest read them when it ran later (an extra `body` translation).",
+  "lead": "",
+  "mechanism": "TranslateBehaviorShadowTableTest inherits testSaveExistingTranslationDoesNotUpdateOtherModels, which writes a `body` translation in the i18n table, but does not declare the core.Translates fixture: nobody empties the table. The next test that reads it, when it is testTranslationsHasMany or its WithOverride variant, finds one `body` too many.",
   "ticket": "",
   "title": "`translates` table rows left by TranslateBehaviorShadowTableTest"
  }

@@ -267,7 +267,7 @@
   "cause": "time-read-twice",
   "classification_override": "flaky",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.",
+  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.\n2026-12-30: read ab5f7125aba (#20121): self:: becomes $this-> in the assertions, nothing else in this test. No fix.",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -3212,7 +3212,7 @@
    }
   ],
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: cause curl-live-api-5xx, fixed upstream by #19658.",
+  "notes": "full analysis 2026-12-24: cause curl-live-api-5xx, fixed upstream by #19658.\n2026-12-30: retrofit: 4.x does not have the guard of #19658: both failures since are there.",
   "owner": "scan-triage",
   "status": "fixed"
  },
@@ -3222,6 +3222,19 @@
   "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Http\\ResponseTest::testWithCache#9388e36c": {
+  "cause": "response-cache-frozen-clock",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "6.x": "9328d551ab"
+   },
+   "merged_at": "2026-12-06T18:30:17Z"
+  },
+  "notes": "2026-12-30: retrofit: flaky by random order, not a break of 6.x; fixed by 9328d551ab, pushed without a pull request.",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Http\\SessionTest::testRenew#566d6fe0": {
   "classification_override": "real",
@@ -3286,7 +3299,14 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Mailer\\Transport\\SmtpTransportTest::testSendHeadersStripCrlf#3de3c680": {
-  "classification_override": "real",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "5.x": "10698958d1"
+   },
+   "merged_at": "2026-10-06T18:29:43Z",
+   "pr": 19657
+  },
   "links": [
    {
     "date": "2026-10-06",
@@ -3298,9 +3318,9 @@
    }
   ],
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.\n2026-12-30: retrofit: flaky, not random order (the job ran in file order): the test computes the Date header itself and the message computes it again a second later. #19657 sets the header; its pull request met the failure on its own branch.",
   "owner": "scan-triage",
-  "status": "not-flaky"
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\Mailer\\Transport\\SmtpTransportTest::testSerializeCleanupSocket#acd4fc11": {
   "classification_override": "real",
@@ -3328,14 +3348,58 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveAppendSaveStrategy#ff17c858": {
-  "classification_override": "real",
+  "cause": "mysql-persistent-connection-rollback",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "5.x": "5ef2c9347b"
+   },
+   "merged_at": "2026-10-10T04:48:14Z",
+   "pr": 19644
+  },
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.\n2026-12-30: retrofit: flaky, fixed by the second commit of #19644 (persistent connections off for the test database).",
   "owner": "scan-triage",
-  "status": "not-flaky"
+  "status": "fixed"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveReplaceSaveStrategyClosureConditions#6a3b58e7": {
+  "cause": "mysql-persistent-connection-rollback",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "5.x": "5ef2c9347b"
+   },
+   "merged_at": "2026-10-10T04:48:14Z",
+   "pr": 19644
+  },
+  "notes": "2026-12-30: retrofit: flaky, fixed by the second commit of #19644 (persistent connections off for the test database).",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveReplaceSaveStrategyClosureConditions#ff17c858": {
+  "cause": "mysql-persistent-connection-rollback",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "5.x": "5ef2c9347b"
+   },
+   "merged_at": "2026-10-10T04:48:14Z",
+   "pr": 19644
+  },
+  "notes": "2026-12-30: retrofit: flaky, fixed by the second commit of #19644 (persistent connections off for the test database).",
+  "owner": "scan-triage",
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\Association\\HasManyTest::testSaveReplaceSaveStrategyNotAdding#b779733e": {
-  "classification_override": "real",
+  "cause": "mysql-persistent-connection-rollback",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "5.x": "5ef2c9347b"
+   },
+   "merged_at": "2026-10-10T04:48:14Z",
+   "pr": 19644
+  },
   "links": [
    {
     "date": "2026-10-06",
@@ -3347,9 +3411,9 @@
    }
   ],
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.",
+  "notes": "full analysis 2026-12-24: not flaky on the followed branches: order-dependent tests that the pull requests turning on random order met on their own branches (#19658, #19662), none failed elsewhere since; inferred from the branch and the dates.\n2026-12-30: retrofit: flaky, fixed by the second commit of #19644 (persistent connections off for the test database).",
   "owner": "scan-triage",
-  "status": "not-flaky"
+  "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testFindSingleLocaleAssociatedEnv#263da791": {
   "cause": "pgsql-rows-without-order-by",
@@ -3619,7 +3683,7 @@
    }
   ],
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.",
+  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.\n2026-12-30: read bb33f5ddbe6 (#19846), merged as 8fb6db1d249 and 3e5706b6e32: it is the fix on 5.x, 5.next and 6.x, but the only failure is on 4.x, which does not have it: stays open there.",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -3686,13 +3750,13 @@
  },
  "INFRA SQL Server: LocalDB not ready (Windows job)#5e03a58d": {
   "cause": "sqlserver-localdb-start",
-  "notes": "full analysis 2026-12-24: CI environment, cause sqlserver-localdb-start.",
+  "notes": "full analysis 2026-12-24: CI environment, cause sqlserver-localdb-start.\n2026-12-30: retrofit: #20002 and #20095 are both merged and neither holds: stays open.",
   "owner": "scan-triage",
   "status": "triaged"
  },
  "INFRA phive: tool download failed#5e03a58d": {
   "cause": "phive-tool-download-403",
-  "notes": "full analysis 2026-12-24: CI environment, cause phive-tool-download-403.",
+  "notes": "full analysis 2026-12-24: CI environment, cause phive-tool-download-403.\n2026-12-30: retrofit: fixed by #20003 (8cd1d6b903) on 5.x, 5.next and 6.x; open on 4.x.",
   "owner": "scan-triage",
   "status": "triaged"
  },
