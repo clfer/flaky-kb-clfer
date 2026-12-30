@@ -14,8 +14,8 @@
 | 1 | debugbar | done: `debugbar/RETROFIT-2026-12-30.md`, reviewed GREEN (round 2); 4 proposed changes | none |
 | 2 | phpmyadmin | done: `phpmyadmin/RETROFIT-2026-12-30.md`, reviewed GREEN (round 3); 4 proposed changes; a parser trial kept as a patch | none |
 | 3 | the 14 light ones | done: `RETROFIT-LIGHT-2026-12-30.md`, reviewed GREEN (round 2); 1 status to change, notes and commits for 7 directories | none |
-| 4 | cakephp | in progress | |
-| 5 | codeigniter4 | to do | |
+| 4 | cakephp | done: `cakephp/RETROFIT-2026-12-30.md`, reviewed GREEN (round 2); #20095 does not hold; 8 groups of proposed changes; a triage trial kept as a script | none |
+| 5 | codeigniter4 | in progress | |
 | 6 | composer | to do | |
 
 ## What limits the full study
