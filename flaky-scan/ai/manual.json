@@ -231,11 +231,14 @@
  "Symfony\\AI\\Store\\Bridge\\SurrealDb\\Tests\\IntegrationTest::testClearRemovesDocumentsBeyondASingleBatch#0ba78711": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "main": "9b41fdcbe6f"
+   },
+   "merged_at": "2026-11-14T02:03:06Z",
    "pr": 2943
   },
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: SurrealDB 3.3.5: clear() races background HNSW compaction -> write conflict; 9 occurrences on 9 commits (main nightly + PRs), fixed by #2943 (merged 2026-11-14, waits for compaction).",
+  "notes": "2026-12-10: triage 2026-12-10: SurrealDB 3.3.5: clear() races background HNSW compaction -> write conflict; 9 occurrences on 9 commits (main nightly + PRs), fixed by #2943 (merged 2026-11-14, waits for compaction).\n2026-12-30: retrofit: the commit of #2943 recorded.",
   "status": "fixed"
  },
  "UNATTRIBUTED Code Quality / PHPStan / Demo#40b9188f": {
