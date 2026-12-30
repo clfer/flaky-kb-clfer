@@ -1,4 +1,21 @@
 {
+ "cache-savemode-wipes-writable-cache": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "InfoCacheTest::testInfoCacheCanSeeFoo: 2 jobs, 2026-10-19 and 10-30; #10687 names this test and this cause",
+   "FileLocatorCachedTest::testDeleteCache: 4 jobs, 2026-09-27..10-21; the same deleter is likely (the blind card of the retrofit), and #10647 moved the file elsewhere"
+  ],
+  "fix_idea": "Done: #10687 (the deleter) and #10647 (this victim)",
+  "lead": "",
+  "mechanism": "testSaveMode replaced the handler of the test with one on the default path, writable/cache/. tearDown() then called clean() on it, which deletes recursively: the files of every component running in parallel went away.",
+  "ticket": "",
+  "title": "FileHandlerTest::testSaveMode empties writable/cache while other components use it"
+ },
  "console-suggestions-leaked-command": {
   "actionable": "",
   "actionable_by": "",
@@ -16,19 +33,37 @@
   "ticket": "",
   "title": "CLI component tests see the command file GeneratorsTest writes in app/Commands"
  },
+ "mssql-apt-key-download": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "likely",
+  "evidence": [
+   "6 jobs in 6 runs, 2026-11-13..12-16, SQLSRV jobs of test-phpunit.yml and test-random-execution.yml, 2 of them on develop"
+  ],
+  "fix_idea": "curl --fail --retry 5 --retry-all-errors for the key, in both workflows",
+  "lead": "",
+  "mechanism": "The step pipes `curl -sSL …/microsoft.asc` into `gpg --dearmor`. An error page or an empty answer is not a key: gpg stops with `no valid OpenPGP data found`, and the job ends before the tests. curl has neither --fail nor --retry, so what it received is not in the log.",
+  "ticket": "",
+  "title": "The SQLSRV jobs stop when the Microsoft signing key does not download"
+ },
  "random-order-codeigniter-php-rewritten": {
   "actionable": "",
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
   "board": "cig-01",
+  "confidence": "",
   "evidence": [
-   "12 runs, 2026-09-27..12-17, all test-random-execution.yml, one victim test each, 8 of them green on re-run: run 50031674718 job 154230779209 (attempt 2 green), run 47779888140 job 146496006218, run 38359669342 job 115170620069 (push develop), run 37936257821 job 113838958018",
-   "develop on 2026-12-22: .github/scripts/random-tests-config.txt lists AutoReview; CreateNewChangelogTest rewrites then restores ./system/CodeIgniter.php (last changed by #10726, 11-09, and #10778 on 4.8)",
-   "the runner retries a component on \"Failed to open stream: No such file or directory\" and on class CodeIgniter not found, not on a ParseError (.github/scripts/run-random-tests.sh)",
-   "not attached: the include(CodeIgniter.php) \"Failed to open stream\" entries, 2026-09-27..10-26, probably the same file missing during git restore; no triage read them"
+   "17 jobs in 17 runs, 2026-09-27..12-17, all test-random-execution.yml, 13 of them green on re-run",
+   "12 jobs: ParseError, the file is cut short, one victim test each (2026-09-27..12-17)",
+   "5 jobs, 253 failures: the file is missing (2026-09-27..10-26), in the CLI, Autoloader or Commands component; always from the first test of the process, in the first try and in the retry of the runner; the same writer is likely (git restore removes the file, then writes it), not observed",
+   "#10977 (cbac16f8560, 2026-12-28, develop and 4.8) ends the first form, and likely the second"
   ],
   "fix_idea": "Make CreateNewChangelogTest work on a copy of the files (temporary directory), or run AutoReview apart from the other components.",
+  "lead": "",
   "mechanism": "In the random-order workflow the components run in parallel in one checkout. AutoReview's CreateNewChangelogTest runs admin/create-new-changelog.php there: it rewrites system/CodeIgniter.php in place, then git restore writes it again. A test of another component that loads the file at that moment gets a truncated class: ParseError in a random victim. Confirmed: in 12 of 12 jobs the reported line is the end of a 4096-byte-multiple prefix of the file; reproduced with an injected pause (repro/changelog-test-copy).",
   "ticket": "",
   "title": "system/CodeIgniter.php rewritten by CreateNewChangelogTest while other components load it"
