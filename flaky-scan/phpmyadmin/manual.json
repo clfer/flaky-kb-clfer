@@ -1,15 +1,29 @@
 {
  "/home/runner/work/phpmyadmin/phpmyadmin/src/ConfigStorage/Relation.php:1407#6167ce80": {
-  "classification_override": "unknown",
-  "notes": "2026-12-23: scan triage 2026-12-23: watch: one job of master (2026-09-30, highest dependencies), undefined array keys triggered by TokenRequestParamCheckingTest; probably relation parameters left by another test, not read further",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "master": "1b9f22b5bc8"
+   },
+   "merged_at": "2026-10-17T15:15:31Z",
+   "pr": 20532
+  },
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: one job of master (2026-09-30, highest dependencies), undefined array keys triggered by TokenRequestParamCheckingTest; probably relation parameters left by another test, not read further\n2026-12-30: retrofit: likely, read in the code: the ResponseRenderer stub set pmadb on the shared Config, so Relation read a configuration that another test had left incomplete; #20532 gives the stub its own Config. No failure since.",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "/home/runner/work/phpmyadmin/phpmyadmin/src/ConfigStorage/Relation.php:254#c7550ff2": {
-  "classification_override": "unknown",
-  "notes": "2026-12-23: scan triage 2026-12-23: watch: one job of master (2026-09-30, highest dependencies), undefined array keys triggered by TokenRequestParamCheckingTest; probably relation parameters left by another test, not read further",
+  "classification_override": "state-leak",
+  "fixed_by": {
+   "commits": {
+    "master": "1b9f22b5bc8"
+   },
+   "merged_at": "2026-10-17T15:15:31Z",
+   "pr": 20532
+  },
+  "notes": "2026-12-23: scan triage 2026-12-23: watch: one job of master (2026-09-30, highest dependencies), undefined array keys triggered by TokenRequestParamCheckingTest; probably relation parameters left by another test, not read further\n2026-12-30: retrofit: likely, read in the code: the ResponseRenderer stub set pmadb on the shared Config, so Relation read a configuration that another test had left incomplete; #20532 gives the stub its own Config. No failure since.",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "FATAL Premature end of PHP process when running PhpMyAdmin\\Tests\\Dbal\\DbiPdoTest::test#6efdd3f9": {
   "classification_override": "real",
@@ -187,7 +201,7 @@
    "pr": 20532
   },
   "links_searched": "2026-12-19",
-  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #20532 (container state shared between tests, global Config in the ResponseRenderer stub); last failure 10-14",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #20532 (container state shared between tests, global Config in the ResponseRenderer stub); last failure 10-14\n2026-12-30: retrofit: brought by #20501 (merged 2026-09-30): setUpBeforeClass() takes the container the previous test class left; depends on the random order. 12 jobs in 9 runs, three forms (215, 15 or 1 failures).",
   "status": "fixed"
  },
  "PhpMyAdmin\\Tests\\Container\\ContainerBuilderTest::testContainerEntries@102#c332b007": {
@@ -2986,7 +3000,9 @@
   "fixed_by": {
    "commits": {
     "QA_5_2": "679a39777d"
-   }
+   },
+   "merged_at": "2026-12-14T19:51:38Z",
+   "pr": 20618
   },
   "links_searched": "2026-12-19",
   "notes": "full analysis 2026-12-24: flaky: the test requests https://www.phpmyadmin.net/test/data for real; 7 data sets failed together in one job (127736855893), one in another (115191178444), in PRs that touch neither the class nor the test.\n2026-12-25: pma-06: product bug, not the outage itself: fopen() read $http_response_header[0] of an empty array; fixed upstream by 679a39777d (issue 20615), after this run.",
