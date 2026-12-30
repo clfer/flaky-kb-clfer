@@ -20,10 +20,10 @@
   "title": "RedisTagAwareRelayAdapterTest::testRefreshAfterExpires: item still a hit after sleep(2) with TTL 1"
  },
  "ci-apt-repositories": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
+  "actionable": "yes",
+  "actionable_by": "clfer",
+  "actionable_on": "2026-12-30",
+  "actionable_why": "the job needs nothing from the Microsoft repository: remove it before apt-get update",
   "board": "",
   "confidence": "read",
   "evidence": [
@@ -36,10 +36,10 @@
   "title": "apt-get fails on a package repository, and the job stops"
  },
  "ci-download-outages": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
+  "actionable": "no",
+  "actionable_by": "clfer",
+  "actionable_on": "2026-12-30",
+  "actionable_why": "mostly outages of Packagist, GitHub and Docker Hub",
   "board": "",
   "confidence": "read",
   "evidence": [
@@ -52,10 +52,10 @@
   "title": "A download fails while a job is set up: Packagist, GitHub, Docker Hub, Chocolatey"
  },
  "ci-localstack-unhealthy": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
+  "actionable": "yes",
+  "actionable_by": "clfer",
+  "actionable_on": "2026-12-30",
+  "actionable_why": "give the container more time to start",
   "board": "",
   "confidence": "likely",
   "evidence": [
@@ -69,10 +69,10 @@
   "title": "The LocalStack container is unhealthy 20 to 29 s after its creation, and the Integration job stops"
  },
  "ci-raw-githubusercontent-errors": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
+  "actionable": "yes",
+  "actionable_by": "clfer",
+  "actionable_on": "2026-12-30",
+  "actionable_why": "the retry of symfony/symfony#70250 is not enough",
   "board": "",
   "confidence": "read",
   "evidence": [
@@ -631,10 +631,10 @@
   "title": "Mime PGP tests: gpg 'Corrupted protection' on the first use of a key imported without --batch"
  },
  "php-windows-heap-init": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
+  "actionable": "yes",
+  "actionable_by": "clfer",
+  "actionable_on": "2026-12-30",
+  "actionable_why": "PHP bug fixed in 8.2.1: install 8.2.1 or later in the Windows jobs of 7.4",
   "board": "",
   "confidence": "read",
   "evidence": [
