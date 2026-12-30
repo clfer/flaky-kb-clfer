@@ -19,12 +19,14 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "",
   "evidence": [
-   "5 runs, 5 jobs on 5 branches, 2026-10-14..2026-12-01, 1 on 2.18.x",
-   "first run 38561856145 job 115844623001, last run 46615398127 job 142531063446",
+   "7 runs, 7 jobs, 2026-10-14..2026-12-29, 1 on 2.18.x",
+   "first run 38561856145 job 115844623001; last two on 2026-12-29, jobs 162271356782 and 162271358117, two branches pushed together",
    "green after a re-run: 39255177216, 40315293468"
   ],
   "fix_idea": "Write a version that cannot be the current one, e.g. a fixed past date or the current version plus 1 s, in both tests",
+  "lead": "",
   "mechanism": "The document version is the time of the flush, in milliseconds. The test then sets it to `time() * 1000 + 600`. When the flush fell on millisecond 600 of the same second, both are equal, there is no conflict and no LockException: 1 chance in 1000 per test and job.",
   "ticket": "",
   "title": "LockTest date tests write a version that can equal the current one"
@@ -49,11 +51,13 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "",
   "evidence": [
-   "3 runs, 3 jobs, only the sharded_cluster job, 2026-10-09..2026-10-24: 37918615553, 38711007042, 40131844348",
-   "none since 2026-10-24, with no known fix"
+   "4 runs, 4 jobs, only the sharded_cluster job, 2026-10-09..2026-12-29: 37918615553, 38711007042, 40131844348, and job 162281346467",
+   "job 162281346467 (dced3dc4c): the same commit passed in the same job of a sibling run (162281348551)"
   ],
   "fix_idea": "Drop the collections without asking listDatabases first, or use a database per test",
+  "lead": "",
   "mechanism": "The counts (4, then 6, instead of 2) are the tags of 2 and 3 tests together: tearDown() did not drop the collection. It returns early when listDatabases does not list the test database, which a sharded cluster that has just started may not do yet (inferred; these are the first tests of the suite that write).",
   "ticket": "",
   "title": "Aggregation BuilderTest finds the documents of the previous test (sharded cluster)"
@@ -64,11 +68,14 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "read",
   "evidence": [
-   "1 run: 50302088519 job 155158394640, 2026-12-18, green after a re-run"
+   "run 50302088519 job 155158394640, 2026-12-18, green after a re-run: rate limit exceeded",
+   "run 52458474517 job 162281345467, 2026-12-29: timeout of 120 s, with \"Voyage 429 response body\" in the server log meanwhile"
   ],
   "fix_idea": "Retry or skip on that error, as the test already skips without a registered model",
-  "mechanism": "The embedding provider answers `rate limit exceeded, retry later`.",
+  "lead": "",
+  "mechanism": "The embedding provider, Voyage AI, answers 429. The test then fails with that message, or waits 120 s for an index that never becomes queryable (\"Timed out waiting for search indexes\").",
   "ticket": "",
   "title": "VectorSearchTest::testAtlasAutoEmbedding calls the live Voyage AI service"
  }

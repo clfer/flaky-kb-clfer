@@ -109,6 +109,8 @@
   "status": "triaged"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasAutoEmbedding#c5ea2e36": {
+  "cause": "voyage-rate-limit",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-09-10",
@@ -119,7 +121,10 @@
     "title": "PHPORM-472: Gate auto-embedding test on MongoDB 8.2 instead of Atlas"
    }
   ],
-  "links_searched": "2026-12-30"
+  "links_searched": "2026-12-30",
+  "notes": "2026-12-30: triage 2026-12-30: same cause under another message: the log of the server shows Voyage answering 429 from 06:21 to 06:22, so the index was not queryable after 120 s.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasVectorSearchWithBinaryType#d23b1778": {
   "cause": "atlas-local-server-lost",
@@ -185,128 +190,9 @@
   "ruled_on": "2026-12-25",
   "status": "wontfix"
  },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#03d4cf45": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#11822d2f": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#16b02b55": {
+ "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#6aafd78f": {
   "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#17ad98fd": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#1b7bd9f2": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#292090ec": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#46c8e281": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#4bc24aeb": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#52ddc71c": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#5bda69d8": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#66bfd7fb": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#6f075c19": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#801b8f1d": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#97b3ce45": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#a8638db8": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#af3132d3": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#b621d17b": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#c221b54a": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#e394305d": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#e84c7ee2": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#e927940f": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
-  "owner": "scan-triage",
-  "status": "not-flaky"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#eaf1dd32": {
-  "links_searched": "2026-12-30"
- },
- "Doctrine\\ODM\\MongoDB\\Tests\\Persisters\\CollectionLoaderTest::testCreateReferenceManyWithRepositoryMethodCursorPrimesConfiguredFields#f16aeb21": {
-  "classification_override": "real",
-  "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.",
+  "notes": "full analysis 2026-12-25: every run of the two feature branches that add this test failed in the sharded job (transaction refused: sharding status of the collection not known yet). The test is not on 2.17.x or 2.18.x. Would fail for good if merged as it was.\n2026-12-30: triage 2026-12-30: a break, not a flake: 25 of 25 sharded_cluster jobs whose code has this test fail on it (2026-12-29 05:18 to 12-30 10:32 UTC), none of the others. The test came with #3063 (87a8b813), on 2.19.x since 2026-12-29 09:00. flush() inserts into the collection users inside a transaction: 'sharding status of collection ... is not currently known and needs to be recovered', MongoDB 6.0. Not fixed on 2026-12-30. The random id in the message made an entry of each failure; the sig_rules line of scan.json joins them (23 ids gone, 14 of them ruled like this on 2026-12-25).",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
