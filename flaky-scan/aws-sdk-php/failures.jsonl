@@ -3214,7 +3214,7 @@
 {"key": "Aws\\Test\\SdkTest::testSdkConsumesTransportSharingWhenCreatingSharedHandler", "sig": "1ec237d6", "kind": "test", "section": "error", "component": null, "excerpt": "ParseError: syntax error, unexpected token \"||\"", "jobs": [113097066073, 113097066585]}
 {"key": "Aws\\Test\\Ses\\SesClientTest::testCanGenerateSmtpPasswordFromCredentials", "sig": "1ec237d6", "kind": "test", "section": "error", "component": null, "excerpt": "ParseError: syntax error, unexpected token \"||\"", "jobs": [113097066073, 113097066585]}
 {"key": "Aws\\Test\\Ses\\SesClientTest::testCanGenerateSmtpPasswordV4FromCredentials", "sig": "1ec237d6", "kind": "test", "section": "error", "component": null, "excerpt": "ParseError: syntax error, unexpected token \"||\"", "jobs": [113097066073, 113097066585]}
-{"key": "Aws\\Test\\Signature\\S3SignatureV4Test::testEnsuresSigV4DurationIsLessThanOneWeek", "sig": "71796198", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that exception of type \"InvalidArgumentException\" is thrown.", "jobs": [159460216616, 159460217145, 159461867343, 159461867987]}
+{"key": "Aws\\Test\\Signature\\S3SignatureV4Test::testEnsuresSigV4DurationIsLessThanOneWeek", "sig": "71796198", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that exception of type \"InvalidArgumentException\" is thrown.", "jobs": [159460216616, 159460217145, 159461867343, 159461867987, 162032689773, 162032694848]}
 {"key": "Aws\\Test\\Sqs\\SqsClientTest::testDoesNotValidateEmptyMessageAttributes", "sig": "1ec237d6", "kind": "test", "section": "error", "component": null, "excerpt": "ParseError: syntax error, unexpected token \"||\"", "jobs": [113097066073, 113097066585]}
 {"key": "Aws\\Test\\Sqs\\SqsClientTest::testFifoQueueArn", "sig": "1ec237d6", "kind": "test", "section": "error", "component": null, "excerpt": "ParseError: syntax error, unexpected token \"||\"", "jobs": [113097066073, 113097066585]}
 {"key": "Aws\\Test\\Sqs\\SqsClientTest::testGetQueueArn", "sig": "1ec237d6", "kind": "test", "section": "error", "component": null, "excerpt": "ParseError: syntax error, unexpected token \"||\"", "jobs": [113097066073, 113097066585]}
@@ -3376,3 +3376,5 @@
 {"job_id": 159460217145, "run_id": 51592248457, "job": "PHP 8.4"}
 {"job_id": 159461867343, "run_id": 51423015357, "job": "PHP 8.4"}
 {"job_id": 159461867987, "run_id": 51423015181, "job": "PHP 8.5"}
+{"job_id": 162032689773, "run_id": 51419068055, "job": "PHP 8.4"}
+{"job_id": 162032694848, "run_id": 51419068571, "job": "PHP 8.6"}
