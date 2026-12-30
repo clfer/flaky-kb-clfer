@@ -260,9 +260,11 @@ VITEST_FAIL = re.compile(r"^ ?FAIL +(?:\|[^|]+\| )?(?P<file>\S+\.(?:[cm]?[jt]sx?
 VITEST_ERROR = re.compile(r"^\s*(?:AssertionError|Error|TypeError|ReferenceError|\w+Error)(?: \[[\w-]+\])?: \S")
 
 # Deterministic classification rules (first match wins). Edit/extend here, then re-run `all`.
+# Read in the message only: a test's name may speak of deprecations too (47 of 256 entries owed it to their name alone).
+DEPRECATION_RULE = (r"is deprecated|deprecation", "deprecation triggered (usually a dependency release)")
 REAL_PATTERNS = [
     (r"cannot extend final class", "dependency made a parent class final"),
-    (r"is deprecated|deprecation", "deprecation triggered (usually a dependency release)"),
+    DEPRECATION_RULE,
     (r"Class \"?[\w\\]+\"? not found|Call to undefined method", "API break / missing class"),
 ]
 FLAKY_PATTERNS = [
@@ -2430,7 +2432,8 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
       (see mass_reason). `manual` = the entry's manual.json fields (owner/board/notes block that rule).
     `pr_identity` is kept for compatibility; every non-maintained branch now counts once."""
     rules = rules or {}
-    text = " ".join([key] + [o["excerpt"] for o in occ])
+    said = " ".join(o["excerpt"] for o in occ)
+    text = f"{key} {said}"
     if kind == "unattributed":
         return "unknown", "failing test not visible in log (re-fetch full log)"
     if kind == "breakage":
@@ -2453,7 +2456,7 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     if any(o.get("_rerun") for o in occ):
         return "flaky", "passed on re-run (same commit)"
     for pat, why in REAL_PATTERNS:
-        if re.search(pat, text, re.I):
+        if re.search(pat, said if (pat, why) == DEPRECATION_RULE else text, re.I):
             return "real", why
     in_series = [o.get("_t", 0) for o in occ if o.get("_series")]
     # the same breakage reaches the other branches through upmerges: an isolated failure the same day, the day
@@ -7224,6 +7227,10 @@ def cmd_selftest(args):
         "re-run pass wins over a real pattern": (classify("A::t", "test", [
             dict(mo("s1", 1, (0, 0)), excerpt='Class "Vendor\\Missing" not found', _rerun=True),
             dict(mo("s2", 2, (0, 0)), excerpt='Class "Vendor\\Missing" not found')]), "flaky"),
+        "a test's name speaks of deprecations, its message does not": (
+            classify("A::testDeprecationIsLogged", "test", [mo("s1", 1, (0, 0))]), "unknown"),
+        "a message about a deprecation": (classify("A::t", "test", [
+            dict(mo("s1", 1, (0, 0)), excerpt="Method x() is deprecated")]), "real"),
         "real pattern without a re-run pass": (classify("A::t", "test", [
             dict(mo("s1", 1, (0, 0)), excerpt='Class "Vendor\\Missing" not found')]), "real"),
     }
