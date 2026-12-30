@@ -34,10 +34,10 @@
   "title": "CLI component tests see the command file GeneratorsTest writes in app/Commands"
  },
  "mssql-apt-key-download": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
+  "actionable": "yes",
+  "actionable_by": "user",
+  "actionable_on": "2026-12-30",
+  "actionable_why": "worth a fix: 6 jobs from 2026-11-13 to 12-16, 2 of them on develop; curl with --fail and --retry in both workflows",
   "board": "",
   "confidence": "likely",
   "evidence": [
