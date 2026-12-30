@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Check the first nightly scan with the new code | nothing | to do, after about 10:00 UTC |
 | 2 | Mend `upstream-changes` (done); test `scan-all` | nothing | 2.3 and 2.4 to do |
-| 3 | Symfony: alerts, regressions, a cause fixed upstream | the verdict on five CI cards | done on 2026-12-30: `flaky-scan/symfony/ANALYSIS-2026-12-30.md` |
+| 3 | Symfony: alerts, regressions, a cause fixed upstream | nothing (five CI verdicts given on 2026-12-30) | done on 2026-12-30: `flaky-scan/symfony/ANALYSIS-2026-12-30.md` |
 | 4 | The three checks on the other repositories | the list of hits before any status changes; the repositories on hold | to do |
 | 5 | Infection: too many logs | a choice, asked since 12-27 | waits for the user |
 | 6 | Later: blind rulings, cards re-measured, porting | yes to each | late January, but for 6b |
