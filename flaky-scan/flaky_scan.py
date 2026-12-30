@@ -3732,15 +3732,15 @@ def on_file(args, entries, slug):
         for (cause, rec), keys in sorted(others.items()):
             out.append(f"same class and message, {name}: {', '.join(x for x in (cause and f'cause {cause}', rec and f'record {rec}') if x)}, "
                        f"{len(keys)} entr{'y' if len(keys) == 1 else 'ies'}, e.g. {keys[0]}")
-    for note, ids in list(notes.items())[:ON_FILE_NOTES]:
+    own = {f"{os.path.basename(os.path.abspath(args.dir))}, {e['key']}#{e['sig']}" for e in entries}
+    for note, ids in sorted(notes.items(), key=lambda x: own.isdisjoint(x[1]))[:ON_FILE_NOTES]:  # the entries' own notes first
         out.append(f"note, {ids[0]}{f' and {len(ids) - 1} more' if len(ids) > 1 else ''}: {'… ' if len(note) > ON_FILE_NOTE else ''}{note[-ON_FILE_NOTE:]}")
     if len(notes) > ON_FILE_NOTES:
-        out.append(f"{len(notes) - ON_FILE_NOTES} more notes on these tests: manual.json, or `seen --key`")
+        out.append(f"{len(notes) - ON_FILE_NOTES} more notes on these tests, in manual.json")
     return out
 
 
-def print_on_file(args, entries, slug):
-    lines = on_file(args, entries, slug)
+def print_on_file(slug, lines):
     if lines:
         print(f"on file, to compare with the mechanism of {slug}:", *(f"  - {x}" for x in lines), sep="\n", file=sys.stderr)
 
@@ -3756,13 +3756,13 @@ def cmd_annotate(args):
         sys.exit("annotate: give the regex selecting the entry")
     hits = [k for k in sorted(backlog) if re.search(args.match, k)]
     if len(hits) > 1 and args.all_sigs:
-        joined = []
+        # read once, for all of them, and before the first is saved: a new note replaces the one to compare with
+        lines = on_file(args, [backlog[h] for h in hits], args.cause) if getattr(args, "cause", None) else []
         for h in hits:
             sub_args = argparse.Namespace(**{**vars(args), "match": "^" + re.escape(h) + "$", "match_flag": None,
-                                             "all_sigs": False, "joined": joined})
+                                             "all_sigs": False, "quiet_on_file": True})
             cmd_annotate(sub_args)
-        if joined:
-            print_on_file(args, joined, args.cause)
+        print_on_file(args.cause, lines)
         return
     if len(hits) != 1:
         sys.exit(f"--match must select exactly one entry, got {len(hits)}: {hits[:5]}")
@@ -3853,11 +3853,8 @@ def cmd_annotate(args):
         e["fix_check"] = fix_check(e, None, e.get("fix_check") or {})
     if e.get("inherited_from") and any(json.dumps(e.get(f), sort_keys=True) != v for f, v in was.items()):
         e.pop("inherited_from")  # an own decision: every inherited field is now this directory's
-    if getattr(args, "cause", None):
-        if getattr(args, "joined", None) is None:
-            print_on_file(args, [e], args.cause)
-        else:  # --all-sigs: once, for all of them
-            args.joined.append(e)
+    if getattr(args, "cause", None) and not getattr(args, "quiet_on_file", False):  # --all-sigs prints for all of them
+        print_on_file(args.cause, on_file(args, [e], args.cause))
     jdump(outp(args, "backlog.json"), backlog)
     save_manual(args, backlog)
     write_stamp(args)
@@ -3934,7 +3931,7 @@ def cmd_cause(args):
             ensure_out(args)
         members = [e for _, e in sorted((jload(outp(args, "backlog.json"), {}) or {}).items()) if e.get("cause") == args.slug]
         if members:
-            print_on_file(args, members, args.slug)
+            print_on_file(args.slug, on_file(args, members, args.slug))
     print(f"cause {args.slug}: {'created' if new else 'updated'}"
           f"{' (board ' + causes[args.slug]['board'] + ')' if causes[args.slug]['board'] else ''}"
           f"{' (ticket ' + causes[args.slug]['ticket'] + ')' if causes[args.slug]['ticket'] else ''}"
@@ -10023,6 +10020,16 @@ def selftest_on_file():
                 cmd_annotate(argparse.Namespace(**vars(ns), **dict.fromkeys(("owner", "notes", "append_notes", "board", "fixed_by", "merged_at", "fix_commit")),
                                                 match="B::t#", all_sigs=False, status="triaged", override="flaky", cause="c1"))
             c["annotate --cause prints it, and does its work"] = "note, pr, " in err.getvalue() and "cause=c1" in err.getvalue()
+            other = "A\\B::t@z#" + sig_of("test", "boom")
+            write_failures(ns, load_failures(ns) + [dict(row, job_id=10, job="low-deps", key="A\\B::t@z", kind="test", section="failure",
+                                                         excerpt="boom", component=None, sig=sig_of("test", "boom"))])
+            jdump(os.path.join(fx, "pr", "manual.json"), {**{f"A\\B::t@{i}#s7": {"notes": f"n{i}"} for i in range(8)}, other: {"notes": "the old note"}})
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                cmd_annotate(argparse.Namespace(**vars(ns), **dict.fromkeys(("owner", "append_notes", "board", "fixed_by", "merged_at", "fix_commit")),
+                                                match="B::t[@#]", all_sigs=True, status="triaged", override="flaky", cause="c1", notes="the new note"))
+            c["--all-sigs: once, the notes of before, the entries' own first"] = (
+                err.getvalue().count("on file, to compare"), "the old note" in err.getvalue(), "the new note" in err.getvalue(),
+                jload(os.path.join(fx, "pr", "manual.json"))[other]["notes"]) == (1, True, False, "the new note")
             c["cause --mechanism prints it for its members"] = "every failure is in a job" in cause(mechanism="P", confidence="read")[1]
     finally:
         globals()["REPO"] = repo
