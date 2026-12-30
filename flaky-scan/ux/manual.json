@@ -101,7 +101,7 @@
    "cleared": {
     "3.x": {
      "until": "2026-10-09",
-     "why": "run 37913009590 tested db131e421b merged into 569e0677044, a commit of 2.x (read in the log of job 113762404865): neither holds #3881; the pull request is listed under 3.x now"
+     "why": "run 37913009590 tested db131e421b merged into 569e067704b, a commit of 2.x (read in the log of job 113762404865): neither holds #3881; the pull request is listed under 3.x now"
     }
    },
    "commits": {
