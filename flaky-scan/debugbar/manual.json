@@ -90,6 +90,12 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Fruitcake\\LaravelDebugbar\\Tests\\DebugbarBrowserTest::testItStacksOnRedirect#e09061d2": {
+  "classification_override": "unknown",
+  "notes": "2026-12-30: triage 2026-12-30: watch: the exception is not the failure of the test: Dusk was taking the screenshot of a failure (ProvidesBrowser::captureFailuresFor) and Chrome did not answer for 10 s. What failed first is not in the log. Once, on master, 2026-11-21; the 5 other failures of the job are another break.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Fruitcake\\LaravelDebugbar\\Tests\\DebugbarTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
   "fixed_by": {
    "commits": {
@@ -131,6 +137,13 @@
   "notes": "full analysis 2026-12-24: one composer dist download that was not a zip (run 38217691728, job 114706179172); CI network, nothing to fix in the tests.",
   "owner": "scan-triage",
   "ruled_on": "2026-12-24",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Livewire^4#40b9188f": {
+  "classification_override": "infra",
+  "notes": "2026-12-30: triage 2026-12-30: job 160741447790 (2026-12-25): dusk-updater could not read the Chrome versions (cURL error 35, connection reset). Once: outside the repository.",
+  "owner": "scan-triage",
+  "ruled_on": "2026-12-30",
   "status": "wontfix"
  }
 }
