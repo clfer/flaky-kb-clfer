@@ -989,7 +989,7 @@
   "cause": "phpseclib4-random-key-not-loaded",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "2026-12-23: scan triage 2026-12-23: upstream PR #9953 open",
+  "notes": "2026-12-23: scan triage 2026-12-23: upstream PR #9953 open\n2026-12-30: read 2b7de0c8886 (a URL in the test of the same name of the Snippet suite) and 6384e4450d9 (the mocked response): KeyPairGenerateTrait, where the key is made, is unchanged. No fix: #9953 is still open on 2026-12-30.",
   "owner": "scan-triage",
   "status": "triaged"
  },
