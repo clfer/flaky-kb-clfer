@@ -171,6 +171,25 @@ class Decide(unittest.TestCase):
         self.assertEqual((["x/y"], ["o/r: 1 → 2"]), (out["no repo document"], out["pending updated"]))
         self.assertIn("no summary", out["stale repos"][0])
 
+    def test_dates_say_nothing_was_left_open(self):
+        none, at = {"repo": "o/r", "to_classify": 0, "candidates": 0, "alerts": 0, "again": 0}, "2026-11-20T09:00:00Z"
+        old = {"triaged_on": "2026-11-10", "analysed_on": "2026-11-10T08:00:00Z"}
+        def moved(document=old, **x):
+            return refresh.cleared({**none, "scanned_at": at, **x}, document)
+        self.assertEqual({"triaged_on": at, "analysed_on": at}, moved())
+        self.assertEqual({"triaged_on": at, "analysed_on": at}, moved({}))
+        self.assertEqual({"triaged_on": at}, moved(candidates=1))
+        for count in ("to_classify", "alerts", "again"):
+            self.assertEqual({}, moved(**{count: 1}))
+            self.assertEqual({}, moved(**{count: None}))
+        self.assertEqual({}, moved(scanned_at=""))
+        self.assertEqual({"analysed_on": at}, moved({**old, "triaged_on": "2026-11-20T10:00:00Z"}))
+        docs = {"r": {"repo": "o/r", "status": "scan", "_version": 3, **old}}
+        out = refresh.repos(docs, {}, [{**none, "scanned_at": at}], CLOCK)
+        self.assertEqual((at, at), tuple(out["calls"][0][0]["data"][k] for k in old))
+        self.assertEqual(["o/r: triaged_on, analysed_on"], out["dates moved"])
+        self.assertNotIn("again", out["calls"][0][0]["data"]["pipe"])
+
     def test_the_rules_file(self):
         refresh.load_rules(os.path.join(HERE, "pr-rules.json"))
         with tempfile.NamedTemporaryFile("w", suffix=".json") as f:

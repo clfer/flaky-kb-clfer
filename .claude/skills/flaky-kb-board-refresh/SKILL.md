@@ -9,7 +9,7 @@ user-invocable: true
 
 # flaky-kb-board-refresh
 
-Update the stage and summary of every open board record from its pull or merge request, and the sharing of its review page, close the merged records (`flaky_scan.py close`), give the public site the state of each fix (`flaky_scan.py fix-states`), then print only what changed. Read-only on upstream repositories. On the board, writes only to `data/flaky/fixes`, and the `pipe` field of `data/flaky/repos` (step 7); in the analysis repository, only what steps 0, 6 and 8 say. `--morning` adds what "Morning run" says.
+Update the stage and summary of every open board record from its pull or merge request, and the sharing of its review page, close the merged records (`flaky_scan.py close`), give the public site the state of each fix (`flaky_scan.py fix-states`), then print only what changed. Read-only on upstream repositories. On the board, writes only to `data/flaky/fixes`, and the fields `pipe`, `triaged_on` and `analysed_on` of `data/flaky/repos` (step 7); in the analysis repository, only what steps 0, 6 and 8 say. `--morning` adds what "Morning run" says.
 
 ## Argument
 - None: every record whose `stage` is not `merged`, `already-fixed`, `rejected` or `dropped` (step 8 reads the others).
@@ -84,5 +84,5 @@ The user's daily run, started by a scheduled task in a fresh session. It asks no
 ## Don't
 - Push, comment, review, approve or merge on an upstream repository or a fork, someone else's draft included.
 - Message other sessions. Send a push notification outside step 16.
-- Write on the board outside `data/flaky/fixes`, the `pipe` field of `data/flaky/repos` and, with `--morning`, `data/flaky/sessions/morning` and `data/flaky/sessions/trials`; or create fix records.
+- Write on the board outside `data/flaky/fixes`, the fields `pipe`, `triaged_on` and `analysed_on` of `data/flaky/repos` and, with `--morning`, `data/flaky/sessions/morning` and `data/flaky/sessions/trials`; or create fix records.
 - Archive a session or remove a worktree outside step 13.

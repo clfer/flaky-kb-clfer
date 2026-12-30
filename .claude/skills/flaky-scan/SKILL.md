@@ -90,7 +90,7 @@ What: the entries ruled flaky with no cause (`candidates`). None: skip to the bo
 4. `ANALYSIS-<date>.md`, in the form of the directory's last one: flaky and not fixed (what `/flaky-next` offers), fixed upstream, CI environment, not flaky, inferred and not read. `all`, `rebuild-check`, commit.
 
 ### Board
-Once per repository, when its phases are on `main`: `update` its document in `data/flaky/repos` (`ifVersion`; the fields and who writes them: `flaky-scan/README.md`, "The repository's board document"). `pipe` always; `triaged_on` after a triage, `analysed_on` after an analysis that left no entry open; `summary` and `detail` when they changed. A new repository without a document: `set` it once, with the fields of `discovery/README.md` section 2 and the `status` its table gives.
+Once per repository, when its phases are on `main`: `update` its document in `data/flaky/repos` (`ifVersion`; the fields and who writes them: `flaky-scan/README.md`, "The repository's board document"). `pipe` always; `triaged_on` when nothing is left to triage, `analysed_on` when nothing is left to analyse either, also when there was nothing to do from the start; `summary` and `detail` when they changed. A new repository without a document: `set` it once, with the fields of `discovery/README.md` section 2 and the `status` its table gives.
 
 ## At the end
 1. The public site shows the last push: `gh run list --workflow pages.yml --limit 1` succeeded on that commit. Not yet: wait for it once.

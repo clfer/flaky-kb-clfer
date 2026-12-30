@@ -7,7 +7,7 @@ Reads files, prints JSON, writes nothing anywhere. Used by the skill /flaky-kb-b
     refresh.py decide RECORDS STATUS --checked TIME [--verdicts FILE] [--hold REPO ...]
         {"calls": [[op, ...]], "judge": [...], "lists": {...}, "changed": [...], "unchanged": n}
     refresh.py repos REPOS RECORDS PIPE
-        {"calls": [[op, ...]], "pending updated": [...], "no repo document": [...], "stale repos": [...]}
+        {"calls": [[op, ...]], "pending updated": [...], "dates moved": [...], "no repo document": [...], "stale repos": [...]}
 
 RECORDS, REPOS: the saved answer of a db_query (one {"id", "version", "data"} per line). STATUS: pr_status.py's output. PIPE:
 the output of `flaky_scan.py --quiet pipe --all`. TIME: the clock just before pr_status.py ran, never the time of the write:
@@ -263,13 +263,21 @@ def plan(records, lines, checked, verdicts=None, held=(), rules=None):
 
 
 PIPE = ("to_classify", "candidates", "alerts", "pending", "at", "scanned_at")
+OPEN = {"triaged_on": ("to_classify", "alerts", "again"), "analysed_on": ("to_classify", "alerts", "again", "candidates")}
+
+
+def cleared(x, document):
+    """The dates a scan moves: each says when the repository was last checked with nothing left open, so a scan that leaves
+    nothing of its kind counts as one. A count that is missing is not a zero; a date never goes back."""
+    at = x.get("scanned_at") or ""
+    return {k: at for k, counts in OPEN.items() if at and all(x.get(c) == 0 for c in counts) and at > (document.get(k) or "")}
 
 
 def repos(documents, records, pipe, clock):
     """What waits per repository, written on its document, and the documents that look stale (named, never written)."""
     def days(t):
         return (datetime.fromisoformat(clock[:10]) - datetime.fromisoformat(t[:10])).days if t else 0
-    of, ops, out = {d.get("repo"): i for i, d in documents.items()}, [], {"pending updated": [], "no repo document": [], "stale repos": []}
+    of, ops, out = {d.get("repo"): i for i, d in documents.items()}, [], {"pending updated": [], "dates moved": [], "no repo document": [], "stale repos": []}
     for x in pipe:
         if x.get("on_hold") and "pending" not in x:
             continue
@@ -279,8 +287,12 @@ def repos(documents, records, pipe, clock):
         i = of[x["repo"]]
         want, had = {k: x[k] for k in PIPE if k in x}, documents[i].get("pipe") or {}
         had = json.loads(had) if isinstance(had, str) else had
-        if want != {k: had[k] for k in PIPE if k in had}:
-            ops.append({"op": "update", "path": f"data/flaky/repos/{i}", "ifVersion": documents[i]["_version"], "data": {"pipe": want}})
+        dates = cleared(x, documents[i])
+        data = {**({"pipe": want} if want != {k: had[k] for k in PIPE if k in had} else {}), **dates}
+        if data:
+            ops.append({"op": "update", "path": f"data/flaky/repos/{i}", "ifVersion": documents[i]["_version"], "data": data})
+            if dates:
+                out["dates moved"].append(f"{x['repo']}: {', '.join(dates)}")
             if want.get("pending") != had.get("pending"):
                 out["pending updated"].append(f"{x['repo']}: {had.get('pending')} → {want.get('pending')}")
     for i, d in sorted(documents.items()):

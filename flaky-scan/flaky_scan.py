@@ -6042,8 +6042,8 @@ def utc_now():
 
 
 def repo_pipes(dirs):
-    """{repository: {to_classify, candidates, alerts, pending, at, scanned_at, dirs}} over the state directories `dirs`: the `pipe`
-    field of each repository's board document. `at`: the oldest `until`; `scanned_at`: the oldest one, absent when a
+    """{repository: {to_classify, candidates, alerts, again, pending, at, scanned_at, dirs}} over the state directories `dirs`: the `pipe`
+    field of each repository's board document, and `again`, the failures back after a fix (board/refresh.py dates need it). `at`: the oldest `until`; `scanned_at`: the oldest one, absent when a
     directory has none. Writes in out/ only. Four processes: each holds one directory's
     configuration, which is global."""
     from concurrent.futures import ProcessPoolExecutor
@@ -6051,7 +6051,7 @@ def repo_pipes(dirs):
     with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
         for name, repo, n in pool.map(dir_pipe, dirs):
             repo_of[name] = repo
-            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "alerts": 0, "pending": 0, "at": n["until"],
+            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "alerts": 0, "again": 0, "pending": 0, "at": n["until"],
                                     "scanned_at": n["scanned_at"], "dirs": []})
             r["to_classify"] += n["to_classify"]
             r["candidates"] += n["candidates"]
@@ -6059,8 +6059,12 @@ def repo_pipes(dirs):
             r["at"] = min(r["at"], n["until"])
             r["scanned_at"] = min(r["scanned_at"], n["scanned_at"])  # "" when one has none
             r["dirs"].append(name)
-    for d, k in pending_work(board_merge(dirs)[0]).items():
+    merged = board_merge(dirs)[0]
+    for d, k in pending_work(merged).items():
         out[repo_of[d]]["pending"] += k
+    for r in merged["candidates.json"] + merged["others.json"]:
+        if r["group"] == ["regressed", "again"]:
+            out[repo_of[r["dir"]]]["again"] += 1
     for r in out.values():
         if not r["scanned_at"]:
             del r["scanned_at"]
