@@ -22,14 +22,12 @@ authenticated `gh`.
   that the analysis checkout is reachable from a fork worktree by the path "This analysis" gives (`<kb>` below), each
   with the upstream as remote `upstream`:
   `git clone https://github.com/<fork account>/<repo>-fork && git -C <repo>-fork remote add upstream https://github.com/<owner>/<repo> && git -C <repo>-fork fetch upstream`.
-- **Git identity on fix branches** per `FIXER.md` step 6a (noreply address, unsigned). A machine's
-  global identity and signing may differ, so never rely on them: pass the identity on each commit,
-  `git -c user.name='<name>' -c user.email=<email> -c commit.gpgsign=false commit …` (the commit identity of
-  `KNOWLEDGE.md` "This analysis"), or set it once in the fork clone's local config (`git -C <fork> config user.name …`,
-  `user.email …`, `commit.gpgsign false`). The same identity applies to every commit in the analysis repository and in
-  the method repository, merges included: set it in the local config of each of their clones (scratch ones too), since
-  `git merge` and `git pull` make commits that no `-c` on the command line reaches.
-- **The analysis checkout** (`<kb>`) with the remote `method`, push URL `DISABLED` (`METHOD-PATHS` header). A method
+- **Git identity on fix branches:** `FIXER.md` step 6; set it once in the fork clone's local config
+  (`git -C <fork> config user.name …`, `user.email …`, `commit.gpgsign false`): `git merge` makes commits that no `-c` reaches.
+- **The analysis and method clones,** scratch ones too: `python3 flaky-scan/commits.py install`, once per clone (a Claude Code
+  session does it when it starts): identity, unsigned commits, the remote `method` with its push disabled, and the git hooks that
+  refuse a rebase or a rewrite of `main` and a commit message or a mix of files that breaks a rule.
+- **The analysis checkout** (`<kb>`): a method
   change is made in a clone of the method repository, never in `<kb>`.
 
 ## 3. Rules that change
@@ -59,8 +57,6 @@ authenticated `gh`.
   - **When the fix is final**, the morning run archives its sessions and removes both worktrees, when nothing in them would be lost
     (`board/worktrees.py`). By hand: the app's worktree cleanup, or `git -C <kb> worktree remove .claude/worktrees/<name>` and
     `git -C <kb> branch -d claude/<name>` (`-d` refuses while a commit is not on `main`).
-- **Board tools:** `PROTOCOL.md` section 0, **Board tools**: the desktop app's local sessions have the
-  `claude-artifacts` tools (since 2026-12-08), with the action names mapped there.
 - **The local session's account must be an editor of the board** (or its owner). A refused write means it is not:
   stop and ask the user, don't route the write through another session.
 - **Starting another session** (`/flaky-next`): `start_session` of the desktop app, not `create_session`; no cloud

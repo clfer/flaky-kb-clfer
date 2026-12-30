@@ -11,7 +11,7 @@ by hand in 2026-12, and was shortened on 2026-12-27; change it when a review sho
   to `green` republishes the same page.
 - One page per board record, published by the fixer as a **private artifact** (the session's artifact tools,
   `PROTOCOL.md` section 0 **Board tools**: `publish_version`, or the `Artifact` tool). Title:
-  `<board id> <TestClass>::<testMethod>`. Tab icon: always `beaker` ("Icon" below).
+  `<board id> <TestClass>::<testMethod>`.
 - Its URL goes in the board record's `review_url` and, when the analysis has a PR footer (`KNOWLEDGE.md` key **PR text**),
   in the footer of the PR body in `draft_link`; nowhere else: never in a repository, a commit or a handover.
 - The page is first for the user's review, then for the readers of the PR that links it: the user shares it publicly
@@ -57,8 +57,7 @@ Sections 1, 2, 4, 5, 6 and 7 are on every page; the parts marked *when useful* o
 ## Length
 (User decision, 2026-12-27; limit raised from 600 the same day: it led to shortcuts that made pages harder to read.) The aim is
 a page that is easy to read, not a short one.
-- **Limit: 800 words**, counted on the English text by `python3 board/page_words.py <page.html>` (tables count, code and
-  drawings don't). It is no target: a simple case needs fewer. A complex case may go over: the reply to the user says why.
+- **Limit: 800 words**, counted on the English text by `page_check.py` (tables count, code and drawings don't). It is no target: a simple case needs fewer. A complex case may go over: the reply to the user says why.
 - **For a maintainer who doesn't know the case:** whole sentences, every step of the reasoning, and what a cited commit, issue or
   function has to do with it.
 - **Too long:** take out a whole fact, never squeeze the sentences that stay.
@@ -67,82 +66,15 @@ a page that is easy to read, not a short one.
 - **Never goes:** the cause, its evidence, the fix, what is no longer checked, what was not checked.
 
 ## Form
-- **Language and theme controls** (user rule, 2026-12-24): at the top right of the header, EN and FR both visible with
-  the current one filled, then light/dark behind a sun or moon icon. Both choices are remembered; the defaults are the
-  browser language and the viewer's theme. Paste the block of "Language and theme controls" below unchanged. Code,
-  identifiers and log excerpts stay as they are.
+- **Fixed parts** (user rule, 2026-12-24): the draft holds `<!--icon-->` first inside the element that holds the page's id (no id row: right before the `<h1>`) and `<!--controls-->` in the header's first row. `python3 board/page_check.py build <draft> --repo <owner>/<repo> > <page>` puts in the site's drawing, linked to the analysis repository (`--private`: no link), and the EN/FR and light/dark controls. The page's own `<style>` sets `header{--ctl:<text colour>;--ctl-on:<background>}`, its colours with `light-dark()`, `:root{color-scheme:light dark}` with the `data-theme` overrides, and `html[lang=en] .fr,html[lang=fr] .en{display:none}`. Every passage exists in class `en` and in class `fr`; code, identifiers and log excerpts stay as they are.
+- **Checked by** `python3 board/page_check.py check <page>`: fixed parts, both languages, private text, outside resources, length. No `error` before the page reviewer reads it.
+- **Tab icon:** `icon: "beaker"` on every publish, whatever the test is about.
 - **Read on a phone first:** one column, code blocks scroll horizontally, diagrams and charts drawn in SVG or HTML
   that fits the width (no ASCII art). Light and dark themes.
 - Check the published page once at 390 px width (screenshot) before giving the link; fix overlaps.
 - **Republishing** a page the user already shared: the checked draft replaces it with its `base_version` and its current
   sharing (`shared_live`), so what is published is public at once.
 - Self-contained (no external data); the design guidance of the artifact tool applies.
-
-## Icon
-The same on every page (user rule, 2026-12-24):
-- **Tab:** pass `icon: "beaker"` on every publish, whatever the test is about. claude.ai draws it from its own set, picks the
-  tint, and ignores an icon the page declares.
-- **Header:** the drawing of the Candidates site, linked to the analysis repository: the `<g>` element of
-  `board/pages/icon.svg` copied unchanged into
-  ```html
-  <a href="https://github.com/<owner>/<repo>/" title="<owner>/<repo>" aria-label="<owner>/<repo>" style="display:inline-block;margin:0 8px 0 0;vertical-align:middle;color:<colour>"><svg viewBox="0 0 32 32" aria-hidden="true" style="display:block;margin:0!important;width:28px;height:28px"><g …></g></svg></a>
-  ```
-  It goes first inside the element that holds the page's id: beside it, it would push the id to the middle of the row.
-  With no id row: right before the `<h1>`, the link with `display:block;width:28px;margin:0`. The size stays in `style`: a
-  page's own `svg` rule would stretch it. `<colour>`: a colour of the page's theme that reads on the header in light and
-  dark; `var(--ctl)` always does. Private analysis repository: the same without `href` and `title`.
-
-## Language and theme controls
-The same block on every page, in the header's first row (after the page's id when that row has one, else before the
-`<h1>`). The page only sets, in its own `<style>`:
-- `header{--ctl:<the header's text colour>;--ctl-on:<the header's background>}`, from its palette;
-- its colours with `light-dark()`, and `:root{color-scheme:light dark}` with the `data-theme` overrides;
-- what hides the other language, from `<html lang>`, which the block sets: `html[lang=en] .fr,html[lang=fr] .en{display:none}`.
-  A script that depends on the language observes that attribute.
-
-```html
-<style>
-:root[data-review-mode=light]{color-scheme:light!important}:root[data-review-mode=dark]{color-scheme:dark!important}
-.controls{display:flex;gap:8px;flex:none;width:max-content;margin:0 0 0 auto;--size:32px}
-.controls>*{height:var(--size);border:1px solid color-mix(in srgb,var(--ctl) 50%,transparent);border-radius:6px;overflow:hidden}
-.controls .langs{display:flex}
-.controls button{box-sizing:border-box;min-width:var(--size);min-height:0;margin:0;padding:0 10px;display:grid;place-items:center;border-width:0;border-radius:0;background:none;color:var(--ctl);font:500 13px/1 system-ui,sans-serif;cursor:pointer}
-.controls #mode{width:var(--size);padding:0;border-width:1px;border-radius:6px}
-.controls [aria-pressed=true]{background:var(--ctl);color:var(--ctl-on)}
-.controls button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
-.controls svg{display:block;width:16px;height:16px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(pointer:coarse){.controls{--size:44px}}
-@media(min-width:700px){.controls{float:right;margin-left:16px}}
-</style>
-<div class="controls"><div class="langs" role="group" aria-label="Language / Langue"><button type="button" data-set="en" aria-label="English">EN</button><button type="button" data-set="fr" aria-label="Français">FR</button></div><button id="mode" type="button"></button></div>
-<script>
-{
-  const root = document.documentElement, langs = document.querySelectorAll('.controls [data-set]'), mode = document.getElementById('mode');
-  const load = (key, allowed) => { try { const v = localStorage.getItem(key); return allowed.includes(v) ? v : null; } catch (e) { return null; } };
-  const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
-  // The reader's choice (data-review-mode) wins over the viewer's theme (data-theme), then the system's.
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  const isDark = () => (root.dataset.reviewMode || root.dataset.theme || (system.matches ? 'dark' : 'light')) === 'dark';
-  const moon = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>';
-  const sun = '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>';
-  const draw = () => {
-    const dark = isDark(), fr = root.lang === 'fr';
-    langs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.set === root.lang));
-    mode.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${dark ? sun : moon}</svg>`;
-    mode.title = fr ? (dark ? 'Mode clair' : 'Mode sombre') : (dark ? 'Light mode' : 'Dark mode');
-    mode.setAttribute('aria-label', mode.title);
-  };
-  root.lang = load('lang', ['en', 'fr']) || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
-  const saved = load('mode', ['light', 'dark']);
-  if (saved) root.dataset.reviewMode = saved;
-  langs.forEach((b) => { b.onclick = () => { root.lang = b.dataset.set; save('lang', root.lang); }; });
-  mode.onclick = () => { root.dataset.reviewMode = isDark() ? 'light' : 'dark'; save('mode', root.dataset.reviewMode); };
-  new MutationObserver(draw).observe(root, { attributeFilter: ['lang', 'data-theme', 'data-review-mode'] });
-  system.addEventListener('change', draw);
-  draw();
-}
-</script>
-```
 
 ## Done when
 The page reviewer has checked the page, `review_url` is set on the board record with `review_read` (`"owner"` for a new page, which is private) and `review_title` (the artifact's title), in the same write as the

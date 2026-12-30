@@ -57,8 +57,8 @@ commit messages.
    test as it was on `<base>` fails with the CI message, and the fixed test passes. Revert.
 6. **Suite.** The test's class and its component (or package) suite pass, with the exclusions of `KNOWLEDGE.md`
    key **Test runs** for that repository.
-7. **Rules.** The checklist and the commit rules of `FIXER.md` (base branch, author, unsigned,
-   trailers) are met; where the checklist differs from that section, the checklist wins.
+7. **Rules.** The checklist is met, the base branch is right, and `FIXER.md` step 6a's command passes with the options the
+   checklist asks for.
    Each changed file is maintained in this repository, not generated or synced from elsewhere (`FIXER.md`, Workflow
    step 3a): otherwise `CHANGES-NEEDED`, naming where it is maintained.
 8. **Fallback.** Only when the last commit adds `transient-on-windows` (`FIXER-CASES.md`, "Windows-load

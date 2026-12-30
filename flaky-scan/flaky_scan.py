@@ -9302,6 +9302,7 @@ def cmd_selftest(args):
              "method_paths": selftest_method_paths,
              "trials": selftest_trials,
              "worktrees": selftest_worktrees,
+             "rules": selftest_rules,
              "nightly": selftest_nightly,
              "scan-all": selftest_scan_all,
              "next": selftest_next}
@@ -11027,6 +11028,13 @@ def selftest_nightly():
         os.environ.clear()
         os.environ.update(old)
     return {f"nightly: {k}": v for k, v in c.items()}
+
+
+def selftest_rules():
+    """The rules kept as code outside this file, and the documents' references, keys and size (test_rules.py): {test: passed}."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import test_rules
+    return test_rules.results()
 
 
 def selftest_worktrees():

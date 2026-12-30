@@ -160,3 +160,16 @@ as `origin`, and go on.
    `status: tracked` once the coordinator section exists; in the cloud, add the environment to the list
    as `<repo>-fork.sh` (place: `KNOWLEDGE.md` key **Environment file**; format: CLOUD.md section 4, "Per-environment file": extra hosts with reasons, variable
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
+
+## 9. Board refresh from the cloud
+For `/flaky-kb-board-refresh`, whose skill describes the local path. Build the fields below in `board/pr_status.py`'s output file, then go on with `board/refresh.py`.
+
+`gh api` gets CI checks, reviews, comments and timeline events only for repositories **attached to this session**; for any other repo the proxy answers 403 (`KNOWLEDGE.md` key **Cloud facts**). Never call `add_repo` for this skill.
+The **GitHub connector** (`mcp__github__*` tools) is not behind that gate: it reads any public repo's PRs (tested 2026-12-03 on a public upstream repository). Load its tools with ToolSearch (`select:mcp__github__pull_request_read`).
+- Upstream repo attached to this session: the script's full mode covers everything.
+- Otherwise (the usual case): run the script first (fallback mode: state, draft, head, `activity_since`). Then, **only** for records whose line has `state` `open` and (`checks: "unknown"` or `activity_since: true`), read the PR with `mcp__github__pull_request_read` (`owner`, `repo`, `pullNumber`) and build the missing fields yourself:
+  - `checks`: method `get_check_runs` with `perPage: 100` (read the next `page` until `total_count` runs are read) plus `get_status` (ignore it when `total_count` is 0). A run not `completed` is pending; conclusion `failure`, `timed_out`, `cancelled`, `action_required`, `startup_failure` or `stale` is a failure; a status `pending` is pending, other non-`success` states are failures. None at all → `none`.
+  - `new`: methods `get_reviews`, `get_comments` and `get_review_comments` (`perPage: 100`; while a page comes back full, read the next one, with `page`, or for `get_review_comments` with `after`, the previous page's `endCursor`: new items can be on any page), keeping only items dated after `since` (`submitted_at` / `created_at`). Drop bots: logins ending in `[bot]` and those of `KNOWLEDGE.md` "This analysis", key **Bots to ignore**. Mark the PR author's own as `author: true`.
+  - The connector has **no timeline** (draft/ready, labels, review requests, pushes). Whether our PRs open as drafts: `KNOWLEDGE.md` key **PR text**. When they never do, `draft: true` on an open PR means a maintainer drafted it, unless an `author: true` entry in `new` says the user did it; when they do, a draft is the author's unless a non-author `convert_to_draft` shows otherwise.
+  - The connector is read-only for this skill: never call its write tools (create, comment, review, merge, update).
+- If a connector call fails, keep the fallback line and list the id under `checks unknown` / `activity unread`.

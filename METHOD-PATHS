@@ -1,7 +1,7 @@
 # Paths the method owns. The method repository, https://github.com/clfer/flaky-kb, holds these files and nothing else.
 # An analysis repository holds them too, next to its own files: KNOWLEDGE.md and the files its "Where things are" table
 # names (checklists, patterns, fix logs, environment files), its state directories under flaky-scan/,
-# flaky-scan/selftest-analysis/, flaky-scan/pull-requests.json, flaky-scan/fix-states.json, flaky-scan/site.json,
+# flaky-scan/selftest-analysis/, flaky-scan/pull-requests.json, flaky-scan/pr-rules.json, flaky-scan/fix-states.json, flaky-scan/site.json,
 # .github/README.md (its own page, which GitHub shows before the method's README.md), THIRD-PARTY-NOTICES.md and
 # LICENSES/ (code of other projects), .github/workflows/, env/, repro/<slug>/ and its test runner's files.
 #
@@ -20,11 +20,9 @@
 #     was taken from, push. Then take the method as below, and read `trials` again: what differs must be exactly the
 #     other pieces, since a hunk the port left out stays here silently.
 #
-# A clone of an analysis, scratch ones included, needs once:
-#   git remote add method https://github.com/clfer/flaky-kb
-#   git remote set-url --push method DISABLED
-# and the commit identity of KNOWLEDGE.md "This analysis" (key Commit identity) in its config or its environment:
-# `git merge` and `git pull` make commits.
+# A clone of an analysis, scratch ones included, needs once (a Claude Code session does it when it starts):
+#   python3 flaky-scan/commits.py install
+# the remote `method`, push disabled, the commit identity of KNOWLEDGE.md, and the git hooks that check the rules below.
 #
 # Taking the method:
 #   git fetch method && git merge method/main
@@ -38,8 +36,8 @@
 #     changes.
 #   - A conflict on a file the merge adds means the analysis has its own file of that name: move its facts to another
 #     file of the analysis, repoint the citations (git grep <name>), then take the method's file.
-#   - Then KNOWLEDGE.md holds every key PROTOCOL.md's introduction lists, both lists ("Where things are" and "This
-#     analysis"), each pointing at the place the analysis already uses: add the missing ones in an analysis commit.
+#   - The selftest names the keys KNOWLEDGE.md lacks and the workflows that differ from flaky-scan/workflows/: add them in an
+#     analysis commit.
 #
 # Never rebase an analysis's main, nor a branch that holds a method merge: a rebase drops the merge commits, and replaying
 # the method's first commit (edb6edeae834, which deleted every analysis file) would delete the analysis. A rejected push:
@@ -63,6 +61,7 @@ LICENSE
 NOTICE
 CLAUDE.md
 .gitignore
+.githooks/
 PROTOCOL.md
 FIXER.md
 FIXER-CASES.md
@@ -72,22 +71,32 @@ PATTERNS.md
 REVIEW-ARTIFACT.md
 .claude/agents/flaky-page-reviewer.md
 .claude/agents/flaky-reviewer.md
+.claude/hooks/
+.claude/settings.json
 .claude/skills/flaky-kb-board-refresh/
 .claude/skills/flaky-next/
 .claude/skills/flaky-scan/
 board/README.md
 board/index.html
+board/page_check.py
+board/page_controls.html
 board/page_words.py
 board/pages/
 board/pr_status.py
+board/record.py
+board/refresh.py
 board/worktrees.py
 discovery/README.md
 flaky-scan/.gitignore
 flaky-scan/README.md
+flaky-scan/check_text.py
+flaky-scan/commits.py
 flaky-scan/fixer-prompt.md
 flaky-scan/flaky_scan.py
 flaky-scan/gitlab_source.py
 flaky-scan/selftest/
+flaky-scan/test_rules.py
+flaky-scan/workflows/
 repro/TEMPLATE.md
 
 # Former names, kept so that a history filter keeps their commits.

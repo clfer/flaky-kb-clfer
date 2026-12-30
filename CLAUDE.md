@@ -28,15 +28,16 @@ No session id, scheduled-task id, board URL or secret in files or commit message
   fixes, board updates) is done in the analysis repository; a session started here for such work, a cloud
   one whose environment still names this repository included, stops and asks the user which analysis repository to
   start on. Here, only method changes (`METHOD-PATHS` header).
-- Never rebase an analysis's `main`: on a rejected push, `git pull --no-rebase origin main` (`PROTOCOL.md` section 0).
+- Git hooks check commits, rebases and pushes, a Claude Code hook checks board writes and whole-backlog reads. Refused: do what the
+  message says, never `--no-verify`. On a rejected push, `git pull --no-rebase origin main`.
 - One fact in one place: link to it, don't copy it. Fix status lives on the board only;
   `flaky-scan/fix-states.json` is a coarse snapshot of it that a command writes for the site, never edited nor read as the status.
 - **Log retention is a non-subject for scans.** We work on a rolling 90-day window: there is no urgency to collect logs,
   so never raise GitHub's retention as a concern or a reason to hurry a scan. Older logs we already have are fine to
   use. One we don't have is no loss: it is 1 day against the 90 others available, more likely to be fixed already, and
   today's logs replace it. Details: `PROTOCOL.md` section 0, "Log retention".
-- `python3 flaky-scan/flaky_scan.py selftest` passes before every push that touches `flaky-scan/` or `board/`, and
-  after every method merge.
+- `python3 flaky-scan/flaky_scan.py selftest` passes before every push that touches `flaky-scan/`, `board/` or a method
+  document (it checks their references, keys and size), and after every method merge.
 - Never read a whole `out/BACKLOG.md` or `failures.jsonl`: `grep` them, or use `flaky_scan.py seen`.
 - Commits, merges included: the commit identity of the analysis you work for (`KNOWLEDGE.md` "This analysis", key
   **Commit identity**), unsigned, no `Claude-Session:` line.

@@ -9,6 +9,7 @@ stderr: a progress line every 10 s, none with --quiet.
 stdout: one compact JSON line per record:
   {"id", "pr", "state": open|closed|merged|none|unknown, "pushed"?, "draft", "head",
    "checks": {"success": n, "failure": n, "pending": n} | "unknown" | "none" | "n/a",
+   "failed"?: [name of each failed check],
    "new": [{"at", "user", "kind", "author"?, "state"?, "event"?, "text"?}] | "unknown",
    "updated": time of the PR's last activity, "source": api|search, "error"?}
 `new` lists, oldest first, the reviews, comments, line comments and timeline
@@ -91,7 +92,9 @@ def activity(pr_author, items, kind, since):
     return out
 
 
-def checks(repo, sha):
+def checks(repo, sha, failed=None):
+    """The checks of a commit, counted; the names of those that failed are added to the list `failed`."""
+    failed = [] if failed is None else failed
     runs, total, page = [], None, 1
     while total is None or len(runs) < total:
         data, err = gh(f"repos/{repo}/commits/{sha}/check-runs", "-f", "per_page=100", "-f", f"page={page}")
@@ -108,6 +111,7 @@ def checks(repo, sha):
             c["pending"] += 1
         elif r.get("conclusion") in FAILED:
             c["failure"] += 1
+            failed.append(r.get("name") or "?")
         else:
             c["success"] += 1
     st, err = gh(f"repos/{repo}/commits/{sha}/status")
@@ -115,6 +119,8 @@ def checks(repo, sha):
         for s in st.get("statuses", []):
             key = {"success": "success", "pending": "pending"}.get(s.get("state"), "failure")
             c[key] += 1
+            if key == "failure":
+                failed.append(s.get("context") or "?")
     return c if sum(c.values()) else "none"
 
 
@@ -132,9 +138,10 @@ def full(repo, num, since):
             failed = f"{path}: {err}"
             break
         new += activity(author, items, kind, since)
+    red = []
     out = {
         "state": state, "draft": pr.get("draft", False), "head": pr["head"]["sha"][:10],
-        "checks": checks(repo, pr["head"]["sha"]) if state == "open" else "n/a",
+        "checks": checks(repo, pr["head"]["sha"], red) if state == "open" else "n/a", **({"failed": red} if red else {}),
         "new": sorted(new, key=lambda row: row["at"]),
         "updated": pr.get("updated_at"), "source": "api",
     }

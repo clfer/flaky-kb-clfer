@@ -41,7 +41,7 @@ In To analyze and Others, rows that fail with the same message (numbers apart) a
 A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechanism, evidence, fix idea, board record, ticket), created with `flaky_scan.py --dir flaky-scan/<dir> cause`; a flaky entry joins it with `annotate --cause` (`flaky-scan/README.md`, "Causes"). A flaky verdict names its cause in the same call (`annotate --status triaged --override flaky --cause <slug>`): `annotate` refuses it otherwise, unless the entry holds a board record. A card shows the summed failures of its members, which the fixer gate counts (`FIXER.md`), and beside them the number of distinct workflow runs they come from ("at least N" when the rows do not list every failed job): 7 failures in 2 runs are weaker evidence than 7 in 7. The sort uses failures only.
 
 ## 2. The board page
-`board/index.html` is the source of the private board's page, the store document `files/index.html` of a Dashboard (type "Data"). It has two tabs, Fixes and Repos, and a third, Handovers, which shows only for a link that ends in `#<handover id>` (none is written since 2026-12-25; the old ones stay readable) and a link to the Candidates site. Find the board and name the actions below with the board tools of `PROTOCOL.md` section 0; the board's slug or URL never goes in a repository. Tool names below are the claude-artifacts ones; `ArtifactData` `get`, `list`, `set`/`update`/`batch` and `str_replace` do the same.
+`board/index.html` is the source of the private board's page, the store document `files/index.html` of a Dashboard (type "Data"). It has two tabs, Fixes and Repos, and a third, Handovers, which shows only for a link that ends in `#<handover id>` (none is written since 2026-12-25; the old ones stay readable) and a link to the Candidates site. Find the board and name the actions below with the board tools of `PROTOCOL.md` section 0; the board's slug or URL never goes in a repository.
 
 **The link to the site.** The page reads its address from the board, since a method file names no analysis: document `data/flaky/links/candidates`, `{url}`, through the store dataset `links` (`datasets/links`: `{title, source: {kind: "store", path: "data/flaky/links"}}`). Without them the page shows no link.
 
@@ -102,77 +102,17 @@ A record the file does not hold counts as `wip`. One whose pull request fixed an
 
 **The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS`, or part of one (`SITE_SPLITS`), goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
 
-**The tab icon.** `board/pages/icon.svg`, a shaking beaker that holds a snowflake, is the same shape in every analysis; the analysis chooses its colours in `flaky-scan/site.json`, `{"icon": {"light": "#rrggbb", "dark": "#rrggbb"}}` (the line's colour on a light and on a dark tab). Without the file, grey. The site shows it beside its title too, linked to the analysis repository. So do the board (section 2) and the review pages (`REVIEW-ARTIFACT.md`, "Icon").
+**The tab icon.** `board/pages/icon.svg`, a shaking beaker that holds a snowflake, is the same shape in every analysis; the analysis chooses its colours in `flaky-scan/site.json`, `{"icon": {"light": "#rrggbb", "dark": "#rrggbb"}}` (the line's colour on a light and on a dark tab). Without the file, grey. The site shows it beside its title too, linked to the analysis repository. So do the board (section 2) and the review pages (`REVIEW-ARTIFACT.md`, "Fixed parts").
 
-**Deploy.** The analysis holds the workflow, `.github/workflows/pages.yml`; its repository setting Pages > Source is "GitHub Actions". A method change to the page reaches the site with the method merge and its push. Reference copy:
-```yaml
-name: Candidates site
-on:
-  push:
-    branches: [main]
-    paths: ['flaky-scan/**', 'board/pages/**', '.github/workflows/pages.yml']
-  workflow_dispatch:
-permissions:
-  contents: read
-concurrency:
-  group: pages
-  cancel-in-progress: false
-jobs:
-  build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - run: python3 flaky-scan/flaky_scan.py selftest
-      - run: python3 flaky-scan/flaky_scan.py pages --out _site
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
-```
+**Deploy.** The analysis holds the workflow, `.github/workflows/pages.yml`; its repository setting Pages > Source is "GitHub Actions". A method change to the page reaches the site with the method merge and its push. To copy from: `flaky-scan/workflows/pages.yml`; the selftest compares the two.
 
 ## 4. Fix records and stages
 One record per fix, `data/flaky/fixes/<id>`, `<id>` = the stack's prefix (`KNOWLEDGE.md` "This analysis", **Stacks**) and a number. Who writes: `PROTOCOL.md` section 0, **Write**; `/flaky-kb-board-refresh` for what its skill lists.
-- **One record per pull request** (user rule, 2026-11-22). A fix that needs a PR in another repository gets a second record with the same `num` (e.g. `fix-02-sqlcommon`). Fields: `repo` (target repository, `<owner>/<repo>`; the board shows a record without it under "(no repository)"), `fork_repo` (the fork that holds the fix branch, `KNOWLEDGE.md` "This analysis"; the board links the branch only through it), `kind` (what the fix repairs: "Kinds" below), `base` (target branch), `summary` (one sentence, at most 20 words: where it stands and who acts next; shown in the table), `note` (full description, collapsed under the summary), `issue_link` (prefilled new-issue URL when an issue must be opened first), `issue_url` (the real issue, ours or someone else's, written as soon as it is known, with `issue_link` deleted in the same write: the board links it above the pull request), `draft_link` (prefilled compare URL), `intent` (1-2 sentences: what the test must catch; `FIXER.md`, Fixer protocol step 0b), `description` (2-3 sentences for a reader of the board: what failed, why, what the fix does), `review_url` (the review page published at step 6, private until the user shares it, `REVIEW-ARTIFACT.md`) and `review_read` (that page's sharing, the artifact's `read` value: `owner`, `users`, `org` or `public`; `owner` in the write that sets `review_url`, then kept by `/flaky-kb-board-refresh`; absent counts as `owner`) and `review_title` (that artifact's title, shown on its icon in the table; written with `review_url`, then kept by `/flaky-kb-board-refresh`), `pushed_at` (written only by `/flaky-kb-board-refresh`: the fix branch is on the remote, no PR yet) and `pr_checked_at` (written only by `/flaky-kb-board-refresh`: when it last read the PR), `other_pr_url` (someone else's pull request on the same tests, `FIXER-CASES.md`; never in `pr_url` nor in `pull-requests.json`, which hold ours) `other_pr_validated` (`true` when it is a draft that our fixer validated), `next` (what is left to do, `PROTOCOL.md` section 0, **Write**), `kb_worktree` (absolute path of the fixer's worktree of the analysis repository, written with the claim: the morning cleanup checks it) and `other_prs_ignored` (list of numbers: pull requests of others that the search finds and that the fixer or the user ruled unrelated). A board page ignores the fields it does not show. **Update `summary` together with `note` on every write.**
-- **Kinds** (user decision, 2026-12-29). `kind` says what the fix repairs, not how the failure was found:
-  - `flaky`: the failure comes and goes, and the product code is right: the test, its fixtures or its environment is mended.
-  - `real-bug`: the product code is wrong, even when a flaky test showed it.
-  - `broken-build`: it fails every time and the product code is right: a dependency, the CI setup, an outdated test.
-
-  A new record is `flaky`. The fixer corrects it once the mechanism is known, at the latest in the write that sets `fix-proposed`. A record with no pull request of ours takes the kind of the failure's cause, as far as it is known.
-- **New record** (`/flaky-next` does it; by hand, `FIXER.md` step 1): create the next `fix-NN` with `set` and fields `num`, `test`, `repo`, `kind`, `base` (`host` too on a GitLab), `stage: investigating`, `summary`, `session`, `updated_at`, `updated_by`; `fork_repo` as soon as the fork is known, at the latest with `fix_branch`: without it the board refresh cannot find the pull request. A record without a `stage` is hidden on the board, and `flaky_scan.py fix-states` refuses every record while there is one. One field, one value: two values in `fix_branch` break its link.
-- **PR links (`draft_link` field, historical name):** the user opens the PR from the link, draft or not as the stack's checklist says. Sessions can't create upstream PRs (see the stack's checklist). Put the prefilled compare URL in `draft_link`; its body ends with the analysis's PR footer (`KNOWLEDGE.md` key **PR text**), unless the stack's checklist forbids it. `pr_url` is only for a real PR. When you set `pr_url`, delete `draft_link` in the same write (`{"__delete__": true}`), or the page keeps showing the "open PR" link, and add the pull request to the analysis's `flaky-scan/pull-requests.json` (section 3), so the Candidates site links it.
-- **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** Whether a PR opened from our links may be a draft: `KNOWLEDGE.md` key **PR text**. In order (board colour; *collapsed* = section closed by default):
-  - `investigating`, `fix-proposed`, `in-review` (blue, *collapsed*): before an independent review verdict; `in-review` lasts until the review page and the PR text are checked too (`FIXER.md`, "Before the pull request").
-  - `rework` (blue, *collapsed*): the reviewer answered CHANGES-NEEDED, or the page reviewer found a fault in the fix itself. The fixer fixes it and spawns a new reviewer; no user action.
-  - `green` (green): fixed, reviewed, page and PR text checked, ready to open the PR; `draft_link` holds the prefilled compare URL.
-  - `created` (orange): the PR is open, CI checks still running.
-  - `ci-failed` (red): a check failed; check whether it is related to the fix. A pending `commented-action` or `requested-change` wins over it, and its summary mentions the failed check.
-  - `waiting-for-review` (orange): all checks green, waiting for maintainers.
-  - `commented` (orange): a human comment, nothing to do on our side.
-  - `commented-action` (red): a comment the user must act on: validate the suggested action, or tell the fixer what to do.
-  - `requested-change` (red): a formal GitHub review "changes requested"; the user gives the go to apply them, or says what else to do. A plain comment asking for changes is `commented-action`.
-  - `merged` (purple, *collapsed*): merged, or accepted by an upstream that commits the change itself and closes the PR (the stack's checklist says so).
-  - `already-fixed` (darker purple than `merged`, *collapsed*; user rule, 2026-12-08): step 0 Triage found the failures predate an upstream fix (or one by another contributor), or the board refresh found that the pull request of an `already-open` record was merged; no PR of ours. Final. A failure left only on a branch the user chose not to fix stays `rejected`. Examples: `KNOWLEDGE.md` "This analysis".
-  - `already-open` (darker purple, *collapsed*; user rule, 2026-12-25): someone else's pull request, `other_pr_url`, is open for these tests, or is a draft our fixer validated (`FIXER-CASES.md`). Nobody here works on them; the claim stays, so no other fixer can take them. The board refresh follows that pull request.
-  - `maintainer-hold` (grey, *collapsed*): a maintainer converted the PR back to draft to put it on hold.
-  - A draft of ours has no stage of its own: the field `draft: true`, which the board refresh writes from GitHub, for the site (section 3); the board does not show it.
-  - `on-hold` (*collapsed*): parked on our side (no mechanism yet, or waiting on something else).
-  - `rejected` (*collapsed*).
-  - `dropped` (grey, *collapsed*; user rule, 2026-12-02): the user decided not to open the PR because the explanation or the resolution isn't good enough. Also the end of an `already-open` record whose pull request was closed without a merge or went back to draft. Final for the record, and the fix branch is kept; its cause is released for another try (user rule, 2026-12-24; `FIXER.md`, Fixer protocol step 8). Examples: `KNOWLEDGE.md` "This analysis".
-  - Retired: `changes-needed` (now `rework`), `draft-pr`, `ready`, `ready-for-review` (now `waiting-for-review`).
+- **The fields, the kinds, the stages and what each means:** `python3 board/record.py` prints them. That file is their only source: a hook checks every write against it, the selftest compares its stages with the page's and the scanner's. A page ignores the fields it does not show.
+- **One record per pull request** (user rule, 2026-11-22). A fix that needs a PR in another repository gets a second record with the same `num` (e.g. `fix-02-sqlcommon`).
+- A fixer updates `summary` together with `note`. The board refresh writes `summary` alone.
+- **Kind** (user decision, 2026-12-29): a new record is `flaky`; the fixer corrects it once the mechanism is known, at the latest in the write that sets `fix-proposed`. A record with no pull request of ours takes the kind of the failure's cause, as far as it is known.
+- **New record** (`/flaky-next` does it; by hand, `FIXER.md` step 1): `set` the next number, without `ifVersion`, which fails when the id exists. `fork_repo` as soon as the fork is known, at the latest with `fix_branch`. A record without a `stage` is hidden on the board, and `flaky_scan.py fix-states` refuses every record while there is one.
+- **PR links:** sessions don't open upstream PRs: the user opens it from `draft_link`, draft or not as the stack's checklist says. Its body ends with the analysis's PR footer (`KNOWLEDGE.md` key **PR text**), unless the checklist forbids it. A real `pr_url` also goes in the analysis's `flaky-scan/pull-requests.json` (section 3).
+- **PR stages** once the PR is open: `board/refresh.py` sets them, from GitHub and from `flaky-scan/pr-rules.json`. A pending `commented-action` or `requested-change` wins over a red check.
+- `already-open` that ends without a merge, and `dropped`: the fix branch is kept, the cause is released for another try (user rule, 2026-12-24; `FIXER.md`, Fixer protocol step 8). Examples of the final stages: `KNOWLEDGE.md` "This analysis".
