@@ -28,13 +28,20 @@
   "title": "guzzle handler tests leave state in the shared node test server"
  },
  "guzzle-interim-response-timeout-margin": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
   "board": "",
+  "confidence": "likely",
   "evidence": [
    "job 145949793367 (Windows 8.5, PR run, sha 9d3290ceed): \"Expected ResponseTimeoutException\" at StreamHandlerTest.php:6479; push run 47607634058 of same sha green",
    "tests/Handler/StreamHandlerTest.php @9d3290ceed:6470-6485 Server::enqueueRawByteParts([103 x2, 3000])"
   ],
-  "fix_idea": "Reproduce on Windows/with an injected delay; widen the margin (TIMEOUT 0.5 vs 3000 ms stall) or assert via a deterministic raw-parts server; same family as gz-01 but not covered by its 1.2 s header-block fix.",
-  "mechanism": "Test enqueues two 103 responses then a 3000 ms stall with TIMEOUT 0.5; on one Windows 8.5 run the handler did not raise ResponseTimeoutException (line 6479). Exact mechanism not isolated (timing/stream-select margin on Windows).",
+  "fix_idea": "None: fixed by #4112.",
+  "lead": "",
+  "mechanism": "readResponseHeaders() of the pull request returned the 103 response when fgets() gave up, and the caller threw only if Clock::now() had reached the deadline: a wait that Windows ends slightly before its timeout left the test with a response and no exception. #4112 as merged throws when the wait ends, without the clock.",
+  "ticket": "",
   "title": "StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse returns instead of timing out on Windows"
  },
  "guzzle-setcookie-maxage-second-boundary": {

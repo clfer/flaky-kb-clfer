@@ -38,7 +38,10 @@
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking#2c6c484c": {
   "classification_override": "flaky",
   "fixed_by": {
-   "commits": {},
+   "commits": {
+    "8.3": "2567cb48392"
+   },
+   "merged_at": "2026-10-25T15:43:16+00:00",
    "pr": 3994
   },
   "links": [
@@ -218,9 +221,16 @@
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse#7bbd312f": {
   "cause": "guzzle-interim-response-timeout-margin",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.7": "74a0974f260"
+   },
+   "merged_at": "2026-12-08T12:25:28Z",
+   "pr": 4112
+  },
   "links_searched": "2026-12-10",
-  "notes": "2026-12-09: triage 2026-12-09: one Windows 8.5 failure (run 47607636920, pull_request) on 9d3290ceed; the push run 47607634058 of the same sha has Windows 8.5 green, so same code failed then passed. Wall-clock 0.5s TIMEOUT vs raw 103 Early Hints then 3000ms stall on a Windows runner (same timing-margin family as gz-01 header-deadline tests); exact mechanism not isolated\n2026-12-10: triage 2026-12-10: Windows 8.5 timing margin (0.5s timeout vs 3s stall); push run of same sha 9d3290ceed green, PR run failed (job 145949793367).",
-  "status": "triaged"
+  "notes": "2026-12-09: triage 2026-12-09: one Windows 8.5 failure (run 47607636920, pull_request) on 9d3290ceed; the push run 47607634058 of the same sha has Windows 8.5 green, so same code failed then passed. Wall-clock 0.5s TIMEOUT vs raw 103 Early Hints then 3000ms stall on a Windows runner (same timing-margin family as gz-01 header-deadline tests); exact mechanism not isolated\n2026-12-10: triage 2026-12-10: Windows 8.5 timing margin (0.5s timeout vs 3s stall); push run of same sha 9d3290ceed green, PR run failed (job 145949793367).\n2026-12-30: retrofit: fixed by the pull request that brought the test. Its first version (9d3290ceed) waited for the final response, then compared the clock with the deadline: a wait that ended a little early passed for a response. The merged version throws as soon as the wait ends without a line, whatever the clock says. Read in the code, not reproduced. The test now expects NetworkTimeoutException: a new failure would be another entry.",
+  "status": "fixed"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
