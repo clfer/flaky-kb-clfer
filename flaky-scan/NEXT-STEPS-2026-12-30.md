@@ -16,6 +16,8 @@
 **Before pushing scan files** (`runs.jsonl`, `failures.jsonl`, `scan.json`…, all but `manual.json`): `gh run list --workflow scan.yml` shows none `queued` or `in_progress`, then pull. A push between the night's checkout and its own push makes it push nothing.
 
 ## 1. The first nightly scan with the new code
+**Done (2026-12-30):** run 52719564186, `success`, on `e5a15f7c`, 147 new failure records; `onto` is on 51 of the 52 new or changed pull-request rows, in cakephp, maker-bundle, mongodb-odm and `pr`.
+
 The schedule says 02:17 UTC, but GitHub started the last four between 08:37 and 09:45; they took 8 to 23 minutes.
 - **The right run:** `gh run list --workflow scan.yml --event schedule --limit 1 --json createdAt,headSha,conclusion`, created on 12-30, on a commit that holds `299351ed`. Before it starts, the list shows yesterday's.
 - **Check:** `success`; `onto` is on new pull-request rows of another repository than Symfony; the classes moved by the new failures only.

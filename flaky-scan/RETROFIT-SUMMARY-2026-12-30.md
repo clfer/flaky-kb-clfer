@@ -1,6 +1,6 @@
 # Retrofit of 19 repositories: summary and decisions, 2026-12-30
 
-Plan: `RETROFIT-PLAN-2026-12-30.md`. Each report was reviewed by an independent agent, GREEN; this summary was not. **No status, rule or scanner code has changed:** all of it waits below.
+Plan: `RETROFIT-PLAN-2026-12-30.md`. Each report was reviewed by an independent agent, GREEN; this summary was not. **Decided by the user on 2026-12-30:** decisions 1 and 3, and scanner changes 1 to 4, are applied ("What the user decides"); changes 5 to 9 and decision 4 wait.
 
 ## Result
 | repository | flaky fixes that failed in our data | cards written before the fix | blind cards of today | report |
@@ -41,13 +41,13 @@ The most useful, each seen in at least two repositories:
 4. **"Order-dependent" needs a random order in the log.**
 
 ## What the user decides
-1. **The proposed record changes,** as commands in the six reports: about 166 entries to `fixed`, 153 of them in codeigniter4 (one cause); the rest is notes, evidence, commits, false alarms and CI names. Suggested: yes to all. They touch `scan.json`, so not while a nightly scan runs.
-2. **The scanner changes.** Suggested: 1 to 4 first (missing data, or wrong answers given silently), then 5, 7, 8 and 9; 6 once corrected.
-3. **The four instructions** in the skill. Suggested: yes.
-4. **A new CI card, once 1 is applied:** the Microsoft signing key that fails to download in codeigniter4 (6 jobs, still open): worth a fix or not?
+1. **Applied 2026-12-30.** **The proposed record changes,** as commands in the six reports: about 166 entries to `fixed`, 153 of them in codeigniter4 (one cause); the rest is notes, evidence, commits, false alarms and CI names. Suggested: yes to all. They touch `scan.json`, so not while a nightly scan runs.
+2. **1 to 4 applied 2026-12-30** (`[T]` commits `hidden`, `named`, `twins`, `unknown`), and the hidden runs collected: 323 runs in 16 of 21 directories, 40 of them with failed jobs (some green after a re-run). **The scanner changes.** Suggested: 1 to 4 first (missing data, or wrong answers given silently), then 5, 7, 8 and 9; 6 once corrected.
+3. **Applied 2026-12-30.** **The four instructions** in the skill. Suggested: yes.
+4. **Waits, the card exists** (`mssql-apt-key-download`)**:** the Microsoft signing key that fails to download in codeigniter4 (6 jobs, still open): worth a fix or not?
 
 ## Limits
 - Most fixes of debugbar and phpmyadmin are ours: "right" there means "agrees with our fixer".
 - "Blind" is by instruction, each agent's commands checked afterwards. One cause of codeigniter4 was left out (the limit of 8).
 - `upstream-changes` reads PHP tests only: 1 of ux's 12 open causes, none of infection's 6.
-- The counts of every repository lack the hidden runs of change 1.
+- The counts of the reports lack the hidden runs of change 1, collected afterwards.
