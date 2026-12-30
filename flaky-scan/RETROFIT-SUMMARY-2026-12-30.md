@@ -10,7 +10,7 @@ Plan: `RETROFIT-PLAN-2026-12-30.md`. Each report was reviewed by an independent 
 | cakephp | 10 | 1 right; 2 fixes missed | 5 right, 1 wrong | `cakephp/` |
 | codeigniter4 | 12 | 1 right; 2 fixes missed | 7 right, 1 partly right | `codeigniter4/` |
 | composer | 2 | none possible | 2 right | `composer/` |
-| **total** | **33** | **8 cards: 5 right, 3 partly right**, the fixer's note not being a scan's card for debugbar; **4 missed** | **19: 17 right, 1 partly, 1 wrong** | `<dir>/RETROFIT-2026-12-30.md` |
+| **total** | **33** | **8 cards: 5 right, 3 partly right; 4 fixes missed** (debugbar's note, by a fixer, not counted) | **19: 17 right, 1 partly, 1 wrong** | `<dir>/RETROFIT-2026-12-30.md` |
 
 The three checks on the 14 others (`RETROFIT-LIGHT-2026-12-30.md`): no fix has failed again (3 false alarms), 1 cause fixed upstream (guzzle), 7 missing commits found.
 
