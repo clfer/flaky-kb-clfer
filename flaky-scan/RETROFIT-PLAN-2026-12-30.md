@@ -2,9 +2,21 @@
 
 **Asked by the user:** a full retrofit on phpmyadmin, cakephp, codeigniter4, composer and debugbar; a light one on the others; none on the repositories on hold (laravel, livewire).
 
-**State:** a plan, reviewed by an independent agent, which tried the copy, the checks and the replay; nothing is started. It replaces the scope of step 4 of `NEXT-STEPS-2026-12-30.md`. The model is the Symfony study: `symfony/HANDOFF-2026-12-29.md`.
+**State:** a plan, reviewed by an independent agent, which tried the copy, the checks and the replay; under way ("Progress"). It replaces the scope of step 4 of `NEXT-STEPS-2026-12-30.md`. The model is the Symfony study: `symfony/HANDOFF-2026-12-29.md`.
 
 **Limits of the whole work:** nothing is posted upstream, no fix is started, and no status changes before the user's yes.
+
+## Progress
+**Asked by the user (2026-12-30):** all of it autonomously, overnight, one repository and one subagent at a time; a blocker is logged and the next repository taken. Status changes still wait for the user's yes: they are listed in the reports.
+
+| # | directory | state | blockers |
+|---|---|---|---|
+| 1 | debugbar | done: `debugbar/RETROFIT-2026-12-30.md`, reviewed GREEN (round 2); 4 proposed changes | none |
+| 2 | phpmyadmin | in progress | |
+| 3 | the 14 light ones | to do | |
+| 4 | cakephp | to do | |
+| 5 | codeigniter4 | to do | |
+| 6 | composer | to do | |
 
 ## What limits the full study
 The five were first checked on 12-19 (phpmyadmin, codeigniter4, composer; recorded on 12-22) or 12-24. Most of their flaky fixes were merged before that, so few have a card written before the fix.
