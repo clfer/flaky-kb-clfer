@@ -66,6 +66,30 @@
   "owner": "scan-triage",
   "status": "fixed"
  },
+ "Fruitcake\\LaravelDebugbar\\Tests\\DataCollector\\GateCollectorTest::testItCollectsGateChecks#ccf814b8": {
+  "fixed_by": {
+   "commits": {
+    "master": "679c389306c"
+   },
+   "merged_at": "2026-10-28T13:25:30Z",
+   "pr": 2102
+  },
+  "notes": "2026-12-30: retrofit: not flaky: the expected text was not HTML-escaped; #2102 changes it (\"Match encoding\").",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
+ "Fruitcake\\LaravelDebugbar\\Tests\\DataCollector\\GateCollectorTest::testItCollectsGateChecksWithAClassNameTarget#ccf814b8": {
+  "fixed_by": {
+   "commits": {
+    "master": "679c389306c"
+   },
+   "merged_at": "2026-10-28T13:25:30Z",
+   "pr": 2102
+  },
+  "notes": "2026-12-30: retrofit: not flaky: the expected text was not HTML-escaped; #2102 changes it (\"Match encoding\").",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
  "Fruitcake\\LaravelDebugbar\\Tests\\DebugbarTest::testIsStorageOpenOnlyAllowsLocalAndPrivateIpsByDefault@12#c0e3d45f": {
   "fixed_by": {
    "commits": {
@@ -99,7 +123,7 @@
    }
   ],
   "links_searched": "2026-12-25",
-  "notes": "full analysis 2026-12-24: dbg-01, assertSee right after an AJAX request; fixed by #2109, waitForText. 22 runs before the merge, none after.",
+  "notes": "full analysis 2026-12-24: dbg-01, assertSee right after an AJAX request; fixed by #2109, waitForText. 22 runs before the merge, none after.\n2026-12-30: retrofit: two causes in this entry. 8 of the 60 jobs (Livewire 4, one per run) are the race that #2109 fixed; the 52 others are Livewire 3 jobs, until 2026-10-25, where the test failed every time: the product did not resolve Livewire 3 components, fixed by #2102 (master 679c3893).",
   "owner": "scan-triage",
   "status": "fixed"
  },

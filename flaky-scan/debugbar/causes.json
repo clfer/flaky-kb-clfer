@@ -5,12 +5,15 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "dbg-01",
+  "confidence": "",
   "evidence": [
-   "22 runs, 60 jobs, 2026-09-28..2026-11-20, on master (push and nightly) and pull requests",
-   "nightly run 38491935564, one failed job out of the matrix; push run 38217769800, 4 failed jobs",
-   "no failure after the merge of #2109 (2026-12-07) up to 2026-12-24"
+   "8 jobs in 8 runs, 2026-09-29..2026-11-20, all on Livewire 4: 6 of 72 nightly runs before the merge, 1 push run, 1 pull request run",
+   "same commit red and green: nightly runs of efbbdc6b2 (1 of 14), 38ea9b883 (1 of 3), cde479570 (2 of 16), 033b34a64 (2 of 32)",
+   "not this cause: 52 jobs on Livewire 3, a product bug fixed by #2102 on 2026-10-28",
+   "no failure after the merge of #2109 (2026-12-07) up to 2026-12-28"
   ],
   "fix_idea": "waitForText instead of assertSee (done)",
+  "lead": "",
   "mechanism": "testLivewireCollectsView waited for the counter text, then called assertSee on the debugbar at once, while the debugbar had not yet loaded the data of the AJAX request. A slow job reads too early.",
   "ticket": "",
   "title": "LivewireBrowserTest reads the Views tab before the Livewire request is stored"
