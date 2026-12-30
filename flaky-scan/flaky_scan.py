@@ -2874,7 +2874,8 @@ class RunContext:
             os_ = sorted((o for o in os_ if o["run_id"] in pos), key=lambda o: pos[o["run_id"]])
             run = [os_[0]] if os_ else []
             for prev, cur in zip(os_, os_[1:]):
-                if pre[pos[cur["run_id"]]] - pre[pos[prev["run_id"]] + 1] == 0 and cur["run_id"] != prev["run_id"]:
+                # two failed jobs of one run may have the same name (a matrix whose name leaves a dimension out)
+                if cur["run_id"] == prev["run_id"] or pre[pos[cur["run_id"]]] - pre[pos[prev["run_id"]] + 1] == 0:
                     run.append(cur)
                     continue
                 self._close(run)
@@ -7312,8 +7313,9 @@ def cmd_selftest(args):
             ({"open_branches": [], "regressed_runs": [4]}, {"open_branches": [], "regressed_runs": []}))
     # time rules in UTC days, from committed dates only: upmerge = a series the same day, the day before or after;
     # recurrence = >= recurrence_min_hours / 24 days between the first and the last free failure
-    def day_class(runs, cache=None):
-        """runs: (run id, branch, created_at or None for a run in runs.jsonl only, date) -> class of A::t"""
+    def day_class(runs, cache=None, twins=()):
+        """runs: (run id, branch, created_at or None for a run in runs.jsonl only, date) -> class of A::t. `twins`: the
+        runs where a second job of the same name failed too."""
         with tempfile.TemporaryDirectory() as fx:
             jdump(os.path.join(fx, "scan.json"), {})
             with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f, \
@@ -7322,11 +7324,13 @@ def cmd_selftest(args):
                 for rid, branch, created, date in runs:
                     row = {"run_id": rid, "branch": branch, "workflow": "u.yml", "event": "push", "sha": f"s{rid}",
                            "date": date, "conclusion": "failure"}
-                    f.write(json.dumps(dict(row, failed_job_ids=[rid * 10], parsed_job_ids=[rid * 10])) + "\n")
+                    jobs = [rid * 10, *([rid * 10 + 1] if rid in twins else [])]
+                    f.write(json.dumps(dict(row, failed_job_ids=jobs, parsed_job_ids=jobs)) + "\n")
                     if created:
                         fa.write(json.dumps(dict(row, created_at=created, run_attempt=1)) + "\n")
-                    ff.write(json.dumps(dict(row, job_id=rid * 10, job="Unit", key="A::t", kind="test", section="failure",
-                                             excerpt="boom", component="src/X")) + "\n")
+                    for jid in jobs:
+                        ff.write(json.dumps(dict(row, job_id=jid, job="Unit", key="A::t", kind="test", section="failure",
+                                                 excerpt="boom", component="src/X")) + "\n")
             for rid, created in (cache or {}).items():
                 jdump(os.path.join(fx, "cache", "runs", f"{rid}.json"), {"id": rid, "created_at": created})
             ns = argparse.Namespace(dir=fx, repo=None)
@@ -7338,6 +7342,8 @@ def cmd_selftest(args):
         day_class(series + [(20, "7.3", "2026-11-11T22:00:00Z", "2026-11-11")]), "real")
     fix_cases["upmerge: a failure the next day beyond 24 h of a series belongs to it too"] = (
         day_class(series + [(20, "7.3", "2026-11-11T23:30:00Z", "2026-11-11")]), "real")
+    fix_cases["series: two failed jobs of one run with the same name do not cut it"] = (
+        (day_class(series), day_class(series, twins=(12,)), day_class(series[:2], twins=(11, 12))), ("real", "real", "unknown"))
     rec_runs = [(1, "7.4", "2026-11-10T23:00:00Z", "2026-11-10"), (3, "7.4", None, "2026-11-12")]
     fix_cases["recurrence: 2 days apart, a run known by its date only, with or without cache/runs"] = (
         (day_class(rec_runs), day_class(rec_runs, {3: "2026-11-12T00:30:00Z"}),
