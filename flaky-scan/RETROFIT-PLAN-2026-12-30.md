@@ -12,8 +12,8 @@
 | # | directory | state | blockers |
 |---|---|---|---|
 | 1 | debugbar | done: `debugbar/RETROFIT-2026-12-30.md`, reviewed GREEN (round 2); 4 proposed changes | none |
-| 2 | phpmyadmin | in progress | |
-| 3 | the 14 light ones | to do | |
+| 2 | phpmyadmin | done: `phpmyadmin/RETROFIT-2026-12-30.md`, reviewed GREEN (round 3); 4 proposed changes; a parser trial kept as a patch | none |
+| 3 | the 14 light ones | in progress | |
 | 4 | cakephp | to do | |
 | 5 | codeigniter4 | to do | |
 | 6 | composer | to do | |
@@ -24,7 +24,7 @@ The five were first checked on 12-19 (phpmyadmin, codeigniter4, composer; record
 | directory | fixes already linked to failures in our data | with an earlier card | failed jobs with a cached log | look at first |
 |---|---|---|---|---|
 | `debugbar` | 1: 2109 | 0 | 774 of 783 | today's rules call it `real` (two entries, 60 and 10 failures): a rule miss |
-| `phpmyadmin` | 6: 20532, 20727, 20731, 20732, 20734, 20741; to rule in or out: 679a39777d, pushed without a pull request (`HttpRequestTest`, a product bug) | 5, all but 20532 | 1471 of 1471 | the parser reads no test name in the Selenium logs (testdox, `✘ …`), so five fixes sit in `UNATTRIBUTED` entries: a scanner candidate |
+| `phpmyadmin` | 6: 20532, 20727, 20731, 20732, 20734, 20741; to rule in or out: 679a39777d (`HttpRequestTest`, a product bug), which is #20618, merged by hand | 5, all but 20532 | 1471 of 1471 | the parser reads no test name in the Selenium logs (testdox, `✘ …`), so five fixes sit in `UNATTRIBUTED` entries: a scanner candidate |
 | `cakephp` | 5: 19658, 19838, 19891, 19949, 19959; and 20095, not linked yet; to rule in or out: 20002 (a first LocalDB retry, which did not hold) and 2e55342 (the phive token) | 1: 20095 | 1404 of 1535 | 20095 (12-29) does what the card of `sqlserver-localdb-start` proposed; that cause is still open here |
 | `codeigniter4` | 9: 10647, 10777, 10798, 10854, 10855, 10857, 10923, 10937, 10977; 10965 is a version bump of setup-php, to rule in or out | 1: 10977 | 385 of 411 | one cause holds 163 entries |
 | `composer` | 1: 13343 | 0 | 127 of 129 | small |

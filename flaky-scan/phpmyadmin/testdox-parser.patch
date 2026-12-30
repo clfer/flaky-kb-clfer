@@ -1,0 +1,66 @@
+diff --git a/flaky-scan/flaky_scan.py b/flaky-scan/flaky_scan.py
+index 11972ef0..6ff11c18 100644
+--- a/flaky-scan/flaky_scan.py
++++ b/flaky-scan/flaky_scan.py
+@@ -238,6 +238,11 @@ COLLISION_CLASS = re.compile(r"^\s+(?:PASS|FAIL|WARN|TODO|DEPR|RISK|NOTI|SKIP)\w
+ COLLISION_TEST = re.compile(r"^\s+⨯\s+(\S.*?)(?:\s+\d+(?:\.\d+)?s)?\s*$")
+ COLLISION_BLOCK = re.compile(r"^\s+FAILED\s+(\S.*?)(?:\s{2,}(\w+))?\s*$")
+ COLLISION_DATA_SET = " with data set"
++TESTDOX_CLASS = re.compile(r"^\S.* \(((?:\w+\\)+\w+)\)\s*$")
++TESTDOX_TEST = re.compile(r"^ ✘ (\S.*?)(?: \[\d+(?:\.\d+)? ms\])?\s*$")
++TESTDOX_MARGIN = re.compile(r"^   [│├┊╵┐┴](.*)$")
++TESTDOX_BARE = re.compile(r"^(?:\w+\\)*\w*(?:Exception|Error):$")
++TESTDOX_THROWN = re.compile(r"^(?:\w+\\)*\w*(?:Exception|Error):")
+ CI_ERROR = re.compile(r"^##\[error\](.*)")
+ # CI step failures before/outside the test runner (setup, toolchain): one key per cause, constant signature.
+ # Classified by the normal rules (usually "real": they hit every job of a commit).
+@@ -1496,6 +1501,41 @@ def parse_collision(lines, comps, opts):
+     return out
+ 
+ 
++def parse_testdox(lines, comps, opts):
++    """PHPUnit `--testdox` output: `<title> (<class without its Test suffix>)`, then ` ✘ <description>` and the message
++    behind a `│` margin. PHPUnit 8 prints the failed tests twice, the second time after `Summary of non-successful tests:`."""
++    out, cls = [], None
++    for i, line in enumerate(lines):
++        if line.startswith("Summary of non-successful tests"):
++            cls = None
++            break
++        m = TESTDOX_CLASS.match(line)
++        if m:
++            cls = m.group(1)
++            continue
++        m = TESTDOX_TEST.match(line) if cls else None
++        if not m or any(cls.startswith(px) for px in opts.get("ignore_key_prefixes", [])):
++            continue
++        block = []
++        for x in lines[i + 1:i + 40]:
++            b = TESTDOX_MARGIN.match(x)
++            if not b:
++                break
++            block.append(b.group(1).strip())
++        detail = next((x for x in block if x), "")
++        if TESTDOX_BARE.match(detail):  # an exception with no message: where it was thrown, else all share one signature
++            frames = [x for x in block if re.match(r"/\S+:\d+$", x) and "/vendor/" not in x][:2]
++            detail = f"{detail} {' < '.join(x.rsplit('/', 1)[-1] for x in frames)}".strip()
++        cls_key = cls if cls.endswith("Test") else cls + "Test"
++        ds = DATA_SET.search(m.group(1))
++        key = f"{cls_key}::{collision_method(m.group(1))}"
++        if ds and opts.get("data_set_in_key"):
++            key += "@" + next(g for g in ds.groups() if g is not None)
++        out.append((i, {"key": key, "kind": "test", "section": "error" if TESTDOX_THROWN.match(detail) else "failure",
++                        "excerpt": detail[:200], "component": comps[i]}))
++    return out
++
++
+ def parse_playwright(lines, comps, opts):
+     """Playwright list reporter. A test listed under `N flaky` in the summary passed on retry: kind `retried`."""
+     out, status, summary = [], {}, None
+@@ -1623,6 +1663,7 @@ def parse_ci_error(lines, comps, opts):
+ PARSERS = {
+     "phpunit": (parse_phpunit, ("data_set_in_key", "ignore_key_prefixes", "nested_excerpt")),
+     "collision": (parse_collision, ("ignore_key_prefixes",)),
++    "testdox": (parse_testdox, ("data_set_in_key", "ignore_key_prefixes")),
+     "playwright": (parse_playwright, ()),
+     "vitest": (parse_vitest, ()),
+     "step": (parse_step, ()),
