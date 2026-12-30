@@ -68,6 +68,25 @@
    "merged_at": "2026-11-20T14:05:25Z",
    "pr": 10798
   },
+  "links": [
+   {
+    "date": "2026-11-19",
+    "matched": "testDeprecationsAreProperlyVersioned",
+    "number": 10798,
+    "pr": true,
+    "state": "closed",
+    "title": "test: make `FrameworkCodeTest` tolerate files removed during the scan"
+   },
+   {
+    "date": "2026-09-19",
+    "matched": "testDeprecationsAreProperlyVersioned",
+    "number": 10571,
+    "pr": true,
+    "state": "closed",
+    "title": "feat: allow `RawSql` JOIN tables"
+   }
+  ],
+  "links_searched": "2026-12-30",
   "notes": "2026-12-30: retrofit: same race as the two other entries: app/Widgets/FooWidget.php, made by a CLI test, was deleted between the scan and file().",
   "owner": "scan-triage",
   "status": "fixed"
