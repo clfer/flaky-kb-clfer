@@ -55,6 +55,7 @@ import glob
 import gzip
 import hashlib
 import json
+import multiprocessing
 import os
 import re
 import subprocess
@@ -409,6 +410,23 @@ UMASK = os.umask(0)
 os.umask(UMASK)  # read once, before any thread: jdump gives its temp file the mode open() would
 
 
+def json_text(data, pad="\n"):
+    """json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False), byte for byte, some 3 times faster: Python 3.12 indents
+    in pure Python. Keys that are not all strings are left to json."""
+    if isinstance(data, str):
+        return json.encoder.encode_basestring(data)
+    if isinstance(data, dict) and data and all(type(k) is str for k in data):
+        inner = pad + " "
+        return "{" + inner + ("," + inner).join(
+            [json.encoder.encode_basestring(k) + ": " + json_text(data[k], inner) for k in sorted(data)]) + pad + "}"
+    if isinstance(data, (list, tuple)) and data:
+        inner = pad + " "
+        return "[" + inner + ("," + inner).join([json_text(x, inner) for x in data]) + pad + "]"
+    if type(data) is int:
+        return int.__repr__(data)
+    return json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False).replace("\n", pad)
+
+
 def jdump(path, data):
     """Write `path` atomically. The temp file is unique, so parallel writers of one path never share it."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -416,8 +434,7 @@ def jdump(path, data):
     try:
         os.chmod(tmp, 0o666 & ~UMASK)
         with open(fd, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=1, sort_keys=True, ensure_ascii=False)
-            f.write("\n")
+            f.write(json_text(data) + "\n")
     except BaseException:
         os.unlink(tmp)
         raise
@@ -492,7 +509,7 @@ def throttle(resource, every=100, floor=200):
 
 def gh(*argv, raw=False):
     """`gh api <argv>`: stdout (bytes when raw). A primary rate limit waits for the reset of the call's resource (at most
-    GH_MAX_WAIT in all), a secondary one backs off 60 s, 120 s, ...; 5xx answers back off 10 s, 20 s, ... These failing
+    GH_MAX_WAIT in all), a secondary one (too many calls at once: refused while the quota has calls left) backs off 60 s, 120 s, ...; 5xx answers back off 10 s, 20 s, ... These failing
     after the retries raise GhRetryable; any other failure RuntimeError (permanent)."""
     # the parser strips the ANSI colours of PHPUnit output
     cmd = ["gh", "api", *gh_escape_flag(), *argv]
@@ -506,12 +523,13 @@ def gh(*argv, raw=False):
             return r.stdout
         err = r.stderr if not raw else r.stderr.decode(errors="replace")
         low = err.lower()
-        if "secondary rate limit" in low or "abuse" in low:
+        q = rate_limit(resource) if "rate limit" in low else None
+        # refused with calls left: too many at once, whatever the message says. The hour's reset would change nothing
+        if "secondary rate limit" in low or "abuse" in low or q and q.get("remaining"):
             print(f"secondary rate limit ({resource}): sleeping {60 * (attempt + 1)}s", file=sys.stderr, flush=True)
             time.sleep(60 * (attempt + 1))
             continue
         if "rate limit" in low:
-            q = rate_limit(resource)
             wait = max(0, int(q.get("reset", 0)) - int(time.time())) + 5 if q else 60
             if waited + wait > GH_MAX_WAIT:
                 break
@@ -613,10 +631,29 @@ FAILURE_HEAD = ("key", "sig", "kind", "section", "component")
 UNKNOWN_RUN_VALUES = (None, "", "?")
 
 
-def load_failures(args):
-    """failures.jsonl as one record per (failure, job). A failure line (it has "jobs") gives one record per job id:
-    its own fields, the job's line and the run's fields from runs.jsonl; the records come sorted as parse sorts
-    them. A line with a key and no "jobs" is a whole record already (the layout before 2026-12-14)."""
+def in_order(failures):
+    """`failures` as every reader wants them: by key and signature, else in the order given (of two failures of one entry in one
+    job, the later one gives its excerpt), the jobs of each by run and job; one with no job left goes."""
+    out = [(fields, sorted(jobs, key=lambda job: (job["run_id"], job["job_id"]))) for fields, jobs in failures if jobs]
+    return sorted(out, key=lambda x: (x[0]["key"], x[0].get("sig") or ""))
+
+
+def grouped(recs):
+    """Records, one per failure and job, as failures: [(fields, [job])], in_order. `fields`: what the failure is (key, sig, kind,
+    section, component, excerpt). `job`: JOB_FIELDS and RUN_FIELDS, one dict for all the failures of a job, so that a failure a
+    thousand jobs share is one item and a thousand references (969,456 records for 5,229 failures in one directory)."""
+    jobs, out = {}, {}
+    for r in recs:
+        job = {k: r[k] for k in JOB_FIELDS + RUN_FIELDS if k in r}
+        fields = {k: v for k, v in r.items() if k not in job}
+        job = jobs.setdefault(json.dumps(job, sort_keys=True), job)
+        out.setdefault(json.dumps(fields, sort_keys=True), (fields, {}))[1][job["job_id"]] = job
+    return in_order((fields, by_id.values()) for fields, by_id in out.values())
+
+
+def load_grouped(args):
+    """failures.jsonl as failures (grouped): a failure line names its jobs, a job line gives the job, its runs.jsonl row the run's
+    fields. A line with a key and no "jobs" is a whole record (the layout before 2026-12-14)."""
     path = p(args, "failures.jsonl")
     if not os.path.exists(path):
         return []
@@ -626,6 +663,7 @@ def load_failures(args):
             if not line.strip():
                 continue
             o = json.loads(line)
+            o.pop("raw", None)  # the matched log line, stored until 2026-12-03
             if o.get("section") in SECTION_KINDS or o.get("kind") == "deprecation":  # stored before these kinds
                 o["kind"] = subject_kind(o["key"], o.get("section"), o.get("excerpt"))
             elif o.get("kind") == "test":
@@ -637,50 +675,51 @@ def load_failures(args):
                 whole.append(o)
             elif jobs.setdefault(o["job_id"], o) != o:
                 sys.exit(f"{path}: two different lines for job {o['job_id']}")
-    if not failures:
-        return whole
-    ledger, runs, recs = load_ledger(args), {}, whole
-    for fields, ids in failures.values():
-        for jid in ids:
-            job = jobs.get(jid)
-            if job is None:
+    ledger, full = load_ledger(args) if failures else {}, {}
+
+    def job_of(jid, fields):
+        if jid not in full:
+            if jid not in jobs:
                 sys.exit(f"{path}: {fields['key']}#{fields['sig']} names job {jid}, which has no job line")
-            rid = job["run_id"]
-            if rid not in runs:
-                row = ledger.get(rid)
-                if row is None:
-                    sys.exit(f"{path}: job {jid} is of run {rid}, which runs.jsonl does not list "
-                             "(the two files go together)")
-                runs[rid] = {k: row[k] for k in RUN_FIELDS if k in row and (k != "base" or row[k])}
-            recs.append({**job, **runs[rid], **fields})
-    recs.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
-    return recs
+            row = ledger.get(jobs[jid]["run_id"])
+            if row is None:
+                sys.exit(f"{path}: job {jid} is of run {jobs[jid]['run_id']}, which runs.jsonl does not list "
+                         "(the two files go together)")
+            full[jid] = {**jobs[jid], **{k: row[k] for k in RUN_FIELDS if k in row and (k != "base" or row[k])}}
+        return full[jid]
+    return in_order(grouped(whole) + [(fields, [job_of(j, fields) for j in ids]) for fields, ids in failures.values()])
 
 
-def write_failures(args, recs):
-    """Write failures.jsonl from one record per (failure, job): a line per distinct failure (key, sig, kind,
+def load_failures(args):
+    """failures.jsonl as records, one per failure and job: for the readers that look at few of them."""
+    recs = [{**job, **fields} for fields, jobs in load_grouped(args) for job in jobs]
+    return sorted(recs, key=lambda r: (r["key"], r.get("sig") or "", r["run_id"], r["job_id"]))
+
+
+def write_failures(args, failures):
+    """Write failures.jsonl from `failures` (grouped): a line per distinct failure (key, sig, kind,
     section, component, excerpt) with the ids of its jobs last, then a line per job. The run fields are left to
-    runs.jsonl, written first (write_ledger); a record that knows a run field value runs.jsonl does not hold
+    runs.jsonl, written first (write_ledger); a job that knows a run field value runs.jsonl does not hold
     stops the write."""
     path = p(args, "failures.jsonl")
-    ledger, jobs, failures = load_ledger(args), {}, {}
-    for r in recs:
-        row = ledger.get(r["run_id"], {})
+    ledger, lines, out = load_ledger(args), {}, {}
+    for job in {id(job): job for _, jobs in failures for job in jobs}.values():
+        row = ledger.get(job["run_id"], {})
         for k in RUN_FIELDS:
-            if r.get(k) not in UNKNOWN_RUN_VALUES and r[k] != row.get(k):
-                sys.exit(f"{path}: job {r['job_id']} has {k} {r[k]!r}, runs.jsonl has {row.get(k)!r} for run "
-                         f"{r['run_id']}: not written")
-        job = {k: r[k] for k in JOB_FIELDS}
-        if jobs.setdefault(r["job_id"], job) != job:
-            sys.exit(f"{path}: job {r['job_id']} has two runs or two names ({jobs[r['job_id']]} and {job}): not written")
-        rest = {k: v for k, v in r.items() if k not in RUN_FIELDS and k not in JOB_FIELDS}
-        fields = {**{k: rest.pop(k) for k in FAILURE_HEAD if k in rest}, **{k: rest[k] for k in sorted(rest)}}
-        failures.setdefault(json.dumps(fields, ensure_ascii=False), (fields, set()))[1].add(r["job_id"])
+            if job.get(k) not in UNKNOWN_RUN_VALUES and job[k] != row.get(k):
+                sys.exit(f"{path}: job {job['job_id']} has {k} {job[k]!r}, runs.jsonl has {row.get(k)!r} for run "
+                         f"{job['run_id']}: not written")
+        line = {k: job[k] for k in JOB_FIELDS}
+        if lines.setdefault(job["job_id"], line) != line:
+            sys.exit(f"{path}: job {job['job_id']} has two runs or two names ({lines[job['job_id']]} and {line}): not written")
+    for fields, jobs in failures:
+        fields = {**{k: fields[k] for k in FAILURE_HEAD if k in fields}, **{k: fields[k] for k in sorted(fields) if k not in FAILURE_HEAD}}
+        out.setdefault(json.dumps(fields, ensure_ascii=False), (fields, set()))[1].update(job["job_id"] for job in jobs)
     with open(path, "w", encoding="utf-8") as f:
-        for text, (fields, ids) in sorted(failures.items(), key=lambda kv: (kv[1][0]["key"], kv[1][0]["sig"], kv[0])):
+        for text, (fields, ids) in sorted(out.items(), key=lambda kv: (kv[1][0]["key"], kv[1][0]["sig"], kv[0])):
             f.write(json.dumps({**fields, "jobs": sorted(ids)}, ensure_ascii=False) + "\n")
-        for jid in sorted(jobs):
-            f.write(json.dumps(jobs[jid], ensure_ascii=False) + "\n")
+        for jid in sorted(lines):
+            f.write(json.dumps(lines[jid], ensure_ascii=False) + "\n")
 
 
 def short_job(name):
@@ -705,15 +744,57 @@ def run_branch(r):
     return f"{owner}:{b}" if owner else b
 
 
+def pr_list_path(args, label):
+    """cache/prs/<sanitized label>-<sha1(label)[:8]>.json"""
+    tag = hashlib.sha1(label.encode()).hexdigest()[:8]  # abc:fix/foo and abc:fix_foo sanitize to the same name
+    return p(args, "cache", "prs", re.sub(r"[^\w.-]", "_", label) + f"-{tag}.json")
+
+
+PR_LISTS_BATCH = 40  # head labels per GraphQL query
+
+
+def pr_lists_graphql(args, labels):
+    """Fill cache/prs/ for the `labels` it lacks, PR_LISTS_BATCH of them per GraphQL query instead of one REST call each.
+    GraphQL filters on the branch name alone, so the owner is compared here. Left to pr_list, over REST: a label with no
+    match, a branch name with over 100 PRs, one with a PR whose fork is gone (no owner to compare), a query that failed."""
+    todo = [x for x in labels if ":" in (x or "") and not os.path.exists(pr_list_path(args, x))]
+    if len(todo) < 2:
+        return
+    owner, name = REPO.split("/", 1)
+
+    def ask(batch):
+        query = "query($owner: String!, $name: String!, " + ", ".join(f"$h{i}: String!" for i in range(len(batch))) + (
+            ") { repository(owner: $owner, name: $name) { ") + " ".join(
+            f"p{i}: pullRequests(headRefName: $h{i}, first: 100) {{ pageInfo {{ hasNextPage }} nodes {{ number baseRefName createdAt "
+            "headRepositoryOwner { login } } }" for i in range(len(batch))) + " } }"
+        argv = ["graphql", "-f", f"query={query}", "-f", f"owner={owner}", "-f", f"name={name}"]
+        for i, label in enumerate(batch):
+            argv += ["-f", f"h{i}={label.split(':', 1)[1]}"]
+        try:
+            return (json.loads(gh(*argv)).get("data") or {}).get("repository") or {}
+        except (RuntimeError, ValueError, AttributeError) as e:
+            print(f"  ! GraphQL PR lists of {len(batch)} branches failed, REST instead: {scrub(str(e))[:200]}", file=sys.stderr)
+            return {}
+    batches = [todo[i:i + PR_LISTS_BATCH] for i in range(0, len(todo), PR_LISTS_BATCH)]
+    for batch, got in zip(batches, ordered_map(ask, batches, getattr(args, "jobs", 1) or 1)):
+        for i, label in enumerate(batch):
+            found = got.get(f"p{i}") or {}
+            nodes = found.get("nodes") or []
+            if (found.get("pageInfo") or {}).get("hasNextPage") or not all((n.get("headRepositoryOwner") or {}).get("login") for n in nodes):
+                continue
+            mine = [{"number": n["number"], "base": n["baseRefName"], "created_at": n["createdAt"]} for n in nodes
+                    if n["headRepositoryOwner"]["login"].lower() == label.split(":", 1)[0].lower()]
+            if mine:
+                jdump(pr_list_path(args, label), sorted(mine, key=lambda x: x["created_at"]))
+
+
 def pr_list(args, label):
     """The PRs whose head label is `label` (`owner:branch`), oldest first, via `pulls?head=` (fork PR runs have an
-    empty `pull_requests`). Cached in cache/prs/<sanitized label>-<sha1(label)[:8]>.json. None when the label has
-    no owner or the call fails."""
-    import hashlib
+    empty `pull_requests`). Cached in cache/prs/ (pr_list_path), where pr_lists_graphql puts most of them before. None when
+    the label has no owner or the call fails."""
     if ":" not in (label or ""):
         return None
-    tag = hashlib.sha1(label.encode()).hexdigest()[:8]  # abc:fix/foo and abc:fix_foo sanitize to the same name
-    path = p(args, "cache", "prs", re.sub(r"[^\w.-]", "_", label) + f"-{tag}.json")
+    path = pr_list_path(args, label)
     prs = jload(path)
     if prs is None:
         try:
@@ -752,9 +833,10 @@ def skip_run(args, r):
 
 
 def add_bases(args, runs):
-    """Set the PR base of every pull_request run of `runs` (a list, returned). Each label is looked up once, the
-    lookups `--jobs` at a time (ordered_map); cache/prs/ files as a sequential run writes them."""
+    """Set the PR base of every pull_request run of `runs` (a list, returned). Each label is looked up once, many in a
+    GraphQL query (pr_lists_graphql), the others alone, `--jobs` at a time (ordered_map)."""
     labels = list(dict.fromkeys(run_branch(r) for r in runs if r.get("event") == "pull_request"))
+    pr_lists_graphql(args, labels)
     prs = dict(zip(labels, with_progress_of("PR bases", len(labels), ordered_map(
         lambda label: pr_list(args, label), labels, getattr(args, "jobs", 1) or 1))))
     for r in runs:
@@ -907,22 +989,25 @@ FAILED_JOBS_GQL = """query($ids: [ID!]!) { nodes(ids: $ids) { ... on WorkflowRun
 } } } }"""
 
 
-def failed_jobs_graphql(runs, batch=50):
+def failed_jobs_graphql(runs, batch=50, workers=1):
     """The failed jobs of the latest attempt of `runs` (REST run objects, with their `node_id`), `batch` runs per GraphQL
     query: {run id: [{id, name, conclusion}]}. A check run's databaseId is its job id, its name the job name. This takes
     the job lists off the REST quota (GraphQL has its own). A run missing from the result (no node_id, more than 100
     failed jobs, a query that failed) is listed over REST by the caller."""
     got, ids = {}, [r for r in runs if r.get("node_id")]
-    for i in with_progress("failed job lists", range(0, len(ids), batch)):
+
+    def ask(i):
         argv = ["graphql", "-f", f"query={FAILED_JOBS_GQL}"]
         for r in ids[i:i + batch]:
             argv += ["-f", f"ids[]={r['node_id']}"]
         try:
-            nodes = (json.loads(gh(*argv)).get("data") or {}).get("nodes") or []
+            return (json.loads(gh(*argv)).get("data") or {}).get("nodes") or []
         except (RuntimeError, ValueError) as e:
             print(f"  ! GraphQL job lists of {len(ids[i:i + batch])} runs failed, REST instead: {scrub(str(e))[:200]}",
                   file=sys.stderr)
-            continue
+            return []
+    starts = range(0, len(ids), batch)
+    for nodes in with_progress_of("failed job lists", len(starts), ordered_map(ask, starts, workers)):
         for n in nodes:
             cr = ((n or {}).get("checkSuite") or {}).get("checkRuns")
             if not cr or (cr.get("pageInfo") or {}).get("hasNextPage"):
@@ -949,55 +1034,60 @@ def week_slices(since, until, days=7):
         day = end + dt.timedelta(days=1)
 
 
-RUNS_API_LIMIT = 1000  # the most results the runs API returns for one query; it says nothing of the rest
+RUNS_API_LIMIT = 1000  # the most results the runs API returns for one query
 
 
-def list_runs(wf, event, status, window, jq):
-    """The output lines of the filter `jq`, applied to each run of one workflow and event created in `window`
-    (`since..until`, a week_slices window) that is completed, with the conclusion `status` unless that is "completed".
+RUN_JQ = ("(.workflow_runs[] | select(.status == \"completed\") | {id, node_id, path, name, event, head_branch, head_sha, created_at, "
+          "conclusion, run_attempt, display_title, head_owner: .head_repository.owner.login} | tojson)")  # what is read of a run
+
+
+def list_runs(workflows, events, since, until, jobs=1):
+    """{(workflow, event): {run id: run (RUN_JQ)}}: the completed runs created from `since` to `until`, green ones included. The one
+    listing of the runs: each reader takes its own out of it.
+    A week a query, `jobs` calls at a time: every first page, then the pages its `total_count` announces. A window that reaches
+    RUNS_API_LIMIT is read day by day. One whose pages hold fewer distinct runs than the last count announced (a run created meanwhile moves
+    the others to later pages) is read again page after page, and so is a day that reaches the limit, which is reported.
     The API is never asked for a status: its `status=` leaves out some finished runs, for good (2026-12-30: 11 of 941 in
-    composer/composer, 4 of 243 in a week of cakephp/cakephp, 2 of these failed). A window that reaches RUNS_API_LIMIT is
-    listed again in two halves, down to one day; a single day that reaches it is reported. The runs are counted before any
-    filter: each page starts with a line `# <runs>`, so no line of `jq` may start with `# `."""
-    import datetime as dt
-    wanted = 'select(.status == "completed"' + ("" if status == "completed" else f' and .conclusion == "{status}"') + ")"
-    out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
-             "-f", f"created={window}", "-f", "per_page=100", "--paginate",
-             "--jq", f'"# \\(.workflow_runs | length)", (.workflow_runs[] | {wanted} | {jq})')
-    lines = [x for x in out.splitlines() if x.strip()]
-    count = sum(int(x[2:]) for x in lines if x.startswith("# "))
-    if count >= RUNS_API_LIMIT:
-        since, until = window.split("..")
-        days = (dt.date.fromisoformat(until) - dt.date.fromisoformat(since)).days + 1
-        if days > 1:
-            return [x for half in week_slices(since, until, (days + 1) // 2) for x in list_runs(wf, event, status, half, jq)]
-        print(f"  ! {wf} {event} {since}: {count} runs listed in one day, the runs API's limit: some may be missing",
-              file=sys.stderr)
-    return [x for x in lines if not x.startswith("# ")]
+    composer/composer, 4 of 243 in a week of cakephp/cakephp, 2 of these failed)."""
+    def ask(window, *options, head):
+        wf, event, days = window
+        text = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}", "-f", f"created={days}", "-f",
+                  "per_page=100", *options, "--jq", f"{head}, {RUN_JQ}")
+        return [x for x in text.split("\n") if x.strip()]  # never splitlines: a title may hold U+2028, which jq prints as it is
+
+    def page(task):
+        window, n = task
+        first, *lines = ask(window, "-f", f"page={n}", head='"\\(.total_count) \\([.workflow_runs[].id | tostring] | join(" "))"')
+        total, *ids = map(int, first.split())  # the ids of unfinished runs too: they are in the count
+        return window, total, ids, [json.loads(x) for x in lines]
+    out = {(wf, event): {} for wf in workflows for event in events}
+    windows = [(wf, event, week) for week in week_slices(since, until) for wf, event in out]
+    seen, total = {}, {}
+
+    def read(label, tasks):
+        for window, count, ids, runs in with_progress_of(label, len(tasks), ordered_map(page, tasks, jobs)):
+            seen.setdefault(window, set()).update(ids)
+            total[window] = max(count, total.get(window, 0))
+            out[window[:2]].update((r["id"], r) for r in runs)
+    read("list runs, first pages", [(w, 1) for w in windows])
+    full = [w for w in windows if total[w] >= RUNS_API_LIMIT and w[2][:10] != w[2][12:]]
+    days = [(wf, event, day) for wf, event, week in full for day in week_slices(*week.split(".."), 1)]
+    read("list runs, first pages of the days", [(w, 1) for w in days])
+    windows = [w for w in windows if w not in full] + days
+    read("list runs, next pages", [(w, n) for w in windows if total[w] < RUNS_API_LIMIT for n in range(2, (total[w] + 99) // 100 + 1)])
+    for w in windows:
+        wf, event, (first, last) = w[0], w[1], w[2].split("..")
+        if total[w] >= RUNS_API_LIMIT and first != last:  # reached while its pages were read
+            out[wf, event].update(list_runs([wf], [event], first, last, jobs)[wf, event])
+            continue
+        if total[w] >= RUNS_API_LIMIT:
+            print(f"  ! {wf} {event} {first}: {total[w]} runs in one day, the runs API's limit is {RUNS_API_LIMIT}: some may be missing", file=sys.stderr)
+        if total[w] >= RUNS_API_LIMIT or len(seen[w]) < total[w]:
+            out[wf, event].update((r["id"], r) for r in map(json.loads, ask(w, "--paginate", head="empty")))
+    return out
 
 
-def collect_reruns(args, window, ledger):
-    """Runs that passed only after a re-run (conclusion success, run_attempt > 1): fetch the failed jobs of
-    the earlier attempts. Their runs.jsonl row keeps conclusion "success" = passed on re-run, same commit."""
-    for wf in args.workflows:
-        for event in args.events:
-            runs = [json.loads(x)
-                    for week in with_progress(f"list green runs, {wf} {event}, weeks", week_slices(*window.split("..")))
-                    for x in list_runs(wf, event, "success", week, "select(.run_attempt > 1) | tojson")]
-            runs = add_bases(args, [r for r in runs if not args.branches or r["head_branch"] in args.branches])
-            runs = [r for r in runs if not skip_run(args, r)]
-            print(f"{wf} {event}: {len(runs)} runs green after a re-run in {window}", file=sys.stderr)
-            todo = [r for r in sorted(runs, key=lambda r: r["id"]) if args.force or not (
-                r["id"] in ledger or os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))]
-            fetch_runs(args, todo, lambda r: [
-                (f"attempt {a}", f"repos/{REPO}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100", a)
-                for a in range(1, r["run_attempt"])],
-                lambda r, got, errors, retry=False: progress(
-                    args, f"{r['created_at'][:10]} {wf} {run_branch(r)} rerun {r['id']} (attempt {r['run_attempt']}): "
-                          f"{got} logs, {errors} errors" + (", retry later" if retry else "")))
-
-
-def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
+def fetch_runs(args, runs, job_lists, done, skip_unlisted):
     """Fetch the failed jobs' logs of `runs` (in this order). `job_lists(r)` gives the [(label, jobs, attempt)] of a run:
     `jobs` is a jobs endpoint, or the jobs already listed (failed_jobs_graphql); `attempt` the run attempt they belong to
     (None: no log zip). Two or more failed logs of one attempt come from its log zip in one call (zip_logs), a single
@@ -1005,8 +1095,8 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
     are written in run order, logs in job order, and save_run last per run, so an interrupted collect leaves complete
     runs in cache/runs/ and resumes after them. `done(r, got, errors, retry=False)` writes the progress line of a run
     (retry: the run is not saved, the next collect fetches it again). A run with a job list or log that failed for a passing
-    reason (GhRetryable: rate limit, 5xx) is not saved, so the next collect tries it again; skip_unlisted: neither is
-    one whose jobs could not be listed for any reason."""
+    reason (GhRetryable: rate limit, 5xx) is not saved, so the next collect tries it again; `skip_unlisted(r)`: neither
+    is that run when its jobs could not be listed for any reason."""
     from concurrent.futures import ThreadPoolExecutor
     pool = ThreadPoolExecutor(max_workers=max(1, args.jobs))
 
@@ -1063,7 +1153,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
                     got += 1
             window[i] = None  # free the logs
             logs_got, failed = logs_got + got, failed + errors
-            if retry or (skip_unlisted and listed_err):
+            if retry or (listed_err and skip_unlisted(r)):
                 if retry:
                     done(r, got, errors, retry=True)
                 continue
@@ -1106,42 +1196,17 @@ def with_listing(fields, listed):
     return out
 
 
-def collect_all_runs(args):
-    """Every completed run of the window, green ones included (no logs) -> allruns.jsonl.
-    Listed 7 days at a time, less when a week reaches the runs API's limit (list_runs)."""
+def record_runs(args, runs):
+    """`runs` -> their rows of allruns.jsonl (ALLRUN_FIELDS), beside those already there."""
     rows = load_allruns(args)
-    slices = [(week, wf, event) for week in week_slices(args.since, args.until) for wf in args.workflows for event in args.events]
-    for week, wf, event in with_progress("list all runs, week and workflow", slices):
-        lines = list_runs(wf, event, "completed", week,
-                          "{run_id: .id, workflow: .path, event, branch: .head_branch, sha: .head_sha[0:10], created_at,"
-                          " conclusion, run_attempt, head_owner: .head_repository.owner.login} | tojson")
-        n = 0
-        for r in add_bases(args, [json.loads(x) for x in lines]):
-            if skip_run(args, r):
-                continue
-            r["branch"] = run_branch(r)
-            r["workflow"] = os.path.basename(r["workflow"] or wf)
-            rows[r["run_id"]] = {k: r.get(k) for k in ALLRUN_FIELDS}
-            if r.get("base"):
-                rows[r["run_id"]]["base"] = r["base"]
-            n += 1
-        progress(args, f"all-runs {week} {wf} {event}: {n} runs")
+    for r in runs:
+        rows[r["id"]] = {"run_id": r["id"], "workflow": os.path.basename(r["path"]), "event": r["event"], "branch": run_branch(r),
+                         "sha": r["head_sha"][:10], "created_at": r["created_at"], "conclusion": r["conclusion"],
+                         "run_attempt": r["run_attempt"], **({"base": r["base"]} if r.get("base") else {})}
     with open(p(args, "allruns.jsonl"), "w", encoding="utf-8") as f:
         for rid in sorted(rows):
             f.write(json.dumps(rows[rid], sort_keys=True) + "\n")
     print(f"all-runs: {len(rows)} runs in allruns.jsonl", file=sys.stderr)
-
-
-def failed_runs(args, wf, event, window):
-    """Failed runs of one workflow and event created in `window` (`since..until`), branch filters applied. Listed 7 days
-    at a time, less when a week reaches the runs API's limit (list_runs)."""
-    found = {}
-    for week in with_progress(f"list failed runs, {wf} {event}, weeks", week_slices(*window.split(".."))):
-        found.update((r["id"], r) for r in map(json.loads, list_runs(wf, event, "failure", week, "tojson")))
-    runs = list(found.values())
-    if args.branches:
-        runs = [r for r in runs if r["head_branch"] in args.branches]
-    return [r for r in add_bases(args, runs) if not skip_run(args, r)]
 
 
 # ---- GitLab (scan.json "gitlab"): the listing gives every pipeline with its failed jobs, so one collect reads the failed
@@ -1253,7 +1318,7 @@ def collect_gitlab(args):
 
 
 def collect_all_gitlab(args):
-    """collect_all_runs for a GitLab source. `run_attempt` 2: a green pipeline with a failed attempt of a test job."""
+    """record_runs for a GitLab source. `run_attempt` 2: a green pipeline with a failed attempt of a test job."""
     scan, rows = jload(p(args, "scan.json"), {}) or {}, load_allruns(args)
     for r in gitlab_runs(scan, args.since, args.until):
         rows[r["id"]] = {"run_id": r["id"], **{k: r[k] for k in ("workflow", "event", "branch", "sha", "created_at", "conclusion")},
@@ -1265,38 +1330,52 @@ def collect_all_gitlab(args):
     print(f"all-runs: {len(rows)} runs in allruns.jsonl", file=sys.stderr)
 
 
+def collect_parts(args):
+    """What this collect reads: `failed`, the failed runs; `all`, every run, for allruns.jsonl; `reruns`, the runs green after a
+    re-run, whose earlier attempts failed. `scan` asks for the three, the command line for one."""
+    return getattr(args, "parts", None) or ({"all"} if args.all_runs else {"reruns"} if args.reruns else {"failed"})
+
+
 def cmd_collect(args):
+    """One listing of the window (list_runs), then what collect_parts names: allruns.jsonl, and in cache/ the logs of the failed jobs of
+    the runs not read yet (neither in runs.jsonl nor in cache/runs/, which an interrupted collect leaves: parse adds them).
+    A run that passed only after a re-run gives the failed jobs of its earlier attempts; its runs.jsonl row keeps the
+    conclusion "success" = passed on re-run, same commit."""
+    parts = collect_parts(args)
     if on_gitlab():
-        if args.all_runs:
-            return collect_all_gitlab(args)
-        if args.reruns:
+        if "failed" in parts:
+            collect_gitlab(args)
+        if "all" in parts:
+            collect_all_gitlab(args)
+        if parts == {"reruns"}:
             print("collect --reruns: nothing to do on GitLab, `collect` reads the retried jobs too", file=sys.stderr)
-            return None
-        return collect_gitlab(args)
-    window = f"{args.since}..{args.until}"
-    ledger = load_ledger(args)
-    if args.all_runs:
-        return collect_all_runs(args)
-    if args.reruns:
-        return collect_reruns(args, window, ledger)
-    for wf in args.workflows:
-        for event in args.events:
-            runs = failed_runs(args, wf, event, window)
-            print(f"{wf} {event}: {len(runs)} failed runs in {window}", file=sys.stderr)
-            todo = [r for r in sorted(runs, key=lambda r: r["id"])
-                    if (args.force or r["id"] not in ledger)  # already processed (runs.jsonl)
-                    # fetched by an interrupted earlier collect; `parse` adds it to runs.jsonl
-                    and (args.refresh or not os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))]
-            listed = failed_jobs_graphql(todo)
-            if todo:
-                print(f"{wf} {event}: failed jobs of {len(listed)} of {len(todo)} runs listed over GraphQL", file=sys.stderr)
-            fetch_runs(args, todo, lambda r: [(wf, listed.get(r["id"]) if r["id"] in listed else
-                                               f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100",
-                                               r.get("run_attempt"))],
-                       lambda r, got, errors, retry=False: progress(
-                           args, f"{r['created_at'][:10]} {wf} {run_branch(r)} run {r['id']}: {got} logs, {errors} errors"
-                                 + (", retry later" if retry else "")),
-                       skip_unlisted=True)
+        return
+    ledger, listing = load_ledger(args), list_runs(args.workflows, args.events, args.since, args.until, args.jobs)
+    failed = lambda r: r["conclusion"] == "failure"
+    wanted = lambda r: "failed" in parts if failed(r) else "reruns" in parts and r["conclusion"] == "success" and r["run_attempt"] > 1
+    runs = [r for found in listing.values() for r in found.values() if "all" in parts or wanted(r)]
+    runs = [r for r in add_bases(args, runs) if not skip_run(args, r)]
+    if "all" in parts:
+        record_runs(args, runs)
+    runs = [r for r in runs if wanted(r) and (not args.branches or r["head_branch"] in args.branches)]
+    for wf, event in listing:
+        mine = [failed(r) for r in runs if r["id"] in listing[wf, event]]
+        print(f"{wf} {event}: {sum(mine)} failed runs, {len(mine) - sum(mine)} green after a re-run in {args.since}..{args.until}", file=sys.stderr)
+    todo = [r for r in sorted(runs, key=lambda r: r["id"]) if (args.force or r["id"] not in ledger)
+            and ((args.refresh if failed(r) else args.force) or not os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))]
+    listed = failed_jobs_graphql([r for r in todo if failed(r)], workers=args.jobs)
+    of = lambda r: f"repos/{REPO}/actions/runs/{r['id']}"
+
+    def job_lists(r):
+        if failed(r):
+            return [("latest attempt", listed[r["id"]] if r["id"] in listed else f"{of(r)}/jobs?filter=latest&per_page=100", r["run_attempt"])]
+        return [(f"attempt {a}", f"{of(r)}/attempts/{a}/jobs?per_page=100", a) for a in range(1, r["run_attempt"])]
+
+    def done(r, got, errors, retry=False):
+        what = f"run {r['id']}" if failed(r) else f"rerun {r['id']} (attempt {r['run_attempt']})"
+        progress(args, f"{r['created_at'][:10]} {os.path.basename(r['path'])} {run_branch(r)} {what}: "
+                       f"{got} logs, {errors} errors" + (", retry later" if retry else ""))
+    fetch_runs(args, todo, job_lists, done, skip_unlisted=failed)
 
 
 # ---------------------------------------------------------------- ingest (MCP dumps)
@@ -1944,6 +2023,19 @@ def parser_source_key(src):
     return h.hexdigest()
 
 
+def own_parser_key():
+    """parser_source_key of this script, kept in .cache/parser-key/ under the script's hash and the Python version."""
+    with open(os.path.abspath(__file__), encoding="utf-8") as f:
+        src = f.read()
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cache", "parser-key",
+                        hashlib.sha1((sys.version + src).encode()).hexdigest() + ".json")
+    key = jload(path)
+    if not key:
+        key = parser_source_key(src)
+        jdump(path, key)
+    return key
+
+
 def parse_cache_key(args, job_id, code_key):
     """sha1 of what job_records reads: `code_key` (parser_source_key + the scan.json parser block), the job meta and the
     cached log's bytes. The parse cache, cache/parse/<job>.json, is reused only under the same key."""
@@ -1958,6 +2050,20 @@ def parse_cache_key(args, job_id, code_key):
     return h.hexdigest()
 
 
+PARSE_POOL_MIN = 4  # logs to read under which one process does it: starting others costs more
+
+
+def parsed_logs(args, jobs):
+    """job_records of each job, in order: with PARSE_POOL_MIN logs or more, on every core. The processes are forked, so they
+    hold this directory's configuration, which is global."""
+    if len(jobs) < PARSE_POOL_MIN or "fork" not in multiprocessing.get_all_start_methods():
+        yield from (job_records(args, job) for job in jobs)
+        return
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(min(len(jobs), os.cpu_count() or 1), multiprocessing.get_context("fork")) as pool:
+        yield from pool.map(functools.partial(job_records, args), jobs)
+
+
 def cmd_parse(args):
     """--strict (also rebuild-check --from-cache): a cached full log is the only source of its job's records.
     Incremental: a job whose parse_cache_key is unchanged takes its records from cache/parse/ (git-ignored) instead of
@@ -1966,12 +2072,21 @@ def cmd_parse(args):
     strict = getattr(args, "strict", False)
     use_cache = getattr(args, "parse_cache", True)  # rebuild-check --from-cache: neither read nor write it
     reuse = use_cache and not getattr(args, "full", False)
-    with open(os.path.abspath(__file__), encoding="utf-8") as f:
-        code_key = hashlib.sha1((parser_source_key(f.read()) + json.dumps(CFG, sort_keys=True)).encode()).hexdigest()
+    code_key = ""
+    metas = sorted(glob.glob(p(args, "cache", "jobs", "*.json")))
+    if metas and use_cache:
+        code_key = hashlib.sha1((own_parser_key() + json.dumps(CFG, sort_keys=True)).encode()).hexdigest()
     out, cached_jobs, tails, reparsed, onto = [], set(), set(), 0, {}
     ledger = load_ledger(args)
-    for meta_path in with_progress("parse: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
-        job = jload(meta_path)
+    jobs = [jload(x) for x in metas]
+    keys = {job["id"]: parse_cache_key(args, job["id"], code_key) if use_cache else None for job in jobs}
+    hits = {}
+    for job in jobs if reuse else ():
+        hit = jload(p(args, "cache", "parse", f"{job['id']}.json"))
+        if hit and hit.get("key") == keys[job["id"]]:
+            hits[job["id"]] = hit
+    fresh = parsed_logs(args, [job for job in jobs if job["id"] not in hits])
+    for job in with_progress("parse: job logs", jobs):
         cached_jobs.add(job["id"])
         if job.get("truncated"):
             tails.add(job["id"])
@@ -1987,20 +2102,19 @@ def cmd_parse(args):
                 "event": run.get("event", "?"), "sha": run.get("sha", "?"),
                 "date": (run.get("created_at") or "")[:10]}
         base.update({k: run[k] for k in ("base", "project") if run.get(k)})
-        key = parse_cache_key(args, job["id"], code_key) if use_cache else None
-        hit = jload(p(args, "cache", "parse", f"{job['id']}.json")) if reuse else None
+        key, hit = keys[job["id"]], hits.get(job["id"])
         merged = base["event"] == "pull_request"  # the only runs whose log names the base commit they tested
-        if hit and hit.get("key") == key:
+        if hit:
             recs = hit["records"]
         else:
-            recs, hit = job_records(args, job), None
+            recs = next(fresh)
             reparsed += 1
         at = "" if not merged else hit["onto"] if hit and "onto" in hit else tested_base(args, job["id"], run.get("sha"))
         if use_cache and (not hit or merged and "onto" not in hit):
             jdump(p(args, "cache", "parse", f"{job['id']}.json"), {"key": key, "records": recs, **({"onto": at} if merged else {})})
         if at:
             onto.setdefault(job["run_id"], at)
-        out += [{**base, **f_} for f_ in recs]
+        out += [{**base, **{k: v for k, v in f_.items() if k != "raw"}} for f_ in recs]  # raw: the matched log line, not kept
     if use_cache:  # entries of jobs no longer in cache/jobs
         for path in glob.glob(p(args, "cache", "parse", "*.json")):
             if not os.path.basename(path)[:-5].isdigit() or int(os.path.basename(path)[:-5]) not in cached_jobs:
@@ -2008,36 +2122,37 @@ def cmd_parse(args):
     # records of jobs whose log is not in this cache (older scans, other agents) are kept, and so are the
     # attributed records of a cached job that now parses as UNATTRIBUTED only (a shorter, tail-only log);
     # strict keeps the latter only where the job's metadata says the cached log is a tail
-    old = load_failures(args)
-    resolve_cut_names(args, out, old)
-    if old:
-        new_kinds = {}
-        for r in out:
-            new_kinds.setdefault(r["job_id"], set()).add(r["kind"])
-        out += [r for r in old if r["job_id"] not in cached_jobs
-                or (new_kinds.get(r["job_id"]) == {"unattributed"} and r["kind"] != "unattributed"
-                    and (not strict or r["job_id"] in tails))]
-    # a job with attributed records (e.g. found later by `resolve`) drops its UNATTRIBUTED record
-    attributed = {r["job_id"] for r in out if r["kind"] != "unattributed"}
-    out = [r for r in out if r["kind"] != "unattributed" or r["job_id"] not in attributed]
-    listing = load_allruns(args)
-    sigs = {}  # a failure of many jobs is one record per job: 968,448 records for 5,225 messages in one directory
+    old = load_grouped(args)
+    if any(r["key"].endswith("…") for r in out):
+        resolve_cut_names(args, out, [{"job_id": job["job_id"], "key": fields["key"]} for fields, jobs_ in old for job in jobs_
+                                      if job["job_id"] in cached_jobs])
+    new_kinds = {}
     for r in out:
-        what = (r["kind"], r.get("excerpt", ""))
-        if what not in sigs:
-            sigs[what] = sig_of(*what)
-        r["sig"] = sigs[what]
-        r.pop("raw", None)  # the matched log line; dropped 2026-12-03 (unused, 8 of pr's 47 MB)
-        r.update(with_listing({k: r[k] for k in RUN_FIELDS if k in r}, listing.get(r["run_id"])))
-    out.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
-    write_ledger(args, out, strict, listing, onto)
-    write_failures(args, out)
+        new_kinds.setdefault(r["job_id"], set()).add(r["kind"])
+
+    def stays(job_id, kind):
+        return job_id not in cached_jobs or (new_kinds.get(job_id) == {"unattributed"} and kind != "unattributed"
+                                             and (not strict or job_id in tails))
+    failures = [(fields, [job for job in jobs_ if stays(job["job_id"], fields["kind"])]) for fields, jobs_ in old] + grouped(out)
+    # a job with attributed records (e.g. found later by `resolve`) drops its UNATTRIBUTED record
+    attributed = {job["job_id"] for fields, jobs_ in failures if fields["kind"] != "unattributed" for job in jobs_}
+    failures = [(fields, jobs_ if fields["kind"] != "unattributed" else [job for job in jobs_ if job["job_id"] not in attributed])
+                for fields, jobs_ in failures]
+    listing = load_allruns(args)
+    for fields, _ in failures:
+        fields["sig"] = sig_of(fields["kind"], fields.get("excerpt", ""))
+    for job in {id(job): job for _, jobs_ in failures for job in jobs_}.values():
+        job.update(with_listing({k: job[k] for k in RUN_FIELDS if k in job}, listing.get(job["run_id"])))
+    failures = in_order(failures)
+    write_ledger(args, failures, strict, listing, onto)
+    write_failures(args, failures)
+    total = sum(len(jobs_) for _, jobs_ in failures)
     args.reparsed = reparsed
-    print(f"{len(out)} failure records ({len(cached_jobs)} jobs in cache, {reparsed} parsed, "
+    print(f"{total} failure records ({len(cached_jobs)} jobs in cache, {reparsed} parsed, "
           f"{len(cached_jobs) - reparsed} from cache/parse)", file=sys.stderr)
 
 
-def write_ledger(args, recs, strict=False, listing=None, onto=None):
+def write_ledger(args, failures, strict=False, listing=None, onto=None):
     """runs.jsonl: one line per processed run (a run with at least one parsed job log). strict: rows and job ids
     come from the cache and the records only; the previous file still fills the fields of a run that is not cached.
     `listing` (allruns.jsonl rows by run id) completes each row's run fields (with_listing), as parse does its records.
@@ -2048,13 +2163,15 @@ def write_ledger(args, recs, strict=False, listing=None, onto=None):
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
         runs.setdefault(job["run_id"], {"failed": set(), "parsed": set(), "unattributed": set()})["failed"].add(job["id"])
-    for r in recs:
-        e = runs.setdefault(r["run_id"], {"failed": set(), "parsed": set(), "unattributed": set()})
-        e["failed"].add(r["job_id"])
-        e["unattributed" if r["kind"] == "unattributed" else "parsed"].add(r["job_id"])
-    first = {}
-    for r in recs:
-        first.setdefault(r["run_id"], r)
+    first, seen = {}, {}
+    for fields, jobs in failures:
+        seen.update((job["job_id"], (job["run_id"], fields["kind"] == "unattributed")) for job in jobs)
+        for job in jobs:
+            first.setdefault(job["run_id"], job)
+    for jid, (rid, unattributed) in seen.items():
+        e = runs.setdefault(rid, {"failed": set(), "parsed": set(), "unattributed": set()})
+        e["failed"].add(jid)
+        e["unattributed" if unattributed else "parsed"].add(jid)
     rows = []
     for rid in sorted(set(runs) | (set() if strict else set(ledger))):
         old = ledger.get(rid, {})
@@ -2097,20 +2214,23 @@ def entry_id(r):
     return f"{r['key']}#{r.get('sig') or sig_of(r['kind'], r.get('excerpt', ''))}"
 
 
-def broken_runs(recs, limit, maintained, passed=()):
+def broken_runs(failures, limit, maintained, passed=()):
     """{run_id: distinct entries} of the runs broken as a whole (scan.json broken_run_max_entries; 0 = off): more than
     `limit` distinct entries (key#sig, every kind) failed in the run, and its own branch (own_head) does not match
     `maintained`, a compiled regex: a break on a maintained branch stays in the backlog. Nor a run whose failed jobs all
     passed on a re-run (`passed`: passed_ids()): the same commit went green, so the branch did not break the suite.
-    classify leaves the records of these runs out of the backlog; failures.jsonl keeps them."""
+    classify leaves the failures of these runs out of the backlog; failures.jsonl keeps them."""
     if not limit:
         return {}
     ids, branch, failed = {}, {}, set()
-    for r in recs:
-        ids.setdefault(r["run_id"], set()).add(entry_id(r))
-        branch[r["run_id"]] = r.get("branch") or ""
-        if not passed_on_rerun(r, passed):
-            failed.add(r["run_id"])
+    for fields, jobs in failures:
+        eid = entry_id(fields)
+        for job in jobs:
+            ids.setdefault(job["run_id"], set()).add(eid)
+    for job in {id(job): job for _, jobs in failures for job in jobs}.values():
+        branch[job["run_id"]] = job.get("branch") or ""
+        if not passed_on_rerun(job, passed):
+            failed.add(job["run_id"])
     return {rid: len(s) for rid, s in sorted(ids.items())
             if len(s) > limit and rid in failed and not maintained.search(own_head(branch[rid]) or "")}
 
@@ -2131,33 +2251,37 @@ def between_greens(ledger, allruns):
 MASS_ALERT_MIN = 20  # distinct test methods of one job with one signature: a mass failure that mass_alerts looks at
 
 
-def mass_alerts(recs, ledger, allruns, maintained):
+def mass_alerts(failures, ledger, allruns, maintained):
     """[{sig, message, tests, runs, jobs, branches, first_seen, last_seen, why}] of the mass failures that may be flaky: one
     problem (one signature) fails MASS_ALERT_MIN test methods or more (data sets folded) of a job, so the rules above call
     each of its entries real, yet
       - `rerun`: such a job passed on a re-run of the same commit; or
       - `between`: every run where it happened is on a maintained branch (`maintained`, a compiled regex) and stands between
         two green runs of its workflow and branch. On another branch, the next commit mended what the last one broke.
-    A question for the triage, never a verdict: a dependency released in between turns a run green too. `recs`: every test
-    record, those of runs left out as broken included, without what known_breakages explains."""
+    A question for the triage, never a verdict: a dependency released in between turns a run green too. `failures`: every one
+    of the tests, those of runs left out as broken included, without what known_breakages explains."""
     passed, methods, by_sig = passed_ids(ledger, allruns), {}, {}
-    for r in recs:
-        if r["kind"] == "test":
-            methods.setdefault((entry_id(r).rsplit("#", 1)[1], r["job_id"]), set()).add(method_of(r["key"]))
+    tests = [(entry_id(fields).rsplit("#", 1)[1], fields, jobs) for fields, jobs in failures if fields["kind"] == "test"]
+    for sig, fields, jobs in tests:
+        method = method_of(fields["key"])
+        for job in jobs:
+            methods.setdefault((sig, job["job_id"]), set()).add(method)
     mass = {k for k, v in methods.items() if len(v) >= MASS_ALERT_MIN}
     if not mass:
         return []
-    for r in recs:
-        sig = entry_id(r).rsplit("#", 1)[1]
-        if r["kind"] == "test" and (sig, r["job_id"]) in mass:
-            by_sig.setdefault(sig, []).append(r)
+    for sig, fields, jobs in tests:
+        by_sig.setdefault(sig, []).extend((fields, job) for job in jobs if (sig, job["job_id"]) in mass)
     beside, out = between_greens(ledger, allruns), []
-    for sig, rs in by_sig.items():
+    for sig, found in by_sig.items():
+        if not found:
+            continue
+        rs = [job for _, job in found]
+        message = min(found, key=lambda x: (x[0]["key"], x[1]["run_id"], x[1]["job_id"]))[0]["excerpt"]
         why = ["rerun"] * any(passed_on_rerun(r, passed) for r in rs) + ["between"] * all(
             r["run_id"] in beside and maintained.search(own_head(r.get("branch") or "") or "") for r in rs)
         if why:
             days = sorted(r["date"][:10] for r in rs)
-            out.append({"sig": sig, "message": rs[0]["excerpt"], "tests": max(len(methods[sig, r["job_id"]]) for r in rs),
+            out.append({"sig": sig, "message": message, "tests": max(len(methods[sig, r["job_id"]]) for r in rs),
                         "runs": sorted({r["run_id"] for r in rs}), "jobs": sorted({r["job_id"] for r in rs}),
                         "branches": sorted({r.get("branch") or "" for r in rs}), "first_seen": days[0], "last_seen": days[-1], "why": why})
     return sorted(out, key=lambda a: (a["last_seen"], a["sig"]), reverse=True)
@@ -2800,20 +2924,19 @@ class RunContext:
               the upmerge and recurrence rules; the series order keeps created_at.
     `neutral`: runs that tell nothing about a key (broken_runs): never a pass that breaks a series."""
 
-    def __init__(self, args, recs, scan, neutral=()):
+    def __init__(self, failures, neutral, ledger, allruns):
         import datetime as dt
         self.min_runs = CFG.get("series_min_runs") or 3
         self.neutral = set(neutral)
-        ledger = load_ledger(args)
-        allruns = load_allruns(args)
         self.passed = passed_ids(ledger, allruns)
         self.green_after_rerun = {rid for rid, r in ledger.items() if r.get("conclusion") == "success"} if on_gitlab() else self.passed
         self.passed_variants = {(r.get("sha"), r.get("workflow")) for rid, r in allruns.items()
                                 if r.get("conclusion") == "success" and rid not in ledger} if on_gitlab() else set()
         self.unsure_jobs = {}  # run_id -> job names stopped by a non-test failure (fatal, timeout, unattributed...)
-        for r in recs:
-            if r["kind"] not in ("test", "notice"):  # a notice does not stop the job's tests
-                self.unsure_jobs.setdefault(r["run_id"], set()).add(r["job"])
+        for fields, jobs in failures:
+            if fields["kind"] not in ("test", "notice"):  # a notice does not stop the job's tests
+                for job in jobs:
+                    self.unsure_jobs.setdefault(job["run_id"], set()).add(job["job"])
         # committed dates only (never cache/): allruns.jsonl created_at, else the runs.jsonl date
         self.created = {}
         for rid, r in allruns.items():
@@ -2840,12 +2963,13 @@ class RunContext:
         self.missing = {}  # (workflow, branch) with no allruns.jsonl row -> its occurrences
         # commit-wide breakage: (job_id, sig) -> distinct test methods (data sets folded) and test classes
         meth, klass = {}, {}
-        for r in recs:
-            if r["kind"] in ("unattributed", "infra"):
+        for fields, jobs in failures:
+            if fields["kind"] in ("unattributed", "infra"):
                 continue
-            jk = (r["job_id"], r.get("sig") or sig_of(r["kind"], r.get("excerpt", "")))
-            meth.setdefault(jk, set()).add(method_of(r["key"]))
-            klass.setdefault(jk, set()).add(class_of(r["key"]))
+            sig, method, class_ = entry_id(fields).rsplit("#", 1)[1], method_of(fields["key"]), class_of(fields["key"])
+            for job in jobs:
+                meth.setdefault((job["job_id"], sig), set()).add(method)
+                klass.setdefault((job["job_id"], sig), set()).add(class_)
         self.mass = {jk: (len(meth[jk]), len(klass[jk])) for jk in meth}
 
     def ok_prefix(self, pair, job):
@@ -2926,8 +3050,8 @@ def save_manual(args, backlog):
     jdump(p(args, "manual.json"), manual)
 
 
-def known_breakages(recs, scan, passed):
-    """The records with the ones scan.json `known_breakages` explains given its key: [{"message": regex, "job": regex,
+def known_breakages(failures, scan, passed):
+    """(failures, {key of a rule: ids of the entries it covers whole}): the failures (`covers`: key and signature it had) with the ones scan.json `known_breakages` explains given its key: [{"message": regex, "job": regex,
     "branch": regex of the whole target branch (the run's own when it has none), "label"}]. With a `message`: a failed test
     whose excerpt matches it, so that an environment that fails a thousand tests gives one entry; `job` and `branch` are
     optional. Without: a job that names no test, both required. `"kind"`: "breakage" (the default, class real: fails every
@@ -2943,67 +3067,64 @@ def known_breakages(recs, scan, passed):
     if not all(re.fullmatch(r"\d{4}-\d\d-\d\d", d) for d in days):
         raise SystemExit(f"scan.json known_breakages: since and until are days, YYYY-MM-DD: {', '.join(days)}")
 
-    def explains(b, r):
-        if ("since" in b or "until" in b) and not b.get("since", "") <= (r.get("date") or "")[:10] <= b.get("until", "9"):
+    def explains(b, fields, job):
+        if ("since" in b or "until" in b) and not b.get("since", "") <= (job.get("date") or "")[:10] <= b.get("until", "9"):
             return False
-        if b.get("message"):
-            if r["kind"] != "test" or not re.search(b["message"], r.get("excerpt") or ""):
-                return False
-        elif r["kind"] != "unattributed":
-            return False
-        job, branch = (b.get("job", ""), b.get("branch", ".*")) if b.get("message") else (b["job"], b["branch"])
-        return bool(re.search(job, r["job"]) and re.fullmatch(branch, r.get("base") or r.get("branch") or "")
-                    and (b.get("kind") == "infra" or not passed_on_rerun(r, passed)))
-    out = []
-    for r in recs:
-        hit = next((b for b in rules if explains(b, r)), None)
-        kind = hit.get("kind", "breakage") if hit else ""
-        out.append({**r, "key": f"{kinds[kind]} {hit['label']}", "kind": kind, "sig": sig_of(kind, "")} if hit else r)
-    return out
-
-
-def covered_decisions(before, after, manual):
-    """{key of a known breakage: ids it covers that have a decision in manual.json}: rulings and causes that no entry shows any
-    more. `before`, `after`: the records without and with known_breakages, in the same order."""
-    left, hidden = {entry_id(r) for r in after}, {}
-    for r, k in zip(before, after):
-        i = entry_id(r)
-        if k["kind"] in ("breakage", "infra") and k["key"] != r["key"] and i not in left and has_decision(manual.get(i, {})):
-            hidden.setdefault(k["key"], set()).add(i)
-    return hidden
+        where, branch = (b.get("job", ""), b.get("branch", ".*")) if b.get("message") else (b["job"], b["branch"])
+        return bool(re.search(where, job["job"]) and re.fullmatch(branch, job.get("base") or job.get("branch") or "")
+                    and (b.get("kind") == "infra" or not passed_on_rerun(job, passed)))
+    out, covered = [], {}
+    for fields, jobs in failures:
+        near = [b for b in rules if (fields["kind"] == "test" and re.search(b["message"], fields.get("excerpt") or "") if b.get("message")
+                                     else fields["kind"] == "unattributed")]
+        by_rule = {}
+        for job in jobs:
+            by_rule.setdefault(next((n for n, b in enumerate(near) if explains(b, fields, job)), None), []).append(job)
+        for n, some in by_rule.items():
+            if n is None:
+                out.append((fields, some))
+                continue
+            kind = near[n].get("kind", "breakage")
+            key = f"{kinds[kind]} {near[n]['label']}"
+            out.append(({**fields, "key": key, "kind": kind, "sig": sig_of(kind, ""), "covers": [fields["key"], fields.get("sig") or ""]}, some))
+            covered.setdefault(key, set()).add(entry_id(fields))
+    left = {entry_id(fields) for fields, _ in out}
+    return out, {key: ids - left for key, ids in covered.items()}
 
 
 def cmd_classify(args):
     """failures.jsonl + manual.json -> out/backlog.json (+ manual.json: regressed status). No previous backlog is read."""
-    recs = load_failures(args)
+    failures = load_grouped(args)
     manual = jload(p(args, "manual.json"), {}) or {}
     git = Git(args.repo) if getattr(args, "repo", None) else None
     scan = jload(p(args, "scan.json"), {}) or {}
-    passed = passed_ids(load_ledger(args), load_allruns(args))
+    ledger, allruns = load_ledger(args), load_allruns(args)
+    passed = passed_ids(ledger, allruns)
     hidden = {}
     if scan.get("known_breakages"):
-        parsed, recs = recs, known_breakages(recs, scan, passed)
-        hidden = covered_decisions(parsed, recs, manual)
+        failures, covered = known_breakages(failures, scan, passed)
+        hidden = {key: ruled for key, ids in covered.items() if (ruled := {i for i in ids if has_decision(manual.get(i, {}))})}
         for key, ids in sorted(hidden.items()):
             print(f"warning: the known breakage `{key}` covers {len(ids)} entries that have a decision (kept in manual.json, "
                   f"shown nowhere): {', '.join(sorted(ids)[:3])}", file=sys.stderr)
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     limit = int(scan.get("broken_run_max_entries", BROKEN_RUN_MAX_ENTRIES) or 0)
-    broken = broken_runs(recs, limit, maintained, passed)
+    broken = broken_runs(failures, limit, maintained, passed)
     groups, left_out, n_left = {}, set(), 0
     infra = {f"INFRA {b['label']}" for b in scan.get("known_breakages") or [] if b.get("kind") == "infra"}
-    for r in recs:
+    for fields, jobs in failures:
         # of a run left out, what does not come from its breakage stays: a job that passed on its own retry (GitLab), and
         # the environment's failures that a rule names
-        if r["run_id"] in broken and not passed_on_rerun(r, passed) and r["key"] not in infra:
-            left_out.add(entry_id(r))
-            n_left += 1
-        else:
-            groups.setdefault(entry_id(r), []).append(r)
+        kept = jobs if fields["key"] in infra else [job for job in jobs if job["run_id"] not in broken or passed_on_rerun(job, passed)]
+        if kept:
+            groups.setdefault(entry_id(fields), []).append((fields, kept))
+        if len(kept) < len(jobs):
+            left_out.add(entry_id(fields))
+            n_left += len(jobs) - len(kept)
     left_out -= set(groups)  # entries that failed in broken runs only
-    ctx = RunContext(args, recs, scan, neutral=broken)
-    listed = {rid: r.get("created_at") or "" for rid, r in load_allruns(args).items()}  # not ctx.created: no cache/
-    onto = {rid: r["onto"] for rid, r in load_ledger(args).items() if r.get("onto")}
+    ctx = RunContext(failures, broken, ledger, allruns)
+    listed = {rid: r.get("created_at") or "" for rid, r in allruns.items()}  # not ctx.created: no cache/
+    onto = {rid: r["onto"] for rid, r in ledger.items() if r.get("onto")}
     unsure, no_commit = set(), 0
     if git and git.shallow:
         print(f"warning: {args.repo} is a shallow clone: a failure is never cleared of being a regression, and rule T is off "
@@ -3013,19 +3134,20 @@ def cmd_classify(args):
     patterns = SUGGEST_REAL_PATTERNS + [tuple(x) for x in scan.get("suggest_real_patterns") or []]
     backlog = {}
     for eid in with_progress("classify: entries", sorted(groups)):
-        occ = groups[eid]
         m = manual.get(eid, {})
         merged = {}
-        for o in occ:
-            merged[(o["run_id"], o["job_id"])] = {k: o[k] for k in
-                ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt", "base", "project") if k in o}
+        first = sorted(groups[eid], key=lambda x: (x[0].get("covers", []), x[1][0]["run_id"], x[1][0]["job_id"]))
+        for fields, jobs in groups[eid]:
+            for job in jobs:
+                merged[(job["run_id"], job["job_id"])] = {**{k: job[k] for k in JOB_FIELDS + RUN_FIELDS if k in job},
+                                                          **({"excerpt": fields["excerpt"]} if "excerpt" in fields else {})}
         occurrences = [merged[k] for k in sorted(merged)]
-        kind = occ[0]["kind"]
+        kind = first[0][0]["kind"]
         key, sg = eid.rsplit("#", 1)
         cls, why = classify(key, kind, ctx.annotate(occurrences, sg), CFG.get("pr_commit_identity", "sha"), CFG, m)
         entry = {
             "id": eid, "key": key, "sig": sg, "kind": kind,
-            "component": next((o["component"] for o in occ if o.get("component")), None),
+            "component": next((fields["component"] for fields, _ in first if fields.get("component")), None),
             "classification": cls, "reason": why,
             "occurrences": occurrences,
             "links": m.get("links", []),
@@ -3059,15 +3181,14 @@ def cmd_classify(args):
     if not keep:
         save_manual(args, backlog)
     jdump(outp(args, "backlog.json"), backlog)
-    ledger, listed_runs = load_ledger(args), load_allruns(args)
-    series = red_series(backlog, ledger, listed_runs, maintained, tuple(scan.get("out_of_scope_branches", [])))
-    jdump(outp(args, "alerts.json"), mass_alerts(recs, ledger, listed_runs, maintained)
-          + step_alerts(backlog, ledger, listed_runs) + red_leads(backlog, series, scan.get("until") or ""))
+    series = red_series(backlog, ledger, allruns, maintained, tuple(scan.get("out_of_scope_branches", [])))
+    jdump(outp(args, "alerts.json"), mass_alerts(failures, ledger, allruns, maintained)
+          + step_alerts(backlog, ledger, allruns) + red_leads(backlog, series, scan.get("until") or ""))
     runs = {}
-    for r in recs:
-        if r["run_id"] in broken:
-            runs.setdefault(r["run_id"], {"run_id": r["run_id"], "branch": r.get("branch") or "", "event": r.get("event") or "",
-                                          "date": r.get("date") or "", "entries": broken[r["run_id"]]})
+    for job in (job for _, jobs in failures for job in jobs):
+        if job["run_id"] in broken and job["run_id"] not in runs:
+            runs[job["run_id"]] = {"run_id": job["run_id"], "branch": job.get("branch") or "", "event": job.get("event") or "",
+                                   "date": job.get("date") or "", "entries": broken[job["run_id"]]}
     jdump(outp(args, "broken_runs.json"), {"limit": limit, "entries_left_out": len(left_out),
                                            "records_left_out": n_left,
                                            "runs": [runs[rid] for rid in sorted(runs)]})
@@ -3133,17 +3254,18 @@ def search_terms(entry):
     return []  # UNATTRIBUTED: nothing to search until the full log is fetched
 
 
+SEARCH_RESERVE = 12  # search calls left in the minute under which `link` spaces its own: other scans search with the same token
 SEARCH_FLOOR = 2.1  # seconds between two search calls: the authenticated search API allows 30 per minute
 
 
 class Pacer:
     """Spaces the `search/issues` calls from GitHub's answer to the previous one (`x-ratelimit-remaining` and
-    `x-ratelimit-reset`): the time left in the rate-limit window spread over the calls left, never less than `floor`
-    seconds; no call left = wait for the reset. The quota is per user, so another process searching with the same token
+    `x-ratelimit-reset`): no wait while more than SEARCH_RESERVE calls are left, then the time left in the rate-limit window
+    spread over them, never less than `floor` seconds (a `floor` given, `--sleep`, holds at all times); no call left = wait for the reset. The quota is per user, so another process searching with the same token
     slows this one down instead of making it hit the limit. `clock` and `sleep` are replaced by the selftest."""
 
-    def __init__(self, floor=SEARCH_FLOOR, clock=time.time, sleep=time.sleep):
-        self.floor, self.clock, self.sleep = floor, clock, sleep
+    def __init__(self, floor=None, clock=time.time, sleep=time.sleep):
+        self.floor, self.free, self.clock, self.sleep = SEARCH_FLOOR if floor is None else floor, floor is None, clock, sleep
         self.next_at, self.slept = 0.0, 0.0
 
     def wait(self):
@@ -3160,7 +3282,7 @@ class Pacer:
             remaining = None
         if remaining is not None:
             left = max(0.0, reset - now)
-            gap = max(gap, left + 1 if remaining <= 0 else left / remaining)
+            gap = (0 if self.free else gap) if remaining > SEARCH_RESERVE else max(gap, left + 1 if remaining <= 0 else left / remaining)
         self.next_at = now + gap
 
 
@@ -3281,7 +3403,7 @@ def cmd_link(args):
         todo.append(k)
     issues = tracker_issues(args, scan["tracker"], args.refresh) if on_gitlab() and todo and not args.dry_run else []
     dirs = search_cache_dirs(args)
-    pacer = Pacer(SEARCH_FLOOR if args.sleep is None else args.sleep)
+    pacer = Pacer(args.sleep)
     today = time.strftime("%Y-%m-%d", time.gmtime())
     calls, hits, planned, fresh = 0, 0, set(), set()  # fresh: terms searched by this run (--refresh: once each)
     print(f"link: {len(todo)} entries to search, {skipped} skipped (no candidate file: candidate_min_branches; "
@@ -3690,11 +3812,12 @@ def cmd_resolve(args):
                 os.remove(dest)  # a full log is kept gzipped in cache/logs (save_job, below)
         return row, text, tail, reused
 
-    rows, nreused = [kept[jid] for jid in todo if jid in kept], 0
+    rows, nreused, stored = [kept[jid] for jid in todo if jid in kept], 0, 0
     for row, text, tail, reused in with_progress_of(
             "resolve: jobs", len(asked), ordered_map(attempt, asked, args.parallel)):  # written in job order, as sequential
         nreused += reused
         if text is not None and not reused:  # longest log wins; `all` re-attributes
+            stored += 1
             save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text,
                      full=True)
         if row["source"] == "none":
@@ -3716,6 +3839,7 @@ def cmd_resolve(args):
         by[r["source"]] = by.get(r["source"], 0) + 1
     print(f"resolve: {len(rows)} jobs {dict(sorted(by.items()))}, {len(rows) - len(asked)} settled before, {nreused} full logs reused from the cache "
           f"(--refetch downloads them); wrote RESOLVE.md (run `all` next)", file=sys.stderr)
+    return stored  # logs the next parse has to read
 
 
 ACCEPT_ALONE = ("status", "override", "notes", "append_notes", "board", "fixed_by", "merged_at", "fix_commit", "all_sigs",
@@ -6162,24 +6286,14 @@ def set_scan_value(path, key, value):
         f.write(new)
 
 
-def missing_failed_runs(args, window):
-    """Failed runs created in `window` that neither runs.jsonl nor cache/runs/ holds: what the last collect missed."""
-    ledger, n = load_ledger(args), 0
-    for wf in args.workflows:
-        for event in args.events:
-            n += sum(1 for r in failed_runs(args, wf, event, window)
-                     if r["id"] not in ledger and not os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))
-    return n
-
-
 SCAN_MARK = "scan start "  # cache/collect-progress.log: scan-report counts the fetch errors after the last one
 
 
 def cmd_scan(args):
-    """The scan recipe, in order: collect (failed runs), collect --all-runs and --reruns over an overlap window before the
-    previous scan.json `until` (a re-run keeps its run's creation date), all, resolve --full-logs (after `all`, so the
-    unattributed jobs of the new runs are in failures.jsonl), all, link --quick, all. Only `until` and `scanned_at` (and `since` on a
-    first scan) are written into scan.json, the file's layout kept."""
+    """The scan recipe, each step once: collect (failed runs, every run, re-runs) from `--overlap` days before the previous scan.json
+    `until`, since a run can end late and a re-run keeps its run's creation date; parse; resolve --full-logs, for the jobs parse
+    could not attribute, then parse for the logs it stored; classify; link --quick; report; candidates. Only `until` and
+    `scanned_at` (and `since` on a first scan) are written into scan.json, the file's layout kept."""
     import datetime as dt
     scan_path = p(args, "scan.json")
     scan = jload(scan_path, {}) or {}
@@ -6193,30 +6307,20 @@ def cmd_scan(args):
         archived_members(archive_path(args, args.archive_month, args.archive_dir))
     if args.until < prev:
         sys.exit(f"scan: --until {args.until} is before the start {prev}")
-    overlap = str(dt.date.fromisoformat(prev) - dt.timedelta(days=args.overlap)) if scan.get("until") else prev
+    start = str(dt.date.fromisoformat(prev) - dt.timedelta(days=args.overlap)) if scan.get("until") else prev
     if scan.get("since"):
-        overlap = max(overlap, scan["since"])
+        start = min(max(start, scan["since"]), prev)
     base = {**vars(args), "branches": [], "refresh": False, "force": False, "all_runs": False, "reruns": False,
             "workflows": scan.get("workflows") or WORKFLOWS, "events": scan.get("events") or ["push"]}
-    if on_gitlab():  # one listing tells every new or changed pipeline: the overlap is always read
-        base["skip_branches"] = scan.get("out_of_scope_branches") or []
-    before = str(dt.date.fromisoformat(prev) - dt.timedelta(days=1))
-    missing = (missing_failed_runs(argparse.Namespace(**base), f"{overlap}..{before}")
-               if overlap <= before and not on_gitlab() else 0)
-    start = overlap if missing or on_gitlab() else prev
     if on_gitlab():
-        print(f"scan: pipelines created from {overlap} to {args.until}, the new ones and those a retry changed", file=sys.stderr)
-    else:
-        print(f"scan: {missing} failed runs of {overlap}..{before} in neither runs.jsonl nor cache/runs/; failed runs from "
-          f"{start}, all-runs and re-runs from {overlap}, to {args.until}", file=sys.stderr)
-    progress(args, f"{SCAN_MARK}{start}..{args.until}, overlap from {overlap}")
-    steps = [("collect", cmd_collect, {"since": start, "until": args.until}),
-             ("collect --all-runs", cmd_collect, {"since": overlap, "until": args.until, "all_runs": True}),
-             ("collect --reruns", cmd_collect, {"since": overlap, "until": args.until, "reruns": True})]
-    for label, fn, extra in steps[:2] if on_gitlab() else steps:
-        print(f"scan: {label} {extra['since']}..{extra['until']}", file=sys.stderr)
+        base["skip_branches"] = scan.get("out_of_scope_branches") or []
+
+    def step(label, fn, **options):
+        print(f"scan: {label}", file=sys.stderr)
         with RunStep(f"scan: {label}"):
-            fn(argparse.Namespace(**{**base, **extra}))
+            return fn(argparse.Namespace(**options))
+    progress(args, f"{SCAN_MARK}{start}..{args.until}")
+    step(f"collect {start}..{args.until}", cmd_collect, **{**base, "since": start, "until": args.until, "parts": {"failed", "all", "reruns"}})
     if not scan.get("since"):
         set_scan_value(scan_path, "since", start)
     set_scan_value(scan_path, "until", max(args.until, scan.get("until") or ""))
@@ -6226,15 +6330,16 @@ def cmd_scan(args):
                "parallel": args.jobs, "keep_rows": True}
     link = {**plain, "classes": list(LINK_CLASSES), "refresh": False, "quick": True, "match": None, "sleep": None,
             "all_entries": False, "dry_run": False}
-    after = (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
-             ("link --quick", cmd_link, link), ("all", cmd_all, plain))
-    for label, fn, ns in after[2:] if on_gitlab() else after:
-        print(f"scan: {label}", file=sys.stderr)
-        with RunStep(f"scan: {label}"):
-            fn(argparse.Namespace(**ns))
+
+    step("parse", cmd_parse, **plain)
+    if step("resolve --full-logs", cmd_resolve, **resolve):
+        step("parse the logs it stored", cmd_parse, **plain)
+    step("classify", cmd_classify, **plain)
+    step("link --quick", cmd_link, **link)
+    step("report", cmd_report, **plain)
+    step("candidates", cmd_candidates, **plain)
     if args.extract:
-        print("scan: extract", file=sys.stderr)
-        cmd_extract(argparse.Namespace(**{**plain, "refresh": False}))
+        step("extract", cmd_extract, **{**plain, "refresh": False})
     if args.archive_month:
         archive_logs(args, args.archive_month, args.archive_dir)
 
@@ -6359,7 +6464,7 @@ def cmd_next(args):
 
 # ---------------------------------------------------------------- scan-all
 SCAN_ALL_EVERY = 30  # seconds between two status blocks
-SCAN_ALL_MAX = 6  # scans at a time: each one parses on its own core
+SCAN_ALL_MAX = 6  # scans at a time: the largest classifies hold a gigabyte each
 
 
 def main_checkout(top):
@@ -6441,6 +6546,32 @@ def last_line(path):
         return ""
 
 
+def self_cmd(*argv):
+    """The command line of this script with `argv`, imported as a module: Python keeps its compiled form, where running the
+    file compiles its 12,000 lines again (0.8 s) each time."""
+    code = "import sys; sys.path.insert(0, sys.argv.pop(1)); import flaky_scan; sys.exit(flaky_scan.main())"
+    return [sys.executable, "-c", code, os.path.dirname(os.path.abspath(__file__)), *argv]
+
+
+def in_lanes(lanes, parallel, one, every=None, tick=None):
+    """one(directory) for each directory of each lane (scan_lanes), `parallel` lanes at a time; one that returns False stops its lane,
+    whose next directories read its decisions. Returns the directories not reached. `tick(lanes left)` every `every` seconds."""
+    from concurrent.futures import ThreadPoolExecutor, wait
+
+    def lane(dirs):
+        for n, d in enumerate(dirs):
+            if one(d) is False:
+                return dirs[n + 1:]
+        return []
+    with ThreadPoolExecutor(parallel) as pool:
+        left = done = [pool.submit(lane, dirs) for dirs in lanes]
+        while left:
+            left = wait(left, timeout=every).not_done
+            if left and tick:
+                tick(len(left))
+    return [d for x in done for d in x.result()]
+
+
 def cmd_scan_all(args, here=None, run=None):
     """`scan --extract`, then `scan-report`, of every state directory but those on hold (`"nightly": false` ones included),
     --parallel repositories at a time. Commits nothing: the triage comes first.
@@ -6457,7 +6588,7 @@ def cmd_scan_all(args, here=None, run=None):
     def run_(d, name, *cmd):
         with open(os.path.join(args.out, f"{name}.{cmd[0]}.log"), "w", encoding="utf-8") as err, \
              open(os.path.join(args.out, f"{name}.{cmd[0]}.out"), "w", encoding="utf-8") as out:
-            return subprocess.run([sys.executable, os.path.abspath(__file__), "--dir", d, *cmd], stdout=out, stderr=err).returncode
+            return subprocess.run(self_cmd("--dir", d, *cmd), stdout=out, stderr=err).returncode
     todo, held, first, known = {}, [], [], set()
     for d in tracked_state_dirs(here):
         scan, name = jload(os.path.join(d, "scan.json"), {}) or {}, os.path.basename(d)
@@ -6531,31 +6662,28 @@ def cmd_scan_all(args, here=None, run=None):
             print(f"done {line}", flush=True)
         return True
 
-    def lane(dirs):
+    def guarded(d):
+        name = os.path.basename(d)
         try:
-            for d in dirs:
-                try:
-                    if not one(d):  # the next one of the lane reads the decisions of this one
-                        skipped = [os.path.basename(x) for x in dirs[dirs.index(d) + 1:]]
-                        with lock:
-                            bad.extend(skipped)
-                        break
-                finally:
-                    now.pop(os.path.basename(d), None)
+            return one(d)
         except Exception as e:
             with lock:
-                bad.append(os.path.basename(d))
-                print(f"FAILED {os.path.basename(d)}: {type(e).__name__}: {e}", flush=True)
+                bad.append(name)
+                print(f"FAILED {name}: {type(e).__name__}: {e}", flush=True)
+            return False
+        finally:
+            now.pop(name, None)
+
+    def status(left):
+        if args.quiet:
+            return
+        with lock:
+            print(f"-- {(time.time() - t0) / 60:.0f} min, {len(lanes) - left} of {len(lanes)} repositories done", flush=True)
+            for n, step in sorted(now.items()):
+                print(f"   {n}, {step}: {last_line(os.path.join(args.out, f'{n}.{step}.log'))}", flush=True)
     with cf.ThreadPoolExecutor(args.parallel) as pool:
         list(pool.map(fetch, sorted({todo[d][0].lower() for l in lanes for d in l} & set(clones))))
-        left = {pool.submit(lane, l) for l in lanes}
-        while left:
-            _, left = cf.wait(left, timeout=SCAN_ALL_EVERY)
-            if left and not args.quiet:
-                with lock:
-                    print(f"-- {(time.time() - t0) / 60:.0f} min, {len(lanes) - len(left)} of {len(lanes)} repositories done", flush=True)
-                    for n, step in sorted(now.items()):
-                        print(f"   {n}, {step}: {last_line(os.path.join(args.out, f'{n}.{step}.log'))}", flush=True)
+    bad += [os.path.basename(d) for d in in_lanes(lanes, args.parallel, guarded, SCAN_ALL_EVERY, status)]
     search = os.path.join(here, ".cache", "search")
     if os.path.realpath(main) != os.path.realpath(top) and os.path.isdir(search):
         copy_newer(search, os.path.join(main, os.path.relpath(search, top)))
@@ -6571,12 +6699,23 @@ SCAN_FILES = ("scan.json", "runs.jsonl", "allruns.jsonl", "failures.jsonl", "man
 def cmd_nightly(args, here=None, run=None):
     """`scan` of every state directory but those on hold or of scan.json `"nightly": false`, then one commit on main (--push).
     --dirs names one on hold: it is scanned.
-    The directory scanned longest ago goes first, and none starts after --minutes, so a night cut short is made up for
-    by the next. One whose scan fails goes back to its committed files, and the exit code is 1; the others are committed.
+    --parallel repositories at a time (scan_lanes: the directories of one repository follow each other). The one scanned
+    longest ago goes first, the largest first among those of one day, and none starts after --minutes, so a night cut short
+    is made up for by the next. One whose scan fails goes back to its committed files, and the exit code is 1; the others are committed.
     A push that main rejects merges it: in a conflict on manual.json main's copy wins (a claim, a verdict) and the
     directory is linked and classified again; any other conflict pushes nothing (exit code 2)."""
     here = here or os.path.dirname(os.path.abspath(__file__))
-    run = run or (lambda d, *a: subprocess.run([sys.executable, os.path.abspath(__file__), "--dir", d, *a]).returncode)
+    parallel, lock = getattr(args, "parallel", 1), threading.Lock()
+
+    def run_(d, *a):
+        """One command, its lines printed as they come, each with its directory's name: several run at a time."""
+        with subprocess.Popen(self_cmd("--dir", d, *a), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                              encoding="utf-8", errors="replace") as proc:
+            for line in proc.stdout:
+                with lock:
+                    print(f"{os.path.basename(d)}: {line}", end="", flush=True)
+        return proc.returncode
+    run = run or run_
 
     def git(*a, check=True):
         r = claim_git(here, *a)
@@ -6590,24 +6729,29 @@ def cmd_nightly(args, here=None, run=None):
             held.append(os.path.basename(d))
         elif scan.get("nightly", True) and scan.get("until") and not scan.get("gitlab"):
             dirs.append((scan.get("scanned_at") or "", d, max(args.until, scan["until"])))  # scanned by hand today: not back
+    until_of = {d: until for _, d, until in dirs if not args.dirs or os.path.basename(d) in args.dirs}
+    day_of = {d: at[:10] for at, d, _ in dirs}
+    lanes = sorted(scan_lanes(list(until_of)), key=lambda lane: min(day_of[d] for d in lane))  # stable: the largest first
     start, done, bad, late = time.time(), [], [], []
-    for _, d, until in sorted(dirs):
-        name = os.path.basename(d)
-        if args.dirs and name not in args.dirs:
-            continue
+
+    def one(d):
+        name, before = os.path.basename(d), count_lines(os.path.join(d, "failures.jsonl"))
         if time.time() - start > args.minutes * 60:
             late.append(name)
-            continue
-        before = count_lines(os.path.join(d, "failures.jsonl"))
-        if run(d, "scan", "--until", until, "--overlap", str(args.overlap), "--extract"):
-            tracked = [f for f in SCAN_FILES if git("ls-files", "--", os.path.join(d, f))]
-            git("checkout", "-q", "HEAD", "--", *(os.path.join(d, f) for f in tracked))
+            return
+        if run(d, "scan", "--until", until_of[d], "--overlap", str(args.overlap), "--extract"):
+            with lock:  # git's index has one writer at a time
+                tracked = [f for f in SCAN_FILES if git("ls-files", "--", os.path.join(d, f))]
+                git("checkout", "-q", "HEAD", "--", *(os.path.join(d, f) for f in tracked))
             for f in set(SCAN_FILES) - set(tracked):
                 if os.path.exists(os.path.join(d, f)):
                     os.remove(os.path.join(d, f))
             bad.append(name)
-            continue
+            return
         done.append((name, count_lines(os.path.join(d, "failures.jsonl")) - before))
+    in_lanes(lanes, parallel, one)
+    for names in (done, bad, late):
+        names.sort()
     new = {n: k for n, k in done if k}
     lines = [f"Nightly scan to {args.until}: {len(done)} directories, {sum(new.values())} new failure records"
              + (f" ({', '.join(f'{n} {k}' for n, k in sorted(new.items()))})" if new else "")]
@@ -6785,12 +6929,14 @@ def record_lines(read):
     runs = {r["run_id"]: {k: r[k] for k in RUN_FIELDS if k in r and (k != "base" or r[k])} for r in lines("runs.jsonl")}
     rows = lines("failures.jsonl")
     jobs = {o["job_id"]: o for o in rows if "jobs" not in o and "key" not in o}
-    out = set()
+    out, at = set(), {}  # at: a job and its run as text, once for all its failures
     for o in rows:
         if "jobs" in o:
-            fields = {k: v for k, v in o.items() if k != "jobs"}
+            fields = json.dumps({k: v for k, v in o.items() if k != "jobs"}, sort_keys=True)
             for jid in o["jobs"]:
-                out.add(json.dumps([fields, jobs.get(jid), runs.get((jobs.get(jid) or {}).get("run_id"))], sort_keys=True))
+                if jid not in at:
+                    at[jid] = json.dumps([jobs.get(jid), runs.get((jobs.get(jid) or {}).get("run_id"))], sort_keys=True)
+                out.add((fields, at[jid]))
         elif "key" in o:
             out.add(json.dumps(o, sort_keys=True))
     return out
@@ -6864,37 +7010,32 @@ def resolve_fetch_errors(args):
     return sum(1 for r in rows if r.get("fetch") not in RESOLVE_FETCH_OK), missing
 
 
+REPORT_JOBS = 4  # gh calls at a time for the 90 days scan-report lists: with four repositories at once, 8 was refused (2026-12-31)
+
+
 def extra_workflow_reruns(args, scan, since, until):
-    """{workflow: {YYYY-MM: runs green after a re-run}} of scan.json `report_workflows`, listed a week at a time, less
-    when a week reaches the runs API's limit (list_runs); no log is fetched."""
+    """{workflow: {YYYY-MM: runs green after a re-run}} of scan.json `report_workflows` (list_runs); no log is fetched."""
     out = {}
     for wf in scan.get("report_workflows") or []:
         months = out.setdefault(wf, {})
-        for week in week_slices(since, until):
-            for event in scan.get("events") or ["push"]:
-                for m in list_runs(wf, event, "success", week, "select(.run_attempt > 1) | .created_at[0:7]"):
-                    months[m] = months.get(m, 0) + 1
+        for r in (r for runs in list_runs([wf], scan.get("events") or ["push"], since, until, REPORT_JOBS).values() for r in runs.values()):
+            if r["conclusion"] == "success" and r["run_attempt"] > 1:
+                months[r["created_at"][:7]] = months.get(r["created_at"][:7], 0) + 1
     return out
 
 
 def api_failed_runs(scan, since, until):
     """{run_id: {date, created_at, event, branch, base}} of the runs of scan.json `workflows` and `events` that the
-    runs API lists as failed now (their latest attempt), created from `since` to `until`, a week at a time, less
-    when a week reaches the runs API's limit (list_runs); `branch` as run_branch labels it, `base` None (api_bases sets
+    runs API lists as failed now (their latest attempt), created from `since` to `until` (list_runs); `branch` as run_branch labels it, `base` None (api_bases sets
     the ones needed)."""
     out = {}
     if on_gitlab():  # `tests`: whether a test job failed in it (collect reads no other)
         return {r["id"]: {"date": r["created_at"][:10], "created_at": r["created_at"], "event": r["event"],
                           "base": r.get("base"), "branch": r["branch"], "tests": bool(gitlab_test_jobs(scan, r))}
                 for r in gitlab_runs(scan, since, until) if r["conclusion"] == "failure"}
-    for wf in scan.get("workflows") or []:
-        for week in with_progress(f"list failed runs, {wf}, weeks", week_slices(since, until)):
-            for event in scan.get("events") or ["push"]:
-                for line in list_runs(wf, event, "failure", week, '[.id, .created_at, .event, .head_branch, '
-                                                                  '(.head_repository.owner.login // "")] | @tsv'):
-                    rid, created, ev, head, owner = (line.split("\t") + [""] * 5)[:5]
-                    out[int(rid)] = {"date": created[:10], "created_at": created, "event": ev, "base": None,
-                                     "branch": run_branch({"head_branch": head, "event": ev, "head_owner": owner})}
+    listed = list_runs(scan.get("workflows") or [], scan.get("events") or ["push"], since, until, REPORT_JOBS)
+    for r in (r for runs in listed.values() for r in runs.values() if r["conclusion"] == "failure"):
+        out[r["id"]] = {"date": r["created_at"][:10], "created_at": r["created_at"], "event": r["event"], "base": None, "branch": run_branch(r)}
     return out
 
 
@@ -6992,7 +7133,10 @@ def cmd_scan_report(args):
         load_repo_config(args)
 
         def recs(d):
-            return {json.dumps(r, sort_keys=True, ensure_ascii=False) for r in load_failures(argparse.Namespace(dir=d))}
+            """The records as (failure, job and run) pairs of texts, one text shared by all that hold it."""
+            text, failures = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False), load_grouped(argparse.Namespace(dir=d))
+            at = {id(job): text(job) for _, jobs in failures for job in jobs}
+            return {(f, at[id(job)]) for fields, jobs in failures for f in [text(fields)] for job in jobs}
 
         ro, rn = recs(was), recs(now)
         on_disk = lambda name: open(p(args, name), "rb").read() if os.path.exists(p(args, name)) else None
@@ -7104,104 +7248,172 @@ def cmd_scan_report(args):
 
 
 # ---------------------------------------------------------------- selftest
+def put_failures(args, recs):
+    """write_failures from records, one per failure and job, as a test writes them."""
+    write_failures(args, grouped(recs))
+
+
+def selftest_graphql_prs():
+    """{check: passed} of pr_lists_graphql: what it stores, and what it leaves to REST."""
+    asked, real_gh = [], gh
+    pr = lambda n, owner, base: {"number": n, "baseRefName": base, "createdAt": f"2026-11-0{n}T00:00:00Z",
+                                 "headRepositoryOwner": {"login": owner} if owner else None}
+    by_head = {"fix": [pr(3, "Ann", "8.1"), pr(1, "ann", "7.4"), pr(2, "bob", "6.4")], "gone": [pr(1, "ann", "7.4"), pr(2, None, "6.4")],
+               "main": [pr(1, "ann", "7.4")], "none": [pr(1, "bob", "7.4")]}
+
+    def fake(*argv, raw=False):
+        if argv[0] != "graphql":
+            asked.append(next(a for a in argv if a.startswith("head="))[5:])
+            return ""
+        heads = [a.split("=", 1)[1] for a in argv if re.match(r"h\d+=", a)]
+        asked.append(len(heads))
+        return json.dumps({"data": {"repository": {f"p{i}": {"pageInfo": {"hasNextPage": h == "main"}, "nodes": by_head[h]}
+                                                   for i, h in enumerate(heads)}}})
+    try:
+        globals()["gh"] = fake
+        with tempfile.TemporaryDirectory() as fx:
+            ns = argparse.Namespace(dir=fx, jobs=1)
+            got = add_bases(ns, [{"event": "pull_request", "head_branch": h, "head_owner": "ann", "created_at": "2026-11-02T00:00:00Z"}
+                                 for h in by_head])
+            stored = jload(pr_list_path(ns, "ann:fix"))
+    finally:
+        globals()["gh"] = real_gh
+    return {"GraphQL: one query, the owner's own PRs, oldest first": asked[0] == 4 and got[0]["base"] == "7.4" and stored == [
+                {"number": 1, "base": "7.4", "created_at": "2026-11-01T00:00:00Z"}, {"number": 3, "base": "8.1", "created_at": "2026-11-03T00:00:00Z"}],
+            "GraphQL: a fork that is gone, over 100 PRs, no match: over REST": asked[1:] == ["ann:gone", "ann:main", "ann:none"]}
+
+
+def selftest_grouped():
+    """{check: passed} of the failures as one item each: what is on file, what classify makes of it."""
+    c = {}
+    run = {"run_id": 1, "branch": "7.4", "workflow": "u.yml", "event": "push", "sha": "abc", "date": "2026-11-02"}
+    rec = lambda job, excerpt, kind="unattributed", **more: {**run, "job_id": job, "job": "u", "key": "K", "kind": kind, "section": "none", "component": None,
+                                                             "excerpt": excerpt, "sig": sig_of(kind, excerpt), **more}
+    with tempfile.TemporaryDirectory() as fx:
+        ns = argparse.Namespace(dir=fx, repo=None)
+        jdump(os.path.join(fx, "scan.json"), {})
+        with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(run) + "\n")
+        put_failures(ns, [rec(3, "", raw="a line"), rec(2, "b"), rec(3, "b")])
+        failures = load_grouped(ns)
+        c["one item per failure, its jobs share one dict"] = [(x["excerpt"], [job["job_id"] for job in jobs]) for x, jobs in failures] == [
+            ("", [3]), ("b", [2, 3])] and failures[0][1][0] is failures[1][1][1]
+        by_text = lambda some: sorted(json.dumps(x) for x in some)
+        c["records and back"] = by_text(grouped(load_failures(ns))) == by_text(failures) and not any("raw" in x for x, _ in failures)
+        cmd_parse(ns)
+        cmd_classify(ns)
+        c["two failures of an entry in one job: the later line's excerpt"] = [
+            o["excerpt"] for e in jload(os.path.join(fx, "out", "backlog.json")).values() for o in e["occurrences"]] == ["b", "b"]
+        with tempfile.TemporaryDirectory() as ruled:
+            two = argparse.Namespace(dir=ruled, repo=None)
+            jdump(os.path.join(ruled, "scan.json"), {"known_breakages": [{"message": "^no ext", "label": "X"}]})
+            with open(os.path.join(ruled, "runs.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps({**run, "run_id": n}) + "\n" for n in (1, 2))
+            put_failures(two, [rec(20, "no ext", "test", key="A::t", component="src/A", run_id=2), rec(10, "no ext", "test", key="B::t", component="src/B")])
+            cmd_classify(two)
+            c["a rule's entry: the component of its first key"] = [
+                (e["key"], e["component"]) for e in jload(os.path.join(ruled, "out", "backlog.json")).values()] == [("BREAKAGE X", "src/A")]
+        cmd_parse(ns)
+        with open(os.path.join(fx, "failures.jsonl"), encoding="utf-8") as f:
+            text = f.read()
+        c["no raw line kept"] = "raw" not in text
+        jdump(os.path.join(fx, "cache", "runs", "1.json"), {"id": 1, "branch": "8.1", "created_at": "2026-11-02T00:00:00Z"})
+        jdump(os.path.join(fx, "cache", "jobs", "9.json"), {"id": 9, "run_id": 1, "name": "u", "log_lines": 1})
+        try:
+            cmd_parse(ns)
+            stop = ""
+        except SystemExit as e:
+            stop = str(e)
+        with open(os.path.join(fx, "failures.jsonl"), encoding="utf-8") as f:
+            c["a run whose branch is no longer the one on file stops the write"] = "has branch '7.4', runs.jsonl has '8.1'" in stop and f.read() == text
+        # several logs at once: the same records as one after the other
+        with tempfile.TemporaryDirectory() as many:
+            one = argparse.Namespace(dir=many, repo=None)
+            for n in range(PARSE_POOL_MIN + 2):
+                save_job(one, 5, 50 + n, f"u{n}", f"There was 1 failure:\n\n1) A\\BTest::test{n}\nboom {n}\n", full=True)
+            jobs = [jload(x) for x in sorted(glob.glob(os.path.join(many, "cache", "jobs", "*.json")))]
+            c["logs parsed in several processes, in order"] = list(parsed_logs(one, jobs)) == [job_records(one, job) for job in jobs]
+    return {f"grouped: {k}": v for k, v in c.items()}
+
+
+def listing_answer(*argv, runs, total=None):
+    """What `gh` gives list_runs for `runs`, newest first: the page asked, 100 runs each, its first line the count and the ids; or,
+    with --paginate, every run."""
+    text = lambda some: [json.dumps({"run_attempt": 1, "path": ".github/workflows/u.yml", "head_sha": "abc", **r}, ensure_ascii=False) for r in some]
+    n = next((int(x[5:]) for x in argv if re.match(r"page=", x)), None)
+    if n is None:
+        return "\n".join(text(runs[:RUNS_API_LIMIT]))
+    some = runs[100 * (n - 1):100 * n]
+    return "\n".join([" ".join(map(str, [len(runs) if total is None else total, *(r["id"] for r in some)])), *text(some)])
+
+
 def selftest_list_runs():
-    """{case: passed} of list_runs, through the listings that use it: a week a query, a full window (the runs API stops
-    at 1000 results) listed again in halves down to one day, only a full day reported, a run listed twice kept once."""
+    """{check: passed} of list_runs and of what reads it: every page once, full weeks by day, nothing lost while runs arrive."""
     import contextlib
     import datetime as dt
     import io
-    zc, per_day, asked, real_gh = {}, {}, [], gh
+    c, per_day, asked, late, real_gh, real_fetch = {}, {}, [], [], gh, fetch_runs
 
-    def fake_gh_runs(*argv, raw=False):
-        """The runs API for `per_day` ({day: runs}): run ids day * 10000 + n, every 100th a green re-run; pages of 100,
-        newest first, nothing past 1000."""
-        opts = dict(x.split("=", 1) for x in argv if re.match(r"(created|status)=", x))
-        asked.append(opts["created"])
+    def fake(*argv, raw=False):
+        """The runs API for `per_day` ({day: runs}): ids day * 10000 + n, every 100th a green re-run, the others failed; `late`: runs
+        created once a first page is read."""
+        opts = dict(x.split("=", 1) for x in argv if re.match(r"(created|page|status)=", x))
+        asked.append((opts["created"], opts.get("page")))
         since, until = opts["created"].split("..")
-        runs = [{"id": int(d[-2:]) * 10000 + n, "head_branch": "7.4", "event": "push", "created_at": f"{d}T00:00:00Z",
-                 "run_attempt": 1 if n % 100 else 2}
-                for d in sorted(per_day, reverse=True) if since <= d <= until for n in range(per_day[d])][:1000]
-        jq, lines = argv[argv.index("--jq") + 1], []
-        for i in range(0, max(1, len(runs)), 100):
-            page = runs[i:i + 100]
-            lines.append(f"# {len(page)}")
-            for r in page:
-                if "select(.run_attempt > 1)" in jq and r["run_attempt"] < 2:
-                    continue
-                lines.append(r["created_at"][:7] if jq.endswith(".created_at[0:7])") else
-                             "\t".join([str(r["id"]), r["created_at"], "push", "7.4", ""]) if "@tsv" in jq else
-                             json.dumps({"run_id": r["id"], "workflow": "u.yml", "event": "push", "branch": "7.4",
-                                         "created_at": r["created_at"], "run_attempt": r["run_attempt"]}
-                                        if "{run_id" in jq else r))
-        return "\n".join(lines)
+        runs = [{"id": int(d[-2:]) * 10000 + n, "head_branch": "7.4", "event": "push", "created_at": f"{d}T00:00:00Z", "display_title": "a\u2028b\u0085c",
+                 "run_attempt": 1 if n % 100 else 2, "conclusion": "failure" if n % 100 else "success"}
+                for d in sorted(per_day, reverse=True) if since <= d <= until for n in range(per_day[d])]
+        c.setdefault("no status is asked of the API", True)
+        c["no status is asked of the API"] &= "status" not in opts
+        return listing_answer(*argv, runs=[r for r in late if len(asked) > 1 and since <= r["created_at"][:10] <= until] + runs)
 
-    def listed_by(days, call):
-        """(what `call` returns, the windows asked, the warnings) with `days` as the API's runs."""
+    def listed(days, since="2026-11-01", until="2026-11-10", call=None):
+        """(ids, calls, warnings) with `days` as the API's runs."""
         per_day.clear()
         per_day.update(days)
         asked.clear()
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            got = call()
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            got = (call or (lambda: list_runs(["u.yml"], ["push"], since, until)["u.yml", "push"]))()
         return got, list(asked), [x.strip() for x in err.getvalue().splitlines() if x.startswith("  ! ")]
     ids = lambda days: {int(d[-2:]) * 10000 + n for d, k in days.items() for n in range(k)}
-    lr = argparse.Namespace(branches=[], skip_branches=[], jobs=1, workflows=["u.yml"], events=["push"], force=False,
-                            since="2026-11-01", until="2026-11-10")
-    window, real_fetch = "2026-11-01..2026-11-10", fetch_runs
+    day = lambda n: f"2026-11-{n:02}..2026-11-{n:02}"
     weeks = ["2026-11-01..2026-11-07", "2026-11-08..2026-11-10"]
-    halves = [weeks[0], "2026-11-01..2026-11-04", "2026-11-05..2026-11-07", weeks[1]]
-    # 7 days of 240 runs: the week is full, neither half is
-    busy = {str(dt.date(2026, 11, d)): 240 for d in range(1, 8)}
-    busy["2026-11-09"] = 5
     try:
-        globals()["gh"] = fake_gh_runs
-        got, q, warned = listed_by({"2026-11-01": 999, "2026-11-08": 3},
-                                   lambda: failed_runs(lr, "u.yml", "push", window))
-        zc["list_runs: a week under the limit is one query"] = (len(got), q, warned) == (1002, weeks, [])
-        got, q, warned = listed_by(busy, lambda: failed_runs(lr, "u.yml", "push", window))
-        zc["list_runs: failed_runs splits a full week"] = (sorted(r["id"] for r in got), q, warned) == (
-            sorted(ids(busy)), halves, [])
-        got, q, warned = listed_by(busy, lambda: api_failed_runs({"workflows": ["u.yml"]}, lr.since, lr.until))
-        zc["list_runs: api_failed_runs splits a full week"] = (set(got), q, warned) == (ids(busy), halves, [])
+        globals()["gh"] = fake
+        some = {"2026-11-01": 250, "2026-11-08": 3}
+        got, q, warned = listed(some)
+        c["each page of each week once, a line separator in a title"] = (set(got), q, warned) == (
+            ids(some), [(weeks[0], "1"), (weeks[1], "1"), (weeks[0], "2"), (weeks[0], "3")], [])
+        busy = {**{str(dt.date(2026, 11, d)): 240 for d in range(1, 8)}, "2026-11-09": 5}
+        got, q, warned = listed(busy)
+        c["a full week is read day by day"] = (set(got), warned) == (ids(busy), []) and sorted(q) == sorted(
+            [(w, "1") for w in weeks] + [(day(d), str(n)) for d in range(1, 8) for n in (1, 2, 3)])
+        got, q, warned = listed({"2026-11-03": 1200, "2026-11-04": 2}, until="2026-11-07")
+        c["a full day is reported, its neighbours complete"] = len(got) == 1002 and warned == [
+            "! u.yml push 2026-11-03: 1200 runs in one day, the runs API's limit is 1000: some may be missing"]
+        for new in (1, 3):  # 200 runs announced on 2 pages: the oldest move to a third one
+            late[:] = [{"id": 999000 + n, "created_at": "2026-11-01T01:00:00Z", "conclusion": "success"} for n in range(new)]
+            c[f"{new} created while the pages are read: none lost"] = ids({"2026-11-01": 200}) <= set(listed({"2026-11-01": 200}, until="2026-11-07")[0])
+        near = {str(dt.date(2026, 11, d)): 142 for d in range(1, 8)}  # 994 runs, then 1,004
+        late[:] = [{"id": 999000 + n, "created_at": "2026-11-07T01:00:00Z", "conclusion": "success"} for n in range(10)]
+        got, _, warned = listed(near, until="2026-11-07")
+        c["a week that reaches the limit while it is read: by day, none lost"] = ids(near) <= set(got) and not warned
+        late[:] = []
+        got, _, _ = listed(busy, call=lambda: extra_workflow_reruns(None, {"report_workflows": ["u.yml"]}, "2026-11-01", "2026-11-10"))
+        c["report_workflows: the re-runs by month"] = got == {"u.yml": {"2026-11": 22}}
+        fetched = []
+        globals()["fetch_runs"] = lambda args, runs, *a, **k: fetched.append({r["id"] for r in runs})
+        reruns = {i for i in ids(busy) if i % 10000 % 100 == 0}
         with tempfile.TemporaryDirectory() as fx:
-            lr.dir = fx
-            _, q, warned = listed_by(busy, lambda: collect_all_runs(lr))
-            zc["list_runs: collect_all_runs splits a full week"] = (set(load_allruns(lr)), q, warned) == (
-                ids(busy), halves, [])
-            # the re-run listings keep 1 run in 100: the limit is counted before the filter
-            globals()["fetch_runs"] = lambda args, runs, *a, **k: refetched.extend(r["id"] for r in runs)
-            refetched = []
-            _, q, warned = listed_by(busy, lambda: collect_reruns(lr, window, {}))
-            zc["list_runs: collect --reruns splits a full week"] = (sorted(refetched), q, warned) == (
-                sorted(i for i in ids(busy) if i % 10000 % 100 == 0), halves, [])
-        got, q, warned = listed_by(busy, lambda: extra_workflow_reruns(None, {"report_workflows": ["u.yml"]},
-                                                                       lr.since, lr.until))
-        zc["list_runs: extra_workflow_reruns splits a full week"] = (got, q, warned) == (
-            {"u.yml": {"2026-11": 22}}, halves, [])
-        got, q, warned = listed_by({"2026-11-03": 1200, "2026-11-04": 2},
-                                   lambda: failed_runs(lr, "u.yml", "push", weeks[0]))
-        zc["list_runs: a full day is reported once, its neighbours complete"] = (len(got), q, warned) == (
-            1002, [weeks[0], "2026-11-01..2026-11-04", "2026-11-01..2026-11-02", "2026-11-03..2026-11-04",
-                   "2026-11-03..2026-11-03", "2026-11-04..2026-11-04", "2026-11-05..2026-11-07"],
-            ["! u.yml push 2026-11-03: 1000 runs listed in one day, the runs API's limit: some may be missing"])
-        # the API's own status= leaves some finished runs out: never asked for, the filter reads each run
-        sent = {}
-        for status in ("completed", "success", "failure"):
-            globals()["gh"] = lambda *a, **k: sent.setdefault(status, a) and ""
-            list_runs("u.yml", "push", status, weeks[0], "tojson")
-        zc["list_runs: no status is asked of the API, the runs are filtered by their own"] = (
-            not any(x.startswith("status=") for a in sent.values() for x in a)
-            and [a[-1].split("[] | ")[1].split(" | tojson")[0] for a in sent.values()] == [
-                'select(.status == "completed")', 'select(.status == "completed" and .conclusion == "success")',
-                'select(.status == "completed" and .conclusion == "failure")'])
-        # pages that shift while they are read list a run twice
-        globals()["gh"] = lambda *a, **k: "# 3\n" + "\n".join(
-            json.dumps({"id": i, "head_branch": b, "event": "push"}) for i, b in ((1, "7.4"), (1, "7.4"), (2, "8.1")))
-        lr.skip_branches = ["8.1"]
-        zc["failed runs: each kept once, skipped branches left out"] = [r["id"] for r in failed_runs(lr, "u.yml", "push", weeks[0])] == [1]
+            ns = argparse.Namespace(dir=fx, branches=[], skip_branches=[], jobs=3, workflows=["u.yml"], events=["push"], force=False, refresh=False,
+                                    since="2026-11-01", until="2026-11-10", all_runs=False, reruns=False)
+            for options in ({}, {"reruns": True}, {"all_runs": True}, {"parts": {"failed", "all", "reruns"}}, {"skip_branches": ["7.4"]}):
+                listed(busy, call=lambda: cmd_collect(argparse.Namespace(**{**vars(ns), **options})))
+            c["collect: failed runs, re-runs, every run, or the three"] = fetched == [ids(busy) - reruns, reruns, set(), ids(busy), set()]
+            c["collect: every run in allruns.jsonl"] = set(load_allruns(ns)) == ids(busy)
     finally:
         globals()["gh"], globals()["fetch_runs"] = real_gh, real_fetch
-    return zc
+    return {f"list_runs: {k}": v for k, v in c.items()}
 
 
 def cmd_selftest(args):
@@ -8267,10 +8479,12 @@ def cmd_selftest(args):
         pc = Pacer(floor, clock=lambda: clock[0], sleep=fake_sleep)
         pc.update(headers)
         return round(pc.next_at - clock[0], 2)
-    rl = {"x-ratelimit-remaining": "29", "x-ratelimit-reset": str(clock[0] + 60)}
+    rl = {"x-ratelimit-remaining": str(SEARCH_RESERVE), "x-ratelimit-reset": str(clock[0] + 60)}
     pace = {
-        "fresh window: the floor": pacer_gap(SEARCH_FLOOR, rl) == SEARCH_FLOOR,
-        "--sleep is a floor too": pacer_gap(6.0, rl) == 6.0,
+        "fresh window: no wait": pacer_gap(None, dict(rl, **{"x-ratelimit-remaining": "29"})) == 0,
+        "at the reserve: spread over the window": pacer_gap(SEARCH_FLOOR, rl) == round(60 / SEARCH_RESERVE, 2),
+        "near the reset: the floor": pacer_gap(SEARCH_FLOOR, dict(rl, **{"x-ratelimit-reset": str(clock[0] + 6)})) == SEARCH_FLOOR,
+        "--sleep is a floor at all times": [pacer_gap(6.0, dict(rl, **{"x-ratelimit-remaining": n})) for n in ("29", "11")] == [6.0, 6.0],
         "few calls left: spread over the window": pacer_gap(SEARCH_FLOOR, dict(rl, **{"x-ratelimit-remaining": "5"})) == 12.0,
         "none left: wait for the reset": pacer_gap(SEARCH_FLOOR, dict(rl, **{"x-ratelimit-remaining": "0"})) == 61.0,
         "no headers: the floor": pacer_gap(SEARCH_FLOOR, {}) == SEARCH_FLOOR,
@@ -8394,9 +8608,8 @@ def cmd_selftest(args):
     def fake_gh(*argv, raw=False, fail=()):
         path = next(a for a in argv if a.startswith(("repos/", "rate_limit")))
         if "/actions/workflows/" in path:
-            return "\n".join(json.dumps({"id": i, "head_branch": "7.4", "event": "push", "path": ".github/workflows/u.yml",
-                                         "head_sha": "abc", "created_at": "2026-11-02T00:00:00Z", "conclusion": "failure"})
-                             for i in (103, 101, 102))
+            return listing_answer(*argv, runs=[{"id": i, "head_branch": "7.4", "event": "push", "created_at": "2026-11-02T00:00:00Z", "conclusion": "failure",
+                                                "run_attempt": None} for i in (103, 101, 102)])  # no attempt known: no log zip
         if path.endswith("/logs"):
             jid = int(path.split("/")[-2])
             with lock:
@@ -8481,10 +8694,8 @@ def cmd_selftest(args):
         path = next(a for a in argv if a.startswith("repos/"))
         calls.append(path.split("/actions/", 1)[1])
         if "/actions/workflows/" in path:
-            return "\n".join(json.dumps({"id": i, "head_branch": "7.4", "event": "push", "path": ".github/workflows/u.yml",
-                                         "head_sha": "abc", "created_at": "2026-11-02T00:00:00Z", "conclusion": "failure",
-                                         "run_attempt": a, **({"node_id": f"N{i}"} if n else {})})
-                             for i, a, n in ((201, 1, True), (202, 2, True), (203, 1, False)))
+            return listing_answer(*argv, runs=[{"id": i, "head_branch": "7.4", "event": "push", "created_at": "2026-11-02T00:00:00Z", "conclusion": "failure",
+                                                "run_attempt": a, **({"node_id": f"N{i}"} if n else {})} for i, a, n in ((201, 1, True), (202, 2, True), (203, 1, False))])
         if path.endswith("/attempts/1/logs") and "/runs/201/" in path:
             return mkzip({"0_T 1_2.txt": b"a\r\nb\rc\n", "T 1_2/system.txt": b"x", "1_T 2_2.txt": b"t2\n",
                           "2_Other.txt": b"o", "3_Other.txt": b"o"})
@@ -8528,13 +8739,14 @@ def cmd_selftest(args):
     finally:
         globals()["gh"] = real_gh
     zc.update(selftest_list_runs())
+    zc.update(selftest_grouped())
     # gh(): a primary rate limit waits for the reset, 5xx retried then GhRetryable, 404 permanent
     real_run, real_sleep, real_flag = subprocess.run, time.sleep, _GH_ESCAPE_FLAG
-    slept, answers = [], []
+    slept, answers, left = [], [], [0]
 
     def fake_run(cmd, **k):
         if cmd[:3] == ["gh", "api", "rate_limit"]:
-            return subprocess.CompletedProcess(cmd, 0, json.dumps({"remaining": 0, "reset": int(time.time()) + answers[0]}), "")
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"remaining": left[0], "reset": int(time.time()) + answers[0]}), "")
         code, err = answers[1].pop(0)
         return subprocess.CompletedProcess(cmd, code, "ok" if not code else "", err)
     try:
@@ -8542,6 +8754,10 @@ def cmd_selftest(args):
         subprocess.run, time.sleep = fake_run, lambda s: slept.append(s)
         answers[:] = [100, [(1, "gh: API rate limit exceeded for user ID 1. (HTTP 403)"), (0, "")]]
         zc["primary limit: waits for the reset, then succeeds"] = real_gh("repos/o/r") == "ok" and 100 <= slept[-1] <= 106
+        left[0] = 3990
+        answers[:] = [1100, [(1, "gh: API rate limit exceeded for user ID 1. (HTTP 403)")] * 2 + [(0, "")]]
+        zc["refused with calls left: a minute, then two, not the reset"] = real_gh("repos/o/r") == "ok" and slept[-2:] == [60, 120]
+        left[0] = 0
         answers[:] = [GH_MAX_WAIT + 100, [(1, "gh: API rate limit exceeded (HTTP 403)")]]
         try:
             real_gh("repos/o/r")
@@ -8647,6 +8863,8 @@ def cmd_selftest(args):
         print(f"FAIL resolve_parallel: {[k for k, v in rsv.items() if not v]}; saved {res[4][3]}, peaks {peaks}", file=sys.stderr)
     # collect: PR base lookups (pulls?head=) --jobs at a time, one per label; same bases and cache/prs/ as sequential
     def fake_gh_pulls(*argv, raw=False):
+        if argv[0] == "graphql":  # refused: every label goes over REST
+            raise RuntimeError("HTTP 403")
         label = next(a for a in argv if a.startswith("head="))[5:]
         with lock:
             netcalls.append(label)
@@ -8694,13 +8912,18 @@ def cmd_selftest(args):
                 jd = (jload(os.path.join(fx, "same.json")), os.listdir(fx))
             except OSError as e:
                 jd = (None, repr(e))
+        odd = {"b": [1, -2.5, 1e100, True, None, "é\n\u2028\"\\"], "a": {}, "": [], "c": ({"z": [[]], "y": {"x": ""}},), "d": {2: "k", 1: ["v"]},
+               "e": [{"n": {3: {"m": [1]}}}]}
+        same_text = all(json_text(x) == json.dumps(x, indent=1, sort_keys=True, ensure_ascii=False) for x in (odd, [], {}, "x", 3, None, [odd]))
     finally:
         globals()["gh"] = real_gh
     pb = {
+        **selftest_graphql_prs(),
         "abc:fix/foo and abc:fix_foo: one file and one base each": twins[0] == ["7.4", "6.4"] and len(twins[1]) == 2
             and all(re.fullmatch(r"abc_fix_foo-[0-9a-f]{8}\.json", x) for x in twins[1]),
         "parallel writers of one path: no crash, one whole write kept, no temp file left": jd[1] == ["same.json"]
             and jd[0] in [[k] for k in range(400)],
+        "json_text writes what json.dumps(indent=1) writes": same_text,
         "same bases and cache/prs/ as sequential": prb[1][:3] == prb[4][:3] and len(prb[1][1]) == 14,
         "one call per label": len(prb[4][2]) == len(set(prb[4][2])) == 15,
         "--jobs 4: in parallel, 1: one at a time": (prb[1][3], prb[4][3] > 1) == (1, True),
@@ -8907,29 +9130,25 @@ def cmd_selftest(args):
         print(f"FAIL incremental_parse: {[k for k, v in inc.items() if not v]}", file=sys.stderr)
     # scan: the recipe's order and windows, the missed-runs count, scan.json written as kept; resolve on a new dir
     sc, calls = {}, []
-    saved = {n: globals()[n] for n in ("cmd_collect", "cmd_all", "cmd_resolve", "cmd_link", "failed_runs")}
-    missed = []
+    steps = ("cmd_collect", "cmd_parse", "cmd_resolve", "cmd_classify", "cmd_link", "cmd_report", "cmd_candidates")
+    saved = {n: globals()[n] for n in steps}
+    stored = [1]  # logs that resolve stores
     with tempfile.TemporaryDirectory() as fx:
         layout = ('{\n "events": ["push"],\n "parser": {"real_patterns": [["x", "y"]]},\n "repo": "o/r",\n'
                   ' "since": "2026-09-01",\n "until": "2026-11-20",\n "workflows": ["u.yml"]\n}\n')
         with open(os.path.join(fx, "scan.json"), "w", encoding="utf-8") as f:
             f.write(layout)
         try:
-            globals().update(
-                cmd_collect=lambda a: calls.append(("collect", a.since, a.until, a.all_runs, a.reruns, a.workflows)),
-                cmd_all=lambda a: calls.append(("all", a.repo)),
-                cmd_resolve=lambda a: calls.append(("resolve", a.full_logs, a.jobs, a.parallel, a.keep_rows)),
-                cmd_link=lambda a: calls.append(("link", a.quick)),
-                failed_runs=lambda a, wf, ev, window: calls.append(("list", wf, ev, window)) or [{"id": r} for r in missed])
+            for name in steps:
+                globals()[name] = lambda a, name=name[4:]: calls.append((name, a.repo))
+            globals().update(cmd_collect=lambda a: calls.append(("collect", a.since, a.until, sorted(a.parts), a.workflows)),
+                             cmd_resolve=lambda a: calls.append(("resolve", a.full_logs, a.jobs, a.parallel, a.keep_rows)) or stored[0])
             sn = argparse.Namespace(dir=fx, until="2026-11-27", since=None, overlap=14, repo="/clone", kb=None, jobs=3,
                                     skip_branches=[], extract=False, archive_month=None, archive_dir=None)
             cmd_scan(sn)
-            sc["recipe in order, windows from the previous until"] = calls == [
-                ("list", "u.yml", "push", "2026-11-06..2026-11-19"),
-                ("collect", "2026-11-20", "2026-11-27", False, False, ["u.yml"]),
-                ("collect", "2026-11-06", "2026-11-27", True, False, ["u.yml"]),
-                ("collect", "2026-11-06", "2026-11-27", False, True, ["u.yml"]),
-                ("all", "/clone"), ("resolve", True, None, 3, True), ("all", "/clone"), ("link", True), ("all", "/clone")]
+            sc["recipe in order, from the overlap before the previous until"] = calls == [
+                ("collect", "2026-11-06", "2026-11-27", ["all", "failed", "reruns"], ["u.yml"]), ("parse", "/clone"),
+                ("resolve", True, None, 3, True), *((n, "/clone") for n in ("parse", "classify", "link", "report", "candidates"))]
             with open(os.path.join(fx, "scan.json"), encoding="utf-8") as f:
                 sc["scan.json: only until and scanned_at change, layout kept"] = re.sub(
                     r',\n "scanned_at": "\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"', "", f.read()) == layout.replace("2026-11-20", "2026-11-27")
@@ -8937,10 +9156,9 @@ def cmd_selftest(args):
                 scanned_at({"until": u, "scanned_at": "2026-11-20T23:58:00Z"}) for u in ("2026-11-20", "2026-11-21", "2026-11-22")
             ] == ["2026-11-20T23:58:00Z"] * 2 + [""]
             del calls[:]
-            missed[:] = [5]
+            stored[0] = 0
             cmd_scan(argparse.Namespace(**{**vars(sn), "until": "2026-11-30"}))
-            sc["a missed failed run: failed runs collected from the overlap start"] = calls[1][:3] == (
-                "collect", "2026-11-13", "2026-11-30")
+            sc["no log stored: each step once"] = [x[0] for x in calls] == ["collect", "parse", "resolve", "classify", "link", "report", "candidates"]
             del calls[:]
             subprocess.run(["git", "init", "-q", os.path.join(fx, "repo")], check=True)
             try:
@@ -9094,26 +9312,20 @@ def cmd_selftest(args):
             globals()["cmd_parse"] = real_parse
         rep["a record lost by the rebuild is a DISAGREE"] = any(
             l.startswith("- Failure records:") and "DISAGREE" in l for l in buf.getvalue().splitlines())
-    weeks = []
-    try:
-        globals()["gh"] = lambda *a, **k: weeks.append(next(x for x in a if x.startswith("created="))) or "2026-11\n2026-12"
-        got = extra_workflow_reruns(None, {"report_workflows": ["f.yml"], "events": ["push"]}, "2026-11-25", "2026-12-08")
-    finally:
-        globals()["gh"] = real_gh
-    rep["report_workflows: weekly listings summed by month"] = (got, weeks) == (
-        {"f.yml": {"2026-11": 2, "2026-12": 2}}, ["created=2026-11-25..2026-12-01", "created=2026-12-02..2026-12-08"])
     # failed runs by day: the runs API listing (a week and an event a call), then each day against runs.jsonl
     calls = []
-    lines = {("created=2026-11-01..2026-11-07", "event=pull_request"): "5\t2026-11-03T10:00:00Z\tpull_request\tfeat\tfork\n",
-             ("created=2026-11-01..2026-11-07", "event=push"): "6\t2026-11-03T11:00:00Z\tpush\t5.4\t\n"}
+    run_ = lambda i, hour, ev, head, owner, end: {"id": i, "created_at": f"2026-11-03T{hour}:00:00Z", "event": ev, "head_branch": head,
+                                                  "head_owner": owner, "conclusion": end}
+    lines = {("created=2026-11-01..2026-11-07", "event=pull_request"): [run_(5, 10, "pull_request", "feat", "fork", "failure")],
+             ("created=2026-11-01..2026-11-07", "event=push"): [run_(6, 11, "push", "5.4", None, "failure"), run_(7, 12, "push", "5.4", None, "success")]}
     try:
-        globals()["gh"] = lambda *a, **k: calls.append(a) or lines.get(
-            (next(x for x in a if x.startswith("created=")), next(x for x in a if x.startswith("event="))), "")
+        globals()["gh"] = lambda *a, **k: calls.append(a) or listing_answer(*a, runs=lines.get(
+            (next(x for x in a if x.startswith("created=")), next(x for x in a if x.startswith("event="))), []))
         got = api_failed_runs({"workflows": ["u.yml"], "events": ["push", "pull_request"]}, "2026-11-01", "2026-11-09")
     finally:
         globals()["gh"] = real_gh
     rep["failed runs: a week and an event a call, branch labelled as run_branch"] = (
-        len(calls) == 4 and all(any('.conclusion == "failure"' in x for x in a) for a in calls)
+        len(calls) == 4
         and got == {5: {"date": "2026-11-03", "created_at": "2026-11-03T10:00:00Z", "event": "pull_request",
                         "base": None, "branch": "fork:feat"},
                     6: {"date": "2026-11-03", "created_at": "2026-11-03T11:00:00Z", "event": "push", "base": None,
@@ -9417,7 +9629,7 @@ def selftest_listing():
                 if listed:
                     fa.write(json.dumps(dict(listed, run_id=rid, sha=f"s{rid}", conclusion="failure", run_attempt=1,
                                              created_at=f"2026-11-0{rid}T10:00:00Z")) + "\n")
-        write_failures(ns, [dict(fields, run_id=rid, job_id=rid * 10, job="Unit", key="A\\BTest::testX", kind="test",
+        put_failures(ns, [dict(fields, run_id=rid, job_id=rid * 10, job="Unit", key="A\\BTest::testX", kind="test",
                                  section="failure", excerpt="Failed asserting that false is true.", component=None,
                                  sig=sig_of("test", "Failed asserting that false is true."))
                             for rid, fields, _ in ledger])
@@ -9500,7 +9712,7 @@ def selftest_notice():
                 rec(5, "C::t", "warning", "test", covers)]
         with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
             f.writelines(json.dumps({k: r[k] for k in ("run_id",) + RUN_FIELDS if k in r}) + "\n" for r in rows)
-        write_failures(ns, [dict(r, kind="test", sig=sig_of("test", r["excerpt"])) for r in rows])
+        put_failures(ns, [dict(r, kind="test", sig=sig_of("test", r["excerpt"])) for r in rows])
         stored = [json.loads(l) for l in open(os.path.join(sd, "failures.jsonl"), encoding="utf-8")]
         c["stored: a notice line of kind test, as before"] = any(
             o.get("section") == "notice" and o.get("kind") == "test" for o in stored)
@@ -9601,7 +9813,7 @@ def selftest_clear_fix():
         row = {"run_id": 1, "branch": "main", "workflow": "u.yml", "event": "push", "sha": "s1", "date": "2026-11-01"}
         with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
-        write_failures(ns, [dict(row, job_id=10, job="Unit", key="A::t", kind="test", section="failure", excerpt="boom",
+        put_failures(ns, [dict(row, job_id=10, job="Unit", key="A::t", kind="test", section="failure", excerpt="boom",
                                  component=None, sig=sig_of("test", "boom"))])
 
         def annotate(**kw):
@@ -10203,14 +10415,14 @@ def selftest_on_file():
             row = {"run_id": 1, "branch": "me:x", "workflow": "u.yml", "event": "pull_request", "sha": "s", "date": "2026-11-10"}
             with open(os.path.join(fx, "pr", "runs.jsonl"), "w", encoding="utf-8") as f:
                 f.write(json.dumps(row) + "\n")
-            write_failures(ns, [dict(row, job_id=10, job="low-deps", key="A\\B::t", kind="test", section="failure", excerpt="boom", component=None,
+            put_failures(ns, [dict(row, job_id=10, job="low-deps", key="A\\B::t", kind="test", section="failure", excerpt="boom", component=None,
                                      sig=sig_of("test", "boom"))])
             with contextlib.redirect_stderr(io.StringIO()) as err:
                 cmd_annotate(argparse.Namespace(**vars(ns), **dict.fromkeys(("owner", "notes", "append_notes", "board", "fixed_by", "merged_at", "fix_commit")),
                                                 match="B::t#", all_sigs=False, status="triaged", override="flaky", cause="c1"))
             c["annotate --cause prints it, and does its work"] = "note, pr, " in err.getvalue() and "cause=c1" in err.getvalue()
             other = "A\\B::t@z#" + sig_of("test", "boom")
-            write_failures(ns, load_failures(ns) + [dict(row, job_id=10, job="low-deps", key="A\\B::t@z", kind="test", section="failure",
+            put_failures(ns, load_failures(ns) + [dict(row, job_id=10, job="low-deps", key="A\\B::t@z", kind="test", section="failure",
                                                          excerpt="boom", component=None, sig=sig_of("test", "boom"))])
             jdump(os.path.join(fx, "pr", "manual.json"), {**{f"A\\B::t@{i}#s7": {"notes": f"n{i}"} for i in range(8)}, other: {"notes": "the old note"}})
             with contextlib.redirect_stderr(io.StringIO()) as err:
@@ -10273,7 +10485,7 @@ def selftest_upstream_changes():
                 load_repo_config(ns)
                 with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
                     f.writelines(json.dumps(x) + "\n" for x in rows)
-                write_failures(ns, [dict(x, job_id=x["run_id"] * 10, job="U", key=key, kind="test", section="failure", excerpt="boom", component=None,
+                put_failures(ns, [dict(x, job_id=x["run_id"] * 10, job="U", key=key, kind="test", section="failure", excerpt="boom", component=None,
                                          sig=sig_of("test", "boom")) for x in rows])
                 jdump(os.path.join(sd, "manual.json"), {f"{key}#{sig_of('test', 'boom')}": {
                     "status": "triaged", "classification_override": "flaky", "cause": "c", **m}})
@@ -10404,7 +10616,7 @@ def selftest_wontfix_repeats():
             rows = load_failures(ns)
 
             def of_kind(kind, key, **m):  # the same failures as entries of `kind`, ruled `m`
-                write_failures(ns, [{**r, "kind": kind, "key": key, "section": kind, "excerpt": "x", "sig": sig_of(kind, "x")} for r in rows])
+                put_failures(ns, [{**r, "kind": kind, "key": key, "section": kind, "excerpt": "x", "sig": sig_of(kind, "x")} for r in rows])
                 eid_ = f"{key}#{sig_of(kind, 'x')}"
                 jdump(os.path.join(sd, "manual.json"), {eid_: m} if m else {})
                 e = jload(outp(ensured(), "backlog.json"))
@@ -10421,7 +10633,7 @@ def selftest_wontfix_repeats():
             c["nor one that failed on out-of-scope branches only"] = of_kind("infra", "INFRA x") == (0, 0, False)
             jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20", "maintained_branches": ["dev"]})
             c["not a new job that names no test: its group on the site shows it"] = of_kind("unattributed", "UNATTRIBUTED Unit") == (0, 0, False)
-            write_failures(ns, rows)
+            put_failures(ns, rows)
             rule(ruled_on="2026-11-01")
 
             def annotate(status):
@@ -11027,6 +11239,9 @@ def selftest_nightly():
             code, out = nightly(dirs=["two"])
             c["any other conflict: exit 2, nothing pushed"] = code == 2 and "Not pushed" in out and main_has("two/failures.jsonl") == "x\nother"
             c["on hold, but named: scanned"] = nightly(dirs=["held"], push=False) and [n for n, k in calls] == ["held"]
+            put = real_put
+            c["several at a time: each scanned once, the failed one named"] = nightly(parallel=3, push=False)[0] == 1 and sorted(calls) == [
+                ("bad", "scan"), ("one", "scan"), ("two", "scan")]
             c["no time left: the rest is named, not scanned"] = "No time left for" in nightly(minutes=-1, push=False)[1] and not calls
     finally:
         os.environ.clear()
@@ -11557,7 +11772,7 @@ def selftest_claim():
                 write(d, "runs.jsonl", "".join(json.dumps({k: r[k] for k in ("run_id", "branch", "workflow", "event", "sha", "date")}
                                                           | {"conclusion": "failure", "failed_job_ids": [r["job_id"]],
                                                              "parsed_job_ids": [r["job_id"]]}) + "\n" for r in rs))
-                write_failures(argparse.Namespace(dir=d), rs)
+                put_failures(argparse.Namespace(dir=d), rs)
             jdump(os.path.join(one, "manual.json"), {eid["C"]: {"status": "triaged", "cause": "c1"},
                                                      eid["D"]: {"status": "triaged", "cause": "c8", "board": "fix-40"},
                                                      eid["F"]: {"status": "triaged", "cause": "c9"},
@@ -11765,7 +11980,7 @@ def selftest_close():
                          "component": None, "sig": sig} for i, (k, b, day) in enumerate(failures, 1)]
                 write(f"flaky-scan/{d}/runs.jsonl", "".join(json.dumps({k: r[k] for k in (
                     "run_id", "branch", "workflow", "event", "sha", "date")}) + "\n" for r in rows))
-                write_failures(argparse.Namespace(dir=os.path.join(here, d)), rows)
+                put_failures(argparse.Namespace(dir=os.path.join(here, d)), rows)
             subprocess.run(["git", "init", "-q", "--bare", "-b", "main", bare], check=True)
             subprocess.run(["git", "clone", "-q", bare, a], capture_output=True, check=True)
             for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
@@ -12032,7 +12247,7 @@ def selftest_subject_kind():
                  "component": "src/X"} for i, (k, s, x) in enumerate(rows, 1)]
         with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
             f.writelines(json.dumps({k: r[k] for k in ("run_id",) + RUN_FIELDS if k in r}) + "\n" for r in recs)
-        write_failures(ns, [dict(r, sig=sig_of("deprecation", r["excerpt"])) for r in recs])
+        put_failures(ns, [dict(r, sig=sig_of("deprecation", r["excerpt"])) for r in recs])
         kinds = {r["key"]: r["kind"] for r in load_failures(ns)}
         c["read: a stored .phpt, test class or PHP warning at file:line of kind deprecation is read as test"] = all(
             kinds.get(k) == "test" for k in as_test)
@@ -12547,7 +12762,7 @@ def main():
     pg.add_argument("--out", required=True, help="output directory, e.g. _site")
     tr = sub.add_parser("trials", help="method changes tried in this analysis and not ported to the method yet (no --dir)")
     tr.add_argument("--method", default="method/main", help="the method's branch, fetched before (default method/main)")
-    sc = sub.add_parser("scan", help="the scan recipe: three collects, all, resolve --full-logs, all, link --quick, all")
+    sc = sub.add_parser("scan", help="the scan recipe: collect, parse, resolve --full-logs, classify, link --quick, report, candidates")
     sc.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive), the new end of the window")
     sc.add_argument("--since", help="YYYY-MM-DD: start of a first scan (default: scan.json until)")
     sc.add_argument("--overlap", type=int, default=14,
@@ -12555,7 +12770,7 @@ def main():
                          "keeps its run's creation date; the longest delay measured was 9.81 days)")
     sc.add_argument("--repo", help="clone of the repository, passed to every `all`")
     sc.add_argument("--kb", help="path to KNOWLEDGE.md")
-    sc.add_argument("--jobs", type=int, default=4, help="gh calls at a time in collect and resolve (default 4)")
+    sc.add_argument("--jobs", type=int, default=8, help="gh calls at a time in collect and resolve (default 8)")
     sc.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
     sc.add_argument("--extract", action="store_true", help="last: `extract` (writes <dir>/extracts/, to commit)")
     sc.add_argument("--archive-month", metavar="YYYY-MM",
@@ -12570,6 +12785,7 @@ def main():
     ni = sub.add_parser("nightly", help="scan every state directory (not those on hold, nor of scan.json \"nightly\": false), one commit (no --dir)")
     ni.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive): yesterday, since today's runs are not over")
     ni.add_argument("--overlap", type=int, default=3, help="as `scan` (default 3; 14 once a week, for the late re-runs)")
+    ni.add_argument("--parallel", type=int, default=8, help="repositories at a time (default 8: they wait for GitHub most of the time)")
     ni.add_argument("--minutes", type=int, default=300, help="start no scan after that long (default 300)")
     ni.add_argument("--dirs", nargs="+", metavar="NAME", help="only these state directories")
     ni.add_argument("--push", action="store_true", help="commit the scans and push them to origin's main")
