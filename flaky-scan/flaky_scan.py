@@ -951,14 +951,17 @@ RUNS_API_LIMIT = 1000  # the most results the runs API returns for one query; it
 
 
 def list_runs(wf, event, status, window, jq):
-    """The output lines of the filter `jq`, applied to each run of one workflow, event and status created in `window`
-    (`since..until`, a week_slices window). A window that reaches RUNS_API_LIMIT is listed again in two halves, down to
-    one day; a single day that reaches it is reported. The runs are counted before `jq`, which may drop some: each page
-    starts with a line `# <runs>`, so no line of `jq` may start with `# `."""
+    """The output lines of the filter `jq`, applied to each run of one workflow and event created in `window`
+    (`since..until`, a week_slices window) that is completed, with the conclusion `status` unless that is "completed".
+    The API is never asked for a status: its `status=` leaves out some finished runs, for good (2026-12-30: 11 of 941 in
+    composer/composer, 4 of 243 in a week of cakephp/cakephp, 2 of these failed). A window that reaches RUNS_API_LIMIT is
+    listed again in two halves, down to one day; a single day that reaches it is reported. The runs are counted before any
+    filter: each page starts with a line `# <runs>`, so no line of `jq` may start with `# `."""
     import datetime as dt
-    out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}", "-f", f"status={status}",
+    wanted = 'select(.status == "completed"' + ("" if status == "completed" else f' and .conclusion == "{status}"') + ")"
+    out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
              "-f", f"created={window}", "-f", "per_page=100", "--paginate",
-             "--jq", f'"# \\(.workflow_runs | length)", (.workflow_runs[] | {jq})')
+             "--jq", f'"# \\(.workflow_runs | length)", (.workflow_runs[] | {wanted} | {jq})')
     lines = [x for x in out.splitlines() if x.strip()]
     count = sum(int(x[2:]) for x in lines if x.startswith("# "))
     if count >= RUNS_API_LIMIT:
@@ -966,7 +969,7 @@ def list_runs(wf, event, status, window, jq):
         days = (dt.date.fromisoformat(until) - dt.date.fromisoformat(since)).days + 1
         if days > 1:
             return [x for half in week_slices(since, until, (days + 1) // 2) for x in list_runs(wf, event, status, half, jq)]
-        print(f"  ! {wf} {event} {since}: {count} {status} runs listed in one day, the runs API's limit: some may be missing",
+        print(f"  ! {wf} {event} {since}: {count} runs listed in one day, the runs API's limit: some may be missing",
               file=sys.stderr)
     return [x for x in lines if not x.startswith("# ")]
 
@@ -7154,7 +7157,17 @@ def selftest_list_runs():
         zc["list_runs: a full day is reported once, its neighbours complete"] = (len(got), q, warned) == (
             1002, [weeks[0], "2026-11-01..2026-11-04", "2026-11-01..2026-11-02", "2026-11-03..2026-11-04",
                    "2026-11-03..2026-11-03", "2026-11-04..2026-11-04", "2026-11-05..2026-11-07"],
-            ["! u.yml push 2026-11-03: 1000 failure runs listed in one day, the runs API's limit: some may be missing"])
+            ["! u.yml push 2026-11-03: 1000 runs listed in one day, the runs API's limit: some may be missing"])
+        # the API's own status= leaves some finished runs out: never asked for, the filter reads each run
+        sent = {}
+        for status in ("completed", "success", "failure"):
+            globals()["gh"] = lambda *a, **k: sent.setdefault(status, a) and ""
+            list_runs("u.yml", "push", status, weeks[0], "tojson")
+        zc["list_runs: no status is asked of the API, the runs are filtered by their own"] = (
+            not any(x.startswith("status=") for a in sent.values() for x in a)
+            and [a[-1].split("[] | ")[1].split(" | tojson")[0] for a in sent.values()] == [
+                'select(.status == "completed")', 'select(.status == "completed" and .conclusion == "success")',
+                'select(.status == "completed" and .conclusion == "failure")'])
         # pages that shift while they are read list a run twice
         globals()["gh"] = lambda *a, **k: "# 3\n" + "\n".join(
             json.dumps({"id": i, "head_branch": b, "event": "push"}) for i, b in ((1, "7.4"), (1, "7.4"), (2, "8.1")))
@@ -9065,7 +9078,7 @@ def cmd_selftest(args):
     finally:
         globals()["gh"] = real_gh
     rep["failed runs: a week and an event a call, branch labelled as run_branch"] = (
-        len(calls) == 4 and all("status=failure" in a for a in calls)
+        len(calls) == 4 and all(any('.conclusion == "failure"' in x for x in a) for a in calls)
         and got == {5: {"date": "2026-11-03", "created_at": "2026-11-03T10:00:00Z", "event": "pull_request",
                         "base": None, "branch": "fork:feat"},
                     6: {"date": "2026-11-03", "created_at": "2026-11-03T11:00:00Z", "event": "push", "base": None,

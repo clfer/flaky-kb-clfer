@@ -72,7 +72,7 @@ One session per repo: `create_session` with `source_url` = the upstream repo, `s
 > Read-only feasibility check: does `<repo>` have flaky tests in its GitHub Actions CI? Do not push, comment, fork or change anything. Use the GitHub MCP tools or `gh api` on this repo only.
 > Window: `<since>` to `<until>` (90 days).
 > 1. List the workflows (.github/workflows) and the maintained branches (those with push runs in the window).
-> 2. Count completed and failed runs, split by event (push, pull_request, schedule) and by workflow. Use per-workflow listings (`actions/workflows/{id}/runs`) so the 1000-result cap of the repo-wide listing doesn't truncate counts.
+> 2. Count completed and failed runs, split by event (push, pull_request, schedule) and by workflow. Use per-workflow listings (`actions/workflows/{id}/runs`) so the 1000-result cap of the repo-wide listing doesn't truncate counts, without `status=` (it leaves some finished runs out): read each run's own `status` and `conclusion`.
 > 3. Re-run check: find runs with run_attempt > 1 in the window (any event), and those whose attempt 1 failed and a later attempt succeeded. These are the strongest flaky signal: for up to 10 of them, take the failed job of attempt 1.
 > 4. Also take up to 10 failed PUSH or SCHEDULE runs spread over the window.
 > 5. For each job from steps 3-4, read only the END of its log (last ~150 lines, never the whole log) and extract the failing test names (PHPUnit "1) Class::method" lines), or the error if no test is named.

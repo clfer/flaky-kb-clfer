@@ -230,7 +230,7 @@ python3 flaky_scan.py --dir symfony scan --until 2026-11-27 --repo ../../symfony
 ```
 **`scan`** runs the recipe below in order, `--repo` passed to every `all`:
 1. Counts the failed runs created in the overlap window (`--overlap`, default 14 days before scan.json `until`, not before `since`) that neither `runs.jsonl` nor `cache/runs/` holds, and prints the count; failed runs are collected from the previous `until`, or from the overlap start when that count is not 0.
-2. `collect --all-runs` and `collect --reruns` over the overlap window to `--until`: `--all-runs` overwrites the row of every run it lists and the runs API filters on the run's creation date, which a re-run keeps (longest delay measured from creation to the latest attempt: 9.81 days).
+2. `collect --all-runs` and `collect --reruns` over the overlap window to `--until`: `--all-runs` overwrites the row of every run it lists (listed without the API's `status=`, which leaves some finished runs out for good; each run's own status and conclusion are read instead, in every listing) and the runs API filters on the run's creation date, which a re-run keeps (longest delay measured from creation to the latest attempt: 9.81 days).
 3. Writes `until`, `scanned_at` (the UTC time of the scan, which the board shows) and, on a first scan, `since` into scan.json and changes no other byte of the file, so a hand-kept layout stays; `collect` alone still rewrites scan.json through `jdump`.
 4. `all`, then `resolve --full-logs` (after `all`, so the unattributed jobs of the new runs are in `failures.jsonl`), `all`, `link --quick`, `all`.
 5. `--extract`: `extract` (new jobs only).
@@ -246,7 +246,7 @@ python3 flaky_scan.py --dir symfony scan --until 2026-11-27 --repo ../../symfony
 - `rebuild-check --from-cache` where the cache holds logs; second, `rebuild-check` on the inputs alone.
 - Outcome: per month of run creation, from `allruns.jsonl`, the completed runs (conclusion success or failure), the share green after a re-run (success, `run_attempt` > 1) and the share failed; second, the `runs.jsonl` rows of the month, which can only be fewer (a month where they are more is flagged: `collect --all-runs` did not cover it).
 - scan.json `report_workflows` (optional list of workflow files not scanned): runs green after a re-run per month, listed a week at a time from `--since` (default scan.json `since`) to `until`, no log fetched, no second method; `--no-gh` skips it.
-- Failed runs by day: the runs the runs API lists as failed now (`status=failure`, their latest attempt), for scan.json `workflows` and `events`, listed a week at a time from `--since` (default scan.json `since`) to `until`, against the runs.jsonl rows of conclusion `failure`. Each day that differs names its runs and why: a branch or PR base in `out_of_scope_branches` (PR bases looked up as `collect` does, into `cache/prs/`), a run re-run green since `collect`, a run created after the last one allruns.jsonl lists (all three expected), or a gap of the collect (`DISAGREE`: a run allruns.jsonl lists failed with no runs.jsonl row, or a run allruns.jsonl does not list). One call per workflow, event and week, more past 100 failed runs; `--no-gh` skips it.
+- Failed runs by day: the runs the runs API lists as failed now (conclusion `failure`, their latest attempt), for scan.json `workflows` and `events`, listed a week at a time from `--since` (default scan.json `since`) to `until`, against the runs.jsonl rows of conclusion `failure`. Each day that differs names its runs and why: a branch or PR base in `out_of_scope_branches` (PR bases looked up as `collect` does, into `cache/prs/`), a run re-run green since `collect`, a run created after the last one allruns.jsonl lists (all three expected), or a gap of the collect (`DISAGREE`: a run allruns.jsonl lists failed with no runs.jsonl row, or a run allruns.jsonl does not list). One call per workflow, event and week, more past 100 runs; `--no-gh` skips it.
 
 The same steps by hand:
 ```bash
@@ -279,7 +279,7 @@ since the last search are found.
 
 ### B. Agent with only the GitHub MCP tools
 Not the default in Claude Code cloud sessions: a session sourced from (or attached to) the repo has full `gh api` access to runs and job logs and no MCP Actions tools, so it uses **A** (`KNOWLEDGE.md` key **Cloud facts**, "CI helper", 2026-12-04). Use B only when the MCP Actions tools exist and `gh api` can't reach the repo. MCP logs are capped at 5000 lines.
-1. `mcp__github__actions_list` `list_workflow_runs`: use `resource_id=<workflow>.yml`, `event=push`, `status=completed`, `perPage=100`.
+1. `mcp__github__actions_list` `list_workflow_runs`: use `resource_id=<workflow>.yml`, `event=push`, `perPage=100`, no `status` (it leaves some finished runs out), and keep the runs whose own `status` is `completed`.
 2. Take each failed run id and call `mcp__github__get_job_logs` with `run_id=<id>`, `failed_only=true`, `return_content=true` and `tail_lines=5000`.
 3. The harness saves oversized results to `…/tool-results/*.txt`. Feed those files in as they are:
 ```bash
