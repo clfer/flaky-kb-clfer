@@ -44,7 +44,7 @@ Determinism: no wall-clock in outputs, every list is sorted, the time window is
 an explicit --since/--until, and network results are cached on disk, so the same
 cache always produces byte-identical failures.jsonl and out/ files.
 A command that runs for more than 10 s prints a progress line to stderr every 10 s; --quiet turns it off.
-Stdlib only (Python >= 3.9).
+Stdlib only (Python >= 3.12).
 """
 from __future__ import annotations
 

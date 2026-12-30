@@ -1,6 +1,6 @@
 # flaky-scan: a deterministic backlog of flaky tests, from CI logs
 
-`flaky_scan.py` (Python ≥ 3.9, standard library only) turns failed GitHub Actions or GitLab ("GitLab" below)
+`flaky_scan.py` (Python ≥ 3.12, standard library only) turns failed GitHub Actions or GitLab ("GitLab" below)
 jobs into a ranked, annotated backlog. Every step reads and writes files in this
 directory, so any agent (or a human) can pick up where the last one stopped. Names of targets and directories below
 (`symfony`, `pr`, …) are examples; what holds for one target is in its analysis.

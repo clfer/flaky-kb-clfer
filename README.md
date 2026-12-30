@@ -45,7 +45,7 @@ existing analysis.
 | [.claude/](.claude) | The two reviewer agents and the skills |
 
 ## The scanner
-It needs Python 3.9 or later and nothing else to install, except the [GitHub CLI](https://cli.github.com/) (`gh`) to
+It needs Python 3.12 or later and nothing else to install, except the [GitHub CLI](https://cli.github.com/) (`gh`) to
 collect from GitHub Actions. GitLab projects are read without a token.
 
 ```bash
