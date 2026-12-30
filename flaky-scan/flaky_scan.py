@@ -2490,7 +2490,7 @@ class Git:
 
     def _out(self, *argv):
         if argv not in self.cache:
-            r = subprocess.run(["git", "-C", self.repo, *argv], capture_output=True, text=True)
+            r = subprocess.run(["git", "-C", self.repo, *argv], capture_output=True, text=True, encoding="utf-8", errors="replace")
             self.cache[argv] = r.stdout if r.returncode == 0 else None
         return self.cache[argv]
 
@@ -4740,13 +4740,24 @@ def cmd_backfill(args):
 
 def php_method(text, name):
     """The source of the PHP method `name` in `text`, its comment and attributes included, without indentation; None when the file
-    does not define it."""
+    does not define it. The first one, when several classes of the file do."""
     lines = (text or "").splitlines()
     at = next((i for i, l in enumerate(lines) if re.search(rf"\bfunction\s+{re.escape(name)}\s*\(", l)), None)
     if at is None:
         return None
-    pad = re.match(r"\s*", lines[at])[0]
-    end = next((i for i in range(at, len(lines)) if lines[i].rstrip() == pad + "}"), at)  # at: one line, or an abstract method
+    pad, end, doc, opened = re.match(r"\s*", lines[at])[0], at, None, False
+    for i in range(at, len(lines)):
+        l = lines[i]
+        if doc:  # inside a heredoc: its braces are text
+            doc = None if re.match(rf"\s*{doc}\b", l) else doc
+            continue
+        m = re.search(r"<<<\s*[\"']?(\w+)[\"']?\s*$", l)
+        doc = m[1] if m else None
+        opened = opened or "{" in l
+        # the closing brace, a method of one line, or an abstract one
+        if l.rstrip() == pad + "}" or i == at and opened and l.count("{") == l.count("}") or not opened and l.rstrip().endswith(";"):
+            end = i
+            break
     start = at
     while start and lines[start - 1].strip() and not re.match(r"\s*[{}]\s*$|.*;\s*$", lines[start - 1]):
         start -= 1
@@ -4758,62 +4769,71 @@ UPSTREAM_FILES_MAX = 5  # files that define an inherited test method: more, and 
 
 def upstream_changes(args, git, remote):
     """The tests of open entries with a cause whose method changed on a maintained branch since their first failure, in a commit that
-    no failure ran with: [{cause, board, test, branch, sha, date, title, last_seen}], the lowest branch with such a change only (the
-    others get it by merges). First-parent commits, so a fix pushed with no pull request counts. A question, never a verdict: the
-    change may have nothing to do with the failure, and a fix of the product or of a helper is not seen."""
+    no failure of that cause ran with: [{cause, board, test, branch, sha, date, title, last_seen}]. First-parent commits, so a fix
+    pushed with no pull request counts. Out-of-scope branches are read too: a fix made there comes up by a merge, whose title
+    says nothing; such merges are left out, the commit they bring is listed on its own branch. Not a commit that the notes of
+    the entries, or the evidence of the cause, name already. A question, never a verdict: the change may have nothing to do
+    with the failure, and a fix of the product or of a helper is not seen."""
+    import datetime as dt
     scan = jload(p(args, "scan.json"), {}) or {}
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     skip = tuple(scan.get("out_of_scope_branches", []))
     there = (git._out("for-each-ref", "--format=%(refname)", f"refs/remotes/{remote}") or "").split()
-    branches = sorted((b for b in (x.split("/", 3)[3] for x in there) if maintained.search(b) and b not in skip),
-                      key=lambda b: (branch_version(b), b))
+    branches = sorted((b for b in (x.split("/", 3)[3] for x in there) if maintained.search(b)), key=lambda b: (branch_version(b), b))
     if not branches:
-        sys.exit(f"upstream-changes: {args.repo} has no maintained branch of the remote {remote}")
+        sys.exit(f"upstream-changes: {args.repo} has no maintained branch of the remote {remote} (--remote)")
     if git.shallow:
         sys.exit(f"upstream-changes: {args.repo} is a shallow clone (git fetch --unshallow)")
     causes, backlog = load_causes(args), jload(outp(args, "backlog.json"), {}) or {}
     onto = {rid: r.get("onto") or "" for rid, r in load_ledger(args).items()}
     created = {rid: r.get("created_at") or "" for rid, r in load_allruns(args).items()}
-    tests = {}  # (cause, test) -> its open entries: every message and data set of a test counts as a failure of it
+    tests = {}  # (cause, test) -> its open entries, one per message and data set
     for _, e in sorted(backlog.items()):
         if e["kind"] == "test" and e.get("cause") in causes and e.get("status") in OPEN_STATUSES and "::" in e["key"]:
             tests.setdefault((e["cause"], method_of(e["key"])), []).append(e)
-    todo = []  # (one entry, the failures in scope of all, test method, day of the first failure)
-    for (_, key), es in sorted(tests.items()):
+    todo = []  # (one entry, the failures in scope of all, test method, day of the first failure, commits read before)
+    for (cause, key), es in sorted(tests.items()):
         occ = [o for e in es for o in in_scope(e, skip)]
         if occ:
-            todo.append((es[0], occ, key.split("::", 1)[1], min(o["date"][:10] for o in occ)))
-    names = sorted({m for _, _, m, _ in todo if re.fullmatch(r"\w+", m)})
+            read = re.findall(r"\b[0-9a-f]{7,40}\b", " ".join([e.get("notes") or "" for e in es] + list(causes[cause].get("evidence") or [])))
+            todo.append((es[0], occ, key.split("::", 1)[1], min(o["date"][:10] for o in occ), tuple(read)))
+    names = sorted({x[2] for x in todo if re.fullmatch(r"\w+", x[2])})
     if not names:
         return []
-    out, done, since = [], set(), min(first for *_, first in todo)
+    out, since, below = [], min(x[3] for x in todo), set()  # below: the first-parent commits of the lower branches
     for b in with_progress("upstream-changes: branches", branches):
         ref, defined, commits = f"{remote}/{b}", {}, []
         # one log and one grep for the whole branch: a git call an entry would take minutes
-        for block in (git._out("log", "--first-parent", "-m", "--name-only", f"--since={since}T00:00:00Z", "--format=%x00%H %cI %s", ref) or "").split("\0")[1:]:
-            head, _, paths = block.partition("\n")
-            commits.append((*head.split(" ", 2), set(paths.split())))
+        for block in (git._out("log", "--first-parent", "-m", "--name-only", f"--since={since}T00:00:00Z", "--format=%x00%H %ct %P%n%s", ref) or "").split("\0")[1:]:
+            head, title, *paths = block.split("\n")
+            sha, when, *parents = head.split()
+            if len(parents) > 1 and parents[1] in below:
+                continue  # a lower branch merged up
+            commits.append((sha, dt.datetime.fromtimestamp(int(when), dt.timezone.utc).date().isoformat(), title, set(paths)))
+        below.update((git._out("rev-list", "--first-parent", ref) or "").split())
         if not commits:
             continue
         for line in (git._out("grep", "-E", f"function ({'|'.join(names)}) *\\(", ref, "--", "*.php") or "").splitlines():
             path, text = line[len(ref) + 1:].split(":", 1)
             for m in re.findall(r"function (\w+) *\(", text):
                 defined.setdefault(m, set()).add(path)
-        for n, (e, occ, method, first) in enumerate(todo):
+        for e, occ, method, first, read in todo:
             files = defined.get(method, set())
-            files = {test_file(e)} & files or files
-            if n in done or not files or len(files) > UPSTREAM_FILES_MAX:
+            named = {f for f in files if os.path.basename(f) == class_of(e["key"]).split("\\")[-1] + ".php"}
+            files = {test_file(e)} & files or named or files
+            if not files or len(files) > UPSTREAM_FILES_MAX:
                 continue
             for sha, date, title, touched in commits:
-                if date[:10] < first or all(php_method(git._out("show", f"{sha}^1:{f}"), method) == php_method(git._out("show", f"{sha}:{f}"), method)
-                                            for f in files & touched):
+                if date < first or any(sha.startswith(x) for x in read):
+                    continue
+                pairs = [(php_method(git._out("show", f"{sha}^1:{f}"), method), php_method(git._out("show", f"{sha}:{f}"), method)) for f in sorted(files & touched)]
+                if all(old is None or old == new for old, new in pairs):  # None: a test that is new, or a file that moved
                     continue
                 held = [holds_fix(git, [sha], o, onto.get(o["run_id"]), created.get(o["run_id"])) for o in occ]
-                if any(h or h is None and o["date"][:10] > date[:10] for h, o in zip(held, occ)):
+                if any(h or h is None and o["date"][:10] > date for h, o in zip(held, occ)):
                     continue  # it failed with that change, or later on a commit the clone does not know
-                done.add(n)
                 out.append({"cause": e["cause"], "board": effective_board(e, causes), "test": method_of(e["key"]), "branch": b, "sha": sha[:11],
-                            "date": date[:10], "title": title, "last_seen": max(o["date"][:10] for o in occ)})
+                            "date": date, "title": title, "last_seen": max(o["date"][:10] for o in occ)})
     return out
 
 
@@ -10075,31 +10095,50 @@ def selftest_upstream_changes():
             c["the method's source: attributes in, the next method and indentation out"] = php_method(text(), "testA") == (
                 "#[Group('x')]\npublic function testA()\n{\nif (1) {\n}\nwait(1);\n}") and php_method(text(), "testZ") is None
 
-            def found(sha, key="P\\T::testA@set", day="2026-11-10", **m):
+            def found(sha, key="P\\T::testA@set", day="2026-11-10", then=(), branch="1.x", scope=(), **m):  # then: a second failure, (sha, day)
                 git("fetch", "-q", up, "+refs/heads/*:refs/remotes/upstream/*")
-                row = {"run_id": 1, "branch": "1.x", "workflow": "u.yml", "event": "push", "sha": sha[:10], "date": day}
-                jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20"})
+                rows = [{"run_id": n, "branch": branch, "workflow": "u.yml", "event": "push", "sha": x[:10], "date": d}
+                        for n, (x, d) in enumerate([(sha, day), *([then] if then else [])], 1)]
+                jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", "until": "2026-11-20", "out_of_scope_branches": list(scope)})
                 jdump(os.path.join(sd, "causes.json"), {"c": {"title": "T", "mechanism": "M"}})
                 ns = argparse.Namespace(dir=sd, repo=up, kb=None, remote="upstream")
                 load_repo_config(ns)
                 with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
-                    f.write(json.dumps(row) + "\n")
-                write_failures(ns, [dict(row, job_id=10, job="U", key=key, kind="test", section="failure", excerpt="boom", component=None, sig=sig_of("test", "boom"))])
+                    f.writelines(json.dumps(x) + "\n" for x in rows)
+                write_failures(ns, [dict(x, job_id=x["run_id"] * 10, job="U", key=key, kind="test", section="failure", excerpt="boom", component=None,
+                                         sig=sig_of("test", "boom")) for x in rows])
                 jdump(os.path.join(sd, "manual.json"), {f"{key}#{sig_of('test', 'boom')}": {
                     "status": "triaged", "classification_override": "flaky", "cause": "c", **m}})
                 with contextlib.redirect_stdout(io.StringIO()) as out:
                     cmd_upstream_changes(ns)
                 return out.getvalue()
             got = found(start)
-            c["the commit that changed the method, once, on the lowest branch"] = got.count("\n") == 1 and f"1.x {fix[:11]} 2026-11-14 a longer wait" in got
-            c["it failed with the change: nothing"] = found(fix, day="2026-11-15") == ""
-            c["it failed later, on an unknown commit: nothing; before: shown"] = (found("f" * 40, day="2026-11-15"), fix[:11] in found("f" * 40)) == ("", True)
+            c["the commit that changed the method, once"] = got.count("\n") == 1 and f"1.x {fix[:11]} 2026-11-14 a longer wait" in got
+            c["it failed before and with the change: nothing; before twice: shown"] = (
+                found(start, then=(fix, "2026-11-15")), fix[:11] in found(start, then=(start, "2026-11-15"))) == ("", True)
+            c["it failed later on an unknown commit: nothing; before: shown"] = (
+                found(start, then=("f" * 40, "2026-11-15")), fix[:11] in found(start, then=("f" * 40, "2026-11-11"))) == ("", True)
+            c["a commit that the notes name was read: nothing"] = found(start, notes=f"read {fix[:9]}: not the fix") == ""
             c["a change of before the first failure: nothing"] = found(start, day="2026-11-16") == ""
             c["an entry that is fixed, or has no cause: nothing"] = (found(start, status="fixed"), found(start, cause="")) == ("", "")
             commit("the base class", "2026-11-16T12:00:00Z", {base: "abstract class B\n{\n    public function testInherited()\n    {\n        b();\n    }\n}\n"})
             c["an inherited test: the file that defines it"] = "the base class" in found(start, "P\\T::testInherited")
             commit("the group", "2026-11-17T12:00:00Z", {own: text(n=9, m=2, a="slow")})
             c["a changed attribute counts"] = "the group" in found(start)
+            git("checkout", "-q", "2.x")
+            git("merge", "-q", "--no-ff", "-m", "Merge 1.x into 2.x", "1.x", at="2026-11-18T12:00:00Z")
+            only = commit("on 2.x only", "2026-11-19T12:00:00Z", {own: text(n=12, m=2, a="slow")})
+            got = found(start)
+            c["a fix on a higher branch only is listed too, a merge from a lower one is not"] = f"2.x {only[:11]}" in got and "Merge 1.x" not in got
+            got = found(start, branch="2.x", scope=["1.x"])
+            c["a fix of an out-of-scope branch, by its own title"] = f"1.x {fix[:11]}" in got and "Merge 1.x" not in got
+            git("mv", own, "src/P/Moved.php")
+            moved = commit("moved", "2026-11-19T13:00:00Z", {"src/P/x.php": "<?php\n"})
+            c["a file that moved with the test unchanged: nothing"] = moved[:11] not in found(start)
+            c["braces in a heredoc, a method of one line, an abstract one"] = [php_method(x, "a") for x in (
+                "  function a()\n  {\n    $x = <<<EOT\n  }\n    EOT;\n    b();\n  }\n  }\n", "  function a() { b(); }\n  c();\n  }\n",
+                "  abstract function a();\n\n  function b()\n  {\n  }\n")] == [
+                "function a()\n{\n$x = <<<EOT\n}\nEOT;\nb();\n}", "function a() { b(); }", "abstract function a();"]
     finally:
         os.environ.clear()
         os.environ.update(old)
