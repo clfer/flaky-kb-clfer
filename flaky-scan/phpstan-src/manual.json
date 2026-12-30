@@ -1457,6 +1457,12 @@
  "PHPStan\\Command\\ErrorFormatter\\BaselineNeonErrorFormatterIntegrationTest::testErrorWithTrait#baed1669": {
   "classification_override": "flaky",
   "fixed_by": {
+   "cleared": {
+    "2.4.x": {
+     "until": "2026-12-25",
+     "why": "11 tests failed in both runs of #7530, five of them on SIGTERM, which Windows does not define; inferred for this test, which hides the message. The next commit passed"
+    }
+   },
    "commits": {
     "2.3.x": "43a651b204c"
    },
@@ -1481,6 +1487,12 @@
  "PHPStan\\Command\\ErrorFormatter\\BaselineNeonErrorFormatterIntegrationTest::testGenerateBaselineAndRunAgainWithIt#a56cbcdc": {
   "classification_override": "flaky",
   "fixed_by": {
+   "cleared": {
+    "2.4.x": {
+     "until": "2026-12-25",
+     "why": "11 tests failed in both runs of #7530, five of them on SIGTERM, which Windows does not define; inferred for this test, which hides the message. The next commit passed"
+    }
+   },
    "commits": {
     "2.3.x": "43a651b204c"
    },
