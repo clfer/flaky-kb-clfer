@@ -66,12 +66,14 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "",
   "evidence": [
    "triage: run 51622264691 job 159560776242 (2026-12-24, symfony/symfony#68251, 8.3, Windows x86): AmpHttpClientTest, HttpClientTestCase.php:222, \"Failed asserting that false is true\", the only failure of 2163 tests; the pull request changes Tui only",
    "read at 36c02265a5: the route /timeout-long sleeps 1 s before its first byte (Contracts/HttpClient/Test/Fixtures/web/index.php:161); same on 8.3 on 2026-12-27",
-   "the AfterBreak variant of the test has the same timeout and route, no failure seen"
+   "the AfterBreak variant has the same timeout and route: it failed on 7.4 on 2026-12-29 (symfony/, same cause name)"
   ],
   "fix_idea": "Request a route that answers later (/timeout-header-slow, 2 s, on the dedicated port), as fix-50 does.",
+  "lead": "",
   "mechanism": "The test expects the first chunk of the stream to be a timeout. The timeout is 0.5 s and /timeout-long answers after 1 s: a test process stalled until the answer is there likely reads it first, so the first chunk is no timeout. Same mechanism as httpclient-timeout-on-access-margin (fix-50), whose fix does not cover this test. Inferred from that precedent, not reproduced.",
   "ticket": "",
   "title": "testTimeoutOnStreamCountsTowardTheTimeoutOfBlockingCalls: 0.5 s timeout against a server that answers after 1 s"

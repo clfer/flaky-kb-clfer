@@ -9628,6 +9628,12 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own test: phpdocumentor/type-resolver absent in low/high-deps (job 148620709713), unit green on next commit de6ccb1c3c"
  },
+ "Symfony\\Component\\HttpKernel\\Tests\\Debug\\ErrorHandlerConfiguratorTest::testConfigureLogsDeprecationsOnce#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-30: triage 2026-12-30: one failure, on the branch errorhandler-dedup-deprecations, which changes this very behaviour.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpKernel\\Tests\\Debug\\ErrorHandlerConfiguratorTest::testConfigureMasksThatThrowEveryErrorDoNotUseLegacyConfiguration#dcf159d4": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: whoalin1 custom-thrown-errors PR own: legacy thrown-error configuration called in unit low-deps on 44a5ede (job 142025285558), next commit e8e9750 ok"
