@@ -1,4 +1,4 @@
-# Reference copy and explanation: board/README.md section 3.
+# Copied from flaky-scan/workflows/pages.yml (the selftest compares them). Explanation: board/README.md section 3.
 name: Candidates site
 on:
   push:

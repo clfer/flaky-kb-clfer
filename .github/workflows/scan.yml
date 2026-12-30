@@ -1,4 +1,4 @@
-# Reference copy and explanation: flaky-scan/README.md, "Nightly scan".
+# Copied from flaky-scan/workflows/scan.yml (the selftest compares them). Explanation: flaky-scan/README.md, "Nightly scan".
 name: Nightly scan
 on:
   schedule:

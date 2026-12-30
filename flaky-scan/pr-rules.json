@@ -1,0 +1,4 @@
+{
+  "getsentry/sentry-php": {"our_drafts": true},
+  "googleapis/google-cloud-php": {"waiting_checks": ["multi-approvers"]}
+}
