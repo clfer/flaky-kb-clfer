@@ -112,14 +112,6 @@
         </details>
         <details class="cd-g" data-g="others">
           <summary><span class="cd-gl">Others</span> <span class="cd-count"><span class="cd-n" data-n-of="messages"><b data-n>—</b> <span data-one hidden>message</span><span data-many>messages</span></span> · <span class="cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Not fix targets: real bugs, ruled out, expired watches, fixed or being fixed by someone else, unattributed.</span></summary>
-          <details class="cd-sub" data-g="others" data-s="realsig">
-            <summary><span class="cd-gl">Real bug signature</span> <span class="cd-count"><span class="cd-n" data-n-of="messages"><b data-n>—</b> <span data-one hidden>message</span><span data-many>messages</span></span> · <span class="cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The failure comes from the code under test, not from a flaky test. Loaded when opened.</span></summary>
-            <ul class="cd-list" data-rows data-lazy="realsig"></ul>
-          </details>
-          <details class="cd-sub" data-g="others" data-s="ruled">
-            <summary><span class="cd-gl">Ruled not flaky</span> <span class="cd-count"><span class="cd-n" data-n-of="messages"><b data-n>—</b> <span data-one hidden>message</span><span data-many>messages</span></span> · <span class="cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">A triage ruled them not flaky, or closed a CI failure (not-flaky, wontfix).</span></summary>
-            <ul class="cd-list" data-rows></ul>
-          </details>
           <details class="cd-sub" data-g="others" data-s="expired">
             <summary><span class="cd-gl">Watch expired</span> <span class="cd-count"><span class="cd-n" data-n-of="messages"><b data-n>—</b> <span data-one hidden>message</span><span data-many>messages</span></span> · <span class="cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">No failure in the 90 days before the scan's end.</span></summary>
             <ul class="cd-list" data-rows></ul>
@@ -140,6 +132,12 @@
             <summary><span class="cd-gl">Unattributed</span> <span class="cd-count"><span class="cd-n" data-n-of="messages"><b data-n>—</b> <span data-one hidden>message</span><span data-many>messages</span></span> · <span class="cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The failing test was not found in the log.</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
+          <div class="cd-tally" data-g="others" data-s="realsig">
+            <span class="cd-gl">Real bugs</span> <span class="cd-count"><span class="cd-n" data-n-of="messages"><b data-n>—</b> <span data-one hidden>message</span><span data-many>messages</span></span> · <span class="cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The failure comes from the code under test, not from a flaky test. Almost all are a pull request’s own breakage, or mended since. Counted, not listed.</span>
+          </div>
+          <div class="cd-tally" data-g="others" data-s="ruled">
+            <span class="cd-gl">Ruled not flaky</span> <span class="cd-count"><span class="cd-n" data-n-of="messages"><b data-n>—</b> <span data-one hidden>message</span><span data-many>messages</span></span> · <span class="cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">A triage ruled them not flaky, or closed a CI failure (not-flaky, wontfix). Counted, not listed.</span>
+          </div>
         </details>
         <details class="cd-g" data-g="unlisted" open>
           <summary><span class="cd-gl">Group not listed</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Records whose group this page does not list (the warning above names them), kept here rather than dropped.</span></summary>
