@@ -23,8 +23,11 @@ start fails. Two moments hold an exclusive lock on the file while they wait for 
 Likely, not proven: no CI log shows how long the lock was held. SQLite writes of up to 3.5 s were measured on the
 Windows runners for `repro/lock-expiring-ttl` (fix-63).
 
-Not covered: the second error of job 161338300930, `testConcurrentConsumersClaimMessageOnlyOnce`. It fails in the first
-connection to its own new file, where nobody else can hold a lock, and its log names no cause.
+The second error of job 161338300930, `testConcurrentConsumersClaimMessageOnlyOnce`, likely follows from the first one. It
+names no cause, and fails in the first connection to its own new file. Run together on 8.3 at 700 ms without the fix,
+`testSetupIsIdempotent` failed 6 times out of 6 and this test, right after it, 4 times out of 6 with the same trace; it
+passes alone, and both pass 4 times out of 4 with the fix. How the first failure reaches the second test was not looked
+into. The older failures of this test (up to 11-03) are not explained by this.
 
 ## Deterministic repro
 `../lock-expiring-ttl/slow-fsync.c`, an `LD_PRELOAD` shim that makes every `fsync()`/`fdatasync()` take `STALL_MS` longer
@@ -40,13 +43,14 @@ connection to its own new file, where nobody else can hold a lock, and its log n
 | `testSetupIsIdempotent` | 8.2 | 0 ms passes; 400 and 700 ms fail with the CI message | 0, 700, 1500, 4000 ms pass |
 | `testReleaseMakesTheMessagesAvailableAgain` (control: two transports, none closed) | 8.3 | 700 and 1500 ms pass | |
 
-One run each. `AmpSqlEventLoopIntegrationTest` has the same 1 s, but passes at 700 and 1500 ms: left as it is.
+One run each, unless said otherwise. `AmpSqlEventLoopIntegrationTest` has the same 1 s, but passes at 700 and 1500 ms: left as it is.
 
 ## Fix and verification
 Test-only: the busy timeout of `createTransport()` is 30 s, like its `childConnectTimeout`. It only bounds a wait; no test
 of the class checks it, and no assertion changes. Mutants, each caught by the fixed test: `release()` keeps
 `delivered_at` (8.3, `testAWorker…`); `CREATE TABLE` without `IF NOT EXISTS` (8.2, `testSetupIsIdempotent`). Messenger suite
 on 8.2: 3107 tests OK; AmpSql bridge on 8.3 with the same change: 97 tests OK. Not run on Windows.
+Reviewer: GREEN, same repro, mutants and suites.
 
 `testSetupIsIdempotent` keeps its `transient-on-windows` group (fix-02): its other failure, `Starting the process failed`, is
 not explained by this.
