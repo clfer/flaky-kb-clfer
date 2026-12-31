@@ -54,7 +54,7 @@ tests pass a client with fixed answers; any other URL is an error.
 - Known gap, the same on main: a homepage that answers 4xx taken as valid (`>= 400` made `>= 600` in
   `getHomePageFromDocsUrl()`) is not caught.
 - Whole unit suite of `dev/`: 342 tests, OK; snippet suite: 27 tests, OK, 4 skipped. PHPStan clean on `dev/src`. PHP 8.4 (CI: 8.2).
-- cURL error 28 (a timeout) was not injected. Independent review: see the board record.
+- cURL error 28 (a timeout) was not injected. Independent review: GREEN on `583be9f16`.
 
 ## Links
 - Pattern row (`targets/google-cloud-php/PATTERNS.md`): `for https://packagist.org/packages/`
