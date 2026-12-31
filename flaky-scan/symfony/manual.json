@@ -9322,6 +9322,7 @@
    "merged_at": "2026-12-25T10:19:44Z",
    "pr": 70181
   },
+  "links_searched": "2026-12-30",
   "notes": "2026-12-30: triage 2026-12-30: failed on 2026-12-14, before #70181; found with the hidden runs.",
   "owner": "scan-triage",
   "status": "fixed"

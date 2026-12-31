@@ -121,11 +121,11 @@
  },
  "since": "2026-08-31",
  "source": "mcp",
- "until": "2026-12-29",
+ "until": "2026-12-30",
  "workflows": [
   "integration-tests.yml",
   "unit-tests.yml",
   "windows.yml"
  ],
- "scanned_at": "2026-12-30T09:26:14Z"
+ "scanned_at": "2026-12-30T23:29:57Z"
 }

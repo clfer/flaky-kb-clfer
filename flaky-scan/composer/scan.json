@@ -13,6 +13,6 @@
    ["error while loading shared libraries: libxml2", "INFRA 32-bit container: libxml2 missing for php"]]},
  "note": "composer/composer local recheck, 2026-12-19 (the 2026-12-03 check sampled about 20 failed jobs).",
  "since": "2026-09-20",
- "until": "2026-12-29",
- "scanned_at": "2026-12-30T09:23:48Z"
+ "until": "2026-12-30",
+ "scanned_at": "2026-12-31T00:04:29Z"
 }

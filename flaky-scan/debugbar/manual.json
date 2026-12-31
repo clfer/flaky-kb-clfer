@@ -92,6 +92,7 @@
  },
  "Fruitcake\\LaravelDebugbar\\Tests\\DebugbarBrowserTest::testItStacksOnRedirect#e09061d2": {
   "classification_override": "unknown",
+  "links_searched": "2026-12-30",
   "notes": "2026-12-30: triage 2026-12-30: watch: the exception is not the failure of the test: Dusk was taking the screenshot of a failure (ProvidesBrowser::captureFailuresFor) and Chrome did not answer for 10 s. What failed first is not in the log. Once, on master, 2026-11-21; the 5 other failures of the job are another break.",
   "owner": "scan-triage",
   "status": "triaged"

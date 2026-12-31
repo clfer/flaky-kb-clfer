@@ -68,6 +68,25 @@
    "merged_at": "2026-11-20T14:05:25Z",
    "pr": 10798
   },
+  "links": [
+   {
+    "date": "2026-11-19",
+    "matched": "testDeprecationsAreProperlyVersioned",
+    "number": 10798,
+    "pr": true,
+    "state": "closed",
+    "title": "test: make `FrameworkCodeTest` tolerate files removed during the scan"
+   },
+   {
+    "date": "2026-09-19",
+    "matched": "testDeprecationsAreProperlyVersioned",
+    "number": 10571,
+    "pr": true,
+    "state": "closed",
+    "title": "feat: allow `RawSql` JOIN tables"
+   }
+  ],
+  "links_searched": "2026-12-30",
   "notes": "2026-12-30: retrofit: same race as the two other entries: app/Widgets/FooWidget.php, made by a CLI test, was deleted between the scan and file().",
   "owner": "scan-triage",
   "status": "fixed"
@@ -1199,6 +1218,12 @@
   "notes": "2026-12-23: scan triage 2026-12-23: victim of the same writer as the ParseError entries: CreateNewChangelogTest rewrites system/CodeIgniter.php, then git restore replaces it, and the other components find no file in between; 2026-09-27..10-26\n2026-12-30: retrofit: likely fixed by #10977, which no longer touches system/CodeIgniter.php of the checkout: the same writer is likely, not observed. This form was last seen on 2026-10-26, two months before the fix.",
   "owner": "scan-triage",
   "status": "fixed"
+ },
+ "CodeIgniter\\CLI\\CLITest::testShowProgressExceedsTotalSteps@min int step with max int total#e2e8316b": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test and the str_repeat() it reaches are in files of the pull request #10998 (open). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "CodeIgniter\\CLI\\CLITest::testShowProgressWithoutBar#6bc962d1": {
   "cause": "random-order-codeigniter-php-rewritten",
@@ -5735,6 +5760,12 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testReadSuccess#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: seen only in the pull requests of this branch (#10869 closed, #10870 open), which add Session to the random-order workflow. The author says of the Memcached failures left after #10948 that Cache tearDown() still flushes the shared server. Not on a maintained branch: it becomes a flake there if the change is merged as it is.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testReadSuccess#c4492242": {
   "classification_override": "real",
   "links": [
@@ -5771,6 +5802,12 @@
   "classification_override": "real",
   "links_searched": "2026-12-19",
   "notes": "2026-12-23: scan triage 2026-12-23: only on the PR branch test/session-random-order (#10870), which adds the Session component to the parallel random runs: its own change, inferred from the branch and the message; the scanner said flaky from a keyword of the message",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "CodeIgniter\\Session\\Handlers\\Database\\RedisHandlerTest::testValidateIdAcceptsExistingKey#6a3b58e7": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: seen only in the pull requests of this branch (#10869 closed, #10870 open), which add Session to the random-order workflow. The author says of the Memcached failures left after #10948 that Cache tearDown() still flushes the shared server. Not on a maintained branch: it becomes a flake there if the change is merged as it is.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
@@ -5833,6 +5870,12 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "CodeIgniter\\Session\\Handlers\\MemcachedHandlerTest::testRegenerateSessionIdWithSameHandlerInstance#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: seen only in the pull requests of this branch (#10869 closed, #10870 open), which add Session to the random-order workflow. The author says of the Memcached failures left after #10948 that Cache tearDown() still flushes the shared server. Not on a maintained branch: it becomes a flake there if the change is merged as it is.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "CodeIgniter\\Session\\Handlers\\MemcachedHandlerTest::testRegenerateSessionIdWriteWithoutClose#9388e36c": {
   "classification_override": "real",
   "links": [
@@ -5847,6 +5890,18 @@
   ],
   "links_searched": "2026-12-19",
   "notes": "full analysis 2026-12-24: not flaky on the maintained branches: seen only in the PR (#10870, open) that adds Session to the random-order workflow; its tests and Cache share one Redis and one Memcached server and see or flush each other's keys. Mechanism inferred from the messages; the Session tests need their own prefix or server before the component is enabled.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "CodeIgniter\\Session\\Handlers\\MemcachedHandlerTest::testReopenAndReadWithSameHandlerInstance#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: seen only in the pull requests of this branch (#10869 closed, #10870 open), which add Session to the random-order workflow. The author says of the Memcached failures left after #10948 that Cache tearDown() still flushes the shared server. Not on a maintained branch: it becomes a flake there if the change is merged as it is.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "CodeIgniter\\Session\\Handlers\\MemcachedHandlerTest::testWriteAndReadBack#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: seen only in the pull requests of this branch (#10869 closed, #10870 open), which add Session to the random-order workflow. The author says of the Memcached failures left after #10948 that Cache tearDown() still flushes the shared server. Not on a maintained branch: it becomes a flake there if the change is merged as it is.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },

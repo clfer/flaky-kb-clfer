@@ -124,5 +124,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 148241946506 | 8.1 | unit (8.4) | [48286341653](https://github.com/symfony/symfony/actions/runs/48286341653) | **full log** | - | gh api ok |  |
 | 148243920210 | 8.1 | unit (8.4) | [48286899240](https://github.com/symfony/symfony/actions/runs/48286899240) | **full log** | - | gh api ok |  |
 | 154992799363 | 7.4 | Integration (8.2) | [50253037095](https://github.com/symfony/symfony/actions/runs/50253037095) | **full log** | - | gh api ok |  |
-| 159332006790 | 7.4 | unit (8.3) | [51553814409](https://github.com/symfony/symfony/actions/runs/51553814409) | **full log** | - | gh api ok |  |
 | 162703679884 | 8.3 | x86 / minimal-exts / lowest-php | [52582760068](https://github.com/symfony/symfony/actions/runs/52582760068) | **full log** | - | gh api ok |  |

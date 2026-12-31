@@ -191,6 +191,7 @@
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Reader\\Csv\\NonUtf8Test::testUtf32LineBreakEscape", "sig": "9388e36c", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two strings are identical.", "jobs": [115128427935]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Reader\\Csv\\NonUtf8Test::testUtf32LineBreakEscape2", "sig": "9388e36c", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two strings are identical.", "jobs": [115128427935]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlImage2Test::testCanInsertImageGoodProtocolAllowedNoWhitelist", "sig": "b779733e", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that actual size 1 matches expected size 2.", "jobs": [108741705708]}
+{"key": "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlInlineSpaceTest::testSpacesOutsideTable", "sig": "9388e36c", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that two strings are identical.", "jobs": [163263205457, 163263205467, 163263205729]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlLibxmlTest::testLoadInvalidFile", "sig": "2ac5aa14", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that an array is not empty.", "jobs": [116000260222]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlLibxmlTest::testLoadInvalidString", "sig": "2ac5aa14", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that an array is not empty.", "jobs": [116000260222]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlPhpunit10Test::testBadHtml", "sig": "70ef8986", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that '' [ASCII](length: 0) contains \"DOMDocument::loadHTML\" [ASCII](length: 21).", "jobs": [116000260222]}
@@ -565,3 +566,6 @@
 {"job_id": 161500950986, "run_id": 52225469576, "job": "PHPWin 8.5"}
 {"job_id": 161679163146, "run_id": 52280447399, "job": "PHP nightly"}
 {"job_id": 162036906839, "run_id": 52385605191, "job": "PHPWin 8.6"}
+{"job_id": 163263205457, "run_id": 52749677784, "job": "PHPWin 8.6"}
+{"job_id": 163263205467, "run_id": 52749677784, "job": "PHP 8.4"}
+{"job_id": 163263205729, "run_id": 52749677784, "job": "coverage"}

@@ -343,6 +343,13 @@
   "owner": "scan-triage",
   "status": "triaged"
  },
+ "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponent#2cd1038a": {
+  "cause": "component-new-command-packagist",
+  "classification_override": "flaky",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponent#566d6fe0": {
   "classification_override": "real",
   "links_searched": "2026-12-19",
@@ -356,12 +363,26 @@
   "links_searched": "2026-12-19",
   "status": "triaged"
  },
+ "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithCustomOptions#2cd1038a": {
+  "cause": "component-new-command-packagist",
+  "classification_override": "flaky",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithCustomOptions#566d6fe0": {
   "classification_override": "real",
   "links_searched": "2026-12-19",
   "notes": "full analysis 2026-12-24: not flaky: the PR (#9718, merged) removes the pull request templates these tests look for (job 106512761559); the next commits pass.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithExistingComponent#12c0f09b": {
+  "cause": "component-new-command-packagist",
+  "classification_override": "flaky",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: this test needs the SecretManager folder that testNewComponent makes in the shared temporary directory; that one stopped on a 503 of raw.githubusercontent.com, so the command went on to librarian, not installed.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithPartialOptionsAndProtoPath#23da9981": {
   "cause": "component-new-command-packagist",
@@ -373,6 +394,13 @@
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
+  "status": "triaged"
+ },
+ "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithUpdateComponent#2cd1038a": {
+  "cause": "component-new-command-packagist",
+  "classification_override": "flaky",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithUpdateComponent#566d6fe0": {

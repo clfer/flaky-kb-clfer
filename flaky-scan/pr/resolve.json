@@ -3792,5 +3792,79 @@
   "run_id": 52463302472,
   "source": "full log",
   "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "nicolas-grekas:cache-bounded-tag-invalidation",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 163486258851,
+  "lines": [
+   "1) Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareAdapterTest::testInterruptedInvalidationsAreFinishedLater",
+   "ERRORS!",
+   "KO src\\Symfony/Component/Cache"
+  ],
+  "log_host": null,
+  "run_id": 52815061938,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "andreybolonin:messenger-kafka-transport",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 163506217173,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Messenger/Bridge/Kafka"
+  ],
+  "log_host": null,
+  "run_id": 52820886202,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:messenger-kafka-transport",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 163517721455,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52824294806,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:messenger-kafka-transport",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 163517783860,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Messenger/Bridge/Kafka"
+  ],
+  "log_host": null,
+  "run_id": 52824294810,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:messenger-kafka-transport",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 163524380782,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52826285741,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:messenger-kafka-transport",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 163528710519,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52827563773,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
  }
 ]

@@ -1460,17 +1460,6 @@
   "workflow": "integration-tests.yml"
  },
  {
-  "branch": "7.4",
-  "fetch": "gh api ok",
-  "job": "unit (8.3)",
-  "job_id": 159332006790,
-  "lines": [],
-  "log_host": null,
-  "run_id": 51553814409,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "8.3",
   "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",

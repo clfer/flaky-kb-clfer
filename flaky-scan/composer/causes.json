@@ -36,14 +36,15 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
-  "confidence": "likely",
+  "confidence": "read",
   "evidence": [
-   "run 52626827390 job 162854948384, main, 2026-12-29, exit code 127",
-   "run 52522502133 (747398728, setup-php 2.40.0), ten hours before: green"
+   "runs 52626827390, 52837751563, 52842782325, 52846902081 and 52851516001, main, 2026-12-29 and 2026-12-30, all failed",
+   "run 52522502133 (747398728, setup-php 2.40.0), ten hours before: green",
+   "fixed upstream by #13495 (f22ec393f): run 52858068976 green"
   ],
-  "fix_idea": "Install libxml2 (32-bit) in the container before setup-php, or stay on 2.40.0. Look first at the next run: a second failure settles that it is a break",
+  "fix_idea": "Done upstream by #13495: the PHP version installed in the container is kept.",
   "lead": "",
-  "mechanism": "php32bit.yml: since the push that takes setup-php 2.41.0 (8784e72c2c, #13460) every php call of the job ends with \"error while loading shared libraries: libxml2.so.2\", before any test. The push before, with 2.40.0, is green. Likely a break by that version of setup-php in the 32-bit container, not a flake: one run so far, the last one of the workflow on 2026-12-30.",
+  "mechanism": "php32bit.yml: with setup-php 2.41.0 (8784e72c2c, #13460) every php call of the job ends with \"error while loading shared libraries: libxml2.so.2\", before any test. A break of the CI set-up, not a flake: five pushes to main in a row failed the same way, and the run of the fix is green.",
   "ticket": "",
   "title": "The 32-bit job stops: php finds no libxml2.so.2"
  },
