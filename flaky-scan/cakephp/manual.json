@@ -621,12 +621,13 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTest::testUnion#ccf814b8": {
+  "board": "cake-01",
   "cause": "pgsql-rows-without-order-by",
   "classification_override": "flaky",
   "links_searched": "2026-12-27",
-  "notes": "triage 2026-12-27: flaky: the test runs the same UNION twice, first distinct, then UNION ALL, and compares the rows by position (QueryTest.php:2618 on 4.x) with no ORDER BY; in the pgsql job row 3 and row 4 are swapped. The pull request (backport-20004) touches only EncryptedCookieMiddlewareTest in its failing commit.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "triage 2026-12-27: flaky: the test runs the same UNION twice, first distinct, then UNION ALL, and compares the rows by position (QueryTest.php:2618 on 4.x) with no ORDER BY; in the pgsql job row 3 and row 4 are swapped. The pull request (backport-20004) touches only EncryptedCookieMiddlewareTest in its failing commit.\n2026-12-31: cake-01: reproduced with ANALYZE of some fixture tables from another connection (repro/pgsql-row-order/); fixed on branch fix-pgsql-row-order (5.x) with an explicit order.",
+  "owner": "cake-01",
+  "status": "fix-proposed"
  },
  "Cake\\Test\\TestCase\\Database\\QueryTests\\CommonTableExpressionQueryTest::testWithInDeleteQuery#ed55efc2": {
   "classification_override": "real",
@@ -3500,12 +3501,13 @@
   "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testFindSingleLocaleAssociatedEnv#263da791": {
+  "board": "cake-01",
   "cause": "pgsql-rows-without-order-by",
   "classification_override": "flaky",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.\n2026-12-31: cake-01: reproduced with ANALYZE of some fixture tables from another connection (repro/pgsql-row-order/); fixed on branch fix-pgsql-row-order (5.x) with an explicit order.",
+  "owner": "cake-01",
+  "status": "fix-proposed"
  },
  "Cake\\Test\\TestCase\\ORM\\Behavior\\TranslateBehaviorEavTest::testTranslationsHasMany#ccf814b8": {
   "cause": "translates-fixture-leftover",
@@ -3574,12 +3576,13 @@
   "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testAssociationChainOrder#c5eaa03e": {
+  "board": "cake-01",
   "cause": "pgsql-rows-without-order-by",
   "classification_override": "flaky",
   "links_searched": "2026-12-30",
-  "notes": "2026-12-30: triage 2026-12-30: find()->contain(...)->first() has no order: PostgreSQL gave another article first, likely article 3, the only one with no tag, so assertNotEmpty($resultA->articles_tag->author) reads NULL. Green on re-run of the same commit.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "2026-12-30: triage 2026-12-30: find()->contain(...)->first() has no order: PostgreSQL gave another article first, likely article 3, the only one with no tag, so assertNotEmpty($resultA->articles_tag->author) reads NULL. Green on re-run of the same commit.\n2026-12-31: cake-01: reproduced with ANALYZE of some fixture tables from another connection (repro/pgsql-row-order/); fixed on branch fix-pgsql-row-order (5.x) with an explicit order.",
+  "owner": "cake-01",
+  "status": "fix-proposed"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\QueryRegressionTest::testNestedMatchingConditionsStayOnTheirOwnJoin#01dcbe31": {
   "classification_override": "real",
@@ -3596,6 +3599,7 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testFormatResultsBelongsToMany#ccf814b8": {
+  "board": "cake-01",
   "cause": "pgsql-rows-without-order-by",
   "classification_override": "flaky",
   "links": [
@@ -3609,9 +3613,9 @@
    }
   ],
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.\n2026-12-31: cake-01: reproduced with ANALYZE of some fixture tables from another connection (repro/pgsql-row-order/); fixed on branch fix-pgsql-row-order (5.x) with an explicit order.",
+  "owner": "cake-01",
+  "status": "fix-proposed"
  },
  "Cake\\Test\\TestCase\\ORM\\Query\\SelectQueryTest::testMatchingWithContain#f1f0cd1c": {
   "classification_override": "real",
@@ -3705,12 +3709,13 @@
   "status": "fixed"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testLoadIntoMany#ccf814b8": {
+  "board": "cake-01",
   "cause": "pgsql-rows-without-order-by",
   "classification_override": "flaky",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-24: cause pgsql-rows-without-order-by, not fixed upstream on 2026-12-24.\n2026-12-31: cake-01: reproduced with ANALYZE of some fixture tables from another connection (repro/pgsql-row-order/); fixed on branch fix-pgsql-row-order (5.x) with an explicit order.",
+  "owner": "cake-01",
+  "status": "fix-proposed"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testSaveHasMany#c070a267": {
   "cause": "orm-lowercase-table-alias",
