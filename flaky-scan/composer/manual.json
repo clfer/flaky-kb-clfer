@@ -319,6 +319,17 @@
    },
    "pr": 13343
   },
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testOutdatedStrictFailsForPackagesMissingFromAllRepositories",
+    "number": 13343,
+    "pr": true,
+    "state": "closed",
+    "title": "Run command tests that query packagist.org without network access"
+   }
+  ],
+  "links_searched": "2026-12-31",
   "notes": "2026-12-31: triage 2026-12-31: the live packagist.org call that cmp-02 removes: this failure is on our own branch, at its first commit (032b9f85df); the next one (51404dca21) gives this very test an empty repositories key. Merged on 2026-12-04, no failure since.",
   "owner": "scan-triage",
   "status": "fixed"

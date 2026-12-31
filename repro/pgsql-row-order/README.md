@@ -31,7 +31,7 @@ two of its queries, the estimates change for that table only. With no table anal
 | `testUnion` | `articles` or `comments` analyzed after its first query | 24 of 48 | 0 of 48 |
 | `testFindSingleLocaleAssociatedEnv` | `comments` analyzed | 15 of 48, 20 of 54 | 0 |
 | `testFormatResultsBelongsToMany` | `articles_tags` analyzed | 9 of 48, 8 of 54 | 0 |
-| `testLoadIntoMany` | `articles_tags` analyzed (of 5 tables) | 130 of 243 | 0 of 243 |
+| `testLoadIntoMany` | `articles` or `site_articles` analyzed (CI's two failures); `articles_tags` alone swaps the tags | 130 of 243 | 0 of 243 |
 | `testAssociationChainOrder` | `articles` and `articles_tags` analyzed full, `authors` analyzed while empty | 2 of 54 (the same state, ANALYZE and VACUUM) | 0 of 54 |
 
 48: `testSweep`, 54 and 243: `testStates` (243: `INJ_SQLS=ANALYZE`). `testAssociationChainOrder` passed all of `testSweep` before the fix.

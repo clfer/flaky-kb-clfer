@@ -2383,6 +2383,59 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Psalm_Integration#352f1172": {
+  "links": [
+   {
+    "date": "2020-03-03",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 1107,
+    "pr": true,
+    "state": "closed",
+    "title": "Rework the coverage checker"
+   },
+   {
+    "date": "2019-03-15",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 668,
+    "pr": true,
+    "state": "closed",
+    "title": " PHPUnit 8 future-proofing on Travis CI"
+   },
+   {
+    "date": "2019-01-12",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 607,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed E2ETest::test_it_runs_an_e2e_test_with_success() for win"
+   },
+   {
+    "date": "2019-01-02",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 596,
+    "pr": false,
+    "state": "closed",
+    "title": "infection own tests are failing on windows"
+   },
+   {
+    "date": "2018-06-05",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 377,
+    "pr": false,
+    "state": "closed",
+    "title": "Config_Framework E2E test fails on AppVeyor"
+   },
+   {
+    "date": "2018-05-22",
+    "matched": "test_it_runs_an_e2e_test_with_success",
+    "number": 358,
+    "pr": true,
+    "state": "closed",
+    "title": "Run some E2E tests on Windows"
+   }
+  ],
+  "links_searched": "2026-12-31"
+ },
  "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Save_PHPUnit_Bootstrap_File#b2778a41": {
   "classification_override": "real",
   "links": [
