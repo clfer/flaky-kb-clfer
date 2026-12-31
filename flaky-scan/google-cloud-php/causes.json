@@ -33,15 +33,18 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "",
+  "confidence": "",
   "evidence": [
    "run 42238477881 job 127962235664 (2026-11-06) and run 46620574929 job 142548923917 (2026-12-01), both attempt 2 green",
    "same error on 2026-11-30, not in the first check: run 46480582012 job 142066481564 (not re-run)",
-   "weaker evidence than the JWT cause: 3 failures; the test file did not change from 2026-09-26 to 12-22"
+   "run 52395846252 job 162071682111: 503 Backend.max_conn reached on service.proto, 3 tests, and a 4th in their wake",
+   "weaker evidence than the JWT cause: 4 failed jobs; the test file did not change from 2026-09-26 to 12-22"
   ],
   "fix_idea": "Inject a mock HTTP client into ComponentNewCommand in these tests.",
-  "mechanism": "The unit tests of ComponentNewCommand (dev/tests/Unit) reach packagist.org: a connection failure or timeout (cURL error 7 or 28) fails them. Seen in the logs, not reproduced.",
+  "lead": "",
+  "mechanism": "The unit tests of ComponentNewCommand (dev/tests/Unit) reach live services: packagist.org (cURL error 7 or 28), and raw.githubusercontent.com, where ComponentNewCommand.php:384 downloads the proto file (503). A failure there fails the test, and testNewComponentWithExistingComponent after it, which needs the folder testNewComponent makes. Seen in the logs, not reproduced.",
   "ticket": "",
-  "title": "ComponentNewCommandTest calls packagist.org over the network"
+  "title": "ComponentNewCommandTest calls packagist.org and raw.githubusercontent.com over the network"
  },
  "jwt-rate-limit-one-second-expiry": {
   "actionable": "",
