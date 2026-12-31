@@ -33,7 +33,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-70",
   "confidence": "guess",
   "evidence": [
    "jobs 137499108583 (11-23, 1.15 s), 144355434561 (12-03, 0.93 s), 161044619401 (12-27, 0.97 s), 161773596189 (12-28, 0.96 s): x86 / minimal-exts, bases 7.4, 8.2, 8.3",
