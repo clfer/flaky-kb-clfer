@@ -103,7 +103,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "cake-01",
   "confidence": "",
   "evidence": [
    "5 runs, 6 jobs, 2026-10-13..2026-12-29, all pgsql",
