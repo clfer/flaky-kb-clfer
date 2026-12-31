@@ -6,8 +6,9 @@
   Windows x86, and 162319008291 (12-29, Linux, PHP 8.6). `testSetupIsIdempotent`: job 161338300930 (12-27, Linux, PHP 8.5),
   and before it 8 jobs whose logs were still readable: Linux 120841444299 (10-24), 141431202488 (11-29, push on 8.2),
   151910798120 (12-14, push on 8.3); Windows 114875845624 (10-12), 117689924972 (10-18), 126218522718 (11-03),
-  134055597950 (11-17), 134701655450 (11-18). fix-02 put these down to the pool's close; the jobs of 12-14 and 12-27 had
-  its follow-up (symfony/symfony#68322) and failed all the same.
+  134055597950 (11-17), 134701655450 (11-18). fix-02 (symfony/symfony#68320,
+  merged 11-23) put the earlier ones down to the pool's close; the jobs of 12-14 and 12-27 had its follow-up
+  (symfony/symfony#68322) and failed all the same.
 
 ## Intent
 `testAWorker…` (85f9e27fafd): the messages a stopped worker fetched but did not handle are available to another consumer
