@@ -41,7 +41,7 @@ The worktree needs more than a sparse `dev/`: `targets/google-cloud-php/README.m
 ## Fix and verification
 Branch `fix-dev-tests-live-network`. `Composer::getLatestVersion()` and the `Composer` constructor accept an HTTP client,
 `ComponentNewCommand` passes its own on, `ComponentUpdateDepsCommand` accepts one; without it, a new client as before. The
-tests pass a client with fixed answers; in `ComponentNewCommandTest` any other URL is an error.
+tests pass a client with fixed answers; any other URL is an error.
 
 - No assertion removed: 177 before and after. The expected gax version is now a constant that matches the fixed answer; it
   was the result of the method under test, so a wrong `getLatestVersion()` passed. It is
@@ -49,7 +49,7 @@ tests pass a client with fixed answers; in `ComponentNewCommandTest` any other U
   network up the tests did not see a return to packagist.org.
 - No longer checked: that the real hosts still serve these files in this form, nor that the product pages on
   cloud.google.com, which the tests also requested, still answer.
-- `mutate.sh <worktree> <output folder>`: 8 mutations of the product code fail the fixed tests, a client that is ignored with the network up included. One of them,
+- `mutate.sh <worktree> <output folder>`: 9 mutations of the product code fail the fixed tests, a client that is ignored with the network up included. One of them,
   "the oldest version instead of the latest", passes on main.
 - Known gap, the same on main: a homepage that answers 4xx taken as valid (`>= 400` made `>= 600` in
   `getHomePageFromDocsUrl()`) is not caught.

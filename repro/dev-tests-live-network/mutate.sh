@@ -31,5 +31,6 @@ mutate overwrite-not-asked $N '$input->isInteractive() && is_dir(' 'false && is_
 wait
 mutate bump-keeps-version $U '$composerJson[$require][$package] = $version;' '$composerJson[$require][$package] ??= $version;' &
 mutate wrong-short-name $N "'api_shortname' => \$new->shortName" "'api_shortname' => \$new->displayName" &
+mutate bump-other-package $U 'getLatestVersion($package,' "getLatestVersion('google/cloud-core'," &
 mutate homepage-status-ignored $N '>= 400' '>= 600' &
 wait
