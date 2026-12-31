@@ -67,7 +67,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "odm-01",
   "confidence": "read",
   "evidence": [
    "run 50302088519 job 155158394640, 2026-12-18, green after a re-run: rate limit exceeded",
