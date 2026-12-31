@@ -91,6 +91,7 @@
   "status": "wontfix"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasAutoEmbedding#7a6e3116": {
+  "board": "odm-01",
   "cause": "voyage-rate-limit",
   "classification_override": "flaky",
   "links": [
@@ -104,11 +105,12 @@
    }
   ],
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-25: one failure, live service.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "full analysis 2026-12-25: one failure, live service.\n2026-12-31: odm-01, 2026-12-31: Voyage account limited to 3 requests a minute, shared by the 3 Atlas jobs, 2 requests each; the fix answers from a local script in CI. repro/voyage-rate-limit",
+  "owner": "odm-01",
+  "status": "fix-proposed"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasAutoEmbedding#c5ea2e36": {
+  "board": "odm-01",
   "cause": "voyage-rate-limit",
   "classification_override": "flaky",
   "links": [
@@ -122,9 +124,9 @@
    }
   ],
   "links_searched": "2026-12-30",
-  "notes": "2026-12-30: triage 2026-12-30: same cause under another message: the log of the server shows Voyage answering 429 from 06:21 to 06:22, so the index was not queryable after 120 s.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "2026-12-30: triage 2026-12-30: same cause under another message: the log of the server shows Voyage answering 429 from 06:21 to 06:22, so the index was not queryable after 120 s.\n2026-12-31: odm-01, 2026-12-31: Voyage account limited to 3 requests a minute, shared by the 3 Atlas jobs, 2 requests each; the fix answers from a local script in CI. repro/voyage-rate-limit",
+  "owner": "odm-01",
+  "status": "fix-proposed"
  },
  "Doctrine\\ODM\\MongoDB\\Tests\\Functional\\VectorSearchTest::testAtlasVectorSearchWithBinaryType#d23b1778": {
   "cause": "atlas-local-server-lost",

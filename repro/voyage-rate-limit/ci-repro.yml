@@ -1,0 +1,42 @@
+name: "CI repro"
+
+on:
+  push:
+    branches:
+      - "ci-repro-*"
+
+jobs:
+  repro:
+    name: "${{ matrix.variant }}"
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ["before-none", "before-query", "before-all", "fix", "mutation-query-text", "mutation-no-query", "mutation-query-path", "mutation-index-path"]
+    services:
+      mongodb-atlas-local:
+        image: mongodb/mongodb-atlas-local:latest
+        env:
+          VOYAGE_API_KEY: "not-used"
+          EMBEDDING_PROVIDER_ENDPOINT: http://host.docker.internal:8080/v1/embeddings
+        ports:
+          - 27017:27017
+        options: "--add-host=host.docker.internal:host-gateway --add-host=api.voyageai.com:127.0.0.1"
+    env:
+      DOCTRINE_MONGODB_SERVER: "mongodb://127.0.0.1:27017/?directConnection=true"
+      USE_LAZY_GHOST_OBJECT: "0"
+      USE_NATIVE_LAZY_OBJECT: "1"
+    steps:
+      - uses: "actions/checkout@v7"
+        with:
+          fetch-depth: 10
+      - uses: "shivammathur/setup-php@v2"
+        with:
+          php-version: "8.4"
+          extensions: "mongodb, bcmath"
+          coverage: "none"
+          ini-values: "zend.assertions=1"
+      - run: "composer remove --no-update --dev phpbench/phpbench && composer update --prefer-dist --no-interaction --no-progress"
+      - name: "Run"
+        run: "bash .repro/run.sh ${{ matrix.variant }}"
