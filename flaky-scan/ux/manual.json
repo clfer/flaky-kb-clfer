@@ -1409,6 +1409,210 @@
   "owner": "scan-triage",
   "status": "fix-proposed"
  },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Applies a change made while the map was detached#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Applies a zoom changed while the map was detached#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render basic map#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render circles#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render markers and fit bounds to marker#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render markers and info windows#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render markers with custom icons#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render polygons#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render polylines#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render rectangles#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Can render shapes without points#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Closes the info window of a shape when the map is clicked#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Does not open the info window of a polygon from its hole#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Fits a single marker at a readable zoom#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Fits markers in a very small container#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Follows the center and the zoom#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Frees the map when it leaves the page#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Keeps an info window open when autoClose is off#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Keeps the focus on the page when an info window is opened at first#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Keeps the markers when the style cannot be loaded#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Keeps the rotation of the map when it fits the markers#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Keeps the shapes when the style is replaced#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Loads its worker#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Moves the focus to an info window opened with the keyboard#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Moves the info window of a shape to the last click#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Opens only the info window of a marker placed over a polygon#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Opens only the topmost of two overlapping shapes#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Opens the info window of a marker with the keyboard#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Opens the info window of a polygon at first#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Removes a shape#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Restores a map from a cached copy of the page#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Shows a pointer over a shape with an info window#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Uses the worker URL set by the application#b860a652": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › daisyui-5/accordion/rtl dark#a4325c4d": {
   "classification_override": "real",
   "notes": "full analysis 2026-12-24: not flaky: the PR (#4533, merged) bumps 12 npm packages, the browser included; the same 130 screenshots differ on both commits and every try, in all 8 shards, and pass once the PR updates the reference images. Reference update inferred from the green third commit.",
