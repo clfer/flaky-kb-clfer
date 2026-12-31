@@ -37,6 +37,8 @@ Runs on the fork `clfer/mongodb-odm-fork`, branch `ci-repro-voyage-rate-limit` (
 
 No assertion removed or weakened. No longer checked: that the real models of Voyage AI work. Gained: the test runs on pull requests from forks, where it was skipped (seen in job 163325132386 of upstream).
 
+Independent reviewer: GREEN on 1f806470. It read the runs above for the mutations, the repro and the suite, which the user accepted for this fix, since no server runs on the laptop.
+
 Facts for another stand-in: Atlas Local wants each embedding as a base64 string of 32-bit little-endian floats (a JSON list is refused, and it tries again until the test times out), and sends `output_dimension` 1024.
 
 ## Links
