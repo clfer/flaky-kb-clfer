@@ -1394,6 +1394,12 @@
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
   "status": "not-flaky"
  },
+ "Symfony\\Bridge\\Twig\\Tests\\Extension\\RoutingExtensionTest::testCurrentPath#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #71032 (open), which adds current_path(). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Bridge\\Twig\\Tests\\Extension\\TranslationExtensionTest::testTransHtml#b44ffc07": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own new test needs intl: Windows minimal-exts has none (job 112866591026); Windows green on next commit 262658c4a9"
@@ -3060,6 +3066,12 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\MovedClassesTest::testAnAppGetsTheMovedServicesAsInstancesOfTheirLegacyTypes#dcfd782e": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own test: low-deps lacks TwigBundle controller service (job 128060247399); next commit a0851afda7 all green"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\MovedClassesTest::testLoadingTheLegacyNameFirstTriggersADeprecation#6a3b58e7": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #67924 (merged), about the legacy types it checks; one run. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\MovedClassesTest::testMovedClassesSatisfyLegacyTypes#6a3b58e7": {
   "classification_override": "real",
@@ -6016,6 +6028,18 @@
   "ruled_on": "2026-12-10",
   "status": "wontfix"
  },
+ "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testListingIndentsTheLinesOfAnItem#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #70820 (merged), about SymfonyStyle::listing(). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testListingKeepsTheItemsThatAreIndentedAlready#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #70820 (merged), about SymfonyStyle::listing(). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testLocalizedConfirmation#ff17c858": {
   "classification_override": "real",
   "notes": "2026-12-04: symfony coordinator classify: PR-caused: the PR adds localized confirmation prompts",
@@ -6198,6 +6222,18 @@
   "links_searched": "2026-12-22",
   "notes": "2026-12-16: re-scan triage 2026-12-15: cause domcrawler-xpath-linear-time-ratio; 1 hit, Windows x86, job 151878802426 on #68546 (Notifier only); wall-clock ratio, like weblink-parse-time-ratio",
   "status": "triaged"
+ },
+ "Symfony\\Component\\DomCrawler\\Tests\\Field\\HtmlFileFormFieldTest::testUploadWithoutExtension#a76d97dd": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a test of the new HtmlCrawler, in a file of the pull request #65389 (open). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\DomCrawler\\Tests\\HtmlCrawlerTest::testDiffersFromCrawler#ff17c858": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: a test of the new HtmlCrawler, in a file of the pull request #65389 (open). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Dotenv\\Tests\\Command\\DebugCommandTest::testCompletion#40753d97": {
   "classification_override": "infra",
@@ -12872,6 +12908,12 @@
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
   "status": "fixed"
  },
+ "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpDocExtractorTest::testGroupedAndCallableTypes#f948e176": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #70935 (merged), about grouped types and callables. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#58675804": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own change: PhpStanExtractorTest::testInheritedTypes fails in low-deps and Windows (job 128371660144); next commit 496586e353 all green"
@@ -13324,6 +13366,12 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Serializer\\Tests\\Normalizer\\AbstractObjectNormalizerTest::testDenormalizeNullCoalescingValues#09e2e0ec": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #70930 (merged), about the missing null-safe index. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Serializer\\Tests\\Normalizer\\DataUriNormalizerTest::testNormalizePreservesFileBytesWithLineFlags#2c73a0a2": {
   "classification_override": "real",
   "notes": "triage 2026-12-27: the pull request's own test: it needs the fileinfo extension, absent from the minimal-exts job; green on its last commit.",
@@ -13350,9 +13398,21 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own new tests: PHPUnit \"no expectations configured\" on mocks fail 4 unit jobs + Windows (jobs 134894337914..) of 3563c67/f01cb3a; next commit d8d381c4ca all green"
  },
+ "Symfony\\Component\\String\\Tests\\CodePointStringTest::testAsciiLettersFromTransliteration#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #71035 (merged), about ascii(). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\String\\Tests\\LazyStringTest::testReturnTypeError#40753d97": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\String\\Tests\\UnicodeStringTest::testAsciiLettersFromTransliteration#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #71035 (merged), about ascii(). Its own work.",
+  "owner": "scan-triage",
   "status": "not-flaky"
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationDebugCommandTest::testDebugCustomDirectory#d0f4a6e7": {
@@ -14787,6 +14847,13 @@
  },
  "src/Symfony/Component/HttpClient/Tests/HttpClientTraitTest.php:162#dbe703fd": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: watch: fopen(): SSL: Connection reset by peer on Linux deps jobs 101475769406 (09-06) and 106195174460 (09-21), 8.2; external TLS fetch likely, line not checked at SHA",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/HttpClient/Tests/HttpClientTraitTest.php:221#dbe703fd": {
+  "board": "fix-27",
+  "classification_override": "flaky",
+  "notes": "2026-12-31: triage 2026-12-31: job 162439776436: line 221 is the fopen() of github.githubassets.com (native data set) of testNormalizeBodyMultipartForwardStream, \"SSL: Connection reset by peer\"; the pull request #70953 changes the Console table only. Same live download as fix-27.",
+  "owner": "scan-triage",
   "status": "triaged"
  },
  "src/Symfony/Component/HttpClient/Tests/HttpClientTraitTest.php:269#b23fadcd": {
