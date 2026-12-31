@@ -1,0 +1,11 @@
+--- a/src/Symfony/Component/HttpClient/Tests/Fixtures/respond-and-close.php
++++ b/src/Symfony/Component/HttpClient/Tests/Fixtures/respond-and-close.php
+@@ -29,6 +29,8 @@ if (preg_match('/^Content-Length: (\d+)\r$/mi', $request, $m)) {
+     stream_get_contents($connection, (int) $m[1]);
+ }
+ 
++usleep((int) (1E6 * (float) getenv('STALL')));
++
+ fwrite($connection, $reply);
+ sleep((int) ($argv[1] ?? 0));
+ fclose($connection);

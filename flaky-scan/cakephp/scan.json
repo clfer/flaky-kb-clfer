@@ -1,4 +1,5 @@
 {
+ "stack": "cakephp",
  "note": "cakephp/cakephp first scan (local session, 2026-12-24), window 2026-09-26..2026-12-24, full logs through gh. Tests run with --order-by=random.",
  "repo": "cakephp/cakephp",
  "workflows": [

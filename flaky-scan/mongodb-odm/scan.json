@@ -1,4 +1,5 @@
 {
+ "stack": "mongodb-odm",
  "note": "doctrine/mongodb-odm first scan (local session, 2026-12-25), window 2026-09-27..2026-12-25, full logs through gh. performance.yml runs phpbench only: left out.",
  "repo": "doctrine/mongodb-odm",
  "workflows": [
