@@ -32,7 +32,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "gcp-02",
   "confidence": "",
   "evidence": [
    "run 42238477881 job 127962235664 (2026-11-06) and run 46620574929 job 142548923917 (2026-12-01), both attempt 2 green",

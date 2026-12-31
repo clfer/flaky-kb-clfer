@@ -103,7 +103,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "cake-01",
   "confidence": "",
   "evidence": [
    "5 runs, 6 jobs, 2026-10-13..2026-12-29, all pgsql",
@@ -184,21 +184,23 @@
   "title": "setup-php could not install pcov on Windows"
  },
  "sqlserver-localdb-start": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
+  "actionable": "no",
+  "actionable_by": "user",
+  "actionable_on": "2026-12-31",
+  "actionable_why": "Left to CakePHP, which is already changing this job (#20130)",
   "board": "",
   "confidence": "likely",
   "evidence": [
    "57 runs, 57 jobs, 2026-09-26..2026-12-28: 44 of 1159 completed runs without #20002 (3.8 %), 12 of 233 with it (5.2 %), and 1 cancelled run",
-   "first attempt `Cannot create an automatic instance` in the 46 logs at hand",
-   "with #20095: job 162605379019 (5.x, 2026-12-29), 3 attempts used",
-   "read on GitHub, 2026-12-29: 70 Windows jobs with a retry loop, 6 whose first start failed, none of the 6 recovered"
+   "read on GitHub, 2026-12-29: 70 Windows jobs with a retry loop, 6 whose first start failed, none of the 6 recovered",
+   "error log printed by #20095, jobs 162605379019 (2026-12-29) and 163159575540 (2026-12-30): `256 misaligned log IOs` on master.mdf, then error 5173; the older failures print no error log, and no CakePHP log shows the sector size",
+   "Microsoft, \"Troubleshoot errors related to system disk sector size greater than 4 KB\": lists the misaligned log IOs message, covers LocalDB; the registry fix needs a reboot",
+   "https://github.com/tediousjs/setup-sqlserver/pull/349: 14 of 14 jobs with 8 KB sectors on C: failed, 0 of 1426 with 4 KB; all 14 on windows-2022. Reported to GitHub: https://github.com/actions/runner-images/issues/15621 (open)",
+   "#20130: the 4 completed Windows jobs passed (2026-12-30), too few to tell"
   ],
-  "fix_idea": "Not found yet. Deleting and re-creating the instance (#20095) is not enough. To try: remove the instance folder as well, or a named instance; read the error log that #20095 prints",
+  "fix_idea": "Install SQL Server on D:, program and data (/INSTANCEDIR and /INSTALLSQLDATADIR; the data alone is not enough). tediousjs/setup-sqlserver 4.1.2 or later does it by itself when C: has large sectors",
   "lead": "",
-  "mechanism": "On a fresh runner the first `SqlLocalDB start` fails with `Cannot create an automatic instance`, and no later attempt has been seen to succeed. #20002 (2026-12-21) starts again twice: both answer `SQL Server process failed to start`. #20095 (2026-12-29, 5.x only) deletes and re-creates the instance before the third attempt: the new instance failed too, its error log says 5173, the files of master do not match. Why the first start fails is not known.",
+  "mechanism": "Some GitHub windows-2022 machines have a C: drive with 8 KB physical sectors, and SQL Server, LocalDB included, supports 4 KB at most: LocalDB cannot open its master database on such a machine. The first start fails with `Cannot create an automatic instance`, and neither a retry (#20002) nor a new instance on the same drive (#20095) can help; a re-run passes when it lands on another machine. #20130 (2026-12-30, 5.x only) replaces LocalDB by SQL Server 2025 on windows-2025, still on C:. 4.x, 5.next and 6.x still use LocalDB.",
   "ticket": "",
   "title": "SQL Server LocalDB does not start on the Windows jobs"
  },

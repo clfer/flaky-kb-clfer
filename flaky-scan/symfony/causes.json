@@ -269,12 +269,14 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-69",
+  "confidence": "",
   "evidence": [
    "8 failures in the x86 / minimal-exts / lowest-php job, 2026-12-10..27, push and pull request runs, NativeHttpClientTest and AsyncDecoratorTraitTest",
    "same PHP message for a read timeout before the first response line as in fix-55 (targets/symfony/PATTERNS.md)"
   ],
   "fix_idea": "Test-only: a longer client timeout, still under the 5 s the server keeps the connection open. Check first that a mutation of NativeResponse is still caught, and reproduce by delaying the first line of the server reply.",
+  "lead": "",
   "mechanism": "Likely, not reproduced: testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError (NativeHttpClientTest, about line 287 at a208aedee7) gives the client a 0.5 s timeout and expects the message \"Idle timeout reached\". NativeResponse (about line 162) reads the headers through fopen(): when no first response line arrives within the timeout, as on a stalled Windows runner, PHP fails with \"HTTP request failed!\" before the client can report its idle timeout.",
   "ticket": "",
   "title": "HttpClient: fopen() fails instead of the idle timeout when the test server is slow to send the first header line"
