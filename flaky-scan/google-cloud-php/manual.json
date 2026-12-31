@@ -344,11 +344,12 @@
   "status": "triaged"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponent#2cd1038a": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
-  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponent#566d6fe0": {
   "classification_override": "real",
@@ -358,17 +359,20 @@
   "status": "not-flaky"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentCommonProtosWithAllOptions#e6129ab7": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithCustomOptions#2cd1038a": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
-  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithCustomOptions#566d6fe0": {
   "classification_override": "real",
@@ -378,30 +382,36 @@
   "status": "not-flaky"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithExistingComponent#12c0f09b": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
-  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: this test needs the SecretManager folder that testNewComponent makes in the shared temporary directory; that one stopped on a 503 of raw.githubusercontent.com, so the command went on to librarian, not installed.",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: this test needs the SecretManager folder that testNewComponent makes in the shared temporary directory; that one stopped on a 503 of raw.githubusercontent.com, so the command went on to librarian, not installed.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithPartialOptionsAndProtoPath#23da9981": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithPartialOptionsAndProtoPath#e6129ab7": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "status": "triaged"
+  "notes": "2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithUpdateComponent#2cd1038a": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
-  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.",
+  "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentNewCommandTest::testNewComponentWithUpdateComponent#566d6fe0": {
   "classification_override": "real",
@@ -411,12 +421,13 @@
   "status": "not-flaky"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\ComponentUpdateDepsCommandTest::testUpdateDeps@5#e6129ab7": {
+  "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
   "links_searched": "2026-12-19",
-  "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable, run 46480582012: already named in the evidence of the cause",
+  "notes": "2026-12-23: scan triage 2026-12-23: packagist.org unreachable, run 46480582012: already named in the evidence of the cause\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Google\\Cloud\\Dev\\Tests\\Unit\\Command\\RepoSplitCommandTest::testFirstReleasePausesRepoSettingsAndTeamPermissions#ff17c858": {
   "classification_override": "real",
