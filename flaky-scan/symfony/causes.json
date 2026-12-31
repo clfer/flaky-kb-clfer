@@ -542,7 +542,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-68",
   "confidence": "likely",
   "evidence": [
    "job 159630957913 (2026-12-24, PR branch tui-restore-title, which is about Tui; Windows x86, PHP 8.4.1): testAWorkerStoppingMidBatchLeavesTheRestAvailable, \"Could not start the SQLite child process: Unable to prepare statement: database is locked\"",
