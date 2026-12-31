@@ -310,6 +310,19 @@
   "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01\n2026-12-30: retrofit: one cause for the 3 entries: with no `repositories` key, initTempComposer() leaves packagist.org on. A sixth failure is not in our data: ShowCommandTest::testOutdatedStrictFailsForPackagesMissingFromAllRepositories, job 144652690219 (2026-12-03), run 47218060194, which GitHub does not list by status.",
   "status": "fixed"
  },
+ "Composer\\Test\\Command\\ShowCommandTest::testOutdatedStrictFailsForPackagesMissingFromAllRepositories#7f7bb582": {
+  "board": "cmp-02",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "21e8b08f581"
+   },
+   "pr": 13343
+  },
+  "notes": "2026-12-31: triage 2026-12-31: the live packagist.org call that cmp-02 removes: this failure is on our own branch, at its first commit (032b9f85df); the next one (51404dca21) gives this very test an empty repositories key. Merged on 2026-12-04, no failure since.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
  "Composer\\Test\\Command\\StatusCommandTest::testLocallyModifiedPackages@locally modified package from source#08fc7dd6": {
   "cause": "tests-live-packagist-github",
   "classification_override": "flaky",
