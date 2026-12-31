@@ -4541,20 +4541,22 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#c5bfffa3": {
+  "board": "fix-69",
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-30",
-  "notes": "2026-12-30: triage 2026-12-30: same cause, data set 2 (a 302): fopen() failed instead of the idle timeout, Windows x86, job 162152212626.",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "2026-12-30: triage 2026-12-30: same cause, data set 2 (a 302): fopen() failed instead of the idle timeout, Windows x86, job 162152212626.\n2026-12-31: fix-69: the test server needs more than 0.5 s to send the first line, so fopen() fails before the idle timeout is reported; fix: the test replies itself from on_progress (branch fix-httpclient-headers-idle-timeout, 7.4)",
+  "owner": "fix-69-fixer",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
+  "board": "fix-69",
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-28",
-  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix\n2026-12-31: fix-69: the test server needs more than 0.5 s to send the first line, so fopen() fails before the idle timeout is reported; fix: the test replies itself from on_progress (branch fix-httpclient-headers-idle-timeout, 7.4)",
+  "owner": "fix-69-fixer",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",
@@ -5536,12 +5538,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
+  "board": "fix-69",
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: data set #3 (100 Continue reply) got \"HTTP request failed!\" instead of the 0.5 s idle timeout; respond-and-close server likely closed first on a stalled Windows runner; one occurrence\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: data set #3 (100 Continue reply) got \"HTTP request failed!\" instead of the 0.5 s idle timeout; respond-and-close server likely closed first on a stalled Windows runner; one occurrence\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix\n2026-12-31: fix-69: the test server needs more than 0.5 s to send the first line, so fopen() fails before the idle timeout is reported; fix: the test replies itself from on_progress (branch fix-httpclient-headers-idle-timeout, 7.4)",
+  "owner": "fix-69-fixer",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
   "cause": "httpclient-pause-body-timeout-margin",

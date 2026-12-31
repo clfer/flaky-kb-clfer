@@ -1,0 +1,13 @@
+diff --git a/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php b/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php
+--- a/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php
++++ b/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php
+@@ -218,7 +218,9 @@ class NativeHttpClientTest extends HttpClientTestCase
+             'on_progress' => static function ($dlNow, $dlSize, $info) use ($server, $reply, &$connection) {
+                 // Reply before the client starts to wait, so that only the end of the headers can be late
+                 if ($info['connect_time'] && !$connection) {
++                    usleep((int) (1E6 * (float) getenv('STALL')));
+                     fwrite($connection = stream_socket_accept($server), $reply);
++                    usleep((int) (1E6 * (float) getenv('STALL')));
+                 }
+             },
+         ]);
