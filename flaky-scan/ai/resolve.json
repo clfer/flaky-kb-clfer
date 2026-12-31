@@ -130,5 +130,16 @@
   "run_id": 50666482282,
   "source": "full log",
   "workflow": "ci.yaml"
+ },
+ {
+  "branch": "chr-hertel:qdrant-empty-metadata",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Demo",
+  "job_id": 163658640473,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52865726927,
+  "source": "full log",
+  "workflow": "ci.yaml"
  }
 ]

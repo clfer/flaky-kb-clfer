@@ -650,6 +650,7 @@
   "status": "not-flaky"
  },
  "Predis\\Command\\Redis\\XCFGSET_Test::testIIDsAreFlushedAfterDuration#ecfb8bba": {
+  "links_searched": "2026-12-31",
   "notes": "2026-12-31: triage 2026-12-31: watch: job 163199183000 (PHP 7.2, Redis 8.12), XCFGSET_Test.php:112: the id is still known after sleep(2), with a duration of 1 s. One failure; the pull request #1851 changes ListKey only. No mechanism found.",
   "owner": "scan-triage",
   "status": "triaged"

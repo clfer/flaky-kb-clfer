@@ -16,3 +16,4 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 156340772609 | main | Tests / Integration / Store / Doctrine | [50666482282](https://github.com/symfony/ai/actions/runs/50666482282) | **full log** | - | gh api ok |  |
 | 156340772766 | main | Tests / Integration / Store / Redis | [50666482282](https://github.com/symfony/ai/actions/runs/50666482282) | **full log** | - | gh api ok |  |
 | 156341084931 | main | Tests / Integration / Examples / PHP 8.6 | [50666482282](https://github.com/symfony/ai/actions/runs/50666482282) | **full log** | - | gh api ok |  |
+| 163658640473 | chr-hertel:qdrant-empty-metadata | Tests / Integration / Demo | [52865726927](https://github.com/symfony/ai/actions/runs/52865726927) | **full log** | - | gh api ok |  |

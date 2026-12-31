@@ -347,6 +347,7 @@
   "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
+  "links_searched": "2026-12-31",
   "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
   "status": "fix-proposed"
@@ -370,6 +371,7 @@
   "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
+  "links_searched": "2026-12-31",
   "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
   "status": "fix-proposed"
@@ -385,6 +387,7 @@
   "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
+  "links_searched": "2026-12-31",
   "notes": "2026-12-31: triage 2026-12-31: job 162071682111: this test needs the SecretManager folder that testNewComponent makes in the shared temporary directory; that one stopped on a 503 of raw.githubusercontent.com, so the command went on to librarian, not installed.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
   "status": "fix-proposed"
@@ -409,6 +412,7 @@
   "board": "gcp-02",
   "cause": "component-new-command-packagist",
   "classification_override": "flaky",
+  "links_searched": "2026-12-31",
   "notes": "2026-12-31: triage 2026-12-31: job 162071682111: raw.githubusercontent.com answered 503 for service.proto; the pull request #9969 changes Gax only.\n2026-12-31: gcp-02: reproduced by cutting packagist.org or raw.githubusercontent.com; the commands get an HTTP client with fixed answers (branch fix-dev-tests-live-network, repro/dev-tests-live-network/)",
   "owner": "scan-triage",
   "status": "fix-proposed"
