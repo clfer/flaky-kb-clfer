@@ -793,9 +793,15 @@
  "INFRA 32-bit container: libxml2 missing for php#5e03a58d": {
   "cause": "php32bit-libxml2-missing",
   "classification_override": "infra",
-  "notes": "2026-12-30: triage 2026-12-30: taken out of UNATTRIBUTED CI, whose wontfix was about another problem (the user reopened it). Likely a break by setup-php 2.41.0.",
+  "fixed_by": {
+   "commits": {
+    "main": "f22ec393f"
+   },
+   "pr": 13495
+  },
+  "notes": "2026-12-30: triage 2026-12-30: taken out of UNATTRIBUTED CI, whose wontfix was about another problem (the user reopened it). Likely a break by setup-php 2.41.0.\n2026-12-31: triage 2026-12-31: 4 more failures on main, then fixed upstream by #13495 (merged 2026-12-30T23:01Z), first run after it green (52858068976).",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "INFRA 32-bit container: no thread on the ubuntu-26.04 host#5e03a58d": {
   "classification_override": "infra",
