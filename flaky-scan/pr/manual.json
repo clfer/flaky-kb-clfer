@@ -117,7 +117,11 @@
   "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Security\\Http\\Tests\\#3233f2c9": {
-  "links_searched": "2026-12-29"
+  "classification_override": "real",
+  "links_searched": "2026-12-29",
+  "notes": "2026-12-31: triage 2026-12-31: job 162031827161 (low-deps, psr/log 1.0.0): the anonymous AbstractLogger of OidcTokenRevocationListenerTest.php, a new test of the pull request #70700 (open), types $message, which psr/log 1 does not accept, so PHP stops. Its own work: the next push (237716f86) is green.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Serializer\\Tests\\Nor#44675f51": {
   "classification_override": "real",
@@ -726,7 +730,11 @@
   "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/Security/Http/Tests/EventListener/OidcTokenRevocationListenerTest.php#857fbeed": {
-  "links_searched": "2026-12-29"
+  "classification_override": "real",
+  "links_searched": "2026-12-29",
+  "notes": "2026-12-31: triage 2026-12-31: job 162031827161 (low-deps, psr/log 1.0.0): the anonymous AbstractLogger of OidcTokenRevocationListenerTest.php, a new test of the pull request #70700 (open), types $message, which psr/log 1 does not accept, so PHP stops. Its own work: the next push (237716f86) is green.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/Serializer/Tests/Normalizer/ObjectNormalizerTest.php#656e55fb": {
   "classification_override": "real",
