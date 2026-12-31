@@ -3,7 +3,11 @@
 - Board record: `fix-68` · cause: `messenger-ampsql-1s-busy-timeout` · repository: `symfony/symfony` · base branch: `8.2`
 - CI failures: `Could not start the SQLite child process: Unable to prepare statement: database is locked`.
   `testAWorker…` (8.3 only): jobs 159630957913 (12-24), 162030302273 (12-28), 162306017119 and 162677026766 (12-29), all
-  Windows x86, and 162319008291 (12-29, Linux, PHP 8.6). `testSetupIsIdempotent`: job 161338300930 (12-27, Linux, PHP 8.5).
+  Windows x86, and 162319008291 (12-29, Linux, PHP 8.6). `testSetupIsIdempotent`: job 161338300930 (12-27, Linux, PHP 8.5),
+  and before it 8 jobs whose logs were still readable: Linux 120841444299 (10-24), 141431202488 (11-29, push on 8.2),
+  151910798120 (12-14, push on 8.3); Windows 114875845624 (10-12), 117689924972 (10-18), 126218522718 (11-03),
+  134055597950 (11-17), 134701655450 (11-18). fix-02 put these down to the pool's close; the jobs of 12-14 and 12-27 had
+  its follow-up (symfony/symfony#68322) and failed all the same.
 
 ## Intent
 `testAWorker…` (85f9e27fafd): the messages a stopped worker fetched but did not handle are available to another consumer
@@ -52,5 +56,5 @@ of the class checks it, and no assertion changes. Mutants, each caught by the fi
 on 8.2: 3107 tests OK; AmpSql bridge on 8.3 with the same change: 97 tests OK. Not run on Windows.
 Reviewer: GREEN, same repro, mutants and suites.
 
-`testSetupIsIdempotent` keeps its `transient-on-windows` group (fix-02): its other failure, `Starting the process failed`, is
-not explained by this.
+`testSetupIsIdempotent` keeps its `transient-on-windows` group (fix-02): another failure seen in this class,
+`Starting the process failed`, is not explained by this.
