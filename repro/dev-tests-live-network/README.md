@@ -44,14 +44,17 @@ Branch `fix-dev-tests-live-network`. `Composer::getLatestVersion()` and the `Com
 tests pass a client with fixed answers; in `ComponentNewCommandTest` any other URL is an error.
 
 - No assertion removed: 177 before and after. The expected gax version is now a constant that matches the fixed answer; it
-  was the result of the method under test, so a wrong `getLatestVersion()` passed.
-- No longer checked: that the real hosts still serve these files in this form.
-- `mutate.sh <worktree> <output folder>`: 8 mutations of the product code, each fails the fixed tests. One of them,
+  was the result of the method under test, so a wrong `getLatestVersion()` passed. It is
+  not a real version (99.1): the first version of the fix used `^1.52.0`, also the live answer of that day, so with the
+  network up the tests did not see a return to packagist.org.
+- No longer checked: that the real hosts still serve these files in this form, nor that the product pages on
+  cloud.google.com, which the tests also requested, still answer.
+- `mutate.sh <worktree> <output folder>`: 8 mutations of the product code fail the fixed tests, a client that is ignored with the network up included. One of them,
   "the oldest version instead of the latest", passes on main.
 - Known gap, the same on main: a homepage that answers 4xx taken as valid (`>= 400` made `>= 600` in
   `getHomePageFromDocsUrl()`) is not caught.
 - Whole unit suite of `dev/`: 342 tests, OK; snippet suite: 27 tests, OK, 4 skipped. PHPStan clean on `dev/src`. PHP 8.4 (CI: 8.2).
-- cURL error 28 (a timeout) was not injected. Independent review: GREEN on `d8185d0f3`.
+- cURL error 28 (a timeout) was not injected. Independent review: see the board record.
 
 ## Links
 - Pattern row (`targets/google-cloud-php/PATTERNS.md`): `for https://packagist.org/packages/`
