@@ -8711,7 +8711,10 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "coordinator 2026-12-02: Windows timeout race, covered by fix-01 (#68316) and fix-16 (#68514); last PR hit 10-02; skipped",
-  "status": "fixed"
+  "regressed_runs": [
+   52807464296
+  ],
+  "status": "regressed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "board": "fix-16",
