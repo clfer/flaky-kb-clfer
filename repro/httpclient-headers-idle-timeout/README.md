@@ -14,7 +14,7 @@ When the server sends the start of a response, then stays silent with the connec
 
 The reply comes from a separate process, `Fixtures/respond-and-close.php`, which has to accept the connection, read the request and write within the client's 0.5 s. On the loaded Windows runner, test servers were measured up to 4.1 s late (`repro/httpclient-test-server-stalls`).
 
-A late client is harmless: once the reply is there, `fopen()` reads it, however late.
+A client late by less than the server's 5 s is harmless: once the reply is there, `fopen()` reads it.
 
 ## Deterministic repro
 On upstream's 7.4, without the fix:
@@ -35,11 +35,11 @@ Fork run [52887859602](https://github.com/clfer/symfony-fork/actions/runs/528878
 The second message is another weak point of the original test, not seen in the scans: likely the client stalled until the server closed the connection, 5 s after its reply. In the fixed test nothing closes it. 0 in 272 is too few to prove the fix on its own. The job's `FIX69 RESULT` line counts 0 failed data sets, because its pattern expects PHPUnit 13's names: count in the uploaded `hc-*.log`.
 
 ## Fix and verification
-Branch `fix-httpclient-headers-idle-timeout`, test-only. The test holds the server socket and replies from `on_progress`, which PHP calls once connected, before the request is sent and the response read. `testNoticeWhileSendingTheRequestIsATransportError` already did this. No other process has to be on time.
+Branch `fix-httpclient-headers-idle-timeout`, test-only. The test holds the server socket and replies from `on_progress`, which PHP calls once connected, before the request is sent and the response read. `testNoticeWhileSendingTheRequestIsATransportError` already accepts its connection there (skipped on Windows, for another reason). No other process has to be on time.
 
 - `stall-in-fixed-test.patch`, `STALL=3` (3 s before the reply and 3 s after): 4/4 pass on both classes.
 - `mutation-timeout-not-an-error.patch`: 4/4 fail on both classes, before and after the fix.
-- `mutation-timeout-option-ignored.patch`: failed the old test, whose server closed the connection after 5 s; no longer noticed by this one. `NativeHttpClientTest::testTimeoutOnAccess` fails with it.
+- `mutation-timeout-option-ignored.patch`: (20 s instead of 0.5 s) failed the old test, whose server closed the connection after 5 s; no longer noticed by this one. `NativeHttpClientTest::testTimeoutOnAccess` fails with it.
 - No assertion changed.
 
 Not chosen: a longer timeout, which each of the 8 runs would wait in full, and which a longer stall would still beat; a retry as in fix-55, since here the same exception class is the expected result.
