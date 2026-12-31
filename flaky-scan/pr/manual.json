@@ -7962,20 +7962,22 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#c5bfffa3": {
+  "board": "fix-69",
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-30",
-  "notes": "2026-12-30: triage 2026-12-30: the same failure as #eaeaf1e1; the message changed with symfony/symfony#68884, which hides the token of the URL",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "2026-12-30: triage 2026-12-30: the same failure as #eaeaf1e1; the message changed with symfony/symfony#68884, which hides the token of the URL\n2026-12-31: fix-69: the test server needs more than 0.5 s to send the first line, so fopen() fails before the idle timeout is reported; fix: the test replies itself from on_progress (branch fix-httpclient-headers-idle-timeout, 7.4)",
+  "owner": "fix-69-fixer",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
+  "board": "fix-69",
   "cause": "httpclient-headers-idle-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: watch, as symfony Native sibling: \"HTTP request failed!\" instead of the idle timeout; jobs 150963515748 (12-13), 151729157927 (12-14), 8.3 Windows x86\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix",
-  "owner": "scan-triage",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch, as symfony Native sibling: \"HTTP request failed!\" instead of the idle timeout; jobs 150963515748 (12-13), 151729157927 (12-14), 8.3 Windows x86\n2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix\n2026-12-31: fix-69: the test server needs more than 0.5 s to send the first line, so fopen() fails before the idle timeout is reported; fix: the test replies itself from on_progress (branch fix-httpclient-headers-idle-timeout, 7.4)",
+  "owner": "fix-69-fixer",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#6b46b849": {
   "classification_override": "real",
@@ -9076,7 +9078,7 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
   "links_searched": "2026-12-15",
-  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix"
+  "notes": "2026-12-28: triage 2026-12-28: flaky, \"HTTP request failed!\" instead of the idle timeout; cause httpclient-headers-idle-timeout\n2026-12-30: triage 2026-12-30: read 30ad4966965: it hides the token of the URL in the message, not the fix\n2026-12-31: fix-69: the test server needs more than 0.5 s to send the first line, so fopen() fails before the idle timeout is reported; fix: the test replies itself from on_progress (branch fix-httpclient-headers-idle-timeout, 7.4)"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testNoticeWhileSendingTheRequestIsATransportError#9b1a2f9d": {
   "classification_override": "real",
@@ -10993,17 +10995,18 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testAWorkerStoppingMidBatchLeavesTheRestAvailable#ed00ea84": {
+  "board": "fix-68",
   "cause": "messenger-ampsql-1s-busy-timeout",
   "classification_override": "flaky",
   "links_searched": "2026-12-25",
-  "notes": "triage 2026-12-25: flaky: \"database is locked\" when the second transport starts; the PR branch does not touch Messenger, by its name. Not the \"Starting the process failed\" of the other AmpSql entries with this signature.",
+  "notes": "triage 2026-12-25: flaky: \"database is locked\" when the second transport starts; the PR branch does not touch Messenger, by its name. Not the \"Starting the process failed\" of the other AmpSql entries with this signature.\n2026-12-31: fix-68: likely the file lock held past the 1 s busy timeout of createTransport() while the first transport closes (Worker::run closes it) or switches the file to WAL; reproduced with slowed fsync, busy timeout raised to 30 s; repro/ampsql-busy-timeout",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
   "classification_override": "unknown",
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail\n2026-12-16: re-scan triage 2026-12-15: watch: \"Could not set up the AMPHP SQL transport\" on Windows x86 (09-27, 11-03) and on Linux unit 8.4/8.6 (09-27, 10-24); #68320 is transient-on-windows only, so it does not explain the Linux hits",
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail\n2026-12-16: re-scan triage 2026-12-15: watch: \"Could not set up the AMPHP SQL transport\" on Windows x86 (09-27, 11-03) and on Linux unit 8.4/8.6 (09-27, 10-24); #68320 is transient-on-windows only, so it does not explain the Linux hits\n2026-12-31: fix-68: the failure of 2026-12-27 (job 161338300930) likely follows from testSetupIsIdempotent, which failed just before it in the same job: 4 runs of 6 with the injected repro, 0 of 4 with the fix. The older ones stay unexplained; repro/ampsql-busy-timeout",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery#263da791": {
@@ -11080,6 +11083,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent#ed00ea84": {
+  "board": "fix-68",
   "cause": "messenger-ampsql-1s-busy-timeout",
   "classification_override": "flaky",
   "links": [
@@ -11093,9 +11097,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending\n2026-12-28: triage 2026-12-28: back after #68320 (which skips on Windows only): job 161338300930, unit (8.5) on Linux, 8.3 base, PR that changes the Serializer only. Caused by \"Could not start the SQLite child process: database is locked\" while two transports run setup() at once. One hit; mechanism not read further, no new cause\n2026-12-30: triage 2026-12-30: the failure of 12-27 is another cause than fix-02 (#68320, 8.2=37f89e19d, 2026-11-23, which skips on Windows): SQLite locked at the start of the second transport. The record of fix-02 is taken off; the failures up to 11-17 were its own",
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-02; fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending\n2026-12-28: triage 2026-12-28: back after #68320 (which skips on Windows only): job 161338300930, unit (8.5) on Linux, 8.3 base, PR that changes the Serializer only. Caused by \"Could not start the SQLite child process: database is locked\" while two transports run setup() at once. One hit; mechanism not read further, no new cause\n2026-12-30: triage 2026-12-30: the failure of 12-27 is another cause than fix-02 (#68320, 8.2=37f89e19d, 2026-11-23, which skips on Windows): SQLite locked at the start of the second transport. The record of fix-02 is taken off; the failures up to 11-17 were its own\n2026-12-31: fix-68: likely the file lock held past the 1 s busy timeout of createTransport() while the first transport closes (Worker::run closes it) or switches the file to WAL; reproduced with slowed fsync, busy timeout raised to 30 s; repro/ampsql-busy-timeout",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAConsumingTransportPublishesWhileTheBrokerPushesDeliveries#55b7212b": {
   "cause": "messenger-amqp-prefetch-batch-1ms",

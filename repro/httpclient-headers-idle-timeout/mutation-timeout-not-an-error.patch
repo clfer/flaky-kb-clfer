@@ -1,0 +1,12 @@
+diff --git a/src/Symfony/Component/HttpClient/Response/NativeResponse.php b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+--- a/src/Symfony/Component/HttpClient/Response/NativeResponse.php
++++ b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+@@ -183,7 +183,7 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+                     throw new TransportException(\sprintf('Connection closed before the end of the response headers for "%s".', implode('', $this->info['url'])));
+                 }
+ 
+-                if ($meta['timed_out']) {
++                if (false && $meta['timed_out']) {
+                     throw new TransportException(\sprintf('Idle timeout reached for "%s".', implode('', $this->info['url'])));
+                 }
+ 
