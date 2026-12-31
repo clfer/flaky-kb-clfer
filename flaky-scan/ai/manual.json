@@ -1,4 +1,16 @@
 {
+ "App\\Tests\\Multimodal\\ImageEdit\\ResponderTest::testFirstEditStartsFromTheGivenPicture#7cd4d0bb": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test and Responder.php are files of the pull request #2957 (open). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "App\\Tests\\Multimodal\\ImageEdit\\ResponderTest::testNextEditStartsFromThePreviousResult#7cd4d0bb": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test and Responder.php are files of the pull request #2957 (open). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "CI-ERROR fatal: unable to access 'https://github.com/symfony/ai/': Failed to connect to github.com port 443 a#3511e389": {
   "classification_override": "infra",
   "notes": "2026-12-23: scan triage 2026-12-23: github.com unreachable from the runners on 2026-12-18 (7 jobs of 3 runs that evening, git fetch): outside the repository",
@@ -226,6 +238,18 @@
  "Symfony\\AI\\Platform\\Tests\\Contract\\JsonSchema\\Describer\\PropertyInfoDescriberTest::testDescribeDescription#263da791": {
   "classification_override": "real",
   "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: same job and cause as MethodDescriberTest::testDescribeProperty: PR param-description-docblock-parser vs lowest property-info (job 135182669909)."
+ },
+ "Symfony\\AI\\Platform\\Tests\\Result\\HttpExceptionConverterTest::testRemovesCredentialsOfInvalidUrl#6b6889ba": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #3328 (merged). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Symfony\\AI\\Platform\\Tests\\Result\\RawHttpResultTest::testGetDataStreamConvertsInvalidJson#be44753b": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #3319 (merged). Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\AI\\Platform\\Tests\\StructuredOutput\\ResponseFormatFactoryTest::testCreate#263da791": {
   "classification_override": "real",
