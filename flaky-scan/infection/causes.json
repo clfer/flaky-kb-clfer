@@ -15,16 +15,20 @@
   "title": "CI tools not downloaded: pie (Not Found page saved as the program), box"
  },
  "composer-download-refused": {
-  "actionable": "",
-  "actionable_by": "",
-  "actionable_on": "",
-  "actionable_why": "",
-  "board": "",
+  "actionable": "yes",
+  "actionable_by": "clfer",
+  "actionable_on": "2026-12-31",
+  "actionable_why": "the Composer cache of tests.yaml is frozen since 2026-09-19: a hash in its key avoids most of the 429s; the rest is outages",
+  "board": "inf-02",
+  "confidence": "read",
   "evidence": [
-   "see the runs of the card, 2026-09-30..12-25"
+   "59 jobs of 23 runs, 2026-09-30..12-27: codeload 429 16 jobs of 8 runs, raw 503 9 of 7 (all 12-25..27), packagist 31 of 6, two other timeouts, one Windows file-write error.",
+   "15 of the 16 jobs with a 429 were downloading phpstan/phpstan. On 2026-11-26 it was 2.3.7, in composer.lock on master since 11-22.",
+   "Caches read on 2026-12-31: 11 of the 12 Linux entries of tests.yaml date from 2026-09-19 (the other from 11-15), all restored on 12-30; 41 packages downloaded after a cache hit in most jobs of 11-26."
   ],
-  "fix_idea": "",
-  "mechanism": "Composer could not fetch package metadata or archives while installing dependencies; no test ran, or an e2e directory could not install its own.",
+  "fix_idea": "Add hashFiles('composer.*') to the cache key of tests.yaml, as mt.yaml and autoreview.yaml do, and the root composer.lock to the key of e2e-tests.yaml. Would probably have avoided 11 of the 16 jobs with a 429, and 2 more in e2e; not tested. The first run after an update still downloads. Flex index: retry or cache it. Packagist: nothing to do.",
+  "lead": "",
+  "mechanism": "Three problems on one card. (1) codeload.github.com 429: the Composer cache key of tests.yaml has no hash of the Composer files (only a stray \"}}\"), and GitHub never updates an existing entry, so the jobs restore an old cache and download every newer package again, phpstan/phpstan above all. (2) raw.githubusercontent.com 503: composer update reads the recipe index of Symfony Flex, which applies extra.symfony.require. (3) repo.packagist.org 502, 504 or timeout: outages. No test ran, or an e2e directory could not install its own packages.",
   "ticket": "",
   "title": "Composer downloads refused or cut: codeload.github.com (429), packagist, raw.githubusercontent.com (503)"
  },
