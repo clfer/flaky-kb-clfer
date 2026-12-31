@@ -434,6 +434,12 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Composer\\Test\\Downloader\\GitDownloaderTest::testDownloadWithCache#5d96eda2": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #13478 (open), which changes the git commands it expects. Its own work.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
  "Composer\\Test\\Downloader\\HgDownloaderTest::testDownloadToRelativePath#5d96eda2": {
   "classification_override": "real",
   "links_searched": "2026-12-19",
@@ -567,6 +573,12 @@
  "Composer\\Test\\Package\\Loader\\ValidatingArrayLoaderTest::testValidatePackageSkipsPlatformRepositoryPackages#ba63f80f": {
   "classification_override": "real",
   "notes": "full analysis 2026-12-24: not flaky: the PR (#13437, open) replaces the mock expectations with stricter counts, which these tests exceed (run 50908897180 job 157148177600).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Package\\PackageTest::testMirrorsWithoutPreferredKeyAreUsedAsFallback#eef3c5cf": {
+  "classification_override": "real",
+  "notes": "2026-12-31: triage 2026-12-31: the test is in a file of the pull request #13483 (open), about the \"preferred\" key of mirrors. Its own work.",
   "owner": "scan-triage",
   "status": "not-flaky"
  },
