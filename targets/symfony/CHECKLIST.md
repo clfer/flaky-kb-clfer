@@ -1,7 +1,7 @@
 # Symfony PR checklist (for flaky-test fixes)
 
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
-Last verified: 2026-12-27 (fix-56-74, after the contribution guide changed on 2026-12-26: symfony/symfony commit 7626078cfa). `CONTRIBUTING.md` now asks coding agents to follow the skills `pr-authoring` and `pr-review-merge-prep` (with `pr-review`) of `.agents/skills/`: **read them at the head of the base branch before each fix.** Called "the skills" below.
+Last verified: 2026-12-31 (fix-69: `pr-authoring`, `pr-review-merge-prep` and the PR template read again, no rule changed); before that 2026-12-27 (fix-56-74, after the contribution guide changed on 2026-12-26: symfony/symfony commit 7626078cfa). `CONTRIBUTING.md` now asks coding agents to follow the skills `pr-authoring` and `pr-review-merge-prep` (with `pr-review`) of `.agents/skills/`: **read them at the head of the base branch before each fix.** Called "the skills" below.
 
 Cloud environment: `symfony-fork`; its Part 2, extra hosts and variable names are in `targets/symfony/symfony-fork.sh` (`CLOUD.md` section 4).
 

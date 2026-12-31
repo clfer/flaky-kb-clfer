@@ -1,0 +1,12 @@
+diff --git a/src/Symfony/Component/HttpClient/NativeHttpClient.php b/src/Symfony/Component/HttpClient/NativeHttpClient.php
+--- a/src/Symfony/Component/HttpClient/NativeHttpClient.php
++++ b/src/Symfony/Component/HttpClient/NativeHttpClient.php
+@@ -235,7 +235,7 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
+                 'curl_verify_ssl_peer' => $options['verify_peer'],
+                 'curl_verify_ssl_host' => $options['verify_host'],
+                 'auto_decode' => false, // Disable dechunk filter, it's incompatible with stream_select()
+-                'timeout' => $options['timeout'],
++                'timeout' => 20,
+                 'follow_location' => false, // We follow redirects ourselves - the native logic is too limited
+             ],
+             'ssl' => array_filter([
