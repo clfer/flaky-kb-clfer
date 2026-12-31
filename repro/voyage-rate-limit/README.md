@@ -1,7 +1,7 @@
 # odm-01: VectorSearchTest::testAtlasAutoEmbedding
 
 - Board record: `odm-01` · entry ids: `Doctrine\ODM\MongoDB\Tests\Functional\VectorSearchTest::testAtlasAutoEmbedding#7a6e3116` and `#c5ea2e36` · repository: `doctrine/mongodb-odm` · base branch: `2.18.x`
-- CI failures: 22 in Atlas CI, 14 branches, 2026-12-18 to 12-30. 21 with `Embedding provider rate limit exceeded, retry later` (line 162, e.g. job 155158394640), 1 with `Timed out waiting for search indexes to become queryable after 120000 ms` (line 150, job 162281345467).
+- CI failures: 22 failed jobs in Atlas CI, 16 runs, 11 branches, 2026-12-18 to 12-30. 21 with `Embedding provider rate limit exceeded, retry later` (line 162, e.g. job 155158394640), 1 with `Timed out waiting for search indexes to become queryable after 120000 ms` (line 150, job 162281345467).
 
 ## Intent
 A vector index with an `autoEmbed` field, declared through the ODM mapping, is accepted by the server and becomes queryable; a `$vectorSearch` built with `query()` and `model()` then returns hydrated documents, the ones that match the text. Read in the test body and in the pull request that added it (3024).
@@ -11,7 +11,7 @@ A vector index with an `autoEmbed` field, declared through the ODM mapping, is a
 - The query is refused: Atlas Local does not try again, the aggregate fails (code 8, `UnknownError`).
 - The documents are refused: Atlas Local tries again, for over a minute in most of the logs; once the index is ready the query is refused in turn, or the 120 s of the test run out.
 
-The maintainer who added the key wrote in the same pull request that it has low limits. Fewer runs (upstream pull request 3129) lower the odds only: on 2026-12-29 at 05:42 the push runs were cancelled and the pull request runs failed all the same.
+The maintainer who added the key wrote in the same pull request that it has low limits. Fewer runs (upstream pull request 3129, merged on 2026-12-31) lower the odds only: on 2026-12-29 at 05:42 the push runs were cancelled and the pull request runs failed all the same.
 
 ## Deterministic repro
 Atlas Local needs a CPU with AVX, so it runs on the fork. `ci-repro.yml` and `run.sh` go on a branch `ci-repro-*` on top of the fix, with `provider.php` and the base's SHA in `.repro/`; one job per variant. `provider.php` stands in for Voyage AI and refuses nothing (`before-none`), the query (`before-query`) or everything (`before-all`), with the test of the base.
