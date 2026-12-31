@@ -1,0 +1,14 @@
+diff --git a/src/Symfony/Component/HttpClient/Response/NativeResponse.php b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+index 01a531657dc..c4c5313c1b2 100644
+--- a/src/Symfony/Component/HttpClient/Response/NativeResponse.php
++++ b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+@@ -379,7 +379,8 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+         }
+ 
+         if (!$handles) {
+-            usleep((int) (1E6 * $timeout));
++            static $start; $start ??= hrtime(true);
++            usleep((int) (1E6 * ($timeout + (8E9 > hrtime(true) - $start ? 0.87 : 0))));
+ 
+             return 0;
+         }

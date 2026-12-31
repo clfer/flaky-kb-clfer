@@ -1,0 +1,13 @@
+diff --git a/src/Symfony/Component/HttpClient/Response/NativeResponse.php b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+index 01a531657dc..a71b919cedb 100644
+--- a/src/Symfony/Component/HttpClient/Response/NativeResponse.php
++++ b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+@@ -79,7 +79,7 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+ 
+         $pauseExpiry = &$this->pauseExpiry;
+         $info['pause_handler'] = static function (float $duration) use (&$pauseExpiry) {
+-            $pauseExpiry = 0 < $duration ? hrtime(true) / 1E9 + $duration : min($pauseExpiry, hrtime(true) / 1E9);
++            $pauseExpiry = 0 < $duration ? hrtime(true) / 1E9 + $duration / 2 : min($pauseExpiry, hrtime(true) / 1E9);
+         };
+ 
+         $this->canary = new Canary(static function () use ($multi, $id) {

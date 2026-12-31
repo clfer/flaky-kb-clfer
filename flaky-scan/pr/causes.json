@@ -34,15 +34,15 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "fix-70",
-  "confidence": "guess",
+  "confidence": "read",
   "evidence": [
    "jobs 137499108583 (11-23, 1.15 s), 144355434561 (12-03, 0.93 s), 161044619401 (12-27, 0.97 s), 161773596189 (12-28, 0.96 s): x86 / minimal-exts, bases 7.4, 8.2, 8.3",
    "AsyncDecoratorTraitTest only, never NativeHttpClientTest, whose client it wraps",
    "every one on code that holds symfony/symfony#67246 (fix-20), which took the fastest of five"
   ],
-  "fix_idea": "Not a higher limit: before the product fix symfony/symfony#67223 each request took 1 s, which is what the test guards. Measure where the time goes first (pause, connection, server).",
+  "fix_idea": "Run the native client test on the mocked clock of the PHPUnit bridge (fix-70).",
   "lead": "",
-  "mechanism": "Each request is paused 0.1 s before it is sent, and the fastest of the five must take less than 0.9 s. On Windows all five were slow. A guess: the runner gives the client or the test server too little CPU for the whole test (some 5 s), so taking the fastest of five does not help. A lead to rule out first, read in NativeResponse::select() on 7.4: when the pause ends between schedule() and select(), the request has no handle and no pause left, so select() sleeps its whole timeout (up to 1 s). It would give 1.1 s or more, so it cannot explain the three failures at 0.93 to 0.97 s.",
+  "mechanism": "NativeResponse::select() asks usleep() for the 0.1 s of the pause, and on the busy Windows runner usleep() returns up to 6.3 s late, for several requests in a row. Likely: measured on the fork, the CI failure itself was not reproduced there. The test server is not the main cause.",
   "ticket": "",
   "title": "testPauseBeforeTheRequestIsSent: the fastest of 5 paused requests takes about 1 s"
  },

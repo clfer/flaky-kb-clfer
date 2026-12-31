@@ -1,0 +1,23 @@
+diff --git a/src/Symfony/Component/HttpClient/Response/NativeResponse.php b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+index 01a531657dc..2db9df3197a 100644
+--- a/src/Symfony/Component/HttpClient/Response/NativeResponse.php
++++ b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+@@ -353,7 +353,7 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+                 $maxHosts = 0;
+             } else {
+                 // Create empty open handles to tell we still have pending requests
+-                $multi->openHandles[$i] = [&$response->pauseExpiry, null, null, null];
++                $multi->openHandles[$i] = [\INF, null, null, null];
+             }
+         }
+     }
+@@ -371,6 +371,9 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+         $now = null;
+ 
+         foreach ($multi->openHandles as [$pauseExpiry, $h]) {
++            if (null === $h) {
++                continue;
++            }
+             if ($pauseExpiry && ($now ??= hrtime(true) / 1E9) < $pauseExpiry) {
+                 $timeout = min($timeout, $pauseExpiry - $now);
+             } elseif (null !== $h) {

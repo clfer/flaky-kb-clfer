@@ -8115,6 +8115,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
+  "board": "fix-70",
   "cause": "httpclient-pause-before-send-slow",
   "classification_override": "flaky",
   "links": [
@@ -8128,9 +8129,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-29: retrofit: failed again on code that holds #67246, read in the log line \"Merge <head> into <base>\": jobs 137499108583 (11-23), 144355434561 (12-03), 161044619401 (12-27), 161773596189 (12-28), Windows x86 minimal-exts. The fastest of 5 requests took 0.93 to 1.15 s, limit 0.9 s: all five were slow, close to the 1 s of each request before the product fix #67223. A delay left in the product is possible, not checked: do not just raise the limit\n2026-12-30: triage 2026-12-30: #67246 (fix-20, 7.4=6cb52daed, 2026-10-21) did not hold: 4 failures since. New cause; the record of the first fix is taken off",
+  "notes": "2026-12-29: retrofit: failed again on code that holds #67246, read in the log line \"Merge <head> into <base>\": jobs 137499108583 (11-23), 144355434561 (12-03), 161044619401 (12-27), 161773596189 (12-28), Windows x86 minimal-exts. The fastest of 5 requests took 0.93 to 1.15 s, limit 0.9 s: all five were slow, close to the 1 s of each request before the product fix #67223. A delay left in the product is possible, not checked: do not just raise the limit\n2026-12-30: triage 2026-12-30: #67246 (fix-20, 7.4=6cb52daed, 2026-10-21) did not hold: 4 failures since. New cause; the record of the first fix is taken off\n2026-12-31: fix-70: usleep() returns up to 6.3 s late on the busy Windows runner, measured on the fork; the native client test moves to a mocked clock (repro/httpclient-pause-before-send)",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseCountsTowardMaxDuration#2a89d83a": {
   "classification_override": "flaky",
