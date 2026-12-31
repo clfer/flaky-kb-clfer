@@ -2,9 +2,9 @@
 
 - Board record: `gcp-02` · cause `component-new-command-packagist` (8 entries, `ComponentNewCommandTest` and
   `ComponentUpdateDepsCommandTest::testUpdateDeps@5`) · repository: `googleapis/google-cloud-php` · base branch: `main`
-- CI failures, job "Unit Tests: Dev Commands":
+- CI failures, job "Unit Tests: Dev Commands", 9 in 5 jobs on 5 branches, 2026-11-06 to 12-28:
   - `cURL error 28: Connection timed out after 60002 milliseconds` for `https://packagist.org/packages/google/gax.json`: job 127962235664
-  - `cURL error 7: Failed to connect to packagist.org port 443 after 15534 ms`: jobs 142548923917 and 142066481564 (2 tests)
+  - `cURL error 7: Failed to connect to packagist.org port 443 after 15534 ms`: jobs 131404451418, 142066481564 (2 tests) and 142548923917
   - ``GET https://raw.githubusercontent.com/…/service.proto` resulted in a `503 Backend.max_conn reached` response``: job 162071682111 (3 tests, and a 4th in their wake)
 
 ## Intent
@@ -48,6 +48,10 @@ tests pass a client with fixed answers; in `ComponentNewCommandTest` any other U
 - No longer checked: that the real hosts still serve these files in this form.
 - `mutate.sh <worktree> <output folder>`: 8 mutations of the product code, each fails the fixed tests. One of them,
   "the oldest version instead of the latest", passes on main.
+- Known gap, the same on main: a homepage that answers 4xx taken as valid (`>= 400` made `>= 600` in
+  `getHomePageFromDocsUrl()`) is not caught.
+- Whole unit suite of `dev/`: 342 tests, OK; snippet suite: 27 tests, OK, 4 skipped. PHPStan clean on `dev/src`. PHP 8.4 (CI: 8.2).
+- cURL error 28 (a timeout) was not injected. Independent review: GREEN on `d8185d0f3`.
 
 ## Links
 - Pattern row (`targets/google-cloud-php/PATTERNS.md`): `for https://packagist.org/packages/`
