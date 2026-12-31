@@ -19,7 +19,7 @@
   "actionable_by": "clfer",
   "actionable_on": "2026-12-31",
   "actionable_why": "the Composer cache of tests.yaml is frozen since 2026-09-19: a hash in its key avoids most of the 429s; the rest is outages",
-  "board": "",
+  "board": "inf-02",
   "confidence": "read",
   "evidence": [
    "59 jobs of 23 runs, 2026-09-30..12-27: codeload 429 16 jobs of 8 runs, raw 503 9 of 7 (all 12-25..27), packagist 31 of 6, two other timeouts, one Windows file-write error.",
