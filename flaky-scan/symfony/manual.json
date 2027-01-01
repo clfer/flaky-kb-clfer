@@ -2800,6 +2800,9 @@
   "ruled_on": "2026-11-27",
   "status": "wontfix"
  },
+ "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisAdapterTest::testLazyConnectionIsReplacedAfterFailedReconnection#5ff307b4": {
+  "links_searched": "2027-01-01"
+ },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets#c070a267": {
   "board": "fix-26",
   "fixed_by": {
@@ -3031,6 +3034,9 @@
   "links_searched": "2026-12-09",
   "notes": "single run: extra progress redraw in SymfonyStyleTest::testOutputProgressIterate on slow Windows runner (timing-based redraw); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single hit, no confirmed mechanism for the extra progress redraw\n2026-12-10: analysis 2 2026-12-10: Extra '1/10 10%' progress frame: ProgressBar throttle is wall-clock (1/25 s); attempt 2 on the same sha was green (job 140968473506). Fix: freeze the clock in the test.",
   "status": "triaged"
+ },
+ "Symfony\\Component\\CssSelector\\Tests\\Parser\\ReaderTest::testFindPatternInLongSource#2a89d83a": {
+  "links_searched": "2027-01-01"
  },
  "Symfony\\Component\\CssSelector\\Tests\\XPath\\TranslatorTest::testTranslateLongChain#2a89d83a": {
   "classification_override": "flaky",
@@ -6673,6 +6679,19 @@
   "owner": "scan",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Mailer\\Bridge\\Sendora\\Tests\\Transport\\SendoraApiTransportTest::testTheCcAndBccRecipientsThatTheEnvelopeKeepsGetTheMessage#263da791": {
+  "links": [
+   {
+    "date": "2026-12-31",
+    "matched": "testTheCcAndBccRecipientsThatTheEnvelopeKeepsGetTheMessage",
+    "number": 71195,
+    "pr": true,
+    "state": "closed",
+    "title": "[Mailer] Fix a test of the Sendora bridge with older versions of Mailer"
+   }
+  ],
+  "links_searched": "2027-01-01"
+ },
  "Symfony\\Component\\Mailer\\Tests\\EventListener\\PgpMimeEncryptedMessageListenerTest::testPgpMessageEncryptionProcess#04472eea": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -6970,6 +6989,19 @@
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: single timing-range hit (run 46007483567); watch",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItReceivesSignals#c070a267": {
+  "links": [
+   {
+    "date": "2023-07-13",
+    "matched": "testItReceivesSignals",
+    "number": 50963,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] do not listen to signals if the pcntl extension is missing"
+   }
+  ],
+  "links_searched": "2027-01-01"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\ConnectionTest::testAckRemovesInflightId#527d83b5": {
   "classification_override": "flaky",

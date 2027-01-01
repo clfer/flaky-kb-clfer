@@ -665,6 +665,27 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66690 (Kocal:twig-trans-html) adds Contracts HtmlTranslatorTrait; deps jobs install released contracts without it; run 37692538961 (jobs 113036046614 low, 113036046708 high); branch green from 81ccae5028",
   "status": "not-flaky"
  },
+ "FATAL src/Symfony/Component/HttpFoundation/vendor/symfony/cache/Traits/RelayClusterProxy.php#4bdae66a": {
+  "links": [
+   {
+    "date": "2026-06-17",
+    "matched": "RelayClusterProxy Declaration",
+    "number": 64645,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Ensure RelayClusterProxy compatibility with Relay extension 0.30.0"
+   },
+   {
+    "date": "2026-06-17",
+    "matched": "RelayClusterProxy Declaration",
+    "number": 64644,
+    "pr": false,
+    "state": "closed",
+    "title": "[Cache] RelayClusterProxy::vrange() signature incompatible with recent Relay extension (fatal error)"
+   }
+  ],
+  "links_searched": "2027-01-01"
+ },
  "FATAL src/Symfony/Component/KeyManagement/Bridge/DoctrineDbal/Tests/DataKeyStoreTest.php#857fbeed": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #64052 (Spomky:kms) anonymous AbstractLogger declares log(Stringable|string $message), incompatible with psr/log 1 on low-deps; 6 runs 2026-09-14 before merge; merged file is untyped (DataKeyStoreTest.php:908)",
   "status": "not-flaky"
@@ -1205,6 +1226,19 @@
  "Symfony\\Bridge\\Doctrine\\Tests\\Serializer\\Normalizer\\CollectionDenormalizerTest::testDenormalizeUsesTheRequestedConcreteCollectionClass#175e4d81": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on feature/doctrine-collection-normalizer: LogicException: Unable to use the \"Symfony\\Component\\PropertyInfo\\Extractor\\PhpDocExtractor\" class as the \"php (job 111728459227)"
+ },
+ "Symfony\\Bridge\\Monolog\\Tests\\Handler\\ServerLogHandlerTest::testStuckServerIsWaitedForOnlyOnce#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-12-31",
+    "matched": "testStuckServerIsWaitedForOnlyOnce",
+    "number": 71193,
+    "pr": true,
+    "state": "closed",
+    "title": "[MonologBridge] Give slow machines more time in a test of `ServerLogHandler`"
+   }
+  ],
+  "links_searched": "2027-01-01"
  },
  "Symfony\\Bridge\\PsrHttpMessage\\Tests\\Functional\\CovertTest::testConvertResponseMultipleTimes#9f59d95f": {
   "cause": "psrhttp-response-age-second-boundary",
@@ -6407,6 +6441,12 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69407 adds this test (absent on 7.4) and changes LocaleType; fails in the low-deps job 151894585305 only (older intl data)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\Type\\TimeTypeTest::testHtml5TimeWithoutMinutes#9388e36c": {
+  "links_searched": "2027-01-01"
+ },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\Type\\TimeTypeTest::testSubmitWithReferenceDoesNotUseTheReferenceTimeForMissingFields#9388e36c": {
+  "links_searched": "2027-01-01"
+ },
  "Symfony\\Component\\Form\\Tests\\Extension\\DataCollector\\FormDataCollectorTest::testSerializeLinksTypeExtensionsToTheirSource#24e32f4f": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on form-profiler-type-extensions: Failed asserting that '<pre class=sf-dump id=sf-dump-707576359 data-indent-pad=\" \">\"<span class=\"sf-dump-str (job 117082539778)"
@@ -9107,6 +9147,9 @@
   "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: new test of PR #68884 (OskarStark:http-client-redact-query-params, open, 8.3); 4 jobs of 2 SHAs on that branch only (151726165609, 151747733045...), message without token=REDACTED",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\Psr18ClientTest::testResponseHeadersConversionTimeGrowsLinearly#2a89d83a": {
+  "links_searched": "2027-01-01"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\QueueingHttpClientIntegrationTest::testProxy#db241162": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: queueing PR own: testProxy fails on Windows on 342bcc5, c243c3b and 944fb88 (Invalid address: localhost), green on 18dd557"
@@ -9330,6 +9373,27 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\RelayClusterSessionHandlerTest::testClear#9388e36c": {
+  "links": [
+   {
+    "date": "2026-08-04",
+    "matched": "testClear",
+    "number": 65133,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Fix ParameterBag::clear() leaving stale deprecations and resolution state"
+   },
+   {
+    "date": "2017-08-23",
+    "matched": "testClear",
+    "number": 23958,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Fix race condition in tests between cache and lock component"
+   }
+  ],
+  "links_searched": "2027-01-01"
+ },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\SessionHandlerFactoryTest::testCreateFileHandler#40753d97": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
@@ -9344,6 +9408,9 @@
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\SessionHandlerFactoryTest::testCreateRedisHandlerFromRelayClusterDsn#3090f613": {
+  "links_searched": "2027-01-01"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\NativeSessionStorageTest::testBag#40753d97": {
   "classification_override": "infra",

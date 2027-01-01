@@ -3160,6 +3160,18 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterDiscardsBrokenConnection#2f01e50a": {
+  "links_searched": "2027-01-01"
+ },
+ "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterKeepsOuterTransaction#2f01e50a": {
+  "links_searched": "2027-01-01"
+ },
+ "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterRestoresAliasesAndConfig#2f01e50a": {
+  "links_searched": "2027-01-01"
+ },
+ "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterRollsBackTransactions#2f01e50a": {
+  "links_searched": "2027-01-01"
+ },
  "Cake\\Test\\TestCase\\Error\\ErrorLoggerTest::testLogExceptionContextWithQueryException#62ecff95": {
   "classification_override": "real",
   "links_searched": "2026-12-24",

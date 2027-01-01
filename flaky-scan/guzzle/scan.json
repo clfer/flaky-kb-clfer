@@ -55,9 +55,9 @@
  "repo": "guzzle/guzzle",
  "since": "2026-09-05",
  "source": "gh",
- "until": "2026-12-30",
+ "until": "2026-12-31",
  "workflows": [
   "ci.yml"
  ],
- "scanned_at": "2026-12-31T09:23:29Z"
+ "scanned_at": "2027-01-01T09:44:48Z"
 }

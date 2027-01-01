@@ -3866,5 +3866,31 @@
   "run_id": 52827563773,
   "source": "full log",
   "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "skybleak333:error-handler-out-of-memory",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 163851467420,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/DebugBundle"
+  ],
+  "log_host": null,
+  "run_id": 52924261275,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "skybleak333:filesystem-mirror-delete-changed-types",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 163877699910,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/WebProfilerBundle"
+  ],
+  "log_host": null,
+  "run_id": 52932253856,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
  }
 ]

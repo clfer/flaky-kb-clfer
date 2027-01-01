@@ -11526,5 +11526,49 @@
   "run_id": 52807482968,
   "source": "full log",
   "workflow": "tests.yml"
+ },
+ {
+  "branch": "MohannadElemary:fix/combine-nullable-callable-union",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 163919855450,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52944831175,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "MohannadElemary:fix/combine-nullable-callable-union",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 163919855513,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52944831175,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "canvural:has-property-invariant-template-argument",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.3, ubuntu-latest)",
+  "job_id": 163961362356,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52957276030,
+  "source": "full log",
+  "workflow": "tests.yml"
+ },
+ {
+  "branch": "canvural:has-property-invariant-template-argument",
+  "fetch": "gh api ok",
+  "job": "Mutation Testing (8.4, ubuntu-latest)",
+  "job_id": 163961362391,
+  "lines": [],
+  "log_host": null,
+  "run_id": 52957276030,
+  "source": "full log",
+  "workflow": "tests.yml"
  }
 ]
