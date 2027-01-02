@@ -1333,9 +1333,16 @@
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#3ebd708d": {
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "2026-12-16: re-scan triage 2026-12-15: one occurrence, expect(locator).toBeVisible() failed; possibly the Google Maps API load (cf. ux-map-firefox-goto-load-timeout) but different symptom; watch\n2026-12-23: scan triage 2026-12-23: second failure (run 51079115964, 12-22, 2.x, chrome-latest): the live Google Maps script rendered nothing within 5 s. Not the Firefox load timeout of this card, but the same external script and the same fix: ux-10 waits 20 s on this assertion (repro/map-tiles-external-requests, \"Slow Google API script\"). ux-10 targets 3.x: 2.x needs it as well",
   "owner": "scan-triage",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "board": "ux-10",
