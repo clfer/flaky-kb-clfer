@@ -1,0 +1,121 @@
+diff --git a/src/Symfony/Component/HttpClient/Response/NativeResponse.php b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+index 398ec26ccdb..3d60d7f6cca 100644
+--- a/src/Symfony/Component/HttpClient/Response/NativeResponse.php
++++ b/src/Symfony/Component/HttpClient/Response/NativeResponse.php
+@@ -270,6 +270,8 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+ 
+         foreach ($multi->openHandles as $i => [$pauseExpiry, $h, $dechunker, $onProgress]) {
+             if (null === $h) {
++                // The requests that are still paused get their expiry back below
++                $multi->openHandles[$i][0] = null;
+                 continue;
+             }
+ 
+@@ -359,15 +361,17 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+                 continue;
+             }
+ 
+-            if ($maxHosts && $response->pauseExpiry <= hrtime(true) / 1E9 && $maxHosts > ($multi->hosts[parse_url($response->url, \PHP_URL_HOST)] ?? 0)) {
++            $isPaused = $response->pauseExpiry > hrtime(true) / 1E9;
++
++            if ($maxHosts && !$isPaused && $maxHosts > ($multi->hosts[parse_url($response->url, \PHP_URL_HOST)] ?? 0)) {
+                 // Open the next pending request - this is a blocking operation so we do only one of them
+                 $response->open();
+                 $multi->sleep = false;
+                 self::perform($multi);
+                 $maxHosts = 0;
+             } else {
+-                // Create empty open handles to tell we still have pending requests
+-                $multi->openHandles[$i] = [&$response->pauseExpiry, null, null, null];
++                // Create empty open handles to tell we still have pending requests, with an expiry only when select() has to wake up for it
++                $multi->openHandles[$i] = [$isPaused ? $response->pauseExpiry : null, null, null, null];
+             }
+         }
+     }
+@@ -382,11 +386,12 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
+         }
+ 
+         $_ = $handles = [];
+-        $now = null;
++        $now = hrtime(true) / 1E9;
+ 
+         foreach ($multi->openHandles as $i => [$pauseExpiry, $h]) {
+-            if ($pauseExpiry && ($now ??= hrtime(true) / 1E9) < $pauseExpiry) {
+-                $timeout = min($timeout, $pauseExpiry - $now);
++            if ($pauseExpiry && (null === $h || $now < $pauseExpiry)) {
++                // The pause of a pending request can end after perform() checked it
++                $timeout = min($timeout, max(0, $pauseExpiry - $now));
+             } elseif (null !== $h && ($multi->openHandles[$i][7] < self::MAX_PENDING_SIZE || !isset($multi->streamingResponses[$i]))) {
+                 $handles[] = $h;
+             }
+diff --git a/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php b/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php
+index b8a93c7f882..689b20bce10 100644
+--- a/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php
++++ b/src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php
+@@ -15,10 +15,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\Attributes\Group;
+ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+ use PHPUnit\Framework\Attributes\TestWith;
++use Symfony\Bridge\PhpUnit\Attribute\TimeSensitive;
+ use Symfony\Bridge\PhpUnit\DnsMock;
+ use Symfony\Component\HttpClient\Exception\TransportException;
+ use Symfony\Component\HttpClient\Internal\NativeClientState;
+ use Symfony\Component\HttpClient\NativeHttpClient;
++use Symfony\Component\HttpClient\Response\NativeResponse;
+ use Symfony\Component\Process\Process;
+ use Symfony\Contracts\HttpClient\HttpClientInterface;
+ use Symfony\Contracts\HttpClient\Test\TestHttpServer;
+@@ -126,6 +128,53 @@ class NativeHttpClientTest extends HttpClientTestCase
+         $client->request('POST', 'http://localhost:'.self::port().'/post', ['body' => $reader])->getStatusCode();
+     }
+ 
++    #[TimeSensitive]
++    #[TimeSensitive(NativeResponse::class)]
++    public function testPauseEndingRightBeforeWaitingForActivity()
++    {
++        $response = (new NativeHttpClient())->request('GET', 'http://localhost:'.self::port().'/');
++        $response->getInfo('pause_handler')(0.1);
++
++        $idleTime = \Closure::bind(static function () use ($response) {
++            self::perform($response->multi, [$response->id => $response]);
++            usleep(200000);
++            $time = hrtime(true);
++            self::select($response->multi, 1.0);
++
++            return (hrtime(true) - $time) / 1E9;
++        }, null, NativeResponse::class)();
++
++        $this->assertEqualsWithDelta(0.0, $idleTime, 0.001);
++        $this->assertSame(200, $response->getStatusCode());
++    }
++
++    #[TestWith([true])]
++    #[TestWith([false])]
++    public function testPendingRequestWhosePauseEndedDoesNotCauseBusyWaiting(bool $streamPendingRequest)
++    {
++        $progressCount = 0;
++        $client = new NativeHttpClient([], 1);
++        $active = $client->request('GET', 'http://localhost:'.self::port().'/timeout-body', [
++            'on_progress' => static function () use (&$progressCount) { ++$progressCount; },
++        ]);
++        $this->assertSame(200, $active->getStatusCode());
++
++        $pending = $client->request('GET', 'http://localhost:'.self::port().'/');
++        $pending->getInfo('pause_handler')(0.01);
++        foreach ($client->stream($pending, 0.001) as $chunk) {
++            $this->assertTrue($chunk->isTimeout());
++        }
++
++        foreach ($client->stream($streamPendingRequest ? [$active, $pending] : [$active]) as $response => $chunk) {
++            if ($response === $active && $chunk->isLast()) {
++                break;
++            }
++        }
++
++        $pending->cancel();
++        $this->assertLessThan(100, $progressCount);
++    }
++
+     public function testFailedBodyReadAbortsUpload()
+     {
+         $stream = fopen('php://temp', 'w+');

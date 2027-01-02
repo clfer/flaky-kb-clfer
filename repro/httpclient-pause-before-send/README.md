@@ -23,7 +23,7 @@ Measured on `windows-2022`, PHP 8.2.0 x86, 7.4, with `pause-probe.php`:
 - The CI failure itself was not reproduced on Windows: six groups of five were all slow, but their fastest request took 0.44 to 0.80 s, under the limit. The original test was not looped there.
 
 ## A product race, apart from this fix
-The 227th late request was sent after 1.103 s: `usleep(0.09998)` came back after 0.0994 s (a sleep can end one clock tick early on Windows), and the pause then ended between `perform()`, which still saw it running, and `select()`, which saw it over, found no handle, and slept its whole timeout of 1 s. `race-between-perform-and-select.patch` widens that window: the original test fails with 1.12 s. It cannot give 0.93 to 0.97 s, and it is too rare to hit five requests in a row, so it does not explain these failures. Not fixed here; a mocked clock cannot show it.
+The 227th late request was sent after 1.103 s: `usleep(0.09998)` came back after 0.0994 s (a sleep can end one clock tick early on Windows), and the pause then ended between `perform()`, which still saw it running, and `select()`, which saw it over, found no handle, and slept its whole timeout of 1 s. `race-between-perform-and-select.patch` widens that window: the original test fails with 1.12 s. It cannot give 0.93 to 0.97 s, and it is too rare to hit five requests in a row, so it does not explain these failures. Not fixed here; fixed apart in fix-71 (`repro/native-pause-race`).
 
 ## Deterministic repro
 On upstream's 7.4, without the fix:
