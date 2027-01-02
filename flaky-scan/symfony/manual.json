@@ -3039,7 +3039,9 @@
   "status": "triaged"
  },
  "Symfony\\Component\\CssSelector\\Tests\\Parser\\ReaderTest::testFindPatternInLongSource#2a89d83a": {
-  "links_searched": "2027-01-01"
+  "cause": "css-reader-long-source-bound",
+  "links_searched": "2027-01-01",
+  "status": "triaged"
  },
  "Symfony\\Component\\CssSelector\\Tests\\XPath\\TranslatorTest::testTranslateLongChain#2a89d83a": {
   "classification_override": "flaky",
@@ -7005,6 +7007,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItReceivesSignals#c070a267": {
+  "cause": "messenger-amqp-signal-race",
   "links": [
    {
     "date": "2023-07-13",
@@ -7015,7 +7018,9 @@
     "title": "[Messenger] do not listen to signals if the pcntl extension is missing"
    }
   ],
-  "links_searched": "2027-01-01"
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: run 53031508634 (8.3 push): still running after 10 s (assertFalse isRunning), as on file.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\ConnectionTest::testAckRemovesInflightId#527d83b5": {
   "classification_override": "flaky",

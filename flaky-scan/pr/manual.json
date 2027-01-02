@@ -1228,6 +1228,14 @@
   "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on feature/doctrine-collection-normalizer: LogicException: Unable to use the \"Symfony\\Component\\PropertyInfo\\Extractor\\PhpDocExtractor\" class as the \"php (job 111728459227)"
  },
  "Symfony\\Bridge\\Monolog\\Tests\\Handler\\ServerLogHandlerTest::testStuckServerIsWaitedForOnlyOnce#2a89d83a": {
+  "cause": "monolog-stuck-server-wait-bound",
+  "fixed_by": {
+   "commits": {
+    "7.4": "a07d807cbf7"
+   },
+   "merged_at": "2026-12-31T19:29:34Z",
+   "pr": 71193
+  },
   "links": [
    {
     "date": "2026-12-31",
@@ -1238,7 +1246,9 @@
     "title": "[MonologBridge] Give slow machines more time in a test of `ServerLogHandler`"
    }
   ],
-  "links_searched": "2027-01-01"
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: fixed upstream by #71193.",
+  "status": "fixed"
  },
  "Symfony\\Bridge\\PsrHttpMessage\\Tests\\Functional\\CovertTest::testConvertResponseMultipleTimes#9f59d95f": {
   "cause": "psrhttp-response-age-second-boundary",
@@ -9156,7 +9166,9 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\Psr18ClientTest::testResponseHeadersConversionTimeGrowsLinearly#2a89d83a": {
-  "links_searched": "2027-01-01"
+  "cause": "httpclient-psr18-headers-time-ratio",
+  "links_searched": "2027-01-01",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\QueueingHttpClientIntegrationTest::testProxy#db241162": {
   "classification_override": "real",
