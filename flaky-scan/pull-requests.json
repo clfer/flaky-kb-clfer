@@ -1,4 +1,5 @@
 {
+ "cake-01": "cakephp/cakephp#20141",
  "cig-01": "codeigniter4/CodeIgniter4#10977",
  "cmp-02": "composer/composer#13343",
  "dbg-01": "fruitcake/laravel-debugbar#2109",
@@ -47,6 +48,7 @@
  "fix-64": "symfony/symfony#70208",
  "fix-65": "symfony/symfony#70209",
  "fix-67": "symfony/symfony#70976",
+ "fix-68": "symfony/symfony#71149",
  "gcp-01": "googleapis/google-cloud-php#9966",
  "gz-01": "guzzle/guzzle#4109",
  "inf-01": "infection/infection#4050",
