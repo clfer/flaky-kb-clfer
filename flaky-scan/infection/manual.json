@@ -2384,6 +2384,7 @@
   "status": "not-flaky"
  },
  "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Psalm_Integration#352f1172": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2020-03-03",
@@ -2434,7 +2435,10 @@
     "title": "Run some E2E tests on Windows"
    }
   ],
-  "links_searched": "2026-12-31"
+  "links_searched": "2026-12-31",
+  "notes": "2027-01-02: triage 2027-01-02: the branch's own code (#4039 adds the Psalm adapter): 'Named parameter overwrites previous argument' in PsalmMutantProcessFactory.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Infection\\Tests\\Console\\E2ETest::test_it_runs_an_e2e_test_with_success@Save_PHPUnit_Bootstrap_File#b2778a41": {
   "classification_override": "real",
