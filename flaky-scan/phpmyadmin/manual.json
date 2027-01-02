@@ -37,6 +37,18 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "D:/a/phpmyadmin/phpmyadmin/src/Utils/HttpRequest.php:276#ad760775": {
+  "cause": "httprequest-fopen-undefined-header",
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "master": "8ad263d545"
+   }
+  },
+  "notes": "2027-01-02: triage 2027-01-02: fixed on master by 8ad263d545.",
+  "owner": "scan-triage",
+  "status": "fixed"
+ },
  "FATAL Premature end of PHP process when running PhpMyAdmin\\Tests\\Dbal\\DbiPdoTest::test#6efdd3f9": {
   "classification_override": "real",
   "links": [
