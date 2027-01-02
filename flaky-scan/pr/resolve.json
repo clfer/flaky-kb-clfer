@@ -3892,5 +3892,29 @@
   "run_id": 52932253856,
   "source": "full log",
   "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:feature/opentelemetry-bridge-poc",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 164541695020,
+  "lines": [
+   "##[error]KO src/Symfony/Bridge/OpenTelemetry"
+  ],
+  "log_host": null,
+  "run_id": 53135629646,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:feature/httpclient-instrumentation",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 164552211027,
+  "lines": [],
+  "log_host": null,
+  "run_id": 53138990129,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
  }
 ]

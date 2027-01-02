@@ -10164,6 +10164,9 @@
  "Symfony\\Component\\KeyManagement\\Tests\\DataCollector\\KeyManagementDataCollectorTest::testWhatIsHeldIsBoundedByTheCallSitesAndTheKeys#13c9a0da": {
   "links_searched": "2026-12-10"
  },
+ "Symfony\\Component\\KeyManagement\\Tests\\DependencyInjection\\ConfigurationTest::testAClientIsDocumentedAsADsnOrItsMembers#0caf6e12": {
+  "links_searched": "2027-01-02"
+ },
  "Symfony\\Component\\KeyManagement\\Tests\\DependencyInjection\\KeyManagementBundleExtensionTest::testBundleLoadsWithoutKmipBridgeClasses#9d6c456e": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR test lacks RequiresPhpExtension(sodium): minimal-exts job (108578667023)"

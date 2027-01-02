@@ -113,11 +113,11 @@
  "repo": "symfony/symfony",
  "since": "2026-09-03",
  "source": "gh",
- "until": "2026-12-31",
+ "until": "2027-01-01",
  "workflows": [
   "integration-tests.yml",
   "unit-tests.yml",
   "windows.yml"
  ],
- "scanned_at": "2027-01-01T09:45:19Z"
+ "scanned_at": "2027-01-02T09:06:53Z"
 }

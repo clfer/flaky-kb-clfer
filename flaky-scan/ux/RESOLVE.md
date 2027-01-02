@@ -180,3 +180,5 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 155484420263 | Kocal:perf/twig-component-instantiable-components | browser (8/8) | [50395534865](https://github.com/symfony/ux/actions/runs/50395534865) | **full log** | - | gh api ok |  |
 | 157824912384 | Kocal:ux-core | php (8.4, 7.4.*, windows-latest) | [51109177237](https://github.com/symfony/ux/actions/runs/51109177237) | **full log** | - | gh api ok |  |
 | 160032737655 | 3.x | vite / js-packages | [51766236378](https://github.com/symfony/ux/actions/runs/51766236378) | **full log** | - | gh api ok |  |
+| 164582091015 | seb-jean:turbo-stream-source-reconnect | test (7.4, chrome-latest) | [53148467431](https://github.com/symfony/ux/actions/runs/53148467431) | **full log** | - | gh api ok |  |
+| 164582170990 | seb-jean:turbo-vary-frame | test (7.4, chrome-lowest) | [53148471993](https://github.com/symfony/ux/actions/runs/53148471993) | **full log** | - | gh api ok |  |

@@ -4470,5 +4470,27 @@
   "run_id": 51766236378,
   "source": "full log",
   "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "seb-jean:turbo-stream-source-reconnect",
+  "fetch": "gh api ok",
+  "job": "test (7.4, chrome-latest)",
+  "job_id": 164582091015,
+  "lines": [],
+  "log_host": null,
+  "run_id": 53148467431,
+  "source": "full log",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "seb-jean:turbo-vary-frame",
+  "fetch": "gh api ok",
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 164582170990,
+  "lines": [],
+  "log_host": null,
+  "run_id": 53148471993,
+  "source": "full log",
+  "workflow": "browser-tests.yml"
  }
 ]

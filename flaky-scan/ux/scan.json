@@ -61,7 +61,7 @@
  "repo": "symfony/ux",
  "since": "2026-08-30",
  "source": "mcp",
- "until": "2026-12-31",
+ "until": "2027-01-01",
  "workflows": [
   "app-benchmarks.yaml",
   "app-bundler.yaml",
@@ -73,5 +73,5 @@
   "toolkit-lint-kits.yaml",
   "unit-tests.yaml"
  ],
- "scanned_at": "2027-01-01T09:44:47Z"
+ "scanned_at": "2027-01-02T09:06:34Z"
 }

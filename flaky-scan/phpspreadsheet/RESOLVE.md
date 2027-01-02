@@ -104,3 +104,9 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 161500950986 | master | PHPWin 8.5 | [52225469576](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52225469576) | **full log** | - | gh api ok |  |
 | 161679163146 | TomasVotruba:useless-comments | PHP nightly | [52280447399](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52280447399) | **full log** | - | gh api ok |  |
 | 162036906839 | TomasVotruba:assert-same-runtime-types | PHPWin 8.6 | [52385605191](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/52385605191) | **full log** | - | gh api ok |  |
+| 164355828687 | baimocn:feature/phi-function | coverage | [53076446183](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/53076446183) | **full log** | - | gh api ok |  |
+| 164355828854 | baimocn:feature/phi-function | PHPWin 8.6 | [53076446183](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/53076446183) | **full log** | - | gh api ok |  |
+| 164355828890 | baimocn:feature/phi-function | PHP 8.5 | [53076446183](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/53076446183) | **full log** | - | gh api ok |  |
+| 164529480795 | dependabot/composer/phpstan/phpstan-2.4.1 | phpstan | [53131706695](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/53131706695) | **full log** | - | gh api ok |  |
+| 164529495619 | PHPOffice:dependabot/composer/phpstan/phpstan-2.4.1 | phpstan | [53131711552](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/53131711552) | **full log** | - | gh api ok |  |
+| 164753062258 | TomasVotruba:useless-comments | php-cs-fixer | [53202637946](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/53202637946) | **full log** | - | gh api ok |  |

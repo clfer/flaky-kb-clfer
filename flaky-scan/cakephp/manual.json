@@ -3653,6 +3653,9 @@
   "owner": "scan-triage",
   "status": "triaged"
  },
+ "Cake\\Test\\TestCase\\ORM\\TableGetWithCustomFinderTest::testGetWithCustomFinder@0#e0fd953f": {
+  "links_searched": "2027-01-02"
+ },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testDebugInfo#ccf814b8": {
   "cause": "orm-lowercase-table-alias",
   "classification_override": "state-leak",

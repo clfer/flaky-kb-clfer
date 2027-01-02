@@ -2027,7 +2027,7 @@
 {"key": "INFRA docker: image pull failed", "sig": "5e03a58d", "kind": "infra", "section": "infra", "component": null, "excerpt": "##[warning]Docker pull failed with exit code 1, back off 8.134 seconds before retry.", "jobs": [114039963505]}
 {"key": "INFRA docker: image pull failed", "sig": "5e03a58d", "kind": "infra", "section": "infra", "component": null, "excerpt": "##[warning]Docker pull failed with exit code 1, back off 8.818 seconds before retry.", "jobs": [114039963641]}
 {"key": "INFRA docker: image pull failed", "sig": "5e03a58d", "kind": "infra", "section": "infra", "component": null, "excerpt": "##[warning]Docker pull failed with exit code 1, back off 9.94 seconds before retry.", "jobs": [114040002313]}
-{"key": "INFRA packages.microsoft.com: signing key download failed", "sig": "5e03a58d", "kind": "infra", "section": "infra", "component": null, "excerpt": "gpg: no valid OpenPGP data found.", "jobs": [132044533904, 134788200725, 140665160288, 153274712988, 153316521039, 153347064076]}
+{"key": "INFRA packages.microsoft.com: signing key download failed", "sig": "5e03a58d", "kind": "infra", "section": "infra", "component": null, "excerpt": "gpg: no valid OpenPGP data found.", "jobs": [132044533904, 134788200725, 140665160288, 153274712988, 153316521039, 153347064076, 164666578420, 164721074311]}
 {"key": "STEP composer: requirements could not be resolved", "sig": "80437a44", "kind": "setup", "section": "setup", "component": null, "excerpt": "Your requirements could not be resolved to an installable set of packages.", "jobs": [123528247912, 123530377918, 123873587288, 125074565316, 125956452619, 127379686130, 137796733087, 138553909842, 139311796185, 140008530049, 141437433584, 149066322770, 149066323108, 149066323149, 149066323173, 149066323217, 149066375154, 149066566370, 149066566566, 149066566632, 149066566776, 149066566781, 149068027983]}
 {"key": "UNATTRIBUTED Others (8.3) / Sanity Tests", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "OK, but there were issues! | Tests: 6936, Assertions: 18135, PHPUnit Warnings: 14. | Script done.", "jobs": [144980997387, 145215290378]}
 {"key": "UNATTRIBUTED Others (8.4) / Sanity Tests", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "OK, but there were issues! | Tests: 6936, Assertions: 18135, PHPUnit Warnings: 14. | Script done.", "jobs": [144953408388]}
@@ -2462,3 +2462,5 @@
 {"job_id": 161793275527, "run_id": 52314394859, "job": "Others (8.4) / Sanity Tests"}
 {"job_id": 163543512452, "run_id": 52831914995, "job": "PHP 8.5 - SQLSRV"}
 {"job_id": 163891264056, "run_id": 52935134585, "job": "DatabaseLive (8.6, SQLite3, 8.0) / tests"}
+{"job_id": 164666578420, "run_id": 53175344891, "job": "PHP 8.5 - SQLSRV"}
+{"job_id": 164721074311, "run_id": 53191526102, "job": "DatabaseLive (8.4, SQLSRV, 8.0) / tests"}
