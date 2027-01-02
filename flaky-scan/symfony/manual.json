@@ -2801,7 +2801,10 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisAdapterTest::testLazyConnectionIsReplacedAfterFailedReconnection#5ff307b4": {
-  "links_searched": "2027-01-01"
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: watch: triage 2027-01-02: one failure (run 53001786573, Integration 8.2, c2ed0b4448): RedisException 'Connection lost' at RedisAdapterTest.php:93, the second ping after CLIENT KILL. The test arrived that day with 69d1d574c51; later 7.4 push runs of the workflow are green. Why the reconnection did not happen is not known.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets#c070a267": {
   "board": "fix-26",
@@ -6680,6 +6683,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Mailer\\Bridge\\Sendora\\Tests\\Transport\\SendoraApiTransportTest::testTheCcAndBccRecipientsThatTheEnvelopeKeepsGetTheMessage#263da791": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-31",
@@ -6690,7 +6694,10 @@
     "title": "[Mailer] Fix a test of the Sendora bridge with older versions of Mailer"
    }
   ],
-  "links_searched": "2027-01-01"
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: fails on both low-deps commits of 2026-12-31, fixed by 26d437a7f60 (a test of the Sendora bridge with older versions of Mailer).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Mailer\\Tests\\EventListener\\PgpMimeEncryptedMessageListenerTest::testPgpMessageEncryptionProcess#04472eea": {
   "classification_override": "flaky",
@@ -10199,6 +10206,13 @@
   "owner": "scan",
   "ruled_on": "2026-11-27",
   "status": "wontfix"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/kernel.phpt#208314a1": {
+  "cause": "php-windows-heap-init",
+  "classification_override": "infra",
+  "notes": "2027-01-02: triage 2027-01-02: 'Can't initialize heap' printed in place of the expected output, Windows x86 PHP 8.2.0.",
+  "owner": "scan-triage",
+  "status": "triaged"
  },
  "src/Symfony/Component/Security/Http/Tests/AccessToken/OAuth2/OAuth2TokenHandlerTest.php:421#5199c302": {
   "classification_override": "real",
