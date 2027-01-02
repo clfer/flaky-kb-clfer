@@ -46,6 +46,22 @@
   "ticket": "",
   "title": "testPauseBeforeTheRequestIsSent: the fastest of 5 paused requests takes about 1 s"
  },
+ "httpclient-psr18-headers-time-ratio": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "likely",
+  "evidence": [
+   "run 52881848029 job 163712234412 (pull request, 2026-12-31, unit 8.4 high-deps): 108797082 is not less than 108390208"
+  ],
+  "fix_idea": "As for the linear-time tests fixed in this repository (a3f501f0cae): more repetitions or retries, or a larger margin still under the quadratic 256x.",
+  "lead": "",
+  "mechanism": "The test takes the best of 3 hrtime() measures for 1,250 and for 20,000 header values and asserts time(20000) < 64 * time(1250) (Psr18ClientTest.php:267). Linear cost is about 16x; one run measured 64.3x, likely because the short measure is a few milliseconds and memory allocation or garbage collection weighs on the long one.",
+  "ticket": "",
+  "title": "Psr18ClientTest::testResponseHeadersConversionTimeGrowsLinearly compares two wall-clock times with a 64x bound"
+ },
  "httpclient-retry-delay-server-stall": {
   "actionable": "",
   "actionable_by": "",
@@ -125,6 +141,22 @@
   "mechanism": "Connection::consume() (8.3, Messenger AMQP bridge) waits for the first message up to read_timeout, then lowers the read timeout to 0.001 s to collect what the broker has already pushed. The test sends three messages, calls get(2) and asserts 2 at once (AmqpExtIntegrationTest.php:108): when the second delivery comes more than 1 ms after the first, it gets 1. The failed test never reaches close(), so its consumer likely stays registered on the shared queue 'messages' with a prefetch of 10 and takes the messages of the next tests, which get none. Read in the code; the 1 ms window fits the message, the leftover consumer is inferred. Not reproduced.",
   "ticket": "",
   "title": "AmqpExtIntegrationTest::testItConsumesMessagesWithAPrefetchCount expects two messages from one fetch, which waits 1 ms for the second"
+ },
+ "monolog-stuck-server-wait-bound": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "read",
+  "evidence": [
+   "run 53016318206 job 164158276715 and run 53010280838 job 164138102133 (pull requests, 2026-12-31): 3.07 s against a bound of 3"
+  ],
+  "fix_idea": "More time for slow machines.",
+  "lead": "",
+  "mechanism": "The test hands five 10 MB records to a server that never reads and asserts the elapsed wall-clock time is under 3 s (ServerLogHandlerTest.php:162). A Windows x86 runner took 3.07 s.",
+  "ticket": "",
+  "title": "ServerLogHandlerTest::testStuckServerIsWaitedForOnlyOnce: 5 records must be handled in less than 3 s"
  },
  "process-stop-two-signals-race": {
   "actionable": "",
