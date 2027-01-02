@@ -2793,17 +2793,31 @@
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (dark)#a4325c4d": {
   "board": "ux-09",
   "cause": "ux-toolkit-screenshot-render-flake",
+  "fixed_by": {
+   "commits": {
+    "3.x": "b0d1bb279fa"
+   },
+   "merged_at": "2026-12-31T06:55:24Z",
+   "pr": 4564
+  },
   "notes": "2026-12-23: text drawn at a fractional offset during the slide (will-change); repro/toolkit-drawer-screenshots",
   "owner": "clfer",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (light)#a4325c4d": {
   "board": "ux-09",
   "cause": "ux-toolkit-screenshot-render-flake",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "b0d1bb279fa"
+   },
+   "merged_at": "2026-12-31T06:55:24Z",
+   "pr": 4564
+  },
   "notes": "2026-12-09: triage 2026-12-09: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.\n2026-12-23: text drawn at a fractional offset during the slide (will-change); repro/toolkit-drawer-screenshots",
   "owner": "clfer",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/fab › opens the RTL example on click (dark)#a4325c4d": {
   "classification_override": "real",
