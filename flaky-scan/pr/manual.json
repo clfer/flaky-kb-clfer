@@ -1228,6 +1228,14 @@
   "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on feature/doctrine-collection-normalizer: LogicException: Unable to use the \"Symfony\\Component\\PropertyInfo\\Extractor\\PhpDocExtractor\" class as the \"php (job 111728459227)"
  },
  "Symfony\\Bridge\\Monolog\\Tests\\Handler\\ServerLogHandlerTest::testStuckServerIsWaitedForOnlyOnce#2a89d83a": {
+  "cause": "monolog-stuck-server-wait-bound",
+  "fixed_by": {
+   "commits": {
+    "7.4": "a07d807cbf7"
+   },
+   "merged_at": "2026-12-31T19:29:34Z",
+   "pr": 71193
+  },
   "links": [
    {
     "date": "2026-12-31",
@@ -1238,7 +1246,9 @@
     "title": "[MonologBridge] Give slow machines more time in a test of `ServerLogHandler`"
    }
   ],
-  "links_searched": "2027-01-01"
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: fixed upstream by #71193.",
+  "status": "fixed"
  },
  "Symfony\\Bridge\\PsrHttpMessage\\Tests\\Functional\\CovertTest::testConvertResponseMultipleTimes#9f59d95f": {
   "cause": "psrhttp-response-age-second-boundary",
@@ -6442,10 +6452,18 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Form\\Tests\\Extension\\Core\\Type\\TimeTypeTest::testHtml5TimeWithoutMinutes#9388e36c": {
-  "links_searched": "2027-01-01"
+  "classification_override": "real",
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: the branch's own change: #71121 edits TimeType and this test.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Form\\Tests\\Extension\\Core\\Type\\TimeTypeTest::testSubmitWithReferenceDoesNotUseTheReferenceTimeForMissingFields#9388e36c": {
-  "links_searched": "2027-01-01"
+  "classification_override": "real",
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: the branch's own change: #71120 edits TimeType and this test.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Form\\Tests\\Extension\\DataCollector\\FormDataCollectorTest::testSerializeLinksTypeExtensionsToTheirSource#24e32f4f": {
   "classification_override": "real",
@@ -9148,7 +9166,9 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\Psr18ClientTest::testResponseHeadersConversionTimeGrowsLinearly#2a89d83a": {
-  "links_searched": "2027-01-01"
+  "cause": "httpclient-psr18-headers-time-ratio",
+  "links_searched": "2027-01-01",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\QueueingHttpClientIntegrationTest::testProxy#db241162": {
   "classification_override": "real",
@@ -9374,6 +9394,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\RelayClusterSessionHandlerTest::testClear#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-08-04",
@@ -9392,7 +9413,10 @@
     "title": "[Lock] Fix race condition in tests between cache and lock component"
    }
   ],
-  "links_searched": "2027-01-01"
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: failed on every pull request run of 2026-12-31: a new release of the relay extension. Fixed by 5a6119e1027 (RedisSessionHandler::clear() with recent Relay\\Cluster).",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\SessionHandlerFactoryTest::testCreateFileHandler#40753d97": {
   "classification_override": "infra",
@@ -9410,7 +9434,11 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\SessionHandlerFactoryTest::testCreateRedisHandlerFromRelayClusterDsn#3090f613": {
-  "links_searched": "2027-01-01"
+  "classification_override": "real",
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: fatal 'Declaration must be compatible' between RelayClusterProxy and a newer relay extension, every low-deps run of 2026-12-31: a dependency release, not chance.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\NativeSessionStorageTest::testBag#40753d97": {
   "classification_override": "infra",
@@ -10165,7 +10193,11 @@
   "links_searched": "2026-12-10"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\DependencyInjection\\ConfigurationTest::testAClientIsDocumentedAsADsnOrItsMembers#0caf6e12": {
-  "links_searched": "2027-01-02"
+  "classification_override": "real",
+  "links_searched": "2027-01-02",
+  "notes": "2027-01-02: triage 2027-01-02: every run of 2026-01-01 on a base with the new array shapes; 1f28ddff101 'Fix a test that expects an old array shape' mends it.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\DependencyInjection\\KeyManagementBundleExtensionTest::testBundleLoadsWithoutKmipBridgeClasses#9d6c456e": {
   "classification_override": "real",

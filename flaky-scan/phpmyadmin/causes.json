@@ -1,4 +1,21 @@
 {
+ "httprequest-fopen-undefined-header": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "likely",
+  "evidence": [
+   "run 53190330241 job 164713979813 (master push) and run 53206780943 job 164766209367 (pull request), 2027-01-01, Test on PHP 8.3 (Windows), HttpRequestTest::testFopen#2",
+   "fixed on master by 8ad263d545 (no pull request), 2027-01-02"
+  ],
+  "fix_idea": "Initialise the variable before the request (done upstream).",
+  "lead": "",
+  "mechanism": "testFopen calls a live website. When file_get_contents() gets no answer, PHP never sets $http_response_header, and reading it on PHP 8.3 raises a warning (HttpRequest.php:276) that fails the run. The network decides whether it happens.",
+  "ticket": "",
+  "title": "HttpRequest::fopen() raises \"Undefined variable $http_response_header\" on PHP 8.3 when the request gets no answer"
+ },
  "httprequest-live-phpmyadmin-net": {
   "actionable": "",
   "actionable_by": "",

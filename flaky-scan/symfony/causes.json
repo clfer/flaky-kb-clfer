@@ -148,6 +148,22 @@
   "mechanism": "The expected output has only the 0/10 and 10/10 frames because ProgressBar skips intermediate redraws closer than minSecondsBetweenRedraws (1/25 s, ProgressBar.php:436) from the last write; a stall of 40 ms or more between the first display and step 1 on a slow Windows runner draws an extra '1/10 10%' frame.",
   "title": "SymfonyStyleTest::testOutputProgressIterate: progress bar redraw throttle is wall-clock (40 ms)"
  },
+ "css-reader-long-source-bound": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "likely",
+  "evidence": [
+   "run 52977337317 job 164027755992 (7.4 push, 2026-12-31, x86 minimal-exts lowest-php): 1.1223859786987305 is not less than 1"
+  ],
+  "fix_idea": "Raise the bound well above a slow runner while staying far under what the quadratic code took (b3e427488fd), or compare two source sizes.",
+  "lead": "",
+  "mechanism": "The test reads 200,000 tokens one by one and asserts microtime() elapsed < 1 (ReaderTest.php:89). On Windows x86 with PHP 8.2.0 one run took 1.12 s, with no quadratic cost involved: the bound is wall-clock time on a shared runner.",
+  "ticket": "",
+  "title": "CssSelector ReaderTest::testFindPatternInLongSource: 200,000 matches must take less than 1 s"
+ },
  "deps-job-sibling-split-lag": {
   "actionable": "",
   "actionable_by": "",

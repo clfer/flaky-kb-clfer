@@ -265,15 +265,19 @@
  "Cake\\Test\\TestCase\\Container\\Inflector\\InflectorAggregateTest::testNoInflectionIsAttemptedOnNonObjects#c6029025": {
   "classification_override": "real",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.",
+  "notes": "full analysis 2026-12-24: not flaky: the pull request's own change or test, on its branch only; inferred from the message, the branch name and the absence of the failure elsewhere.\n2027-01-02: read 329ee277d52: rewrites a closure as an arrow function (mago cleanup), does not touch the clock: not the fix.",
   "owner": "scan-triage",
   "status": "not-flaky"
+ },
+ "Cake\\Test\\TestCase\\Container\\Inflector\\InflectorAggregateTest::testNoInflectionIsAttemptedOnNonObjects#e2a818a5": {
+  "notes": "2027-01-02: read 329ee277d52: rewrites a closure as an arrow function (mago cleanup), does not touch the clock: not the fix.",
+  "owner": "scan-triage"
  },
  "Cake\\Test\\TestCase\\Container\\Inflector\\InflectorAggregateTest::testNoInflectionIsAttemptedOnNonObjects#ff17c858": {
   "cause": "time-read-twice",
   "classification_override": "flaky",
   "links_searched": "2026-12-24",
-  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.\n2026-12-30: read ab5f7125aba (#20121): self:: becomes $this-> in the assertions, nothing else in this test. No fix.",
+  "notes": "full analysis 2026-12-24: cause time-read-twice, not fixed upstream on 2026-12-24.\n2026-12-30: read ab5f7125aba (#20121): self:: becomes $this-> in the assertions, nothing else in this test. No fix.\n2027-01-02: read 329ee277d52: rewrites a closure as an arrow function (mago cleanup), does not touch the clock: not the fix.",
   "owner": "scan-triage",
   "status": "triaged"
  },
@@ -3161,16 +3165,32 @@
   "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterDiscardsBrokenConnection#2f01e50a": {
-  "links_searched": "2027-01-01"
+  "classification_override": "real",
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: the branch's own tests (6.x-request-scope-datasource edits ConnectionManager and this test file): no SQLite driver on the Windows SQL Server job, same four on both runs.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterKeepsOuterTransaction#2f01e50a": {
-  "links_searched": "2027-01-01"
+  "classification_override": "real",
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: the branch's own tests (6.x-request-scope-datasource edits ConnectionManager and this test file): no SQLite driver on the Windows SQL Server job, same four on both runs.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterRestoresAliasesAndConfig#2f01e50a": {
-  "links_searched": "2027-01-01"
+  "classification_override": "real",
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: the branch's own tests (6.x-request-scope-datasource edits ConnectionManager and this test file): no SQLite driver on the Windows SQL Server job, same four on both runs.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Datasource\\ConnectionManagerTest::testRequestResetterRollsBackTransactions#2f01e50a": {
-  "links_searched": "2027-01-01"
+  "classification_override": "real",
+  "links_searched": "2027-01-01",
+  "notes": "2027-01-02: triage 2027-01-02: the branch's own tests (6.x-request-scope-datasource edits ConnectionManager and this test file): no SQLite driver on the Windows SQL Server job, same four on both runs.",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\Error\\ErrorLoggerTest::testLogExceptionContextWithQueryException#62ecff95": {
   "classification_override": "real",
@@ -3654,7 +3674,11 @@
   "status": "triaged"
  },
  "Cake\\Test\\TestCase\\ORM\\TableGetWithCustomFinderTest::testGetWithCustomFinder@0#e0fd953f": {
-  "links_searched": "2027-01-02"
+  "classification_override": "real",
+  "links_searched": "2027-01-02",
+  "notes": "2027-01-02: rule T suggested, confirmed by scan-triage: tests/TestCase/ORM/TableGetWithCustomFinderTest.php changed by every failing commit since its merge-base: 4f040b2601 (merge-base e732a7de99 with 6.x before its merge 13c4a975cd)",
+  "owner": "scan-triage",
+  "status": "not-flaky"
  },
  "Cake\\Test\\TestCase\\ORM\\TableTest::testDebugInfo#ccf814b8": {
   "cause": "orm-lowercase-table-alias",

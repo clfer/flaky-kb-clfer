@@ -13,5 +13,8 @@ Ids and scan directory: `KNOWLEDGE.md` "This analysis". Upstream PR rules: `CHEC
 
 ## Lessons
 - `union($query, true)`: the second argument is `$overwrite`, not "all"; `unionAll()` is the other method.
+- Ordering a whole union: `epilog('ORDER BY …')`. `orderBy()` goes inside the first `SELECT`. SQLite and SQL Server put no parentheses around the
+  members, so the epilog is a syntax error there when the last member has its own `ORDER BY`. The maintainers prefer an order in the query to a
+  sort in PHP (review of cake-01, 2027-01).
 - `TRUNCATE` around each test resets the planner's idea of a table's size, `pg_statistic` survives it: a plan can depend on tests that ran before
   (`repro/pgsql-row-order/`). PostgreSQL 18's `pg_clear_relation_stats()` and `pg_clear_attribute_stats()` give a clean start.

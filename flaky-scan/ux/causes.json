@@ -104,6 +104,23 @@
   "ticket": "",
   "title": "symfony/ux Map browser tests: page.goto load timeout (30 s) on firefox-latest"
  },
+ "ux-map-maplibre-reconnect-zoom": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "confidence": "guess",
+  "evidence": [
+   "2027-01-01: pushes on 3.x (runs 53142200693, 53142333852, 53142425497) and pull request run 53148695465, firefox-latest only: Expected 9, Received 12",
+   "same test green on 3.x before and after, e.g. at 6dd80233d7 on 2027-01-02 (654 ms)"
+  ],
+  "fix_idea": "Wait for the second connect event (window.uxMapEvents) before reading the zoom, if the reconnect is what is late; check first whether the controller reconnects at all.",
+  "lead": "",
+  "mechanism": "The test removes the map element, waits one tick, sets the zoom value to 9, appends the element again and polls window.uxMap.map.getZoom() (map.test.ts:306). On firefox it stays 12 for 5 s: the page still reads the map of before the removal, likely because the reconnected controller has not replaced window.uxMap in time or did not reconnect.",
+  "ticket": "",
+  "title": "MapLibre map.test.ts: a zoom changed while the map was detached is not applied on firefox"
+ },
  "ux-npm-registry-unavailable": {
   "actionable": "no",
   "actionable_by": "veto-2026-12-15",

@@ -1471,6 +1471,13 @@
   "owner": "scan-triage",
   "status": "not-flaky"
  },
+ "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Applies a zoom changed while the map was detached#a4ae3ca2": {
+  "cause": "ux-map-maplibre-reconnect-zoom",
+  "classification_override": "flaky",
+  "notes": "2027-01-02: triage 2027-01-02: red and green on the same code on firefox-latest; not in chrome.",
+  "owner": "scan-triage",
+  "status": "triaged"
+ },
  "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Applies a zoom changed while the map was detached#b860a652": {
   "classification_override": "real",
   "notes": "2026-12-31: triage 2026-12-31: a browser test of the MapLibre bridge that the pull request #4583 (open) adds; all 34 of them fail alike in both jobs of run 52707007774. Its own work.",
