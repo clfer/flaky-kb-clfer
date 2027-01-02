@@ -37,12 +37,13 @@ two of its queries, the estimates change for that table only. With no table anal
 48: `testSweep`, 54 and 243: `testStates` (243: `INJ_SQLS=ANALYZE`). `testAssociationChainOrder` passed all of `testSweep` before the fix.
 
 ## Fix and verification
-Branch `fix-pgsql-row-order`, tests only: `orderBy()` on the queries and `sort` on the contained associations, as the second half of
-`testFindSingleLocaleAssociatedEnv` already did. `testAssociationChainOrder` also orders by `ArticlesTags.tag_id`: article 1 has two tags, so two rows tie
-on `Articles.id`. `testUnion` orders both compared queries with `epilog('ORDER BY id, comment')`, since `orderBy()` on a query with a union goes inside its
-first `(SELECT …)`; the query in between clears it, its last `SELECT` has its own `ORDER BY` (syntax error on SQLite). The first version sorted in PHP; the
-maintainers asked for the order in the query.
-- **Assertions:** none removed. `testUnion` no longer checks that both results come in the same order when none is asked for.
+Branch `fix-pgsql-row-order`, tests only, last commit `d2a5ab8aea`: `orderBy()` on the queries, `setSort()` on the associations where the tests set them
+up, so that the arguments of `contain()` and `loadInto()` stay as they were. `testAssociationChainOrder` also orders by `ArticlesTags.tag_id`: article 1 has
+two tags, so two rows tie on `Articles.id`. `testUnion` has one `epilog('ORDER BY id, comment')`, kept by its three queries, since `orderBy()` on a query
+with a union goes inside its first `(SELECT …)`; its query on `authors` lost its `orderBy()` (one row; two `ORDER BY` there are a syntax error on SQLite).
+The first version sorted in PHP; the maintainers asked for the order in the query.
+- **Assertions:** none removed. `testUnion` no longer checks that both results come in the same order when none is asked for, nor a union part with its own
+  `ORDER BY` (`testUnionAll` still has one).
 - **Mutations,** each fails its fixed test: union overwrite ignored, select overwrite ignored, a union with another column (same row count, caught by
   the changed comparison), locale ignored for the contained comments, `EagerLoader::_fixStrategies()` off, association formatters off,
   `loadInto()` keeping one row.
