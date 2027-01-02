@@ -1341,14 +1341,28 @@
   "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "page.goto 30 s timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#e8baf3a0": {
   "board": "ux-08",
@@ -1368,14 +1382,28 @@
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles#8db81b86": {
   "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and fit bounds to marker#8db81b86": {
   "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f": {
   "board": "ux-07",
@@ -1387,8 +1415,15 @@
   "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#da39a3ee": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: one occurrence, no excerpt parsed (sig da39a3ee = empty excerpt); watch",
@@ -1398,16 +1433,30 @@
   "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout\n2026-12-23: ux-10: Firefox \"load\" waits for the external map files, a stalled one blocks page.goto (likely; injected repro only). Branch fix-map-browser-tests-external-requests: tiles stubbed (Leaflet), domcontentloaded (Google)",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render rectangles#8db81b86": {
   "board": "ux-10",
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "3.x": "e2a2522b5e5"
+   },
+   "merged_at": "2026-12-31T06:56:23Z",
+   "pr": 4565
+  },
   "notes": "triage 2026-12-26: flaky: page.goto load timeout (30 s) on firefox-latest, job 108737124044 of 2026-09-27, a run read late; same message, file and browser as the other entries of this cause.",
   "owner": "scan-triage",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/MapLibre/assets/test/browser/map.test.ts › Applies a change made while the map was detached#b860a652": {
   "classification_override": "real",
